@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 9a9eb14](https://img.shields.io/badge/bootstrap-9a9eb14-6e7781)](https://github.com/NexusTomorrow/server/commit/9a9eb14) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38697044955)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 21b3c8e](https://img.shields.io/badge/bootstrap-21b3c8e-6e7781)](https://github.com/NexusTomorrow/server/commit/21b3c8e) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38697280199)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -82,11 +82,12 @@ How to run the first two is in the repository's `README.md`. Their output is bui
 | **`NexusTomorrow.Network.Codec.Tests`** | The bit reader and writer against hand-derived bytes and against the old reader and writer; strings and packed floats; generated code on test messages of every member shape; the facts check |
 | **`NexusTomorrow.Network.Codec.Generator.Tests`** | Every diagnostic, and the source the generator emits |
 | **`NexusTomorrow.ModelConverter.Tests`** | Each conversion pattern, on models compiled against the real old reader and writer |
+| **`NexusTomorrow.Network.Equivalence.Tests`** | That every converted type writes and reads the same bytes as its old twin in the legacy snapshot, and that the harness catches the mistakes it's built to catch. Temporary, deleted with the snapshot |
 | **`NexusTomorrow.Cryptography.Tests`** | The SRP6 session key is always 64 bytes |
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
 
-221 tests in all, in six xUnit v3 test applications on Microsoft Testing Platform: 145 in the codec's, 56 in the generator's, 13 in the converter's, and 7 in the other three.
+229 tests in all, in seven xUnit v3 test applications on Microsoft Testing Platform: 145 in the codec's, 56 in the generator's, 13 in the converter's, 8 in the equivalence harness's, and 7 in the other three.
 
 ### The legacy snapshot
 
