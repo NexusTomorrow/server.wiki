@@ -234,7 +234,7 @@ Stage 3 has started. Its first task stripped the old code from the declared mode
 
 ### What it retires
 
-`GamePacketReader`, `GamePacketWriter`, `IReadable`, `IWritable`, the reflection registration and the two hand-written dispatch factories all go. `Network.World` and `Network.Auth` turn nullable reference types on, which leaves no project with them off.
+`GamePacketReader`, `GamePacketWriter`, `IReadable`, `IWritable`, the reflection registration and the two hand-written dispatch factories all go. So does the old packet layer: the client and server packet types, the fragment buffer and the bit array, which nothing in the tree uses any more. Framing comes back with the core skeleton's transport, built on the codec with a caller and tests, and writing the frame length at its true 32 bits where the old code cast it to 16. `Network.World` and `Network.Auth` turn nullable reference types on, which leaves no project with them off.
 
 ## Decisions
 
