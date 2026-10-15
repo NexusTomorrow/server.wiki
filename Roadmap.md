@@ -1,0 +1,103 @@
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127) [![run 2026-10-14](https://img.shields.io/badge/run-2026--10--14-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38676924798)
+
+The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
+
+## The idea
+
+### In short
+
+We build the core in six steps, and each one ends green in public CI and, where it has one, passes its check in game. The first goal anyone can see is milestone one: log in, create a character, enter the world, walk, see another player move, and `/say`. Each step gets its own plan once the step before it is done, so every plan starts from code that exists rather than code we assume.
+
+### Why this order
+
+The order follows what each step needs to be tested at all.
+
+- **The codec comes before anything that sends a message,** because nothing that talks to a client can be tested until messages can be declared. The codec's converter also needs the leaves split out of the old code first, so steps 1 and 2 share one plan.
+- **The core skeleton comes before milestone one,** because the milestone's checks run in the test harness, and the harness drives the server through the command layer the skeleton builds.
+- **The console follows milestone one straight away,** since by then there's a server worth administering.
+- **Systems go in dependency order.** Content first, because nothing happens in an empty world. Events and the read model before quests and achievements, because those consume them. Combat last, because it needs the geometry bake.
+
+## The steps
+
+| Step | Delivers | Done when | Status |
+|---|---|---|---|
+| **1. Repository** | The seeded repository, cut to the leaves that carry over, renamed, with nullable reference types on, tests and CI | Builds green with the leaves alone | Done on `bootstrap`, two checks owed |
+| **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Next, after the code standard lands |
+| **3. Core skeleton** | Owners, inboxes, the map scheduler, the timer wheel, the session layer and transport, the save pipeline, the command layer and CLI, the test harness | Harness scenarios for routing, the owner protocols, saves and the allocation gate pass | Planned |
+| **4. Milestone one** | Pregame on the lifted login front door; character list, create and select; world entry; movement relay; seeing others; `/say` | The milestone scenarios pass, and an in-game pass shows no add-on errors | Planned |
+| **5. Console** | The web admin console and the player portal | Every command is refused without its permission and audited; the origin and second-factor rules hold | Planned |
+| **6. Systems** | The content pipeline and the world database conversion first; then events and the read model, quests and achievements, economy and social; the combat track with the geometry bake later | Each system's tests and in-game check | Planned |
+
+### Milestone one, exactly
+
+World entry takes these server messages, and no more:
+
+| Message | Opcode | Note |
+|---|---|---|
+| **`ServerChangeWorld`** | `0x00AD` | |
+| **`ServerEntityCreate`**, the player's own | `0x0262` | |
+| **`ServerPlayerChanged`** | `0x019B` | |
+| **`ServerInstanceSettings`** | `0x00F1` | Sent on every world entry, carrying the update interval |
+| **`ServerMovementControl`** | `0x0636` | |
+| **`ServerPlayerCreate`** | `0x025E` | A stub at this stage |
+| **`ServerPlayerEnteredWorld`** | `0x0061` | |
+| **`ServerPathInitialise`** | `0x06BC` | The one message whose absence shows an add-on error |
+
+Seeing others adds their `ServerEntityCreate`, their `ServerEntityCommand` relayed, and a destroy when they leave. `/say` adds `ServerChatAccept` to the sender and `ServerChat` to listeners, on the client's built-in Say channel (type 4, id 0).
+
+## Where it stands
+
+### Step 1
+
+Done on `bootstrap`:
+
+- the repository seeded once from NexusForever's `game_rework` with its full history, and the old server trunk deleted in one commit;
+- the eleven projects that carried over renamed to `NexusTomorrow.*`;
+- the SDK pinned, central package management, and a test workflow that runs only when dispatched;
+- the SRP6 session key fixed to always be 64 bytes (it came out at 63 bytes on roughly one login in 256, which would give the client and server different world ciphers);
+- nullable reference types on in nine of the eleven projects, with `Network.Auth` and `Network.World` left for step 2;
+- the code standard adopted, the tree normalized and formatted to it.
+
+Two run-time checks are owed before `bootstrap` merges into `main`, both on a machine with a client: `MapGenerator` extracting tables from a real client, and `ClientConnector` writing its `config.json` from the first-run prompts and starting the client. Both changed shape in the nullable work, and only a real run proves the reflection-bound settings they now read.
+
+### Step 2
+
+The code standard's renames and its enforcement in the build land first, so the converter writes its roughly 1,250 declarations in the final style. Then the codec plan proceeds.
+
+## Decisions
+
+### Locked
+
+**There's no upstream.** The repository was seeded once and is never synced: no cherry-picks, and no comparing against NexusForever's server. The trunk is replaced, so upstream's changes to it don't apply, and the leaves have already moved on.
+
+**One plan per step,** written when the step before it is done.
+
+**Out of scope for the core:**
+
+| Area | Why |
+|---|---|
+| **Creature AI and the volume of combat rules** | The combat track's work. The core fixes the combat contract and the effect engine's shape |
+| **Content volume** | The core builds the pipeline; filling the world is content work |
+| **Public hosting** | Everything binds to loopback by default. Running a server for other people is a different project from building one |
+
+### Rejected
+
+| Idea | What killed it |
+|---|---|
+| **Keeping a playable server running through the rebuild** | It would mean refactoring the old trunk in place, which the [server core design](Server-core-design) rejects. The cost is a dark period until milestone one |
+| **Syncing with NexusForever** | The trunk it changes is the part we replace, and the leaves have diverged |
+| **Building game systems before the core skeleton** | Every system would be written against plumbing that's about to change |
+
+## Verification status
+
+| Claim | Basis |
+|---|---|
+| **Step 1 builds and its tests pass** | The CI run in the header badge: seven of seven tests passed |
+| **The SRP6 key fix** | A test that fails on the old derivation and passes on the new one |
+| **`MapGenerator` and `ClientConnector` still work** | Not run since the nullable work. Owed, as above |
+| **Milestone one's message list** | Established from the client; the in-game pass that opens every window once is still to do |
+
+## Open questions
+
+- Whether pregame sends what the client needs to offer the Expert start and the level-50 entry.
+- Which systems in step 6 come after events and the read model, beyond the order above.
