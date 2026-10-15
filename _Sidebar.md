@@ -1,0 +1,24 @@
+**[Home](Home)**
+
+**Guides**
+
+- [Running the tests](Running-the-tests)
+
+**Explanation**
+
+- [Code standard](Code-standard)
+- [Branches and workflow](Branches-and-workflow)
+
+**Reference**
+
+- [Repository layout](Repository-layout)
+
+**Design**
+
+- [Server core design](Server-core-design)
+- [Roadmap](Roadmap)
+
+**About this wiki**
+
+- [Documentation standards](Documentation-standards)
+- [House style](Documentation-standards-house-style)

@@ -1,1 +1,61 @@
-Welcome to the server wiki!
+![index, committed](https://img.shields.io/badge/index-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127)
+
+NexusTomorrow is a server for the WildStar client, build 16042 (the game's final patch), written in C# on .NET 10. It started from [NexusForever](https://github.com/NexusForever/NexusForever)'s `game_rework` branch and is building its own server core, so it doesn't run a game server yet.
+
+> [!NOTE]
+> This wiki covers how the server is designed, how it's being built, and how we work on it. The repository's [README](https://github.com/NexusTomorrow/server/blob/bootstrap/README.md) is the front door.
+
+## Start here
+
+| If you want to | Read |
+|---|---|
+| Understand what we're building and why | [Server core design](Server-core-design) |
+| See what's built and what comes next | [Roadmap](Roadmap) |
+| Build the code and run the tests | [Running the tests](Running-the-tests) |
+| Find your way around the code | [Repository layout](Repository-layout) |
+| Contribute | [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/bootstrap/CONTRIBUTING.md), then [Code standard](Code-standard) for the why |
+
+## Every page
+
+### Guides
+
+Steps to a goal.
+
+- [Running the tests](Running-the-tests) - the suite on your own machine, and in CI on GitHub's runners.
+
+### Explanation
+
+Why things are the way they are.
+
+- [Code standard](Code-standard) - Microsoft's conventions held by the build, and the handful of choices that are ours.
+- [Branches and workflow](Branches-and-workflow) - `main`, `bootstrap` and throwaway test branches, and why the tests run only when dispatched.
+
+### Reference
+
+Facts to look up.
+
+- [Repository layout](Repository-layout) - the root files, every project and what it depends on, the tests and the workflow.
+
+### Design
+
+What we intend to build.
+
+- [Server core design](Server-core-design) - one process, owners routed by the client's own tags, declared messages, and the client as ground truth.
+- [Roadmap](Roadmap) - the six build steps, milestone one exactly, and where each step stands.
+
+## About
+
+### This wiki
+
+- [Documentation standards](Documentation-standards) - page kinds, the status ladder and the header badges. Read it before you write a page.
+- [Documentation standards house style](Documentation-standards-house-style) - chapters, callouts, tables, diagrams, spelling and voice.
+
+### What you bring
+
+A WildStar 16042 client. The repository holds server code only: no client, no client files and no game data. Tables and maps are extracted from your own copy, and stay on your machine.
+
+### Licence
+
+NexusTomorrow is licensed under the AGPL-3.0, inherited from NexusForever, whose full history it keeps. If you run a modified server that other people connect to, you owe them its source.
+
+WildStar and everything in its client belong to NCSOFT. This project isn't affiliated with or endorsed by NCSOFT or Carbine Studios.
