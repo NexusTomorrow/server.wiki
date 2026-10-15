@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 0f25afd](https://img.shields.io/badge/bootstrap-0f25afd-6e7781)](https://github.com/NexusTomorrow/server/commit/0f25afd) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38715582093)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 4daf352](https://img.shields.io/badge/bootstrap-4daf352-6e7781)](https://github.com/NexusTomorrow/server/commit/4daf352) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38722636735)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -45,10 +45,10 @@ Every library targets `net10.0`, except the generator, which targets `netstandar
 | **`NexusTomorrow.Network.Codec.Generator`** | The source generator that writes each declared type's reader, writer and layout, and its diagnostics `NTC001` to `NTC013` | | On |
 | **`NexusTomorrow.Network`** | The old bit-level reader and writer, message framing, the opcode list, and the `[WireMessage]` attribute beside it | `Cryptography`, `Network.Codec`, `Shared` | On |
 | **`NexusTomorrow.Network.Sts`** | Message models for the STS login protocol, in XML | | On |
-| **`NexusTomorrow.Network.Auth`** | Message models for the auth server, every one now declared, with generated codecs beside the old methods | `Game.Static`, `Network`; the generator | Off |
-| **`NexusTomorrow.Network.World`** | Message models for the world server, every one now declared, with generated codecs beside the old methods | `Game.Static`, `Network`; the generator | Off |
+| **`NexusTomorrow.Network.Auth`** | Message declarations for the auth server; the generated reader and writer are their only code | `Game.Static`, `Network`; the generator | Off |
+| **`NexusTomorrow.Network.World`** | Message declarations for the world server; the generated reader and writer are their only code | `Game.Static`, `Network`; the generator | Off |
 
-The two projects with nullable reference types off are the ones the codec's conversion replaces; they're converted as part of it. Every project builds with every warning as an error; those two also switch their analysers off until then. `Network`, `Network.Auth` and `Network.World` run the generator, so each converted model carries a generated reader and writer beside its old ones until the codec's third stage strips the old.
+The two projects with nullable reference types off are the ones the codec's conversion replaces; they're converted as part of it. Every project builds with every warning as an error; those two also switch their analysers off until then. `Network`, `Network.Auth` and `Network.World` run the generator, which writes each model's reader, writer and size, and one `WireMessages` registry per assembly with a factory per direction keyed by opcode. The old bit reader and writer still sit in `Network` until stage 3 deletes them; only the legacy snapshot uses them now.
 
 ### Tools
 
@@ -87,7 +87,7 @@ How to run the first two is in the repository's `README.md`. Their output is bui
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
 
-263 tests in all, in seven xUnit v3 test applications on Microsoft Testing Platform: 145 in the codec's, 64 in the generator's, 30 in the equivalence harness's, 17 in the converter's, and 7 in the other three. One of the equivalence tests covers every converted type.
+267 tests in all, in seven xUnit v3 test applications on Microsoft Testing Platform: 145 in the codec's, 64 in the generator's, 30 in the equivalence harness's, 21 in the converter's, and 7 in the other three. One of the equivalence tests covers every converted type.
 
 ### The legacy snapshot
 
@@ -115,7 +115,7 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 
 ## Known edges
 
-- `NexusTomorrow.Network.Auth` and `NexusTomorrow.Network.World` still opt out of nullable reference types, switch their analysers off, and suppress the generator's `NTC003` and `NTC006` with `<NoWarn>`, until the codec's third stage settles each width from the client facts and strips the old code. Their model classes keep their old names until then too, so `ServerPathInitialise` the class answers to `ServerPathInitialize` the opcode.
+- `NexusTomorrow.Network.Auth` and `NexusTomorrow.Network.World` still opt out of nullable reference types, switch their analysers off, and suppress the generator's `NTC003` and `NTC006` with `<NoWarn>`, until the codec's third stage settles each width from the client facts and brings them under the analysers. Their model classes keep their old names until then too, so `ServerPathInitialise` the class answers to `ServerPathInitialize` the opcode.
 - The facts check runs on the codec's test messages so far; checking every declared message arrives with the conversion.
 - The legacy snapshot is a second copy of every old model, about 1,180 files, until stage 3 deletes it. Its copies shadow the originals it references, on purpose: they're the ones it compares.
 - `GameMessageOpcode.cs` declares one value twice and still names one opcode by its number; the codec's opcode task settles both.
