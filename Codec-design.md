@@ -54,7 +54,7 @@ Wire order is declaration order. The width and the signedness are always explici
 | **`[Pad(n)]`** | A `Pad` field | Zeros on write, skipped on read |
 | **`[NotOnWire]`** | Any member | Left out of the layout |
 
-On a collection, the scalar attribute describes the element: `[Array(CountBits = 3), UInt(18)] List<uint>`. A member whose type is a `[WireStruct]` needs no attribute. A layout may derive from another `[WireStruct]`, and a message from another message; either way, the base's fields come first.
+On a collection, the scalar attribute describes the element: `[Array(CountBits = 3), UInt(18)] List<uint>`. A member whose type is a `[WireStruct]` needs no attribute. A layout may derive from another `[WireStruct]`, and a message from another message; either way, the base's fields come first. A message can also sit inside another layout, as a member or a list element, since the client nests whole message bodies in lists, unless it holds an aligned blob, which needs the byte boundary only a message's start guarantees.
 
 ### Where it lives
 
@@ -76,7 +76,7 @@ The generator refuses to emit code for a type that breaks a rule, and the build 
 |---|---|---|
 | **`NTC001`** | error | A wire member has no encoding, isn't a `[WireStruct]` type and isn't `[NotOnWire]` |
 | **`NTC002`** | error | A width the member's type can't hold, or outside its range: 1 to 64 bits, a `bool` only `[UInt(1)]`, a count or a blob length 1 to 32 |
-| **`NTC003`** | error | A value doesn't fit its declared width: an enum member under its `[UInt]` or `[SInt]`, or a `[UnionCase]` under its selector |
+| **`NTC003`** | warning, an error in our build unless suppressed with its reason | An enum member needs more bits than its field declares. The member stays, so a sentinel value that's never sent can be suppressed; writing it throws |
 | **`NTC004`** | error | `CountFrom` or a union's selector names a member that's missing, declared later, or of the wrong kind, or two unions share one selector, which the writer can only set from one arm |
 | **`NTC005`** | error | Two messages share an opcode and direction, or two arms share a union value |
 | **`NTC006`** | warning, an error in our build | `[UInt(n)]` on a signed integer narrower than its type, so a negative value can't be written. Enums are exempt; `NTC003` covers them |
@@ -86,6 +86,7 @@ The generator refuses to emit code for a type that breaks a rule, and the build 
 | **`NTC010`** | error | A union type with no arm in the assembly |
 | **`NTC011`** | error | An aligned blob outside a `[WireMessage]`, the only kind of type that starts on a byte boundary |
 | **`NTC012`** | error | The type itself is misdeclared: a record, generic or nested in a generic type, both `[WireStruct]` and `[WireMessage]`, an abstract message, no parameterless constructor, or a bad `[UnionCase]` value, opcode or direction |
+| **`NTC013`** | error | A `[UnionCase]` value its selector can't carry, so that arm could never be read back |
 
 A type with any error gets no generated code at all, and neither does a type that nests or derives from it. So a bad declaration fails at the declaration, never somewhere in generated code.
 
