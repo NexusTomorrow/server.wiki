@@ -232,6 +232,8 @@ The codec is built in three stages, each ending green in CI:
 
 Stage 1 is built: the primitives, the declaration language, the generator, and the facts table at `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl`, with its check proven on test messages that mirror three of the client's. Stage 2's conversion is done: every message model in the network, auth and world projects is declared, and every type the old code carried correctly is proven against it. The 26 it carried wrong, and the facts check across every declared message, are stage 3.
 
+Stage 3 has started. Its first task stripped the old code from the declared models: 1,302 old `Read` and `Write` methods, the 35 members and types only they used, both dispatch factories, the chat messages' injected constructors, and the reflection that registered message types at start-up. The generated registries replace that registration.
+
 ### What it retires
 
 `GamePacketReader`, `GamePacketWriter`, `IReadable`, `IWritable`, the reflection registration and the two hand-written dispatch factories all go. `Network.World` and `Network.Auth` turn nullable reference types on, which leaves no project with them off.
