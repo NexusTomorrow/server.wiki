@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap eff7f77](https://img.shields.io/badge/bootstrap-eff7f77-6e7781)](https://github.com/NexusTomorrow/server/commit/eff7f77) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38723274664)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 9a3a2c7](https://img.shields.io/badge/bootstrap-9a3a2c7-6e7781)](https://github.com/NexusTomorrow/server/commit/9a3a2c7) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38727448508)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -200,11 +200,13 @@ The conversion has to change nothing before anything gets fixed. A temporary pro
 | **A missing count** | 3 | The old `Write` leaves out the 32-bit count the client reads before the elements, such as in `ServerGuildBankTabInventory` |
 | **Other miscounts and misorders** | 5 | The craft stats' holder; a zone map's byte length sent as a count divided by 8; a played time converted inside `Write`; Steam achievement bytes decoded to text; a spell phase written as 32 bits where the client takes 8 |
 
-The copy of the old models is deleted once stage 3 has settled these.
+**As stage 3 corrects declarations to the client, the exclusions grow, on purpose.** A corrected declaration no longer matches the old code, so it joins the exclusions with its correction as the reason, such as "the client takes the sigil result in 4 bits where the old code wrote 32; the declaration follows the client". At `9a3a2c7`, after the first corrections, 1,194 types are still proven equal to the old code, 28 more through their holders, and 59 are excluded: the old code's defects plus every correction so far. The facts check's pinned list shrinks by the same work.
+
+The copy of the old models is deleted once stage 3 is done.
 
 Then the fixes follow the facts check, one commit per cause. The check's output is the authority, not any list made beforehand.
 
-That check is a pinned test. Every declared message is compared with the client facts for its opcode, and each disagreement is pinned by opcode and side with its reason. The test fails on a disagreement that isn't pinned, and on a pinned one that no longer occurs, so the list only shrinks when a fix lands; a run with one pin moved to a message that agrees failed with exactly those two complaints. At `eff7f77` (run [38723274664](https://github.com/NexusTomorrow/server/actions/runs/38723274664)), 811 of the 927 declared messages agree with the client facts, and 194 facts rows have no declared message yet. The other 116 messages hold 117 disagreements, pinned as 116 entries because one message has two problems on the same side:
+That check is a pinned test. Every declared message is compared with the client facts for its opcode, and each disagreement is pinned by opcode and side with its reason. The test fails on a disagreement that isn't pinned, and on a pinned one that no longer occurs, so the list only shrinks when a fix lands; a run with one pin moved to a message that agrees failed with exactly those two complaints. When the test was first pinned, at `eff7f77` (run [38723274664](https://github.com/NexusTomorrow/server/actions/runs/38723274664)), 811 of the 927 declared messages agreed with the client facts, and 194 facts rows had no declared message yet. The other 116 messages held 117 disagreements, pinned as 116 entries because one message has two problems on the same side:
 
 | Pinned as | Entries | What it means |
 |---|---|---|
@@ -215,6 +217,8 @@ That check is a pinned test. Every declared message is compared with the client 
 | **No facts row** | 2 | The two opcodes the old enum got wrong |
 | **Wrong direction** | 1 | Declared in a direction the client doesn't handle |
 | **No arm zero** | 1 | The survey union, missing its first arm |
+
+After the first corrections, at `9a3a2c7` (run [38727448508](https://github.com/NexusTomorrow/server/actions/runs/38727448508)), 844 messages agree and 84 disagreements remain pinned. Three of them stay pinned on purpose for now, because their widths alone can't decide the right declaration.
 
 ### The order of the work
 

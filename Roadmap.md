@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap eff7f77](https://img.shields.io/badge/bootstrap-eff7f77-6e7781)](https://github.com/NexusTomorrow/server/commit/eff7f77) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38723274664)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 9a3a2c7](https://img.shields.io/badge/bootstrap-9a3a2c7-6e7781)](https://github.com/NexusTomorrow/server/commit/9a3a2c7) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38727448508)
 
 The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
 
@@ -22,7 +22,7 @@ The order follows what each step needs to be tested at all.
 | Step | Delivers | Done when | Status |
 |---|---|---|---|
 | **1. Repository** | The seeded repository, cut to the leaves that carry over, renamed, with nullable reference types on, tests and CI | Builds green with the leaves alone | Done on `bootstrap`, two checks owed |
-| **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Stage 3 of 3: every model declared and 1,227 types proven against the old code; now fixing what the client facts and the old code's 26 defects report |
+| **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Stage 3 of 3: every model declared; corrections to the client under way, with 844 of 927 messages agreeing and 84 disagreements left |
 | **3. Core skeleton** | Owners, inboxes, the map scheduler, the timer wheel, the session layer and transport, the save pipeline, the command layer and CLI, the test harness | Harness scenarios for routing, the owner protocols, saves and the allocation gate pass | Planned |
 | **4. Milestone one** | Pregame on the lifted login front door; character list, create and select; world entry; movement relay; seeing others; `/say` | The milestone scenarios pass, and an in-game pass shows no add-on errors | Planned |
 | **5. Console** | The web admin console and the player portal | Every command is refused without its permission and audited; the origin and second-factor rules hold | Planned |
