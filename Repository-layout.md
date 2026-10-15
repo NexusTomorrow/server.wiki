@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap b331685](https://img.shields.io/badge/bootstrap-b331685-6e7781)](https://github.com/NexusTomorrow/server/commit/b331685) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38712471472)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 0f25afd](https://img.shields.io/badge/bootstrap-0f25afd-6e7781)](https://github.com/NexusTomorrow/server/commit/0f25afd) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38715582093)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -87,7 +87,7 @@ How to run the first two is in the repository's `README.md`. Their output is bui
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
 
-256 tests in all, in seven xUnit v3 test applications on Microsoft Testing Platform: 145 in the codec's, 64 in the generator's, 24 in the equivalence harness's, 16 in the converter's, and 7 in the other three. One of the equivalence tests covers every converted type.
+263 tests in all, in seven xUnit v3 test applications on Microsoft Testing Platform: 145 in the codec's, 64 in the generator's, 30 in the equivalence harness's, 17 in the converter's, and 7 in the other three. One of the equivalence tests covers every converted type.
 
 ### The legacy snapshot
 
