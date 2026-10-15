@@ -136,6 +136,15 @@ The 165 it left, by reason:
 
 So 89 are roots and 76 follow them. The roots are converted by hand, one union family at a time, with the converter rerun after each batch to pick up the dependents, which convert as soon as everything they hold is declared. The converter isn't extended further: what's left is unions, irregular bodies and envelopes, and each needs a person's call.
 
+The calls made so far, in the union families outside the entity models:
+
+- **Each union family's interface becomes a wire interface,** and every arm gets its `[UnionCase]`, so the chat formats, `/who` parameters, auction filters, customer surveys and combat log entries are declared unions.
+- **Story actors write their shared fields after their own,** which inheritance can't express, so each actor arm redeclares the shared fields after its own, in wire order.
+- **Story actors and quest Lua events sit in a holder that keeps their type,** because the old code wrote the selector per element.
+- **The two chat formats whose `Read` and `Write` disagree** are declared from the old `Read`, 14 bits; the facts check settles them in stage 3.
+- **The chat messages built through dependency injection** get a parameterless constructor beside the injected one.
+- **Types whose old model can't prove them,** such as `ServerChat` and the story messages holding the shapes above, join the pinned exclusions with their reasons. They're declared, and stage 3's facts check covers them instead.
+
 The conversion covers 927 messages (918 world, 6 auth, 3 in the shared network project) and 326 nested types. The STS login messages are XML, not bits, and stay out of it. The awkward cases, as planned for stage 2:
 
 - **Members written wider than their type,** chiefly enums at the old 64-bit default (11 writes in 10 files, and one read): the converter declares the member at its type's own width followed by a pad that makes up the rest. That's byte for byte what the old code sent, and it keeps the rule that a width fits its type. Stage 3 then corrects each width from the facts table.
