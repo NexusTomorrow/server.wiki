@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 9a3a2c7](https://img.shields.io/badge/bootstrap-9a3a2c7-6e7781)](https://github.com/NexusTomorrow/server/commit/9a3a2c7) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38727448508)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 07ccf71](https://img.shields.io/badge/bootstrap-07ccf71-6e7781)](https://github.com/NexusTomorrow/server/commit/07ccf71) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38728379667)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -100,7 +100,7 @@ One JSON Lines row per wire opcode, 1,119 rows: 366 client to server, 718 server
 {"op":407,"dir":"c2s","c2s":{"kind":"fixed","bits":64,"widths":[64]}}
 ```
 
-The table is our own numbers, kept beside the codec and public, so public CI checks it with no client data. It's regenerated for each client build outside the repository.
+The table is our own numbers, kept beside the codec and public, so public CI checks it with no client data. It's regenerated for each client build outside the repository. Every row holds for both the 64-bit and the 32-bit client of build 16042: 1,112 rows are identical between them, none differs, and 3 rows are still empty for both.
 
 **What it catches:** wrong widths, missing or extra fields, wrong enum widths, opcodes swapped between different layouts, and fields swapped in order when their widths differ. **What it can't see:** swaps of equal width, signedness, and meaning. Generated round-trip tests cover every declared message on top of it.
 
@@ -200,7 +200,7 @@ The conversion has to change nothing before anything gets fixed. A temporary pro
 | **A missing count** | 3 | The old `Write` leaves out the 32-bit count the client reads before the elements, such as in `ServerGuildBankTabInventory` |
 | **Other miscounts and misorders** | 5 | The craft stats' holder; a zone map's byte length sent as a count divided by 8; a played time converted inside `Write`; Steam achievement bytes decoded to text; a spell phase written as 32 bits where the client takes 8 |
 
-**As stage 3 corrects declarations to the client, the exclusions grow, on purpose.** A corrected declaration no longer matches the old code, so it joins the exclusions with its correction as the reason, such as "the client takes the sigil result in 4 bits where the old code wrote 32; the declaration follows the client". At `9a3a2c7`, after the first corrections, 1,194 types are still proven equal to the old code, 28 more through their holders, and 59 are excluded: the old code's defects plus every correction so far. The facts check's pinned list shrinks by the same work.
+**As stage 3 corrects declarations to the client, the exclusions grow, on purpose.** A corrected declaration no longer matches the old code, so it joins the exclusions with its correction as the reason, such as "the client takes the sigil result in 4 bits where the old code wrote 32; the declaration follows the client". At `07ccf71`, 1,155 types are still proven equal to the old code, 27 more through their holders, and 99 are excluded: the old code's defects plus every correction so far, each new one reading "the declaration follows the client" or naming the corrected type it nests. The facts check's pinned list shrinks by the same work.
 
 The copy of the old models is deleted once stage 3 is done.
 
@@ -218,7 +218,7 @@ That check is a pinned test. Every declared message is compared with the client 
 | **Wrong direction** | 1 | Declared in a direction the client doesn't handle |
 | **No arm zero** | 1 | The survey union, missing its first arm |
 
-After the first corrections, at `9a3a2c7` (run [38727448508](https://github.com/NexusTomorrow/server/actions/runs/38727448508)), 844 messages agree and 84 disagreements remain pinned. Three of them stay pinned on purpose for now, because their widths alone can't decide the right declaration.
+The corrections are bringing it down. At `9a3a2c7` (run [38727448508](https://github.com/NexusTomorrow/server/actions/runs/38727448508)), 844 messages agreed and 84 disagreements were pinned; at `07ccf71` (run [38728379667](https://github.com/NexusTomorrow/server/actions/runs/38728379667)), 873 agree and 55 remain. A few stay pinned on purpose for now, because their widths alone can't decide the right declaration.
 
 ### The order of the work
 

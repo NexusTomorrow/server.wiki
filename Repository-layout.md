@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 9a3a2c7](https://img.shields.io/badge/bootstrap-9a3a2c7-6e7781)](https://github.com/NexusTomorrow/server/commit/9a3a2c7) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38727448508)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 07ccf71](https://img.shields.io/badge/bootstrap-07ccf71-6e7781)](https://github.com/NexusTomorrow/server/commit/07ccf71) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38728379667)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -116,7 +116,7 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 ## Known edges
 
 - `NexusTomorrow.Network.Auth` and `NexusTomorrow.Network.World` still opt out of nullable reference types, switch their analysers off, and suppress the generator's `NTC003` and `NTC006` with `<NoWarn>`, until the codec's third stage settles each width from the client facts and brings them under the analysers. Their model classes keep their old names until then too, so `ServerPathInitialise` the class answers to `ServerPathInitialize` the opcode.
-- The facts check pins 84 disagreements with the client facts, each with its reason, until the codec's third stage fixes them.
+- The facts check pins 55 disagreements with the client facts, each with its reason, until the codec's third stage fixes them.
 - The legacy snapshot is a second copy of every old model, about 1,180 files, until stage 3 deletes it. Its copies shadow the originals it references, on purpose: they're the ones it compares.
 - `GameMessageOpcode.cs` still names one opcode by its number, `Server_0x178_SoundTrigger`. The duplicate value it used to declare is settled.
 - `MapGenerator` and `ClientConnector` haven't been run against a real client since the nullable work changed how they read their settings.
