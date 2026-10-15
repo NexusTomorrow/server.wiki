@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 4bb1920](https://img.shields.io/badge/bootstrap-4bb1920-6e7781)](https://github.com/NexusTomorrow/server/commit/4bb1920) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38693188964)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap f04e5ee](https://img.shields.io/badge/bootstrap-f04e5ee-6e7781)](https://github.com/NexusTomorrow/server/commit/f04e5ee) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38694168361)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -85,6 +85,10 @@ How to run both is in the repository's `README.md`. Their output is built from y
 
 206 tests in all, in five xUnit v3 test applications on Microsoft Testing Platform: 145 in the codec's, 54 in the generator's, and 7 in the other three.
 
+### The legacy snapshot
+
+`Tests/NexusTomorrow.Network.Legacy` holds no tests. It's an unchanged copy of the old message models from `Network.World`, `Network.Auth` and `Network`, compiled against the old reader and writer, so the conversion can be proven to produce the same bytes as the code it replaces. It's temporary: the codec's third stage deletes it along with the old primitives.
+
 ### The workflow
 
 `.github/workflows/test.yml`, named `Tests`:
@@ -109,6 +113,7 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 
 - `NexusTomorrow.Network.Auth` and `NexusTomorrow.Network.World` still opt out of nullable reference types, and switch their analysers off, until the codec's conversion replaces them. Their model classes keep their old names until then too, so `ServerPathInitialise` the class answers to `ServerPathInitialize` the opcode.
 - The facts check runs on the codec's test messages so far; checking every declared message arrives with the conversion.
+- The legacy snapshot is a second copy of every old model, about 1,180 files, until stage 3 deletes it. Its copies shadow the originals it references, on purpose: they're the ones it compares.
 - `GameMessageOpcode.cs` declares one value twice and still names one opcode by its number; the codec's opcode task settles both.
 - `MapGenerator` and `ClientConnector` haven't been run against a real client since the nullable work changed how they read their settings.
 - The old server's login front door, permissions and GM command definitions aren't here yet. They were part of the trunk that was deleted, and come back lifted from the old code when the core is ready for them.
