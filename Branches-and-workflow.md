@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 490ed16](https://img.shields.io/badge/bootstrap-490ed16-6e7781)](https://github.com/NexusTomorrow/server/commit/490ed16)
 
 How the repository's branches are laid out, how a change reaches `main`, and why the tests run only when someone asks for them. To run them yourself, see [Running the tests](Running-the-tests).
 
@@ -25,7 +25,7 @@ There's one remote, `origin`, which is [`NexusTomorrow/server`](https://github.c
 
 The seed came in with its full history, so every original author's commits are still there and still theirs. `git log --follow` traces a file that came over from NexusForever back through the rename to its first commit; seven very small files, mostly tiny interfaces, changed too much in the rename for git to see it, and show as a delete and an add. Our own work starts where the seed ends.
 
-Repository-wide mechanical commits, such as normalizing line endings, are listed in `.git-blame-ignore-revs`. GitHub's blame view skips them on its own; locally, `git config blame.ignoreRevsFile .git-blame-ignore-revs` does the same.
+Repository-wide mechanical commits are listed in `.git-blame-ignore-revs`: today the line-ending normalization, the formatting pass and the renames that brought the tree to the [code standard](Code-standard). GitHub's blame view skips them on its own; locally, `git config blame.ignoreRevsFile .git-blame-ignore-revs` does the same.
 
 ## Why it's built this way
 
@@ -37,11 +37,11 @@ Repository-wide mechanical commits, such as normalizing line endings, are listed
 
 **A `wip/` branch exists only for a test run.** It's pushed, the workflow runs on it, and it's deleted. Nothing is ever merged from one.
 
-**Commit messages use an imperative headline, then a blank line.** The headline has no full stop and stays within 72 characters; further points go below the blank line as `- ` lines. The [code standard](Code-standard) says why the blank line matters.
+**Commit messages use an imperative headline, then a blank line.** The headline has no full stop and stays within 72 characters; further points go below the blank line as `- ` lines. The [code standard](Code-standard) says why the blank line matters, and CI checks every commit since `main` for all three.
 
 ### Tests run when dispatched
 
-The `Tests` workflow has one trigger: someone with write access dispatches it. Pushes and pull requests don't run it.
+The `Tests` workflow has one trigger: someone with write access dispatches it. Pushes and pull requests don't run it. Once dispatched, it checks the commit messages, scans for em dashes and confirms the formatting before it builds and tests, so a run fails fast on the cheap checks.
 
 That's deliberate, for a public repository. A workflow that runs on pull requests runs code from anyone's fork on our runners, and dispatching keeps that decision with a person. On top of that:
 

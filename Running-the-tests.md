@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 490ed16](https://img.shields.io/badge/bootstrap-490ed16-6e7781)](https://github.com/NexusTomorrow/server/commit/490ed16)
 
 Running the test suite on your own machine, and running it in CI on GitHub's runners if you have write access to the repository. Why CI runs only when dispatched is on [Branches and workflow](Branches-and-workflow).
 
@@ -37,6 +37,22 @@ dotnet test --solution Source/NexusTomorrow.slnx -- --filter-class "*Srp6*"
 
 > [!TIP]
 > Filter to the class you're working on while you iterate, then run the whole suite once before you commit.
+
+### The checks CI runs first
+
+CI checks formatting and commit messages before it builds. To catch both before you push:
+
+1. Format the tree, and commit what it changes:
+
+   ```powershell
+   dotnet format Source/NexusTomorrow.slnx
+   ```
+
+2. Read your commit messages since `main`, and check each one has a blank second line and a headline of 72 characters or fewer with no full stop:
+
+   ```powershell
+   git log origin/main..HEAD --format="%h %s%n%b"
+   ```
 
 ## Run them in CI
 
@@ -91,11 +107,18 @@ Push a throwaway copy, run it, and delete it afterwards:
 
 ### The SDK isn't found
 
-`global.json` asks for the 10.0.4xx band. A 10.0.3xx SDK, or any earlier band, doesn't satisfy it. Install the latest 10.0.4xx SDK and run `dotnet --list-sdks` to check it's there.
+`global.json` asks for the 10.0.4xx band. A 10.0.3xx SDK, or any earlier band, doesn't satisfy it. Install the latest 10.0.4xx SDK and run `dotnet --list-sdks` to check it's there. CI installs the same band; its runs so far resolve to 10.0.402.
 
 ### The run fails before the test step
 
-The build failed, so there are no test results to download. Open the run's log with `gh run view <run id> --log-failed` and read the build step.
+There are no test results to download, so read the log: `gh run view <run id> --log-failed`. The failing step says which check stopped it.
+
+| Step | Means | Fix |
+|---|---|---|
+| **Commit messages** | A commit since `main` has no blank second line, a headline over 72 characters, or a full stop at its end. The log names the commit | Reword it. A commit already on a shared branch can't be, so check before you push |
+| **Em dashes** | A `.cs` or `.md` file holds an em dash. The log lists each line | Use a comma, a colon, parentheses or two sentences |
+| **Format** | `dotnet format` would change something | Run `dotnet format Source/NexusTomorrow.slnx` and commit the result |
+| **Build** | A compiler or analyser finding. Every warning is an error, style rules included | Fix it, or suppress the rule for that code with its reason, as `CONTRIBUTING.md` describes |
 
 ### My pull request shows no checks
 
@@ -105,6 +128,7 @@ The workflow doesn't run on pull requests. A maintainer dispatches it on your br
 
 | To | Run |
 |---|---|
+| **Format before committing** | `dotnet format Source/NexusTomorrow.slnx` |
 | **Run everything locally** | `dotnet test --solution Source/NexusTomorrow.slnx` |
 | **Run one class locally** | `dotnet test --solution Source/NexusTomorrow.slnx -- --filter-class "*Name*"` |
 | **Dispatch CI** | `gh workflow run Tests --repo NexusTomorrow/server --ref <branch>` |

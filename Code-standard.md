@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 490ed16](https://img.shields.io/badge/bootstrap-490ed16-6e7781)](https://github.com/NexusTomorrow/server/commit/490ed16)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/bootstrap/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -10,10 +10,11 @@ We start from Microsoft's published C# conventions: the [coding conventions](htt
 
 ### The build holds the line
 
-A rule nobody's build checks is a rule reviewers end up arguing about. So every rule an analyser can check lives in `.editorconfig`, and `dotnet format` applies the layout for you. It's the same stance the codec design takes on wire layouts: a message field without an explicit width is a build error, not a review comment.
+A rule nobody's build checks is a rule reviewers end up arguing about. So every rule an analyser can check lives in `.editorconfig`, and the build treats every warning as an error, style rules included: a violation fails the build. It's the same stance the codec design takes on wire layouts, where a message field without an explicit width is a build error, not a review comment.
 
-> [!NOTE]
-> The rules are in `.editorconfig` at warning level and the tree is formatted to them. Making the build fail on a violation is the next step, and this page changes when it lands.
+CI adds three checks before it builds: every commit message since `main`, a scan for em dashes in `.cs` and `.md` files, and `dotnet format` confirming it would change nothing. What only a reviewer can see, such as whether a summary says something useful, stays with review.
+
+**The analysis level is pinned to a release,** `10-recommended`, not `latest`. A newer SDK can't add rules to a commit nobody touched; raising the level is a commit of its own, with whatever it finds fixed in the same change.
 
 ### Where it came from
 
@@ -23,7 +24,9 @@ The code we started from followed NexusForever's house style: British spelling, 
 
 ### American spelling in identifiers
 
-The client's own names are American, and so are .NET's (`Initialize`, `Color`). A table the client calls `HousingNeighborhoodInfo` shouldn't be modelled as `HousingNeighbourhoodInfoEntry`, and the old code even had a `Neighbourhood` class living in `Neighborhood.cs`. So a message or table field takes the client's own name where the client has one. Spelling in comments and prose isn't policed.
+The client's own names are American, and so are .NET's (`Initialize`, `Color`). The old code modelled the client's `HousingNeighborhoodInfo` table as `HousingNeighbourhoodInfoEntry`, and even had a `Neighbourhood` class living in `Neighborhood.cs`. So a message or table field takes the client's own name where the client has one: the table model is now `HousingNeighborhoodInfoEntry`, and the opcode list says `ServerPathInitialize`. Spelling in comments and prose isn't policed.
+
+The wire models in `Network.World` keep their old names for now. The codec's converter rewrites them, and its equivalence check pairs old and new types by name, so they're renamed after the conversion, one area at a time.
 
 ### Underscored fields, and `s_` for statics
 
@@ -55,6 +58,23 @@ Nullable reference types are on in every project, and nullable warnings are erro
 
 Commit headlines are imperative, with no full stop, in 72 characters or fewer: git's own convention, and how git and GitHub phrase every message they write. The blank line under the headline is the part that isn't taste. Git treats everything above the first blank line as the subject, so without it `git log --oneline` and GitHub run the whole message together into one title.
 
+## What the build lets through
+
+### Suppressions, each with its reason
+
+A rule that genuinely doesn't fit some code is switched off for that code, in `.editorconfig`, with a comment saying why. Working around a rule to quiet it isn't allowed.
+
+| Where | Off | Why |
+|---|---|---|
+| **Everywhere** | CA1716 | It guards against keywords of other .NET languages, such as Visual Basic's `Static`, which names our `Static` namespaces. The codebase is C# only |
+| **Everywhere** | CA1711, for the `Flags` suffix | A `[Flags]` enum named `...Flags` reads as what it is, as the BCL's `BindingFlags` does |
+| **`Game.Static`**, **`GameTable`** | CA1707, CA1711, CA1720 | Data-shape code keeps the client's own names: its enum values, type names and value kinds |
+| **`GameTable/Model`** | CA1051 | Table row models are field records the loader fills by position, so their fields stay public fields |
+| **`ClientConnector/Native`** | CA1051, CA1707 | Win32 interop structs keep the API's names and field layout, which the marshaller reads |
+| **`GameMessageOpcode.cs`** | CA1069, CA1707 | One opcode value is declared twice and one opcode is still known only by number, until the codec's opcode task settles both |
+| **The packet primitives the codec retires** | IDE1006, CA1720, CA1816, CA2208 | Replaced in the codec step; fixing code that's about to be deleted is wasted work |
+| **`Network.World`**, **`Network.Auth`** | Every analyser, in their project files | Their models are rewritten by the codec's converter. Each suppression comes off as its project is converted |
+
 ## What's planned
 
 ### A stricter tier for hot code
@@ -65,8 +85,9 @@ Code that runs every tick will be held to more than the general rules: no alloca
 
 | File | Controls |
 |---|---|
-| **`.editorconfig`** | Every style and naming rule, with its severity |
-| **`Directory.Build.props`** | Nullable on for every project, nullable warnings as errors |
+| **`.editorconfig`** | Every style and naming rule, with its severity, and every suppression with its reason |
+| **`Directory.Build.props`** | Nullable on for every project; every warning an error; code-style rules run in the build; the analysis level pinned to `10-recommended` |
+| **`.github/workflows/test.yml`** | The commit message, em dash and format checks that run before the build |
 | **`global.json`** | The SDK band (`10.0.400`, latest patch), so every machine and CI run the same compiler, analysers and formatter |
 | **`.gitattributes`** | Text stored with LF, checked out with CRLF everywhere; a byte order mark only on `.cs` files, set by `.editorconfig` |
 | **`.git-blame-ignore-revs`** | Repository-wide mechanical commits that `git blame` skips |
@@ -77,6 +98,7 @@ Code that runs every tick will be held to more than the general rules: no alloca
 |---|---|
 | Style and naming rules | `.editorconfig` |
 | Build-wide properties | `Directory.Build.props` |
+| CI checks | `.github/workflows/test.yml` |
 | SDK pin | `global.json` |
 | Line endings | `.gitattributes` |
 | Commits `git blame` skips | `.git-blame-ignore-revs` |

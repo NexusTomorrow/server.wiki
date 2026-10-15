@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127) [![run 2026-10-14](https://img.shields.io/badge/run-2026--10--14-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38676924798)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 490ed16](https://img.shields.io/badge/bootstrap-490ed16-6e7781)](https://github.com/NexusTomorrow/server/commit/490ed16) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38682391315)
 
 The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
 
@@ -22,7 +22,7 @@ The order follows what each step needs to be tested at all.
 | Step | Delivers | Done when | Status |
 |---|---|---|---|
 | **1. Repository** | The seeded repository, cut to the leaves that carry over, renamed, with nullable reference types on, tests and CI | Builds green with the leaves alone | Done on `bootstrap`, two checks owed |
-| **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Next, after the code standard lands |
+| **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Being planned |
 | **3. Core skeleton** | Owners, inboxes, the map scheduler, the timer wheel, the session layer and transport, the save pipeline, the command layer and CLI, the test harness | Harness scenarios for routing, the owner protocols, saves and the allocation gate pass | Planned |
 | **4. Milestone one** | Pregame on the lifted login front door; character list, create and select; world entry; movement relay; seeing others; `/say` | The milestone scenarios pass, and an in-game pass shows no add-on errors | Planned |
 | **5. Console** | The web admin console and the player portal | Every command is refused without its permission and audited; the origin and second-factor rules hold | Planned |
@@ -41,7 +41,7 @@ World entry takes these server messages, and no more:
 | **`ServerMovementControl`** | `0x0636` | |
 | **`ServerPlayerCreate`** | `0x025E` | A stub at this stage |
 | **`ServerPlayerEnteredWorld`** | `0x0061` | |
-| **`ServerPathInitialise`** | `0x06BC` | The one message whose absence shows an add-on error |
+| **`ServerPathInitialize`** | `0x06BC` | The one message whose absence shows an add-on error |
 
 Seeing others adds their `ServerEntityCreate`, their `ServerEntityCommand` relayed, and a destroy when they leave. `/say` adds `ServerChatAccept` to the sender and `ServerChat` to listeners, on the client's built-in Say channel (type 4, id 0).
 
@@ -56,13 +56,13 @@ Done on `bootstrap`:
 - the SDK pinned, central package management, and a test workflow that runs only when dispatched;
 - the SRP6 session key fixed to always be 64 bytes (it came out at 63 bytes on roughly one login in 256, which would give the client and server different world ciphers);
 - nullable reference types on in nine of the eleven projects, with `Network.Auth` and `Network.World` left for step 2;
-- the code standard adopted, the tree normalized and formatted to it.
+- the code standard adopted and enforced in the build, with the tree normalized, formatted and renamed to it.
 
 Two run-time checks are owed before `bootstrap` merges into `main`, both on a machine with a client: `MapGenerator` extracting tables from a real client, and `ClientConnector` writing its `config.json` from the first-run prompts and starting the client. Both changed shape in the nullable work, and only a real run proves the reflection-bound settings they now read.
 
 ### Step 2
 
-The code standard's renames and its enforcement in the build land first, so the converter writes its roughly 1,250 declarations in the final style. Then the codec plan proceeds. Its design, and what's still open in it, is on [Codec design](Codec-design).
+The code standard is enforced, so the converter writes its roughly 1,250 declarations in the final style from the start. The codec plan is being written now. Its design, and what's still open in it, is on [Codec design](Codec-design).
 
 ## Decisions
 
