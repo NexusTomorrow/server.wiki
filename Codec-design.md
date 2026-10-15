@@ -121,6 +121,8 @@ The codec is built in three stages, each ending green in CI:
 2. **The conversion:** the converter, the equivalence check against a copy of the old models, and the converted declarations replacing the old ones.
 3. **The fixes:** one commit per cause the facts check reports, the opcode list's errata, and deleting the old models and primitives.
 
+Stage 1 is built: the primitives, the declaration language, the generator, and the facts table at `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl`, with its check proven on test messages that mirror three of the client's. The check across every declared message arrives with the conversion.
+
 ### What it retires
 
 `GamePacketReader`, `GamePacketWriter`, `IReadable`, `IWritable`, the reflection registration and the two hand-written dispatch factories all go. `Network.World` and `Network.Auth` turn nullable reference types on, which leaves no project with them off.
