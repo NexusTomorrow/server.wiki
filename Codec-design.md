@@ -203,6 +203,14 @@ A first survey of every declared message against the client facts (run [38711349
 | **Disagree** | 116: most of them (109) on a width; the rest lack a part the client has, have no facts row, are declared in a direction the client doesn't handle, or are the survey union without its first arm |
 | **Facts rows with no declared message** | 194 |
 
+The 109 width disagreements are three different things:
+
+| Kind | Messages | What it means |
+|---|---|---|
+| **A different number of bits on the wire** | 65 | Real wire bugs: the client misreads everything after the field, such as 14 bits read where 32 are written |
+| **The same bits, different fields** | 42 | The old model draws the client's fields differently: 16 raw bytes where the client reads a GUID, two 32-bit halves where it reads one 64-bit integer, a flag and a 31-bit pad where it reads 32 bits. Nothing changes on the wire, but stage 3 redeclares them to the client's own fields |
+| **Fields of equal total in the wrong order** | 2 | `ClientAuctionCancel` and `ServerP2PTradeUpdateMoney`, whose two fields are swapped |
+
 Stage 3 turns the survey into a pinned test, each remaining disagreement listed with its reason as the exclusions are, and works the list down.
 
 ### The order of the work
