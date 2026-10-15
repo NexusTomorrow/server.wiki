@@ -90,6 +90,9 @@ The generator refuses to emit code for a type that breaks a rule, and the build 
 
 A type with any error gets no generated code at all, and neither does a type that nests or derives from it. So a bad declaration fails at the declaration, never somewhere in generated code.
 
+> [!NOTE]
+> For now a generator warning can only be suppressed for a whole project, with `<NoWarn>` in its project file. The generator reports its diagnostics against a file path rather than a place in the source, which per-file `.editorconfig` settings and `#pragma` can't reach. Reporting them in the source is a known follow-up. Until stage 3 settles each width from the facts, `Network.World` and `Network.Auth` suppress `NTC003` and `NTC006` this way.
+
 ### The client-facts table
 
 One JSON Lines row per wire opcode, 1,119 rows: 366 client to server, 718 server to client and 35 both ways. A row holds the direction, and for each side whether the layout is fixed or computed, its total bits on the empty path, its field widths in order, and where its computed parts (strings, arrays, unions, blobs) sit:
