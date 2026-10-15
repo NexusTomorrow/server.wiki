@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap f129108](https://img.shields.io/badge/bootstrap-f129108-6e7781)](https://github.com/NexusTomorrow/server/commit/f129108) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38696734416)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 9a9eb14](https://img.shields.io/badge/bootstrap-9a9eb14-6e7781)](https://github.com/NexusTomorrow/server/commit/9a9eb14) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38697044955)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -24,6 +24,7 @@ What's in the repository today: the files at its root, every project and what it
 |---|---|
 | **`Source/`** | Every project, and the solution `Source/NexusTomorrow.slnx` |
 | **`Tests/`** | One test project per project under test |
+| **`Tools/`** | One-off tools that work on the code itself; today the model converter, deleted when the codec step ends |
 | **`Build/HotPath/`** | The hot-path ban list (`BannedSymbols.txt`) and the rules it raises to errors (`HotPath.globalconfig`) |
 | **`.github/workflows/`** | The `Tests` workflow |
 
@@ -55,15 +56,16 @@ The two projects with nullable reference types off are the ones the codec's conv
 |---|---|---|
 | **`NexusTomorrow.MapGenerator`** | Extracts the game tables and localization files from your client, and generates `.nfmap` map files from its area files | `GameTable`, `IO`, `Shared` |
 | **`NexusTomorrow.ClientConnector`** | Starts your client with a server's address on its command line. Windows only | `Shared` |
+| **`NexusTomorrow.ModelConverter`**, in `Tools/` | Converts the old message models into codec declarations, in place, and reports every type it leaves alone. One-off | `Game.Static`, `Network` |
 
-How to run both is in the repository's `README.md`. Their output is built from your client and never goes in the repository.
+How to run the first two is in the repository's `README.md`. Their output is built from your client and never goes in the repository. The converter reads only our own source.
 
 ### Packages
 
 | Package | Used by |
 |---|---|
 | **`Microsoft.Extensions.*`** (configuration, dependency injection, logging, options) | `Shared`, `Network`, `GameTable`, `MapGenerator`, the tests |
-| **`Microsoft.CodeAnalysis.CSharp`**, **`Microsoft.CodeAnalysis.Analyzers`** | The generator, and its tests |
+| **`Microsoft.CodeAnalysis.CSharp`**, **`Microsoft.CodeAnalysis.Analyzers`** | The generator and its tests; the converter and its tests |
 | **`Microsoft.CodeAnalysis.BannedApiAnalyzers`** | Every hot-path project, added by `Directory.Build.targets` |
 | **`NLog`** | `Shared` |
 | **`Newtonsoft.Json`** | `GameTable`, `ClientConnector` |
@@ -79,11 +81,12 @@ How to run both is in the repository's `README.md`. Their output is built from y
 |---|---|
 | **`NexusTomorrow.Network.Codec.Tests`** | The bit reader and writer against hand-derived bytes and against the old reader and writer; strings and packed floats; generated code on test messages of every member shape; the facts check |
 | **`NexusTomorrow.Network.Codec.Generator.Tests`** | Every diagnostic, and the source the generator emits |
+| **`NexusTomorrow.ModelConverter.Tests`** | Each conversion pattern, on models compiled against the real old reader and writer |
 | **`NexusTomorrow.Cryptography.Tests`** | The SRP6 session key is always 64 bytes |
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
 
-208 tests in all, in five xUnit v3 test applications on Microsoft Testing Platform: 145 in the codec's, 56 in the generator's, and 7 in the other three.
+221 tests in all, in six xUnit v3 test applications on Microsoft Testing Platform: 145 in the codec's, 56 in the generator's, 13 in the converter's, and 7 in the other three.
 
 ### The legacy snapshot
 
@@ -126,6 +129,7 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 | Projects | `Source/NexusTomorrow.*/` |
 | The codec | `Source/NexusTomorrow.Network.Codec/` |
 | The generator | `Source/NexusTomorrow.Network.Codec.Generator/` |
+| The converter | `Tools/NexusTomorrow.ModelConverter/` |
 | The client facts table | `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl` |
 | The hot-path switch and list | `Directory.Build.targets`, `Build/HotPath/` |
 | Tests | `Tests/NexusTomorrow.*.Tests/` |
