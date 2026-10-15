@@ -13,7 +13,7 @@ Every message is declared once as a C# type whose fields carry their exact bit w
 The message models we started from were written by hand, a `Read` method and a `Write` method per type, and the width of most fields was a default rather than a decision.
 
 - **Defaults hid the width.** Every reader and writer primitive took an optional width defaulting to the C# type's size, and enums defaulted to 64 bits. Of about 3,600 primitive calls in the model code, 2,175 left the width out, and no explicit width on the write side was over 32 bits. So every 64-bit field on the write side relied on a default, which is how enums reached 64 bits without anyone noticing.
-- **The client disagreed.** Checked against the client's own layouts, 70 models were wrong: 50 fixed layouts and 20 empty paths, mostly enums at the default 64-bit width.
+- **The client disagreed.** A first check against the client's own layouts found 70 models wrong: 50 fixed layouts and 20 empty paths, mostly enums at the default 64-bit width. The full survey once every model was declared, under "Equivalence first, then fixes", found 116.
 - **Read and write drifted apart.** 55 types both read and write, and 5 of them disagree with themselves: one reads a field as a 16-bit packed float and writes it as a 32-bit float, another reads 14 bits and writes 32.
 
 A field's width is a fact about the wire. Writing it down once, where the compiler can see it, removes the whole class of bug.
