@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap cb1fc7f](https://img.shields.io/badge/bootstrap-cb1fc7f-6e7781)](https://github.com/NexusTomorrow/server/commit/cb1fc7f) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38706868953)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap a537b5e](https://img.shields.io/badge/bootstrap-a537b5e-6e7781)](https://github.com/NexusTomorrow/server/commit/a537b5e) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38710347373)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -166,36 +166,32 @@ The conversion covers 927 messages (918 world, 6 auth, 3 in the shared network p
 
 ### Equivalence first, then fixes
 
-The conversion has to change nothing before anything gets fixed. A temporary project holds an unchanged copy of the old models, and an equivalence harness pairs every declared type with its old twin by full name. A type with no twin fails, and the few deliberate exclusions are pinned to a fixed count, so the list can't quietly grow. At `cb1fc7f` there are 97, each with a one-line reason in the harness. They fall into two kinds.
+The conversion has to change nothing before anything gets fixed. A temporary project holds an unchanged copy of the old models, and an equivalence harness pairs every declared type with its old twin by full name. A type with no twin fails, and every deliberate exclusion is pinned with its reason, so the list can't quietly grow.
 
-**Shapes the harness can't map yet.** The old code is right, but laid out differently from the declaration. The harness work in progress is meant to turn these into proofs; "planned" here is intent, and the result comes with its run.
+**How a pair is checked.** The harness fills the declared type from an empty instance and from 32 seeded random fills, every value inside its field's width and every union arm visited. An enum under `[UInt]` only gets non-negative values, since the old writer threw on a negative one and could never have sent it. The empty instance has every nested member present and every number, string and list empty, since the old models leave nested members null until a caller sets them. Both writers have to put the same bytes on the wire, and both readers have to read those bytes back to the same values. Bits are counted too: the bits the old writer wrote and the old reader took have to equal the declaration's measure. Bytes alone would miss a last field one bit too wide, whose extra zero bit hides in the final byte's padding. A run reports every type that differs, each with its first difference, so one failure never hides the rest.
 
-| Group | Types | The difference | Planned |
-|---|---|---|---|
-| **Union payloads kept flat** | 37 | The old model keeps a union's fields flat on the holder and writes them in a switch; the declaration holds one union member. Arms with no old type, their holders, the types that nest one, and `ServerMatchingPvpKillNotification` | Map arms onto flat members by name. A throwaway check already proved all 37 |
-| **Rows written as columns** | 9 | The old model keeps a list of records and writes each field as a column; the declaration holds the columns. `ServerGroupPositionUpdate`, `ServerQuestInit`, `ServerStoreOffers` and their kin | A pinned column-to-row map |
-| **Values right for part of their range** | 16 | Values kept in a float that are sometimes integers, a stat type that picks the encoding without going on the wire, and a group member's stat list the old `Write` replaced with five defaults, with their holders | Pinned value limits |
-| **The three entity command holders** | 3 | They hold the four float-through-integer arms below | Check them over every other arm |
-| **The chat seed** | 5 | The old code reads the random text seed in 14 bits and writes it in 32; `ChatFormatAlien`, `ChatFormatProfanity` and the three types holding them | Check against the old `Read` only |
+**Where the old code is laid out differently.** Often the old code is right but shaped unlike the declaration, and the harness follows it rather than excluding the type:
 
-**Defects in the old code.** These stay excluded, and stage 3 settles each from the client facts.
+- A union selector the old model computes from its arm is skipped, the way counts are.
+- A union arm with no old twin is paired with whatever the old holder keeps for it: a member per arm where it has them (a kill notice's `KillerPlayer` and `KillerCreature`), or else its flat members by name. A list where the old code keeps bare arms is compared through the declaration's holder to the arm inside.
+- Pinned rules, each with its reason, cover the rest: 7 row maps for columns the old code keeps as records, 6 value limits, 2 presets for a field that isn't on the wire but picks the old code's encoding, and 1 rename.
+- A value limit is a proof only over the range the old code carries unchanged, such as an integer kept in a float below 2^24, and each limit states its range as its reason.
+- Three types are checked against the old `Read` only, because their old `Write` is wrong: the two chat formats whose text seed it writes in 32 bits instead of 14, and the craft stats it packs high byte first. A type that's excluded or checked one way is never placed in a holder, so its holders are checked over their other arms.
 
-| Group | Types | The defect |
+**The harness proves itself first.** Its own tests plant a wrong width, a reader that drops a bit, a wrong union arm, a member with no twin, a difference that only the empty instance shows, and a last field one bit too wide, and it catches every one; each pairing rule has a test pair of its own. A CI run with three fields narrowed by one bit failed exactly the 12 types they touch.
+
+**Where it stands.** At `a537b5e`, 1,228 of the 1,281 declared types are proven equal to the old code, 3 of them against its `Read` only, and 27 more are proven through the types that hold them. The mapping work turned 71 of the 97 exclusions at `cb1fc7f` into proofs. The 26 left are all defects in the old code, which stage 3 settles from the client facts:
+
+| Defect | Types | What the old code does |
 |---|---|---|
 | **Floats read as integers** | 4 | Entity command arms whose old `Read` converts a float numerically, such as `SetRotationSplineCommand` |
 | **The surveys** | 6 | The old `Read` asks for a 32-bit short and throws: five survey arms and `ClientCustomerSurveySubmit` |
 | **A `Read` that always throws** | 2 | `ClientCinematicCameraSubjectPosVel` reads into a `Position` it never creates; `ClientHousingChangeInteriorWallpaper` reads into six array elements that are null |
 | **The item and its holders** | 6 | The old `Write` sends one list's count as another's: `Item`, `InventoryItem`, `ServerItemAdd`, `ServerPlayerCreate`, `ServerGuildBankInventoryAdd` |
 | **A missing count** | 3 | The old `Write` leaves out the 32-bit count the client reads before the elements, such as in `ServerGuildBankTabInventory` |
-| **Other miscounts and misorders** | 6 | Craft stats packed high byte first and read low byte first, with its holder; a zone map's byte length sent as a count divided by 8; a played time converted inside `Write`; Steam achievement bytes decoded to text; a spell phase written as 32 bits where the client takes 8 |
+| **Other miscounts and misorders** | 5 | The craft stats' holder; a zone map's byte length sent as a count divided by 8; a played time converted inside `Write`; Steam achievement bytes decoded to text; a spell phase written as 32 bits where the client takes 8 |
 
-So up to 70 of the 97 should become proofs. The other 27 are the old code being wrong, which is exactly what stage 3 exists to fix.
-
-For each pair, the harness fills the declared type from an empty instance and from 32 seeded random fills, every value inside its field's width and every union arm visited. An enum under `[UInt]` only gets non-negative values, since the old writer threw on a negative one and could never have sent it. The empty instance has every nested member present and every number, string and list empty, since the old models leave nested members null until a caller sets them. Both writers have to put the same bytes on the wire, and both readers have to read those bytes back to the same values. Bits are counted too: the bits the old writer wrote and the old reader took have to equal the declaration's measure. Bytes alone would miss a last field one bit too wide, whose extra zero bit hides in the final byte's padding. A run reports every type that differs, each with its first difference, so one failure never hides the rest.
-
-Where the old code is shaped differently from the declaration but sends the same bytes, the harness maps across the difference rather than excluding the type. A union selector the old model computes from its arm is skipped, the way counts are, and a list where the old code keeps bare arms is compared through the declaration's holder to the arm inside. Each mapping is proven on test pairs shaped like the old code first.
-
-The harness proves itself first. Its own tests plant a wrong width, a reader that drops a bit, a wrong union arm, a member with no twin, and a difference that only the empty instance shows, and it catches every one. The copy of the old models is deleted once the whole conversion is green.
+The copy of the old models is deleted once stage 3 has settled these.
 
 Then the fixes follow the facts check, one commit per cause. The check's output is the authority, not any list made beforehand.
 
@@ -207,7 +203,7 @@ The codec is built in three stages, each ending green in CI:
 2. **The conversion:** the converter, the equivalence check against a copy of the old models, and the converted declarations replacing the old ones.
 3. **The fixes:** one commit per cause the facts check reports, the opcode list's errata, and deleting the old models and primitives.
 
-Stage 1 is built: the primitives, the declaration language, the generator, and the facts table at `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl`, with its check proven on test messages that mirror three of the client's. Stage 2's conversion is done: every message model in the network, auth and world projects is declared. The equivalence check proves most of them byte for byte against the old code, and is being taught to map the old code's flatter layouts so the remaining exclusions become proofs. The facts check across every declared message comes in stage 3.
+Stage 1 is built: the primitives, the declaration language, the generator, and the facts table at `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl`, with its check proven on test messages that mirror three of the client's. Stage 2's conversion is done: every message model in the network, auth and world projects is declared, and every type the old code carried correctly is proven against it. The 26 it carried wrong, and the facts check across every declared message, are stage 3.
 
 ### What it retires
 
@@ -255,7 +251,7 @@ Settled in the codec's first tasks:
 | **93% and 98% automatic** | Estimates from the idiom counts; the converter's first run reports the real share |
 | **Stage 1 works** | CI run [38693188964](https://github.com/NexusTomorrow/server/actions/runs/38693188964) on `4bb1920`: 206 of 206 tests, 145 of them the codec's and 54 the generator's |
 | **The tests catch real mistakes** | Runs with a deliberate bug planted: a wrong bit order fails the writer, parity, string and every generated round-trip test; a width check that only counts fields fails the field-order test; a union writing the wrong selector fails exactly the two tests that should catch it |
-| **The conversion changes no bytes** | CI run [38706868953](https://github.com/NexusTomorrow/server/actions/runs/38706868953) on `cb1fc7f`, with every model declared: 1,179 of 1,281 declared types proven byte for byte against their old twins, both ways; 5 more proven through the types that hold them; 97 pinned exclusions, each with its reason. The first proper run differed on seven types, and none was a converter error: five surveys the old code could never read, a harness gap with nested messages, and a negative enum value the old writer could never send |
+| **The conversion changes no bits** | CI run [38710347373](https://github.com/NexusTomorrow/server/actions/runs/38710347373) on `a537b5e`: 1,228 of 1,281 declared types proven bit for bit against their old twins, 3 of them against the old `Read` only; 27 more proven through the types that hold them; 26 pinned exclusions, every one a defect in the old code. A run with three fields narrowed by one bit failed exactly the 12 types they touch. The first proper run differed on seven types, and none was a converter error: five surveys the old code could never read, a harness gap with nested messages, and a negative enum value the old writer could never send |
 | **The review's fixes are pinned** | A review of stage 1 found five medium and six low issues, all fixed. The ten tests added for them fail on the generator from before the fix (run [38693372302](https://github.com/NexusTomorrow/server/actions/runs/38693372302)) and pass after |
 
 ## Open questions
