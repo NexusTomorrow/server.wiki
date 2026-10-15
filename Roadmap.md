@@ -22,7 +22,7 @@ The order follows what each step needs to be tested at all.
 | Step | Delivers | Done when | Status |
 |---|---|---|---|
 | **1. Repository** | The seeded repository, cut to the leaves that carry over, renamed, with nullable reference types on, tests and CI | Builds green with the leaves alone | Done on `bootstrap`, two checks owed |
-| **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Stage 2 of 3: every model declared; 1,227 types proven against the old code; the 26 the old code got wrong go to stage 3 |
+| **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Stage 3 of 3: every model declared and 1,227 types proven against the old code; now fixing what the client facts and the old code's 26 defects report |
 | **3. Core skeleton** | Owners, inboxes, the map scheduler, the timer wheel, the session layer and transport, the save pipeline, the command layer and CLI, the test harness | Harness scenarios for routing, the owner protocols, saves and the allocation gate pass | Planned |
 | **4. Milestone one** | Pregame on the lifted login front door; character list, create and select; world entry; movement relay; seeing others; `/say` | The milestone scenarios pass, and an in-game pass shows no add-on errors | Planned |
 | **5. Console** | The web admin console and the player portal | Every command is refused without its permission and audited; the origin and second-factor rules hold | Planned |
@@ -62,7 +62,7 @@ Two run-time checks are owed before `bootstrap` merges into `main`, both on a ma
 
 ### Step 2
 
-The codec is built in three stages. Stage 1 is on `bootstrap`: the bit reader and writer, the hot-path switch, the declaration language, the source generator, and the client facts table with its check, proven on test messages. Stage 2 converts the old message models, about 1,250 types, and proves the conversion changes no bytes. Stage 3 fixes what the facts check reports and deletes the old code. The code standard is enforced, so the converter writes in the final style from the start. The design, and what's still open in it, is on [Codec design](Codec-design).
+The codec is built in three stages, and the first two are on `bootstrap`, each reviewed. Stage 1 is the machinery: the bit reader and writer, the hot-path switch, the declaration language, the source generator, and the client facts table with its check. Stage 2 declared every one of the old message models, 1,254 of them, and proved 1,227 declared types bit for bit against the old code; the 26 it couldn't prove are defects in the old code. Stage 3, now under way, fixes those defects and everything else the facts check reports, settles the opcode list, and deletes the old code. The code standard is enforced, so the converter writes in the final style from the start. The design, and what's still open in it, is on [Codec design](Codec-design).
 
 ## Decisions
 
