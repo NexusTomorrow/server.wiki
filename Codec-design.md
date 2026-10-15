@@ -145,7 +145,7 @@ The conversion covers 927 messages (918 world, 6 auth, 3 in the shared network p
 
 The conversion has to change nothing before anything gets fixed. A temporary project holds an unchanged copy of the old models, and an equivalence harness pairs every declared type with its old twin by full name. A type with no twin fails, and the few deliberate exclusions are pinned to a fixed count, so the list can't quietly grow.
 
-For each pair, the harness fills the declared type from an empty instance and from 32 seeded random fills, every value inside its field's width and every union arm visited. Both writers have to put the same bytes on the wire, and both readers have to read those bytes back to the same values.
+For each pair, the harness fills the declared type from an empty instance and from 32 seeded random fills, every value inside its field's width and every union arm visited. The empty instance has every nested member present and every number, string and list empty, since the old models leave nested members null until a caller sets them. Both writers have to put the same bytes on the wire, and both readers have to read those bytes back to the same values. A run reports every type that differs, each with its first difference, so one failure never hides the rest.
 
 The harness proves itself first. Its own tests plant a wrong width, a reader that drops a bit, a wrong union arm, a member with no twin, and a difference that only the empty instance shows, and it catches every one. The copy of the old models is deleted once the whole conversion is green.
 
