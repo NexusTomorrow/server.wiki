@@ -108,6 +108,14 @@ The conversion has to change nothing before anything gets fixed. A temporary tes
 
 Then the fixes follow the facts check, one commit per cause. The check's output is the authority, not any list made beforehand.
 
+### The order of the work
+
+The codec is built in three stages, each ending green in CI:
+
+1. **The machinery:** the bit primitives and the hot-path switch, the declaration language, the generator, and the facts table with its check, proven on hand-written test messages.
+2. **The conversion:** the converter, the equivalence check against a copy of the old models, and the converted declarations replacing the old ones.
+3. **The fixes:** one commit per cause the facts check reports, the opcode list's errata, and deleting the old models and primitives.
+
 ### What it retires
 
 `GamePacketReader`, `GamePacketWriter`, `IReadable`, `IWritable`, the reflection registration and the two hand-written dispatch factories all go. `Network.World` and `Network.Auth` turn nullable reference types on, which leaves no project with them off.
@@ -123,15 +131,15 @@ These come from the approved [server core design](Server-core-design):
 - Four computed shapes on top of fixed fields: strings, counted arrays, unions picked by a type field, and byte-aligned blobs.
 - A public client-facts table checks every declaration in CI, and generated round trips cover every message.
 
-Settled in the first codec task:
+Settled in the codec's first tasks:
 
-- **A value or count that doesn't fit its field throws a `CodecException`,** and so does a read past the end of a message's body. The old writer silently dropped the high bits, and the old reader returned `0xFF` past the end; both turned a bug into a wrong value on the wire.
+- **A value or count that doesn't fit its field throws a `CodecException`,** and so does a read past the end of a message's body. The old writer silently dropped the high bits, and the old reader returned `0xFF` past the end; both turned a bug into a wrong value on the wire. A signed field is range-checked the same way, against the range its width can hold.
+- **`[SInt(n)]` is two's complement in n bits, sign-extended on read; `[UInt(n)]` is unsigned.** Which of the old fields are really signed is decided field by field during the conversion, keeping today's bytes.
+- **A union with no arm for selector 0 marks its layout incomplete,** and the facts check reports that opcode as a failure, since its empty path can't be known from the declaration.
+- **"Every message declared" means every message the old code modelled.** 181 wire opcodes have no name; the check across the whole registry counts and reports them without failing on them, because declaring one needs to know what its fields mean.
 
 ### Open
 
-- **The empty path of a union whose first arm isn't declared.**
-- **Signed fields.** The old code never sign-extended, so the converter writes `[UInt(n)]` for every narrow signed read and flags it. Which client fields are actually signed is a question the facts table can't answer.
-- **Opcodes the old enum doesn't name.** 181 wire opcodes have no name. The plan counts and reports them rather than failing on them, since declaring one needs to know what its fields mean.
 - **Errata in the old opcode list,** each fixed in its own commit: `0x776E` should be `0x076E`; `0x07DF` is declared under two names; `0x0511` isn't a client opcode; one message named as server-sent is sent by the client; `0x0851` and `0x0852` look swapped by their layouts, an inference still to check.
 
 ### Rejected
