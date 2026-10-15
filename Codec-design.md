@@ -117,6 +117,7 @@ A type converts only when its `Read` and `Write` agree and everything it nests o
 | **Once unions, columnar arrays, inheritance and envelopes are added** | about 1,227 (98%) |
 | **By hand** | 26, each with a reason: manual bit packing, computed values, padding loops, a selector that isn't on the wire, or a `Read` and `Write` that disagree |
 | **The first real run** | 1,089 of 1,254 (87%) converted on the first pass; 1,165 (93%) once the types that only wait on another one follow |
+| **So far** | 1,115 of 1,254 (89%), after the converter learned to read vectors written one component at a time |
 
 Those first three rows were estimates from counting the idioms; the last is what the converter actually did. A type it can't convert keeps its old code untouched and goes into the converter's report with its reason, so nothing slips through.
 
