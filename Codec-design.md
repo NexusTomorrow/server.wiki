@@ -104,7 +104,9 @@ The table is our own numbers, kept beside the codec and public, so public CI che
 
 ### Converting the old models
 
-A one-off converter reads the old models with Roslyn's semantic model: it walks each `Read` and `Write` body in order, matches each call against a set of patterns, asks for the overload the compiler chose so a default width becomes an explicit one, and writes a declaration. It keeps today's wire behaviour exactly, wrong widths included, and then runs `dotnet format` over what it wrote.
+A one-off converter, `Tools/NexusTomorrow.ModelConverter`, reads the old models with Roslyn's semantic model. It walks each `Read` and `Write` body statement by statement, matches each call against a set of patterns, and asks for the overload the compiler chose, so a default width becomes an explicit one. Counts are matched to their lists, fixed arrays come from their initialisers, and constant zeros become pads. It keeps today's wire behaviour exactly, wrong widths included.
+
+A type converts only when its `Read` and `Write` agree and everything it nests or derives from converts too. The converter rewrites it in place: the codec attribute, `partial` and `sealed`, the wire attributes in wire order, and `[NotOnWire]` on every other member. Then `dotnet format` runs over what it wrote. Every type it leaves as it was goes into a report, with the reason. Its patterns are tested on models compiled against the real old reader and writer.
 
 | Share | Types, of 1,253 with a layout |
 |---|---|
@@ -116,7 +118,7 @@ Anything the converter can't match comes out as a stub holding the original body
 
 The conversion covers 927 messages (918 world, 6 auth, 3 in the shared network project) and 326 nested types. The STS login messages are XML, not bits, and stay out of it. The awkward cases, as planned for stage 2:
 
-- **Enums written at the old 64-bit default** (11 writes in 10 files, and one read): the converter declares the enum at its real 32-bit backing width followed by a 32-bit pad. That's byte for byte what the old code sent, and it keeps the rule that a width fits its type. Stage 3 then corrects each width from the facts table.
+- **Members written wider than their type,** chiefly enums at the old 64-bit default (11 writes in 10 files, and one read): the converter declares the member at its type's own width followed by a pad that makes up the rest. That's byte for byte what the old code sent, and it keeps the rule that a width fits its type. Stage 3 then corrects each width from the facts table.
 - **Unions replace the dispatch factories.** The chat formats, picked through keyed dependency injection, and the entity commands, found by reflection, become `[Union]` families like the other six, and the two chat messages lose their service-provider constructors.
 - **The old bit array and network guid types** are converted by hand: the bit array as a fixed or counted byte array by its size, the guid as a `[WireStruct]`.
 - **Two models that were never registered** as messages are converted like the rest, and reported.
