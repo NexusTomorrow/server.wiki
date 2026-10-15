@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap a805509](https://img.shields.io/badge/bootstrap-a805509-6e7781)](https://github.com/NexusTomorrow/server/commit/a805509) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38704526527)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap cb1fc7f](https://img.shields.io/badge/bootstrap-cb1fc7f-6e7781)](https://github.com/NexusTomorrow/server/commit/cb1fc7f) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38706868953)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -116,7 +116,7 @@ A type converts only when its `Read` and `Write` agree and everything it nests o
 | **Once unions, columnar arrays, inheritance and envelopes are added** | about 1,227 (98%) |
 | **By hand** | 26, each with a reason: manual bit packing, computed values, padding loops, a selector that isn't on the wire, or a `Read` and `Write` that disagree |
 | **The first real run** | 1,089 of 1,254 (87%) converted on the first pass; 1,165 (93%) once the types that only wait on another one follow |
-| **So far** | 1,142 of 1,254 (91%), after the vector batch and the hand conversion of the union families outside the entity models |
+| **Now** | All 1,254 declared. The converter took 1,089 on its first pass and more as each hand-declared root let its dependents through; the rest were declared by hand |
 
 Those first three rows were estimates from counting the idioms; the last is what the converter actually did. A type it can't convert keeps its old code untouched and goes into the converter's report with its reason, so nothing slips through.
 
@@ -166,7 +166,7 @@ The conversion covers 927 messages (918 world, 6 auth, 3 in the shared network p
 
 ### Equivalence first, then fixes
 
-The conversion has to change nothing before anything gets fixed. A temporary project holds an unchanged copy of the old models, and an equivalence harness pairs every declared type with its old twin by full name. A type with no twin fails, and the few deliberate exclusions are pinned to a fixed count, so the list can't quietly grow. Today there are twelve, in three groups:
+The conversion has to change nothing before anything gets fixed. A temporary project holds an unchanged copy of the old models, and an equivalence harness pairs every declared type with its old twin by full name. A type with no twin fails, and the few deliberate exclusions are pinned to a fixed count, so the list can't quietly grow. At `cb1fc7f` there are 97, each with a one-line reason in the harness. Most are entity models whose old code lays out flat what the declaration nests in a union arm or a column, which the harness is being taught to map; a throwaway check has already proven 37 of them byte for byte. The first twelve, which no mapping will prove, fall into three groups:
 
 | Excluded | Why the old code can't prove it |
 |---|---|
@@ -190,7 +190,7 @@ The codec is built in three stages, each ending green in CI:
 2. **The conversion:** the converter, the equivalence check against a copy of the old models, and the converted declarations replacing the old ones.
 3. **The fixes:** one commit per cause the facts check reports, the opcode list's errata, and deleting the old models and primitives.
 
-Stage 1 is built: the primitives, the declaration language, the generator, and the facts table at `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl`, with its check proven on test messages that mirror three of the client's. Stage 2 is under way: the converter has run, every type it converted is proven to put the same bytes on the wire as before, and the 89 roots it left are being converted by hand. The facts check across every declared message comes in stage 3.
+Stage 1 is built: the primitives, the declaration language, the generator, and the facts table at `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl`, with its check proven on test messages that mirror three of the client's. Stage 2's conversion is done: every message model in the network, auth and world projects is declared. The equivalence check proves most of them byte for byte against the old code, and is being taught to map the old code's flatter layouts so the remaining exclusions become proofs. The facts check across every declared message comes in stage 3.
 
 ### What it retires
 
@@ -238,7 +238,7 @@ Settled in the codec's first tasks:
 | **93% and 98% automatic** | Estimates from the idiom counts; the converter's first run reports the real share |
 | **Stage 1 works** | CI run [38693188964](https://github.com/NexusTomorrow/server/actions/runs/38693188964) on `4bb1920`: 206 of 206 tests, 145 of them the codec's and 54 the generator's |
 | **The tests catch real mistakes** | Runs with a deliberate bug planted: a wrong bit order fails the writer, parity, string and every generated round-trip test; a width check that only counts fields fails the field-order test; a union writing the wrong selector fails exactly the two tests that should catch it |
-| **The conversion changes no bytes** | CI run [38704526527](https://github.com/NexusTomorrow/server/actions/runs/38704526527) on `a805509`: 1,129 of 1,143 declared types checked against their old twins and all match; 2 union holders only the declaration has are checked through the messages holding them; the 12 pinned exclusions aside. The first proper run differed on seven types, and none was a converter error: five surveys the old code could never read, a harness gap with nested messages, and a negative enum value the old writer could never send |
+| **The conversion changes no bytes** | CI run [38706868953](https://github.com/NexusTomorrow/server/actions/runs/38706868953) on `cb1fc7f`, with every model declared: 1,179 of 1,281 declared types proven byte for byte against their old twins, both ways; 5 more proven through the types that hold them; 97 pinned exclusions, each with its reason. The first proper run differed on seven types, and none was a converter error: five surveys the old code could never read, a harness gap with nested messages, and a negative enum value the old writer could never send |
 | **The review's fixes are pinned** | A review of stage 1 found five medium and six low issues, all fixed. The ten tests added for them fail on the generator from before the fix (run [38693372302](https://github.com/NexusTomorrow/server/actions/runs/38693372302)) and pass after |
 
 ## Open questions
