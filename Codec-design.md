@@ -250,9 +250,14 @@ Settled in the codec's first tasks:
 - **A union with no arm for selector 0 marks its layout incomplete,** and the facts check reports that opcode as a failure, since its empty path can't be known from the declaration.
 - **"Every message declared" means every message the old code modelled.** 181 wire opcodes have no name; the check across the whole registry counts and reports them without failing on them, because declaring one needs to know what its fields mean.
 
+Settled in stage 3, against the client:
+
+- **The opcode list's errata.** The guild recruitment details request moves from `0x776E` to `0x076E`, and the neighbour invite response from `0x0511`, which isn't a client opcode, to `0x0513`. `0x07DF` is declared once, as `ClientSelectRealm`. The two craft requests swap to the client's opcodes for their layouts. `0x0635` is declared in both directions, and the account friend invite client to server only, as the client handles them.
+- **The two swapped field pairs** take the client's order: the auction cancel's item id and the trade money update's unit id come first.
+
 ### Open
 
-- **Errata in the old opcode list,** each fixed in its own commit: `0x776E` should be `0x076E`; `0x07DF` is declared under two names; `0x0511` isn't a client opcode; one message named as server-sent is sent by the client; `0x0851` and `0x0852` look swapped by their layouts, an inference still to check.
+- Nothing from the declaration design itself; what's left is the facts check's pinned list, worked down one cause at a time.
 
 ### Rejected
 
