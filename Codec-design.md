@@ -25,7 +25,7 @@ A field's width is a fact about the wire. Writing it down once, where the compil
 `ClientCastSpell` (`0x009A`) is four fixed fields, 81 bits in all:
 
 ```csharp
-[Message(GameMessageOpcode.ClientCastSpell, Direction.ClientToServer)]
+[WireMessage(GameMessageOpcode.ClientCastSpell, Direction.ClientToServer)]
 public sealed partial class ClientCastSpell
 {
     [UInt(32)] public uint ClientSpellCastUniqueId { get; set; }
@@ -41,7 +41,7 @@ Wire order is declaration order. The width and the signedness are always explici
 
 | Attribute | Goes on | Means on the wire |
 |---|---|---|
-| **`[Message(opcode, direction)]`** | A partial class | A message root. Direction is client to server, server to client, or both |
+| **`[WireMessage(opcode, direction)]`** | A partial class | A message root. Direction is client to server, server to client, or both |
 | **`[WireStruct]`** | A partial class | A nested layout with no opcode, inlined where it's used |
 | **`[UInt(n)]`**, **`[SInt(n)]`** | Integers, `bool`, enums | Zero-extended or sign-extended, 1 to 64 bits |
 | **`[Float32]`**, **`[Float64]`**, **`[PackedFloat]`** | `float`, `double`, vectors | IEEE bits per component, or the client's 16-bit packed float |
@@ -55,6 +55,10 @@ Wire order is declaration order. The width and the signedness are always explici
 | **`[NotOnWire]`** | Any member | Left out of the layout |
 
 On a collection, the scalar attribute describes the element: `[Array(CountBits = 3), UInt(18)] List<uint>`. A member whose type is a `[WireStruct]` needs no attribute. A layout may derive from another `[WireStruct]`, and the base's fields come first.
+
+### Where it lives
+
+The bit reader and writer, the attributes and the layout types live in their own project, `NexusTomorrow.Network.Codec`. It's the first project marked as hot path, so the build bans LINQ, reflection, boxing conversions, streams and blocking calls in it (the [code standard](Code-standard) has the list). The reader and writer are `ref struct`s over spans, least significant bit first as the client reads and writes, and neither has a default width.
 
 ### What the generator writes
 
@@ -119,9 +123,12 @@ These come from the approved [server core design](Server-core-design):
 - Four computed shapes on top of fixed fields: strings, counted arrays, unions picked by a type field, and byte-aligned blobs.
 - A public client-facts table checks every declaration in CI, and generated round trips cover every message.
 
+Settled in the first codec task:
+
+- **A value or count that doesn't fit its field throws a `CodecException`,** and so does a read past the end of a message's body. The old writer silently dropped the high bits, and the old reader returned `0xFF` past the end; both turned a bug into a wrong value on the wire.
+
 ### Open
 
-- **What a writer does with a value wider than its field.** The old writer silently dropped the high bits. Masking keeps that behaviour; asserting turns it into a bug report.
 - **The empty path of a union whose first arm isn't declared.**
 - **Signed fields.** The old code never sign-extended, so the converter writes `[UInt(n)]` for every narrow signed read and flags it. Which client fields are actually signed is a question the facts table can't answer.
 - **Opcodes the old enum doesn't name.** 181 wire opcodes have no name. The plan counts and reports them rather than failing on them, since declaring one needs to know what its fields mean.
