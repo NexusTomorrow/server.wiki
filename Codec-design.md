@@ -70,18 +70,20 @@ The generator refuses to emit code for a type that breaks a rule, and the build 
 
 | Id | Severity | When |
 |---|---|---|
-| **`NTC001`** | error | A member has no wire width: no width, string, array, union, blob or pad attribute, no `[WireStruct]` type, and no `[NotOnWire]` |
-| **`NTC002`** | error | A width its type can't hold, or outside the range that kind of field allows |
-| **`NTC003`** | error | A value, such as an enum member, needs more bits than its field declares |
-| **`NTC004`** | error | A selector or `CountFrom` names a member that's missing, of the wrong kind, or declared later |
-| **`NTC005`** | error | An opcode is declared twice, or two arms claim one union value |
-| **`NTC006`** | warning | A signed type declared `[UInt(n)]`, so a negative value can't be written |
-| **`NTC007`** | error | Wire members are spread across the parts of a partial class, so their order is undefined |
-| **`NTC008`** | error | A wire type, or a type containing it, isn't `partial` |
-| **`NTC009`** | error | A wire attribute used where it doesn't apply |
-| **`NTC010`** | error | A union no `[UnionCase]` type implements |
-| **`NTC011`** | error | An aligned blob outside a `[WireMessage]`, which is the only kind of type that starts on a byte boundary |
-| **`NTC012`** | error | A wire type declared the wrong way |
+| **`NTC001`** | error | A wire member has no encoding, isn't a `[WireStruct]` type and isn't `[NotOnWire]` |
+| **`NTC002`** | error | A width the member's type can't hold, or outside its range: 1 to 64 bits, a `bool` only `[UInt(1)]`, a count or a blob length 1 to 32 |
+| **`NTC003`** | error | A value doesn't fit its declared width: an enum member under its `[UInt]` or `[SInt]`, or a `[UnionCase]` under its selector |
+| **`NTC004`** | error | `CountFrom` or a union's selector names a member that's missing, declared later, or of the wrong kind |
+| **`NTC005`** | error | Two messages share an opcode and direction, or two arms share a union value |
+| **`NTC006`** | warning, an error in our build | `[UInt(n)]` on a signed integer narrower than its type, so a negative value can't be written. Enums are exempt; `NTC003` covers them |
+| **`NTC007`** | error | Wire members spread across the parts of a partial class, so their order is undefined |
+| **`NTC008`** | error | The type, or a type containing it, isn't `partial` |
+| **`NTC009`** | error | An attribute misused: both or neither of `CountBits` and `CountFrom`, a float attribute on an integer, a union type that isn't a wire interface or abstract `[WireStruct]`, a member with no setter, a `[Count]` no array names |
+| **`NTC010`** | error | A union type with no arm in the assembly |
+| **`NTC011`** | error | An aligned blob outside a `[WireMessage]`, the only kind of type that starts on a byte boundary |
+| **`NTC012`** | error | The type itself is misdeclared: a record, generic or nested in a generic type, or with a bad `[UnionCase]` value, opcode or direction |
+
+A type with any error gets no generated code at all, so it can't half work.
 
 ### The client-facts table
 
