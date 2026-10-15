@@ -109,6 +109,13 @@ A one-off converter reads the old models with Roslyn's semantic model: it walks 
 
 Anything the converter can't match comes out as a stub holding the original body in a comment and a build error, so nothing slips through. The figures are estimates from counting the idioms; the converter's own report gives the real ones on its first run.
 
+The conversion covers 927 messages (918 world, 6 auth, 3 in the shared network project) and 326 nested types. The STS login messages are XML, not bits, and stay out of it. The awkward cases, as planned for stage 2:
+
+- **Enums written at the old 64-bit default** (11 writes in 10 files, and one read): the converter declares the enum at its real 32-bit backing width followed by a 32-bit pad. That's byte for byte what the old code sent, and it keeps the rule that a width fits its type. Stage 3 then corrects each width from the facts table.
+- **Unions replace the dispatch factories.** The chat formats, picked through keyed dependency injection, and the entity commands, found by reflection, become `[Union]` families like the other six, and the two chat messages lose their service-provider constructors.
+- **The old bit array and network guid types** are converted by hand: the bit array as a fixed or counted byte array by its size, the guid as a `[WireStruct]`.
+- **Two models that were never registered** as messages are converted like the rest, and reported.
+
 ### Equivalence first, then fixes
 
 The conversion has to change nothing before anything gets fixed. A temporary test project holds a copy of the old models. A filler builds each declared message with random values inside each field's width and with union selectors matching their arms, maps it onto the old type by name, and requires both writers to produce identical bytes. Messages the old code only read are checked the other way round. The copy is deleted once it's green.
@@ -174,7 +181,6 @@ Settled in the codec's first tasks:
 
 ## Open questions
 
-- How many enums the old code actually writes at 64 bits. Text search can't tell; the converter's semantic pass will.
 - Which client fields are signed.
 - Element layouts beyond the empty path, and union arms other than the first, which the facts table doesn't hold yet.
-- Whether two old model types that never registered as messages were meant to be live.
+- Whether the two old models that were never registered were meant to be live. They're converted either way.
