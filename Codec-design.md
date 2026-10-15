@@ -1,0 +1,155 @@
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127)
+
+How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
+
+## The idea
+
+### In short
+
+Every message is declared once as a C# type whose fields carry their exact bit widths, and a source generator writes its reader, writer and size from that declaration, for both directions. A field without a width doesn't compile. A table of facts about the client's own layouts, written as our own numbers and public in the repository, checks every declaration in CI.
+
+### Why
+
+The message models we started from were written by hand, a `Read` method and a `Write` method per type, and the width of most fields was a default rather than a decision.
+
+- **Defaults hid the width.** Every reader and writer primitive took an optional width defaulting to the C# type's size, and enums defaulted to 64 bits. Of about 3,600 primitive calls in the model code, 2,175 left the width out, and no explicit width on the write side was over 32 bits. So every 64-bit field on the write side relied on a default, which is how enums reached 64 bits without anyone noticing.
+- **The client disagreed.** Checked against the client's own layouts, 70 models were wrong: 50 fixed layouts and 20 empty paths, mostly enums at the default 64-bit width.
+- **Read and write drifted apart.** 55 types both read and write, and 5 of them disagree with themselves: one reads a field as a 16-bit packed float and writes it as a 32-bit float, another reads 14 bits and writes 32.
+
+A field's width is a fact about the wire. Writing it down once, where the compiler can see it, removes the whole class of bug.
+
+## How it will work
+
+### A declaration
+
+`ClientCastSpell` (`0x009A`) is four fixed fields, 81 bits in all:
+
+```csharp
+[Message(GameMessageOpcode.ClientCastSpell, Direction.ClientToServer)]
+public sealed partial class ClientCastSpell
+{
+    [UInt(32)] public uint ClientSpellCastUniqueId { get; set; }
+    [UInt(16)] public ushort BagIndex { get; set; }
+    [UInt(32)] public uint TargetUnitId { get; set; }
+    [UInt(1)] public bool ButtonPressed { get; set; }
+}
+```
+
+Wire order is declaration order. The width and the signedness are always explicit, never inferred from the C# type, because a float can travel as an integer and a narrow signed field can be read as unsigned.
+
+### The attribute set
+
+| Attribute | Goes on | Means on the wire |
+|---|---|---|
+| **`[Message(opcode, direction)]`** | A partial class | A message root. Direction is client to server, server to client, or both |
+| **`[WireStruct]`** | A partial class | A nested layout with no opcode, inlined where it's used |
+| **`[UInt(n)]`**, **`[SInt(n)]`** | Integers, `bool`, enums | Zero-extended or sign-extended, 1 to 64 bits |
+| **`[Float32]`**, **`[Float64]`**, **`[PackedFloat]`** | `float`, `double`, vectors | IEEE bits per component, or the client's 16-bit packed float |
+| **`[WideString]`**, **`[NarrowString]`**, **`[TerminatedWideString]`** | `string` | The client's three string encodings |
+| **`[Array(CountBits = n)]`**, **`[Array(CountFrom = ...)]`** | Lists and arrays | A count of n bits just before the elements, or elements counted by an earlier field |
+| **`[Count]`** | An integer field | A count shared by every array that names it |
+| **`[FixedArray(n)]`** | Arrays | Exactly n elements, no count on the wire |
+| **`[Union(Selector = ...)]`**, **`[UnionCase(value)]`** | An interface property, and each arm | A payload picked by an earlier field |
+| **`[Blob(...)]`** | Bytes | Optional alignment, a length, raw bytes |
+| **`[Pad(n)]`** | A `Pad` field | Zeros on write, skipped on read |
+| **`[NotOnWire]`** | Any member | Left out of the layout |
+
+On a collection, the scalar attribute describes the element: `[Array(CountBits = 3), UInt(18)] List<uint>`. A member whose type is a `[WireStruct]` needs no attribute. A layout may derive from another `[WireStruct]`, and the base's fields come first.
+
+### What the generator writes
+
+For each declared type: a reader, a writer, a size in bits, a constant for fixed layouts, and the widths on its empty path, so the facts check can compare declarations without running anything. One registry per assembly replaces the old reflection walk that found message types at start-up. The write path allocates nothing: the size picks a pooled buffer, and the writer fills a span.
+
+**A union's selector comes from its arm.** The writer takes the selector value from the arm's `[UnionCase]` and sets the selector property to match, so the two can't disagree. In the old code the selector was a separate property set by the caller. On read, an unknown selector throws; it never stops reading quietly.
+
+The generator refuses to emit code for a type that breaks a rule, and the build fails:
+
+| Id | Severity | When |
+|---|---|---|
+| **`NTC001`** | error | A member has no wire attribute, isn't a `[WireStruct]` and isn't `[NotOnWire]` |
+| **`NTC002`** | error | A width is wider than the C# type |
+| **`NTC003`** | error | An enum member's value doesn't fit the declared width |
+| **`NTC004`** | error | A selector or `CountFrom` names a field that's missing or declared later |
+| **`NTC005`** | error | An opcode is declared twice, or two arms claim one union value |
+| **`NTC006`** | warning | `[UInt(n)]` on a signed type narrower than the type |
+| **`NTC007`** | error | Wire members are spread across the parts of a partial class |
+
+### The client-facts table
+
+One JSON Lines row per wire opcode, 1,119 rows: 366 client to server, 718 server to client and 35 both ways. A row holds the direction, and for each side whether the layout is fixed or computed, its total bits on the empty path, its field widths in order, and where its computed parts (strings, arrays, unions, blobs) sit:
+
+```json
+{"op":407,"dir":"c2s","c2s":{"kind":"fixed","bits":64,"widths":[64]}}
+```
+
+The table is our own numbers, kept beside the codec and public, so public CI checks it with no client data. It's regenerated for each client build outside the repository.
+
+**What it catches:** wrong widths, missing or extra fields, wrong enum widths, opcodes swapped between different layouts, and fields swapped in order when their widths differ. **What it can't see:** swaps of equal width, signedness, and meaning. Generated round-trip tests cover every declared message on top of it.
+
+### Converting the old models
+
+A one-off converter reads the old models with Roslyn's semantic model: it walks each `Read` and `Write` body in order, matches each call against a set of patterns, asks for the overload the compiler chose so a default width becomes an explicit one, and writes a declaration. It keeps today's wire behaviour exactly, wrong widths included, and then runs `dotnet format` over what it wrote.
+
+| Share | Types, of 1,253 with a layout |
+|---|---|
+| **Converted by the core patterns** | about 1,167 (93%) |
+| **Once unions, columnar arrays, inheritance and envelopes are added** | about 1,227 (98%) |
+| **By hand** | 26, each with a reason: manual bit packing, computed values, padding loops, a selector that isn't on the wire, or a `Read` and `Write` that disagree |
+
+Anything the converter can't match comes out as a stub holding the original body in a comment and a build error, so nothing slips through. The figures are estimates from counting the idioms; the converter's own report gives the real ones on its first run.
+
+### Equivalence first, then fixes
+
+The conversion has to change nothing before anything gets fixed. A temporary test project holds a copy of the old models. A filler builds each declared message with random values inside each field's width and with union selectors matching their arms, maps it onto the old type by name, and requires both writers to produce identical bytes. Messages the old code only read are checked the other way round. The copy is deleted once it's green.
+
+Then the fixes follow the facts check, one commit per cause. The check's output is the authority, not any list made beforehand.
+
+### What it retires
+
+`GamePacketReader`, `GamePacketWriter`, `IReadable`, `IWritable`, the reflection registration and the two hand-written dispatch factories all go. `Network.World` and `Network.Auth` turn nullable reference types on, which leaves no project with them off.
+
+## Decisions
+
+### Locked
+
+These come from the approved [server core design](Server-core-design):
+
+- One declaration per message, every field with an explicit width; a field without one is a build error.
+- A source generator writes read, write and size for both directions, so the test harness's headless client uses the same declarations as the server.
+- Four computed shapes on top of fixed fields: strings, counted arrays, unions picked by a type field, and byte-aligned blobs.
+- A public client-facts table checks every declaration in CI, and generated round trips cover every message.
+
+### Open
+
+- **What a writer does with a value wider than its field.** The old writer silently dropped the high bits. Masking keeps that behaviour; asserting turns it into a bug report.
+- **The empty path of a union whose first arm isn't declared.**
+- **Signed fields.** The old code never sign-extended, so the converter writes `[UInt(n)]` for every narrow signed read and flags it. Which client fields are actually signed is a question the facts table can't answer.
+- **Opcodes the old enum doesn't name.** 181 wire opcodes have no name. The plan counts and reports them rather than failing on them, since declaring one needs to know what its fields mean.
+- **Errata in the old opcode list,** each fixed in its own commit: `0x776E` should be `0x076E`; `0x07DF` is declared under two names; `0x0511` isn't a client opcode; one message named as server-sent is sent by the client; `0x0851` and `0x0852` look swapped by their layouts, an inference still to check.
+
+### Rejected
+
+| Idea | What killed it |
+|---|---|
+| **Keeping default widths on the primitives** | Defaults are how 64-bit enums went unnoticed. The new primitives have none |
+| **Generating declarations from the facts table** | It holds widths on the empty path only: no names, no types, no element layouts, no union arms past the first. It's the check, never the source |
+| **Inferring signedness or float encoding from the C# type** | A float already travels as an integer in one of the old models; the declaration says the encoding |
+| **A simple "columnar" flag for arrays written column by column** | One message writes a scalar between its two columns, so arrays bind to a named count field instead |
+| **Fixing mismatches during the conversion** | A conversion that also fixes can't be proven equivalent. Equivalence first, then one fix per cause |
+
+## Verification status
+
+| Claim | Basis |
+|---|---|
+| **The old models' idioms and counts** (2,175 default-width calls, 55 types both ways, 5 that disagree, 26 irregular) | Counted from the old models' source |
+| **70 layout mismatches** | The old models checked against the client's layout facts |
+| **1,119 facts rows and their split** | The facts as recorded for build 16042 |
+| **93% and 98% automatic** | Estimates from the idiom counts; the converter's first run reports the real share |
+| **The declaration syntax and diagnostics** | Designed, not built |
+
+## Open questions
+
+- How many enums the old code actually writes at 64 bits. Text search can't tell; the converter's semantic pass will.
+- Which client fields are signed.
+- Element layouts beyond the empty path, and union arms other than the first, which the facts table doesn't hold yet.
+- Whether two old model types that never registered as messages were meant to be live.

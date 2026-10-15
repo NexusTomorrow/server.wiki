@@ -62,7 +62,7 @@ Two run-time checks are owed before `bootstrap` merges into `main`, both on a ma
 
 ### Step 2
 
-The code standard's renames and its enforcement in the build land first, so the converter writes its roughly 1,250 declarations in the final style. Then the codec plan proceeds.
+The code standard's renames and its enforcement in the build land first, so the converter writes its roughly 1,250 declarations in the final style. Then the codec plan proceeds. Its design, and what's still open in it, is on [Codec design](Codec-design).
 
 ## Decisions
 

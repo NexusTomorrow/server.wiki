@@ -128,7 +128,7 @@ Every account change a map asks for goes reserve, confirm, apply, commit.
 
 **Transport is Kestrel's socket handling,** with `NoDelay` on, one flush per session per tick, the frame length written at the header's true width, and the client's transport ping answered.
 
-**Each message is declared once.** A declaration is a C# type marked with its opcode and direction, every field carrying its bit width and signedness, plus four computed shapes: a string, a counted array, a union picked by a type field, and a byte-aligned blob. A source generator writes the reader, writer and size for both directions, so the test harness's client side comes from the same declaration as the server's. **A field without an explicit width is a build error.** A one-off converter turns the old message models into declarations.
+**Each message is declared once.** A declaration is a C# type marked with its opcode and direction, every field carrying its bit width and signedness, plus four computed shapes: a string, a counted array, a union picked by a type field, and a byte-aligned blob. A source generator writes the reader, writer and size for both directions, so the test harness's client side comes from the same declaration as the server's. **A field without an explicit width is a build error.** A one-off converter turns the old message models into declarations. [Codec design](Codec-design) has the declaration format, the generator's rules, the facts table and the conversion.
 
 ### Events and read models
 

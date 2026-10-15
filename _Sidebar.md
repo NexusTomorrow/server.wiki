@@ -17,6 +17,7 @@
 
 - [Server core design](Server-core-design)
 - [Roadmap](Roadmap)
+- [Codec design](Codec-design)
 
 **About this wiki**
 
