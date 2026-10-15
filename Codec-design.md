@@ -126,7 +126,11 @@ The conversion covers 927 messages (918 world, 6 auth, 3 in the shared network p
 
 ### Equivalence first, then fixes
 
-The conversion has to change nothing before anything gets fixed. A temporary test project holds a copy of the old models. A filler builds each declared message with random values inside each field's width and with union selectors matching their arms, maps it onto the old type by name, and requires both writers to produce identical bytes. Messages the old code only read are checked the other way round. The copy is deleted once it's green.
+The conversion has to change nothing before anything gets fixed. A temporary project holds an unchanged copy of the old models, and an equivalence harness pairs every declared type with its old twin by full name. A type with no twin fails, and the few deliberate exclusions are pinned to a fixed count, so the list can't quietly grow.
+
+For each pair, the harness fills the declared type from an empty instance and from 32 seeded random fills, every value inside its field's width and every union arm visited. Both writers have to put the same bytes on the wire, and both readers have to read those bytes back to the same values.
+
+The harness proves itself first. Its own tests plant a wrong width, a reader that drops a bit, a wrong union arm, a member with no twin, and a difference that only the empty instance shows, and it catches every one. The copy of the old models is deleted once the whole conversion is green.
 
 Then the fixes follow the facts check, one commit per cause. The check's output is the authority, not any list made beforehand.
 
