@@ -62,7 +62,7 @@ The bit reader and writer, the attributes and the layout types live in their own
 
 ### What the generator writes
 
-For each declared type: a reader, a writer, a size in bits, a constant for fixed layouts, and the widths on its empty path, so the facts check can compare declarations without running anything. One registry per assembly replaces the old reflection walk that found message types at start-up. The write path allocates nothing: the size picks a pooled buffer, and the writer fills a span.
+For each declared type: a reader, a writer, a size in bits, a constant for fixed layouts, and the widths on its empty path, so the facts check can compare declarations without running anything. One registry per assembly replaces the old reflection walk that found message types at start-up. The write path allocates nothing: the size picks a pooled buffer, and the writer fills a span. A test measures a generated `Write` and requires zero allocated bytes, since the build's banned-API check can't see generated code.
 
 **A union's selector comes from its arm.** The writer takes the selector value from the arm's `[UnionCase]` and sets the selector property to match, so the two can't disagree. In the old code the selector was a separate property set by the caller. On read, an unknown selector throws; it never stops reading quietly.
 
@@ -70,13 +70,18 @@ The generator refuses to emit code for a type that breaks a rule, and the build 
 
 | Id | Severity | When |
 |---|---|---|
-| **`NTC001`** | error | A member has no wire attribute, isn't a `[WireStruct]` and isn't `[NotOnWire]` |
-| **`NTC002`** | error | A width is wider than the C# type |
-| **`NTC003`** | error | An enum member's value doesn't fit the declared width |
-| **`NTC004`** | error | A selector or `CountFrom` names a field that's missing or declared later |
+| **`NTC001`** | error | A member has no wire width: no width, string, array, union, blob or pad attribute, no `[WireStruct]` type, and no `[NotOnWire]` |
+| **`NTC002`** | error | A width its type can't hold, or outside the range that kind of field allows |
+| **`NTC003`** | error | A value, such as an enum member, needs more bits than its field declares |
+| **`NTC004`** | error | A selector or `CountFrom` names a member that's missing, of the wrong kind, or declared later |
 | **`NTC005`** | error | An opcode is declared twice, or two arms claim one union value |
-| **`NTC006`** | warning | `[UInt(n)]` on a signed type narrower than the type |
-| **`NTC007`** | error | Wire members are spread across the parts of a partial class |
+| **`NTC006`** | warning | A signed type declared `[UInt(n)]`, so a negative value can't be written |
+| **`NTC007`** | error | Wire members are spread across the parts of a partial class, so their order is undefined |
+| **`NTC008`** | error | A wire type, or a type containing it, isn't `partial` |
+| **`NTC009`** | error | A wire attribute used where it doesn't apply |
+| **`NTC010`** | error | A union no `[UnionCase]` type implements |
+| **`NTC011`** | error | An aligned blob outside a `[WireMessage]`, which is the only kind of type that starts on a byte boundary |
+| **`NTC012`** | error | A wire type declared the wrong way |
 
 ### The client-facts table
 
