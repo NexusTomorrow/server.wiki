@@ -150,6 +150,8 @@ The conversion has to change nothing before anything gets fixed. A temporary pro
 
 For each pair, the harness fills the declared type from an empty instance and from 32 seeded random fills, every value inside its field's width and every union arm visited. An enum under `[UInt]` only gets non-negative values, since the old writer threw on a negative one and could never have sent it. The empty instance has every nested member present and every number, string and list empty, since the old models leave nested members null until a caller sets them. Both writers have to put the same bytes on the wire, and both readers have to read those bytes back to the same values. A run reports every type that differs, each with its first difference, so one failure never hides the rest.
 
+Where the old code is shaped differently from the declaration but sends the same bytes, the harness maps across the difference rather than excluding the type. A union selector the old model computes from its arm is skipped, the way counts are, and a list where the old code keeps bare arms is compared through the declaration's holder to the arm inside. Each mapping is proven on test pairs shaped like the old code first.
+
 The harness proves itself first. Its own tests plant a wrong width, a reader that drops a bit, a wrong union arm, a member with no twin, and a difference that only the empty instance shows, and it catches every one. The copy of the old models is deleted once the whole conversion is green.
 
 Then the fixes follow the facts check, one commit per cause. The check's output is the authority, not any list made beforehand.
