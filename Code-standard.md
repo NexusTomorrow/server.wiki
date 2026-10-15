@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap eff7f77](https://img.shields.io/badge/bootstrap-eff7f77-6e7781)](https://github.com/NexusTomorrow/server/commit/eff7f77)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 09b1435](https://img.shields.io/badge/bootstrap-09b1435-6e7781)](https://github.com/NexusTomorrow/server/commit/09b1435)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/bootstrap/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -71,7 +71,7 @@ A rule that genuinely doesn't fit some code is switched off for that code, in `.
 | **`Game.Static`**, **`GameTable`** | CA1707, CA1711, CA1720 | Data-shape code keeps the client's own names: its enum values, type names and value kinds |
 | **`GameTable/Model`** | CA1051 | Table row models are field records the loader fills by position, so their fields stay public fields |
 | **`ClientConnector/Native`** | CA1051, CA1707 | Win32 interop structs keep the API's names and field layout, which the marshaller reads |
-| **`GameMessageOpcode.cs`** | CA1069, CA1707 | One opcode value is declared twice and one opcode is still known only by number, until the codec's opcode task settles both |
+| **`GameMessageOpcode.cs`** | CA1707 | One opcode keeps the old code's number-based name, `Server_0x178_SoundTrigger`, while the legacy snapshot that names it stands; it's renamed when the snapshot goes, and the suppression with it |
 | **The packet primitives the codec retires** | IDE1006, CA1720, CA1816, CA2208 | Replaced in the codec step; fixing code that's about to be deleted is wasted work |
 | **`Network.World`**, **`Network.Auth`** | Every analyser, in their project files | Their models are declarations that still keep the old code's member names, until the codec's last task brings them under the analysers and removes the suppression |
 | **`Network.World`**, **`Network.Auth`** | The generator's `NTC003` and `NTC006`, with `<NoWarn>` | The converted models keep the old code's widths on purpose, so they can be proven byte for byte; the codec's third stage settles each width from the client facts. Every converted model in the two projects is affected, so the suppression is project-wide |
