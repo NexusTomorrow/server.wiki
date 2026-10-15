@@ -54,7 +54,7 @@ Wire order is declaration order. The width and the signedness are always explici
 | **`[Pad(n)]`** | A `Pad` field | Zeros on write, skipped on read |
 | **`[NotOnWire]`** | Any member | Left out of the layout |
 
-On a collection, the scalar attribute describes the element: `[Array(CountBits = 3), UInt(18)] List<uint>`. A member whose type is a `[WireStruct]` needs no attribute. A layout may derive from another `[WireStruct]`, and a message from another message; either way, the base's fields come first. A message can also sit inside another layout, as a member or a list element, since the client nests whole message bodies in lists, unless it holds an aligned blob, which needs the byte boundary only a message's start guarantees.
+On a collection, the scalar attribute describes the element: `[Array(CountBits = 3), UInt(18)] List<uint>`. A member whose type is a `[WireStruct]` needs no attribute. A layout may derive from another `[WireStruct]`, and a message from another message; either way, the base's fields come first. A message can also sit inside another layout, as a member or a list element, since the client nests whole message bodies in lists (`ServerMissileActorListAdd` carries `ServerMissileActorAdd`), unless it holds an aligned blob, which needs the byte boundary only a message's start guarantees.
 
 ### Where it lives
 
@@ -76,7 +76,7 @@ The generator refuses to emit code for a type that breaks a rule, and the build 
 |---|---|---|
 | **`NTC001`** | error | A wire member has no encoding, isn't a `[WireStruct]` type and isn't `[NotOnWire]` |
 | **`NTC002`** | error | A width the member's type can't hold, or outside its range: 1 to 64 bits, a `bool` only `[UInt(1)]`, a count or a blob length 1 to 32 |
-| **`NTC003`** | warning, an error in our build unless suppressed with its reason | An enum member needs more bits than its field declares. The member stays, so a sentinel value that's never sent can be suppressed; writing it throws |
+| **`NTC003`** | warning, an error in our build unless suppressed with its reason | An enum member needs more bits than its field declares. The member stays, so a sentinel value that's never sent, such as a `None = 0xFFFFFFFF`, can be suppressed; writing it throws |
 | **`NTC004`** | error | `CountFrom` or a union's selector names a member that's missing, declared later, or of the wrong kind, or two unions share one selector, which the writer can only set from one arm |
 | **`NTC005`** | error | Two messages share an opcode and direction, or two arms share a union value |
 | **`NTC006`** | warning, an error in our build | `[UInt(n)]` on a signed integer narrower than its type, so a negative value can't be written. Enums are exempt; `NTC003` covers them |
@@ -113,9 +113,25 @@ A type converts only when its `Read` and `Write` agree and everything it nests o
 | **Converted by the core patterns** | about 1,167 (93%) |
 | **Once unions, columnar arrays, inheritance and envelopes are added** | about 1,227 (98%) |
 | **By hand** | 26, each with a reason: manual bit packing, computed values, padding loops, a selector that isn't on the wire, or a `Read` and `Write` that disagree |
-| **The first real run** | 1,089 of 1,254 (87%) converted. The other 165 stay as they were for now |
+| **The first real run** | 1,089 of 1,254 (87%) converted on the first pass; 1,165 (93%) once the types that only wait on another one follow |
 
-Those first three rows were estimates from counting the idioms; the last is what the converter actually did. A type it can't convert keeps its old code untouched and goes into the converter's report with its reason, so nothing slips through, and the equivalence harness fails any declared type without a twin.
+Those first three rows were estimates from counting the idioms; the last is what the converter actually did. A type it can't convert keeps its old code untouched and goes into the converter's report with its reason, so nothing slips through.
+
+The 165 it left, by reason:
+
+| Why it stayed | Types |
+|---|---|
+| **It nests or derives from a type that stayed.** Its own body matched | 76 |
+| **A statement the converter doesn't read:** union dispatch on a type field, columnar writes of one field per element, the five byte-aligned envelopes, the old bit array's buffers, values computed or packed in the body | 65 |
+| **A base type's fields written after the derived type's own** (the story actor arms), which a declaration can't say, since base fields come first | 6 |
+| **A list or array with no count before it,** counted elsewhere or sized by the caller | 5 |
+| **A float read or written through an integer call** | 4 |
+| **Built through dependency injection,** with no parameterless constructor | 3 |
+| **A `List<T>` with a fixed element count,** where a fixed array needs `T[]` | 3 |
+| **`Read` and `Write` disagree:** 14 bits read, 32 written | 2 |
+| **A member typed as a union interface** | 1 |
+
+So 89 are roots and 76 follow them. The roots are converted by hand, one union family at a time, with the converter rerun after each batch to pick up the dependents, which convert as soon as everything they hold is declared. The converter isn't extended further: what's left is unions, irregular bodies and envelopes, and each needs a person's call.
 
 The conversion covers 927 messages (918 world, 6 auth, 3 in the shared network project) and 326 nested types. The STS login messages are XML, not bits, and stay out of it. The awkward cases, as planned for stage 2:
 
