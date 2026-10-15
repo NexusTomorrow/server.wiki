@@ -119,6 +119,7 @@ The conversion covers 927 messages (918 world, 6 auth, 3 in the shared network p
 - **Unions replace the dispatch factories.** The chat formats, picked through keyed dependency injection, and the entity commands, found by reflection, become `[Union]` families like the other six, and the two chat messages lose their service-provider constructors.
 - **The old bit array and network guid types** are converted by hand: the bit array as a fixed or counted byte array by its size, the guid as a `[WireStruct]`.
 - **Two models that were never registered** as messages are converted like the rest, and reported.
+- **A converted type keeps its old methods until stage 3.** Its old `Read` and `Write` sit beside the generated ones, which take the new reader and writer, so nothing that holds it has to convert at the same moment. Otherwise one irregular message would hold back every other user of a shared type like `Identity`. A type converts once everything it nests or derives from has; stage 3 strips the old methods with the old primitives.
 
 ### Equivalence first, then fixes
 
