@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 4daf352](https://img.shields.io/badge/bootstrap-4daf352-6e7781)](https://github.com/NexusTomorrow/server/commit/4daf352)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap eff7f77](https://img.shields.io/badge/bootstrap-eff7f77-6e7781)](https://github.com/NexusTomorrow/server/commit/eff7f77)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/bootstrap/CONTRIBUTING.md); this page carries the reasoning behind them.
 

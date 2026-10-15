@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 4daf352](https://img.shields.io/badge/bootstrap-4daf352-6e7781)](https://github.com/NexusTomorrow/server/commit/4daf352) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38722636735)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap eff7f77](https://img.shields.io/badge/bootstrap-eff7f77-6e7781)](https://github.com/NexusTomorrow/server/commit/eff7f77) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38723274664)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -79,7 +79,7 @@ How to run the first two is in the repository's `README.md`. Their output is bui
 
 | Project | Tests |
 |---|---|
-| **`NexusTomorrow.Network.Codec.Tests`** | The bit reader and writer against hand-derived bytes and against the old reader and writer; strings and packed floats; generated code on test messages of every member shape; the facts check |
+| **`NexusTomorrow.Network.Codec.Tests`** | The bit reader and writer against hand-derived bytes and against the old reader and writer; strings and packed floats; generated code on test messages of every member shape; the facts check over every message `Network`, `Network.Auth` and `Network.World` declare, with each disagreement pinned |
 | **`NexusTomorrow.Network.Codec.Generator.Tests`** | Every diagnostic, and the source the generator emits |
 | **`NexusTomorrow.ModelConverter.Tests`** | Each conversion pattern, on models compiled against the real old reader and writer |
 | **`NexusTomorrow.Network.Equivalence.Tests`** | That every converted type writes and reads the same bytes as its old twin in the legacy snapshot, and that the harness catches the mistakes it's built to catch. Temporary, deleted with the snapshot |
@@ -87,7 +87,7 @@ How to run the first two is in the repository's `README.md`. Their output is bui
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
 
-267 tests in all, in seven xUnit v3 test applications on Microsoft Testing Platform: 145 in the codec's, 64 in the generator's, 30 in the equivalence harness's, 21 in the converter's, and 7 in the other three. One of the equivalence tests covers every converted type.
+268 tests in all, in seven xUnit v3 test applications on Microsoft Testing Platform: 146 in the codec's, 64 in the generator's, 30 in the equivalence harness's, 21 in the converter's, and 7 in the other three. One of the equivalence tests covers every converted type.
 
 ### The legacy snapshot
 
@@ -116,7 +116,7 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 ## Known edges
 
 - `NexusTomorrow.Network.Auth` and `NexusTomorrow.Network.World` still opt out of nullable reference types, switch their analysers off, and suppress the generator's `NTC003` and `NTC006` with `<NoWarn>`, until the codec's third stage settles each width from the client facts and brings them under the analysers. Their model classes keep their old names until then too, so `ServerPathInitialise` the class answers to `ServerPathInitialize` the opcode.
-- The facts check runs on the codec's test messages so far; checking every declared message arrives with the conversion.
+- The facts check pins 117 disagreements in 116 declared messages, each with its reason, until the codec's third stage fixes them.
 - The legacy snapshot is a second copy of every old model, about 1,180 files, until stage 3 deletes it. Its copies shadow the originals it references, on purpose: they're the ones it compares.
 - `GameMessageOpcode.cs` declares one value twice and still names one opcode by its number; the codec's opcode task settles both.
 - `MapGenerator` and `ClientConnector` haven't been run against a real client since the nullable work changed how they read their settings.

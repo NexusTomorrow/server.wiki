@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 4daf352](https://img.shields.io/badge/bootstrap-4daf352-6e7781)](https://github.com/NexusTomorrow/server/commit/4daf352) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38722636735)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap eff7f77](https://img.shields.io/badge/bootstrap-eff7f77-6e7781)](https://github.com/NexusTomorrow/server/commit/eff7f77) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38723274664)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -204,23 +204,17 @@ The copy of the old models is deleted once stage 3 has settled these.
 
 Then the fixes follow the facts check, one commit per cause. The check's output is the authority, not any list made beforehand.
 
-A first survey of every declared message against the client facts (run [38711349873](https://github.com/NexusTomorrow/server/actions/runs/38711349873), on a throwaway branch over `a537b5e`, failing by design while disagreements remain) gives the size of that work:
+That check is a pinned test. Every declared message is compared with the client facts for its opcode, and each disagreement is pinned by opcode and side with its reason. The test fails on a disagreement that isn't pinned, and on a pinned one that no longer occurs, so the list only shrinks when a fix lands; a run with one pin moved to a message that agrees failed with exactly those two complaints. At `eff7f77` (run [38723274664](https://github.com/NexusTomorrow/server/actions/runs/38723274664)), 811 of the 927 declared messages agree with the client facts, and 194 facts rows have no declared message yet. The other 116 messages hold 117 disagreements, pinned as 116 entries because one message has two problems on the same side:
 
-| Result | Messages |
-|---|---|
-| **Agree with the client facts** | 811 of 927 |
-| **Disagree** | 116: most of them (109) on a width; the rest lack a part the client has, have no facts row, are declared in a direction the client doesn't handle, or are the survey union without its first arm |
-| **Facts rows with no declared message** | 194 |
-
-The 109 width disagreements are three different things:
-
-| Kind | Messages | What it means |
+| Pinned as | Entries | What it means |
 |---|---|---|
-| **A different number of bits on the wire** | 65 | Real wire bugs: the client misreads everything after the field, such as 14 bits read where 32 are written |
-| **The same bits, different fields** | 42 | The old model draws the client's fields differently: 16 raw bytes where the client reads a GUID, two 32-bit halves where it reads one 64-bit integer, a flag and a 31-bit pad where it reads 32 bits. Nothing changes on the wire, but stage 3 redeclares them to the client's own fields |
-| **Fields of equal total in the wrong order** | 2 | `ClientAuctionCancel` and `ServerP2PTradeUpdateMoney`, whose two fields are swapped |
-
-The survey is now a pinned test. Every declared message is compared with the client facts for its opcode, and each disagreement is pinned by opcode and side with its reason: 117 of them in 116 messages, one disagreeing in both directions. The test fails on a disagreement that isn't pinned, and on a pinned one that no longer occurs, so the list only shrinks when a fix lands, and stage 3 works it down one cause at a time.
+| **Bits differ** | 65 | Real wire bugs: a different number of bits on the wire, so the client misreads everything after the field, such as 14 bits read where 32 are written |
+| **Fields differ** | 41 | The same bits, with the client's fields drawn differently: 16 raw bytes where the client reads a GUID, two 32-bit halves where it reads one 64-bit integer, a flag and a 31-bit pad where it reads 32 bits. Nothing changes on the wire, but stage 3 redeclares them to the client's own fields |
+| **Reordered** | 2 | `ClientAuctionCancel` and `ServerP2PTradeUpdateMoney`, whose two fields are swapped |
+| **Part missing** | 4 | The declaration lacks an array or string the client has |
+| **No facts row** | 2 | The two opcodes the old enum got wrong |
+| **Wrong direction** | 1 | Declared in a direction the client doesn't handle |
+| **No arm zero** | 1 | The survey union, missing its first arm |
 
 ### The order of the work
 
