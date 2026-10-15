@@ -146,6 +146,16 @@ The calls made so far, in the union families outside the entity models:
 - **Every new union family is proven against the old code,** including the combat log's computed selector and the story actors, Lua events and auction filters the old code keeps as bare arms, through the harness's shape mappings. A type the old model genuinely can't prove joins the pinned exclusions with its reason, and stage 3's facts check covers it instead.
 - **`ServerQuestLuaEvent`'s event id keeps the old code's 16 bits** for now, so the pair proves. The client facts give 14 bits for that message, a fix stage 3 makes.
 
+The calls in the envelopes, bit arrays, column-by-column lists and computed bodies:
+
+- **The byte-aligned envelopes are blobs** whose 32-bit length counts itself; the packed world message aligns after its first 5 bits.
+- **The network guid is a 128-bit struct,** and its `Guid` is computed from the four fields, so either reader sets it.
+- **Every old bit array becomes the byte array its buffer is:** fixed where its size is, counted for the zone map. The equivalence check compares the two by the buffer's bytes.
+- **Column-by-column records are parallel lists sharing one count,** and the mission and recruitment fields the old code wrote inline become structs of their own.
+- **Fixed-count lists become arrays.** The guild's ranks are padded to 10 by their initializer, where the old code padded them inside `Write`.
+- **Values packed in the old code's body become declared fields:** the split 32-bit statistics, the craft stats bytes and the guild operation's argument.
+- **Lists with no count before them get the count the client actually reads** there.
+
 The conversion covers 927 messages (918 world, 6 auth, 3 in the shared network project) and 326 nested types. The STS login messages are XML, not bits, and stay out of it. The awkward cases, as planned for stage 2:
 
 - **Members written wider than their type,** chiefly enums at the old 64-bit default (11 writes in 10 files, and one read): the converter declares the member at its type's own width followed by a pad that makes up the rest. That's byte for byte what the old code sent, and it keeps the rule that a width fits its type. Stage 3 then corrects each width from the facts table.
