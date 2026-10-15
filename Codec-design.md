@@ -85,7 +85,7 @@ The generator refuses to emit code for a type that breaks a rule, and the build 
 | **`NTC009`** | error | An attribute misused: both or neither of `CountBits` and `CountFrom`, a float attribute on an integer, a union type that isn't a wire interface or abstract `[WireStruct]`, an abstract `[WireStruct]` held as a plain member, a member with no setter, a `[Count]` no array names |
 | **`NTC010`** | error | A union type with no arm in the assembly |
 | **`NTC011`** | error | An aligned blob outside a `[WireMessage]`, the only kind of type that starts on a byte boundary |
-| **`NTC012`** | error | The type itself is misdeclared: a record, generic or nested in a generic type, both `[WireStruct]` and `[WireMessage]`, an abstract message, no parameterless constructor, or a bad `[UnionCase]` value, opcode or direction |
+| **`NTC012`** | error | The type itself is misdeclared: a record, generic or nested in a generic type, both `[WireStruct]` and `[WireMessage]`, an abstract message, no parameterless constructor, a bad `[UnionCase]` value, opcode or direction, or a union arm holding an aligned blob, since an arm starts wherever its selector ends |
 | **`NTC013`** | error | A `[UnionCase]` value its selector can't carry, so that arm could never be read back |
 
 A type with any error gets no generated code at all, and neither does a type that nests or derives from it. So a bad declaration fails at the declaration, never somewhere in generated code.
