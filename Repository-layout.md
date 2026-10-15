@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap f04e5ee](https://img.shields.io/badge/bootstrap-f04e5ee-6e7781)](https://github.com/NexusTomorrow/server/commit/f04e5ee) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38694168361)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap f129108](https://img.shields.io/badge/bootstrap-f129108-6e7781)](https://github.com/NexusTomorrow/server/commit/f129108) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38696734416)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -41,7 +41,7 @@ Every library targets `net10.0`, except the generator, which targets `netstandar
 | **`NexusTomorrow.Game.Static`** | The game's enums and flags, one folder per system | | On |
 | **`NexusTomorrow.GameTable`** | Typed loading of the client's game tables (`.tbl`) and text tables | `Game.Static`, `Shared` | On |
 | **`NexusTomorrow.Network.Codec`** | The bit reader and writer, the declaration attributes, the layout types, and the client facts table. Hot path | | On |
-| **`NexusTomorrow.Network.Codec.Generator`** | The source generator that writes each declared type's reader, writer and layout, and its diagnostics `NTC001` to `NTC012` | | On |
+| **`NexusTomorrow.Network.Codec.Generator`** | The source generator that writes each declared type's reader, writer and layout, and its diagnostics `NTC001` to `NTC013` | | On |
 | **`NexusTomorrow.Network`** | The old bit-level reader and writer, message framing, the opcode list, and the `[WireMessage]` attribute beside it | `Cryptography`, `Network.Codec`, `Shared` | On |
 | **`NexusTomorrow.Network.Sts`** | Message models for the STS login protocol, in XML | | On |
 | **`NexusTomorrow.Network.Auth`** | Message models for the auth server | `Game.Static`, `Network` | Off |
@@ -83,7 +83,7 @@ How to run both is in the repository's `README.md`. Their output is built from y
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
 
-206 tests in all, in five xUnit v3 test applications on Microsoft Testing Platform: 145 in the codec's, 54 in the generator's, and 7 in the other three.
+208 tests in all, in five xUnit v3 test applications on Microsoft Testing Platform: 145 in the codec's, 56 in the generator's, and 7 in the other three.
 
 ### The legacy snapshot
 
