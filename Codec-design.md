@@ -113,8 +113,9 @@ A type converts only when its `Read` and `Write` agree and everything it nests o
 | **Converted by the core patterns** | about 1,167 (93%) |
 | **Once unions, columnar arrays, inheritance and envelopes are added** | about 1,227 (98%) |
 | **By hand** | 26, each with a reason: manual bit packing, computed values, padding loops, a selector that isn't on the wire, or a `Read` and `Write` that disagree |
+| **The first real run** | 1,089 of 1,254 (87%) converted. The other 165 stay as they were for now |
 
-Anything the converter can't match comes out as a stub holding the original body in a comment and a build error, so nothing slips through. The figures are estimates from counting the idioms; the converter's own report gives the real ones on its first run.
+Those first three rows were estimates from counting the idioms; the last is what the converter actually did. A type it can't convert keeps its old code untouched and goes into the converter's report with its reason, so nothing slips through, and the equivalence harness fails any declared type without a twin.
 
 The conversion covers 927 messages (918 world, 6 auth, 3 in the shared network project) and 326 nested types. The STS login messages are XML, not bits, and stay out of it. The awkward cases, as planned for stage 2:
 
