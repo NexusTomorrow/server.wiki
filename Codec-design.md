@@ -44,7 +44,7 @@ Wire order is declaration order. The width and the signedness are always explici
 | **`[WireMessage(opcode, direction)]`** | A partial class | A message root. Direction is client to server, server to client, or both |
 | **`[WireStruct]`** | A partial class | A nested layout with no opcode, inlined where it's used |
 | **`[UInt(n)]`**, **`[SInt(n)]`** | Integers, `bool`, enums | Zero-extended or sign-extended, 1 to 64 bits |
-| **`[Float32]`**, **`[Float64]`**, **`[PackedFloat]`** | `float`, `double`, vectors | IEEE bits per component, or the client's 16-bit packed float |
+| **`[Float32]`**, **`[Float64]`**, **`[PackedFloat]`** | `float`, `double`, 2D and 3D vectors, quaternions | IEEE bits per component, or the client's 16-bit packed float; a quaternion is four floats in X, Y, Z, W order |
 | **`[WideString]`**, **`[NarrowString]`**, **`[TerminatedWideString]`** | `string` | The client's three string encodings |
 | **`[Array(CountBits = n)]`**, **`[Array(CountFrom = ...)]`** | Lists and arrays | A count of n bits just before the elements, or elements counted by an earlier field |
 | **`[Count]`** | An integer field | A count shared by every array that names it |
