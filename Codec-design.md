@@ -195,6 +195,16 @@ The copy of the old models is deleted once stage 3 has settled these.
 
 Then the fixes follow the facts check, one commit per cause. The check's output is the authority, not any list made beforehand.
 
+A first survey of every declared message against the client facts (run [38711349873](https://github.com/NexusTomorrow/server/actions/runs/38711349873), on a throwaway branch over `a537b5e`, failing by design while disagreements remain) gives the size of that work:
+
+| Result | Messages |
+|---|---|
+| **Agree with the client facts** | 811 of 927 |
+| **Disagree** | 116: most of them (109) on a width; the rest lack a part the client has, have no facts row, are declared in a direction the client doesn't handle, or are the survey union without its first arm |
+| **Facts rows with no declared message** | 194 |
+
+Stage 3 turns the survey into a pinned test, each remaining disagreement listed with its reason as the exclusions are, and works the list down.
+
 ### The order of the work
 
 The codec is built in three stages, each ending green in CI:
