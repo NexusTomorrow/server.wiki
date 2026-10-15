@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38690623961)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 4bb1920](https://img.shields.io/badge/bootstrap-4bb1920-6e7781)](https://github.com/NexusTomorrow/server/commit/4bb1920) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38693188964)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -65,6 +65,10 @@ The bit reader and writer, the attributes and the layout types live in their own
 For each declared type: a reader, a writer, a size in bits, a constant for fixed layouts, and the widths on its empty path, so the facts check can compare declarations without running anything. One registry per assembly replaces the old reflection walk that found message types at start-up. The write path allocates nothing: the size picks a pooled buffer, and the writer fills a span. A test measures a generated `Write` and requires zero allocated bytes, since the build's banned-API check can't see generated code.
 
 **A union's selector comes from its arm.** The writer takes the selector value from the arm's `[UnionCase]` and sets the selector property to match, so the two can't disagree. In the old code the selector was a separate property set by the caller. On read, an unknown selector throws; it never stops reading quietly.
+
+The reader picks the arm by the selector's value on the wire. A `[UInt(n)]` selector carries its cases' unsigned bits even on a signed type, so case 200 is 200 on the wire and a signed enum's -1 under `[UInt(8)]` is 255; an `[SInt(n)]` selector compares its cases as signed numbers. One selector serves exactly one union.
+
+**An aligned blob's alignment counts as a width on the empty path,** since the writer emits it: five bits followed by an aligned 32-bit length is `[5, 3, 32]`, 40 bits, which is what the client's facts say for that shape.
 
 The generator refuses to emit code for a type that breaks a rule, and the build fails:
 
@@ -176,8 +180,9 @@ Settled in the codec's first tasks:
 | **70 layout mismatches** | The old models checked against the client's layout facts |
 | **1,119 facts rows and their split** | The facts as recorded for build 16042 |
 | **93% and 98% automatic** | Estimates from the idiom counts; the converter's first run reports the real share |
-| **Stage 1 works** | CI run [38690623961](https://github.com/NexusTomorrow/server/actions/runs/38690623961): 196 of 196 tests, 144 of them the codec's and 45 the generator's |
+| **Stage 1 works** | CI run [38693188964](https://github.com/NexusTomorrow/server/actions/runs/38693188964) on `4bb1920`: 206 of 206 tests, 145 of them the codec's and 54 the generator's |
 | **The tests catch real mistakes** | Runs with a deliberate bug planted: a wrong bit order fails the writer, parity, string and every generated round-trip test; a width check that only counts fields fails the field-order test; a union writing the wrong selector fails exactly the two tests that should catch it |
+| **The review's fixes are pinned** | A review of stage 1 found five medium and six low issues, all fixed. The ten tests added for them fail on the generator from before the fix (run [38693372302](https://github.com/NexusTomorrow/server/actions/runs/38693372302)) and pass after |
 
 ## Open questions
 

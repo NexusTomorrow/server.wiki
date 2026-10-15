@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 490ed16](https://img.shields.io/badge/bootstrap-490ed16-6e7781)](https://github.com/NexusTomorrow/server/commit/490ed16) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38682391315)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 4bb1920](https://img.shields.io/badge/bootstrap-4bb1920-6e7781)](https://github.com/NexusTomorrow/server/commit/4bb1920) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38693188964)
 
 The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
 
@@ -22,7 +22,7 @@ The order follows what each step needs to be tested at all.
 | Step | Delivers | Done when | Status |
 |---|---|---|---|
 | **1. Repository** | The seeded repository, cut to the leaves that carry over, renamed, with nullable reference types on, tests and CI | Builds green with the leaves alone | Done on `bootstrap`, two checks owed |
-| **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Being planned |
+| **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Stage 1 of 3 built; the conversion is next |
 | **3. Core skeleton** | Owners, inboxes, the map scheduler, the timer wheel, the session layer and transport, the save pipeline, the command layer and CLI, the test harness | Harness scenarios for routing, the owner protocols, saves and the allocation gate pass | Planned |
 | **4. Milestone one** | Pregame on the lifted login front door; character list, create and select; world entry; movement relay; seeing others; `/say` | The milestone scenarios pass, and an in-game pass shows no add-on errors | Planned |
 | **5. Console** | The web admin console and the player portal | Every command is refused without its permission and audited; the origin and second-factor rules hold | Planned |
@@ -62,7 +62,7 @@ Two run-time checks are owed before `bootstrap` merges into `main`, both on a ma
 
 ### Step 2
 
-The code standard is enforced, so the converter writes its roughly 1,250 declarations in the final style from the start. The codec plan is being written now. Its design, and what's still open in it, is on [Codec design](Codec-design).
+The codec is built in three stages. Stage 1 is on `bootstrap`: the bit reader and writer, the hot-path switch, the declaration language, the source generator, and the client facts table with its check, proven on test messages. Stage 2 converts the old message models, about 1,250 types, and proves the conversion changes no bytes. Stage 3 fixes what the facts check reports and deletes the old code. The code standard is enforced, so the converter writes in the final style from the start. The design, and what's still open in it, is on [Codec design](Codec-design).
 
 ## Decisions
 
@@ -92,7 +92,7 @@ The code standard is enforced, so the converter writes its roughly 1,250 declara
 
 | Claim | Basis |
 |---|---|
-| **Step 1 builds and its tests pass** | The CI run in the header badge: seven of seven tests passed |
+| **Steps 1 and 2 so far build and their tests pass** | The CI run in the header badge: 206 of 206, step 1's seven among them |
 | **The SRP6 key fix** | A test that fails on the old derivation and passes on the new one |
 | **`MapGenerator` and `ClientConnector` still work** | Not run since the nullable work. Owed, as above |
 | **Milestone one's message list** | Established from the client; the in-game pass that opens every window once is still to do |

@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 490ed16](https://img.shields.io/badge/bootstrap-490ed16-6e7781)](https://github.com/NexusTomorrow/server/commit/490ed16)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 4bb1920](https://img.shields.io/badge/bootstrap-4bb1920-6e7781)](https://github.com/NexusTomorrow/server/commit/4bb1920)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/bootstrap/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -12,7 +12,7 @@ We start from Microsoft's published C# conventions: the [coding conventions](htt
 
 A rule nobody's build checks is a rule reviewers end up arguing about. So every rule an analyser can check lives in `.editorconfig`, and the build treats every warning as an error, style rules included: a violation fails the build. It's the same stance the codec design takes on wire layouts, where a message field without an explicit width is a build error, not a review comment.
 
-CI adds three checks before it builds: every commit message since `main`, a scan for em dashes in `.cs` and `.md` files, and `dotnet format` confirming it would change nothing. What only a reviewer can see, such as whether a summary says something useful, stays with review.
+CI adds three checks: before it builds, every commit message since `main` and a scan for em dashes in `.cs` and `.md` files; after it builds, `dotnet format` confirming it would change nothing. The format check has to follow the build, because it loads the codec's source generator from the build output. What only a reviewer can see, such as whether a summary says something useful, stays with review.
 
 **The analysis level is pinned to a release,** `10-recommended`, not `latest`. A newer SDK can't add rules to a commit nobody touched; raising the level is a commit of its own, with whatever it finds fixed in the same change.
 
@@ -75,11 +75,30 @@ A rule that genuinely doesn't fit some code is switched off for that code, in `.
 | **The packet primitives the codec retires** | IDE1006, CA1720, CA1816, CA2208 | Replaced in the codec step; fixing code that's about to be deleted is wasted work |
 | **`Network.World`**, **`Network.Auth`** | Every analyser, in their project files | Their models are rewritten by the codec's converter. Each suppression comes off as its project is converted |
 
-## What's planned
+## The hot-path tier
 
-### A stricter tier for hot code
+### A switch per project
 
-Code that runs every tick will be held to more than the general rules: no allocation in steady state, no LINQ or reflection, no blocking calls. The plan is a switch per project that bans those APIs at build time and raises the performance analysers to errors, with the test harness's zero-allocation check as the final word, since analysers catch intent and only a measurement catches the truth. It arrives with the codec; the [server core design](Server-core-design) has the rest.
+Code that runs on every tick or for every message is held to more than the general rules, because at 40 ticks a second across every map, an allocation or a blocking call isn't a style problem. A project opts in with `<HotPath>true</HotPath>`. `Directory.Build.targets` then adds the banned-API analyser with the list in `Build/HotPath/BannedSymbols.txt`, and raises the performance rules to errors through `Build/HotPath/HotPath.globalconfig`. The codec is the first project to set it; the map tick, replication, the session writer and the timer wheel join it when the core is built.
+
+| Banned | Why |
+|---|---|
+| **LINQ** (`System.Linq.Enumerable`) | It allocates. Write the loop |
+| **`Activator`** | Reflection. Construct the type directly |
+| **`Enum.ToObject`**, **`Convert`** | They box the value. The old packet writer boxed every enum this way |
+| **`Stream`**, **`MemoryStream`** | Hot code reads and writes spans |
+| **`DateTime.Now`**, **`DateTime.UtcNow`** | Time comes from the injected clock, which the test harness swaps for a virtual one |
+| **`Thread.Sleep`** | Only the timer sleeps |
+| **`Task.Result`**, **`Task.Wait`** | They block the owner's thread |
+| **`GC.Collect`** | The tick never forces a collection |
+
+On top of the ban, the switch raises CA1825, CA1829, CA1848, CA1851, CA1852, CA1860, CA2014, CA2254, IDE0250 and IDE0251 to errors. Two of those mean logging goes through source-generated `LoggerMessage` methods, so a log call on the tick neither formats nor boxes.
+
+### Where it stops
+
+A test run with a banned call planted in the codec failed the build at that line, which is the switch doing its job. Analysers don't see generated code, though, so the generator's own tests hold its output to the same rules, including one that measures a generated `Write` and requires zero allocated bytes.
+
+And analysers only catch intent. The truth is a measurement: once the core exists, the test harness's zero-allocation check on the map tick has the final word. Lambdas that capture, boxing through an interface or a generic, and exceptions used for control flow are still for review to catch.
 
 ## The knobs
 
@@ -87,7 +106,8 @@ Code that runs every tick will be held to more than the general rules: no alloca
 |---|---|
 | **`.editorconfig`** | Every style and naming rule, with its severity, and every suppression with its reason |
 | **`Directory.Build.props`** | Nullable on for every project; every warning an error; code-style rules run in the build; the analysis level pinned to `10-recommended` |
-| **`.github/workflows/test.yml`** | The commit message, em dash and format checks that run before the build |
+| **`Directory.Build.targets`**, **`Build/HotPath/`** | The hot-path switch, its ban list and the rules it raises to errors |
+| **`.github/workflows/test.yml`** | The commit message and em dash checks before the build, and the format check after it |
 | **`global.json`** | The SDK band (`10.0.400`, latest patch), so every machine and CI run the same compiler, analysers and formatter |
 | **`.gitattributes`** | Text stored with LF, checked out with CRLF everywhere; a byte order mark only on `.cs` files, set by `.editorconfig` |
 | **`.git-blame-ignore-revs`** | Repository-wide mechanical commits that `git blame` skips |
@@ -98,6 +118,8 @@ Code that runs every tick will be held to more than the general rules: no alloca
 |---|---|
 | Style and naming rules | `.editorconfig` |
 | Build-wide properties | `Directory.Build.props` |
+| The hot-path switch | `Directory.Build.targets` |
+| The ban list and hot-path rules | `Build/HotPath/` |
 | CI checks | `.github/workflows/test.yml` |
 | SDK pin | `global.json` |
 | Line endings | `.gitattributes` |
