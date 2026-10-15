@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 4bb1920](https://img.shields.io/badge/bootstrap-4bb1920-6e7781)](https://github.com/NexusTomorrow/server/commit/4bb1920) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38693188964)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap f8a45b6](https://img.shields.io/badge/bootstrap-f8a45b6-6e7781)](https://github.com/NexusTomorrow/server/commit/f8a45b6) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38698856440)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -162,7 +162,7 @@ The codec is built in three stages, each ending green in CI:
 2. **The conversion:** the converter, the equivalence check against a copy of the old models, and the converted declarations replacing the old ones.
 3. **The fixes:** one commit per cause the facts check reports, the opcode list's errata, and deleting the old models and primitives.
 
-Stage 1 is built: the primitives, the declaration language, the generator, and the facts table at `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl`, with its check proven on test messages that mirror three of the client's. The check across every declared message arrives with the conversion.
+Stage 1 is built: the primitives, the declaration language, the generator, and the facts table at `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl`, with its check proven on test messages that mirror three of the client's. Stage 2 is under way: the converter has run, every type it converted is proven to put the same bytes on the wire as before, and the 89 roots it left are being converted by hand. The facts check across every declared message comes in stage 3.
 
 ### What it retires
 
@@ -210,6 +210,7 @@ Settled in the codec's first tasks:
 | **93% and 98% automatic** | Estimates from the idiom counts; the converter's first run reports the real share |
 | **Stage 1 works** | CI run [38693188964](https://github.com/NexusTomorrow/server/actions/runs/38693188964) on `4bb1920`: 206 of 206 tests, 145 of them the codec's and 54 the generator's |
 | **The tests catch real mistakes** | Runs with a deliberate bug planted: a wrong bit order fails the writer, parity, string and every generated round-trip test; a width check that only counts fields fails the field-order test; a union writing the wrong selector fails exactly the two tests that should catch it |
+| **The conversion changes no bytes** | CI run [38698856440](https://github.com/NexusTomorrow/server/actions/runs/38698856440) on `f8a45b6`: every converted type writes and reads exactly like its old twin, the five excluded surveys aside. The first proper run differed on seven types, and none was a converter error: the five surveys the old code could never read, a harness gap with nested messages, and a negative enum value the old writer could never send |
 | **The review's fixes are pinned** | A review of stage 1 found five medium and six low issues, all fixed. The ten tests added for them fail on the generator from before the fix (run [38693372302](https://github.com/NexusTomorrow/server/actions/runs/38693372302)) and pass after |
 
 ## Open questions

@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap f04e5ee](https://img.shields.io/badge/bootstrap-f04e5ee-6e7781)](https://github.com/NexusTomorrow/server/commit/f04e5ee)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap f8a45b6](https://img.shields.io/badge/bootstrap-f8a45b6-6e7781)](https://github.com/NexusTomorrow/server/commit/f8a45b6)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/bootstrap/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -74,6 +74,7 @@ A rule that genuinely doesn't fit some code is switched off for that code, in `.
 | **`GameMessageOpcode.cs`** | CA1069, CA1707 | One opcode value is declared twice and one opcode is still known only by number, until the codec's opcode task settles both |
 | **The packet primitives the codec retires** | IDE1006, CA1720, CA1816, CA2208 | Replaced in the codec step; fixing code that's about to be deleted is wasted work |
 | **`Network.World`**, **`Network.Auth`** | Every analyser, in their project files | Their models are rewritten by the codec's converter. Each suppression comes off as its project is converted |
+| **`Network.World`**, **`Network.Auth`** | The generator's `NTC003` and `NTC006`, with `<NoWarn>` | The converted models keep the old code's widths on purpose, so they can be proven byte for byte; the codec's third stage settles each width from the client facts. `<NoWarn>` because the generator's diagnostics don't yet reach per-file settings |
 | **The legacy snapshot**, `Tests/NexusTomorrow.Network.Legacy` | Every analyser; CS0436 | An unchanged copy of the old models that the conversion is proven against, so it keeps them exactly as they were. Its copies shadow the originals it references, and they're the ones it compares. It goes in the codec's third stage |
 
 ## The hot-path tier
