@@ -143,7 +143,8 @@ The calls made so far, in the union families outside the entity models:
 - **Story actors and quest Lua events sit in a holder that keeps their type,** because the old code wrote the selector per element.
 - **The two chat formats whose `Read` and `Write` disagree** are declared from the old `Read`, 14 bits; the facts check settles them in stage 3.
 - **The chat messages built through dependency injection** get a parameterless constructor beside the injected one.
-- **Types whose old model can't prove them,** such as `ServerChat` and the story messages holding the shapes above, join the pinned exclusions with their reasons. They're declared, and stage 3's facts check covers them instead.
+- **Every new union family is proven against the old code,** including the combat log's computed selector and the story actors, Lua events and auction filters the old code keeps as bare arms, through the harness's shape mappings. A type the old model genuinely can't prove joins the pinned exclusions with its reason, and stage 3's facts check covers it instead.
+- **`ServerQuestLuaEvent`'s event id keeps the old code's 16 bits** for now, so the pair proves; stage 3 settles its width from the client facts.
 
 The conversion covers 927 messages (918 world, 6 auth, 3 in the shared network project) and 326 nested types. The STS login messages are XML, not bits, and stay out of it. The awkward cases, as planned for stage 2:
 
