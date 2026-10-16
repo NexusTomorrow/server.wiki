@@ -31,7 +31,7 @@ The order follows what each step needs to be tested at all.
 
 ### Milestone one, exactly
 
-World entry takes these server messages and no more, sent in this order:
+The pregame conversation that leads up to it, from logging in to selecting a character, is on [Client protocol](Client-protocol). World entry takes these server messages and no more, sent in this order:
 
 | Opcode | What it does | Note |
 |---|---|---|

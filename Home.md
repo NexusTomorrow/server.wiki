@@ -29,6 +29,7 @@ Why things are the way they are.
 
 - [Code standard](Code-standard) - Microsoft's conventions held by the build, and the handful of choices that are ours.
 - [Branches and workflow](Branches-and-workflow) - `main`, `bootstrap` and throwaway test branches, and why the tests run only when dispatched.
+- [Client protocol](Client-protocol) - how the client talks to a server: its connections, the envelopes and keys, and the pregame conversation from login to entering the world, as far as it's verified.
 
 ### Reference
 
