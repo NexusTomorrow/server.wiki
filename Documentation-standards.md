@@ -185,7 +185,18 @@ Where the code keeps an enumerable thing as a registry, such as its messages, ru
 
 - Changelogs, session notes, scratch files and tool output. If a page would be read once and never again, it isn't a wiki page.
 - Credentials, server addresses, and personal details: real names, email addresses, machine names, local paths. Examples use placeholders (`<client folder>`) and obviously made-up characters.
-- The client's own material: dumps of its game tables, long excerpts of its scripts, and anything showing how its code was read, such as addresses or decompiled code. A fact about the client is stated as a fact ("every in-game message carries a routing tag"). Naming a client table or message is fine.
+- The client's own material, and anything showing how it was read. [Facts about the client](#facts-about-the-client) says where the line is.
+
+### Facts about the client
+
+The server has to agree with a client it can't change, so much of this wiki is facts about that client: what each message is for, what each field means (its units, its range, its set of values, which table an id indexes), the order the client expects things in, and how it behaves. **A fact about the client is stated as a fact,** the same way as a fact about our own code: "every in-game message carries a routing tag". Naming a client table or message is fine, and how sure we are of a fact goes in the badges and the Verification status section.
+
+What stays off the wiki is the client itself and how it was read:
+
+- addresses, decompiled code, disassembly, and the names or output of any tool used to read it;
+- the client's own strings: its interface text, its script text and the names of its script events;
+- dumps of its game tables, and long excerpts of anything it ships;
+- how a fact was found. Say what's true, never the method.
 
 ### Page skeletons
 

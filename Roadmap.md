@@ -13,6 +13,7 @@ We build the core in six steps, and each one ends green in public CI and, where 
 The order follows what each step needs to be tested at all.
 
 - **The codec comes before anything that sends a message,** because nothing that talks to a client can be tested until messages can be declared. The codec's converter also needs the leaves split out of the old code first, so steps 1 and 2 share one plan.
+- **The message audit comes before the core skeleton,** because every system after it talks to the client through those messages, and a message the client misreads fails silently, far from its cause.
 - **The core skeleton comes before milestone one,** because the milestone's checks run in the test harness, and the harness drives the server through the command layer the skeleton builds.
 - **The console follows milestone one straight away,** since by then there's a server worth administering.
 - **Systems go in dependency order.** Content first, because nothing happens in an empty world. Events and the read model before quests and achievements, because those consume them. Combat last, because it needs the geometry bake.
@@ -22,7 +23,7 @@ The order follows what each step needs to be tested at all.
 | Step | Delivers | Done when | Status |
 |---|---|---|---|
 | **1. Repository** | The seeded repository, cut to the leaves that carry over, renamed, with nullable reference types on, tests and CI | Builds green with the leaves alone | Done on `bootstrap`, two checks owed |
-| **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Stage 3 of 3: every model declared; corrections to the client under way, with 873 of 927 messages agreeing and 55 disagreements left |
+| **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Stage 3 of 3, paused for the message audit: every model declared, and 873 of 927 messages agree with the client's layouts, 55 disagreements left |
 | **3. Core skeleton** | Owners and their message queues, the map scheduler, the timer wheel, the gateway and transport, the write-behind queue, the command layer and CLI, the test harness | Harness scenarios for routing, the owner protocols, saves and the allocation gate pass | Planned |
 | **4. Milestone one** | Pregame on the lifted login front door; character list, create and select; world entry; movement relay; seeing others; `/say` | The milestone scenarios pass, and an in-game pass shows no add-on errors | Planned |
 | **5. Console** | The web admin console and the player portal | Every command is refused without its permission and audited; the origin and second-factor rules hold | Planned |
@@ -63,6 +64,8 @@ Two run-time checks are owed before `bootstrap` merges into `main`, both on a ma
 ### Step 2
 
 The codec is built in three stages, and the first two are on `bootstrap`, each reviewed. Stage 1 is the machinery: the bit reader and writer, the hot-path switch, the declaration language, the source generator, and the client facts table with its check. Stage 2 declared every one of the old message models, 1,254 of them, and proved 1,227 declared types bit for bit against the old code; the 26 it couldn't prove are defects in the old code. Stage 3, now under way, fixes those defects and everything else the facts check reports, settles the opcode list, and deletes the old code. The code standard is enforced, so the converter writes in the final style from the start. The design, and what's still open in it, is on [Codec design](Codec-design).
+
+**Stage 3 is paused for an audit of every message.** We assume every message and opcode we inherited is wrong until the client says otherwise. Before any more feature work, every message the client registers is checked against the client: its full layout first, then what it's for and what each of its fields means, and for the flows milestone one needs, the order the client expects. Each declaration records how far it has been verified, and a test holds every message to that, so nothing is used before it's verified. Until a message is verified it carries a neutral name and its fields carry no meaning, so the code never claims something nobody has checked. The results are published on this wiki as a protocol reference generated from the declarations, and step 3 starts once the audit closes.
 
 ## Decisions
 
