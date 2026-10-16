@@ -374,7 +374,7 @@ The command layer and the CLI ship with milestone one, because the test harness 
 | **Default field widths in the codec** | The old models' default 64-bit width for enums caused most of the 70 layout mismatches found against the client |
 | **Rules counted in ticks** | Changing the tick rate would change every rule. In milliseconds, the rate is only a quantization knob |
 | **Clearing dirty state before the commit confirms** | A failed write then loses the change silently |
-| **Saving a transfer as two saves** | The one save-ordering item duplication on record in another emulator came from exactly that |
+| **Saving a transfer as two saves** | The one save-ordering item duplication on record in another game server came from exactly that |
 | **A tolerance for early casts** | The client sends a queued cast inside a 500 ms window on purpose; a pending slot matches what it does |
 | **`citext` for names and emails** | An ICU collation does the same job, and PostgreSQL 18 lets `LIKE` work on it |
 | **Permission checks only in the console's interface** | Any account that gets in could grant itself any role. Every command checks its permission on the server |
