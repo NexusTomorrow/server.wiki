@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap bd2ec2c](https://img.shields.io/badge/bootstrap-bd2ec2c-6e7781)](https://github.com/NexusTomorrow/server/commit/bd2ec2c) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38876037239)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 7072554](https://img.shields.io/badge/bootstrap-7072554-6e7781)](https://github.com/NexusTomorrow/server/commit/7072554) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38877202011)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It pauses the codec's third stage on the [Roadmap](Roadmap), and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -49,7 +49,7 @@ An enum-typed field gets its enum back only once its set of values is confirmed,
 
 ### The test that holds it
 
-`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `fadf745` it reads "927 declared messages: 0 read to fields; 927 unverified."
+`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `7072554` it reads "1119 declared messages: 0 read to fields; 1119 unverified."
 
 - **Every declared message is at `Fields` or above, or listed in a pinned `Unverified` set.** A listed message that reaches `Fields` fails as stale, so the list only ever shrinks. It starts as every declaration and ends empty.
 - **A message at `Purpose` or above has a name of its own and a `<summary>`.** Its neutral `Client`, `Server` or `Message` number gives way to a name for what it does. At `Fields` or above, every wire member of every layout it reaches has a summary, whatever the member's accessibility and whichever model project holds the layout, and a member still named `Unknown<n>` begins its summary with "The client gives this value no meaning." One sentence covers both directions: a value the client ignores when it reads, and one it writes with no meaning.
@@ -90,8 +90,8 @@ Today's facts table holds each message's widths on the empty path: every count a
 
 - **The facts table grows into a tree:** fields, arrays with their element layout, and unions with an arm for each selector value. It's still our own numbers, and still holds for both the 64-bit and the 32-bit client. Built at `bd2ec2c`: every side carries its tree except three client envelopes, which keep their widths and are checked on the empty path.
 - **The generator's layout grows into the same tree,** emitted for every declared message. Built at `9f13a55`, in the notation on [Codec design](Codec-design#the-layout-tree), and held to the empty path the facts check already proves.
-- **The facts check compares trees,** field by field, element by element and arm by arm. A declared arm the client lacks, or a client arm the declaration lacks, is a disagreement, and every disagreement is pinned by opcode, side and path with its reason, as today.
-- **Every registration gets declared.** Each one with no declaration gets a neutral one generated from its tree, so the audit starts with every message declared and checked at R1.
+- **The facts check compares trees,** field by field, element by element and arm by arm. A declared arm the client lacks, or a client arm the declaration lacks, is a disagreement, and every disagreement is pinned by opcode, side and path with its reason, as today. Built at `d3aa2dd`, with the rules on [Codec design](Codec-design#the-facts-check).
+- **Every registration gets declared.** Each one with no declaration gets a neutral one generated from its tree, so the audit starts with every message declared and checked at R1. Built at `7072554`: 192 new declarations, all agreeing with the client, filed in the world model folders by opcode range.
 
 What R1 can't see: fields of equal width swapped, a float against an integer, signed against unsigned, and meaning. Those are R3.
 
@@ -115,7 +115,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 1. **Delete the old code.** The proof against the old models paired declarations with them by name, so a rename would break it, and agreement with the old code is exactly what the audit stops trusting. Done at `c5b0774`.
 2. **The neutral rename:** the names, then each file renamed for its type, then the enums the wire no longer uses. Every layout is bit for bit what it was. Done at `86b7f28`, and the `[Verified]` attribute and its test followed at `fadf745`.
 3. **Bring `Network.World` and `Network.Auth` under the analysers.** The rename had already cleared every naming finding, and the rest were 388 members with no initializer and four public fields, so every declaration the audit touches from here lands under the analysers and nullable reference types. Every layout is bit for bit what it was. Done at `9c93c58`.
-4. **R1 for everything:** the full-layout facts, the layout tree in the generator, and the tree check. The facts check's remaining pins fold into it. Under way: the tree notation and the generator's trees are in at `9f13a55`, and the client's trees in the facts table at `bd2ec2c`.
+4. **R1 for everything:** the full-layout facts, the layout tree in the generator, and the tree check. The facts check's remaining pins fold into it. The tree notation and the generator's trees are in at `9f13a55`, the client's trees in the facts table at `bd2ec2c`, the tree check at `d3aa2dd`, and every registration declared at `7072554`. A review of the stage is what's left.
 5. **R2 and R3 for every message, area by area,** milestone one's areas first, and R4 flow by flow.
 6. **Close:** a review of the whole audit, the protocol reference published, and the codec's third stage closed. Then build step 3 starts.
 
@@ -149,10 +149,10 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 | Claim | Basis |
 |---|---|
 | **1,132 registrations, the same in the 64-bit and the 32-bit client:** 366 client to server, 718 server to client, 35 both ways, 13 that aren't wire ids | Established from the client |
-| **The empty-path layout of 873 of 927 declared messages** agrees with the client; 55 disagreements are pinned | CI run in the header badge |
-| **Full layouts:** array elements, every union arm, string contents | Not checked yet. R1 |
+| **The full layout of 1,015 of the 1,119 declared messages** agrees with the client: every field, array element, union arm and string. 157 disagreements are pinned, to be settled area by area | The tree check, in the CI run in the header badge |
+| **The client's full layouts** hold for both the 64-bit and the 32-bit client on 1,146 of 1,154 sides | Established from the client; the 8 others are envelopes, and two selector values far out of range |
 | **Names, field meanings, integer or float, value sets** | Not checked yet. The old code's guesses are out of the code since the rename at `86b7f28`. R2 and R3 |
-| **Every message is held to its rung** | `RegistryVerificationTests` in the CI run in the header badge: 927 declared, none read to fields, all 927 pinned as unverified |
+| **Every message is held to its rung** | `RegistryVerificationTests` in the CI run in the header badge: 1,119 declared, none read to fields, all 1,119 pinned as unverified |
 | **Order and preconditions** for milestone one's world entry and its other three flows | Established from the client; not yet seen in game, which happens once a server speaks them |
 | **The old code's errors** listed under Why | Each found against the client; the opcode errors and swapped pairs are already corrected |
 

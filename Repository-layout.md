@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap bd2ec2c](https://img.shields.io/badge/bootstrap-bd2ec2c-6e7781)](https://github.com/NexusTomorrow/server/commit/bd2ec2c) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38876037239)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 7072554](https://img.shields.io/badge/bootstrap-7072554-6e7781)](https://github.com/NexusTomorrow/server/commit/7072554) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38877202011)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -83,7 +83,7 @@ How to run them is in the repository's `README.md`. Their output is built from y
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
 
-252 tests in all, in five xUnit v3 test applications on Microsoft Testing Platform: 181 in the codec's, 64 in the generator's, and 7 in the other three. The facts check and the verification check, among the codec's tests, each cover every declared message.
+263 tests in all, in five xUnit v3 test applications on Microsoft Testing Platform: 192 in the codec's, 64 in the generator's, and 7 in the other three. The facts check and the verification check, among the codec's tests, each cover every declared message.
 
 ### The workflow
 
@@ -107,8 +107,8 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 
 ## Known edges
 
-- Every message, nested type and field carries a neutral name built from its opcode and position (`Client009A`, `Unknown0`) until it's checked against the client. None has been yet: the verification check pins all 927 declared messages as unverified.
-- The facts check pins 55 disagreements with the client facts, each with its reason. The message audit's full-layout check takes them over.
+- Every message, nested type and field carries a neutral name built from its opcode and position (`Client009A`, `Unknown0`) until it's checked against the client. None has been yet: the verification check pins all 1,119 declared messages as unverified. The ones the old code never had sit in the world model folders by opcode range, a grouping that claims nothing.
+- The facts check pins 157 disagreements with the client's full layouts, each with its reason. The message audit settles them as it checks each feature area.
 - There's no message framing yet. The old code's framing was deleted with its packet layer, unused; framing comes back with the core skeleton's transport, built on the codec.
 - `MapGenerator` and `ClientConnector` haven't been run against a real client since the nullable work changed how they read their settings.
 - The old server's login front door, permissions and GM command definitions aren't here yet. They were part of the trunk that was deleted, and come back lifted from the old code when the core is ready for them.

@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap bd2ec2c](https://img.shields.io/badge/bootstrap-bd2ec2c-6e7781)](https://github.com/NexusTomorrow/server/commit/bd2ec2c) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38876037239)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 7072554](https://img.shields.io/badge/bootstrap-7072554-6e7781)](https://github.com/NexusTomorrow/server/commit/7072554) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38877202011)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -116,11 +116,11 @@ Nodes are separated by one space. An index counts nodes, not bits, in the sequen
 |---|---|
 | **`0x009A`**, four fixed fields | `32 16 32 1` |
 | **Three strings, one of each kind** | `w n t` |
-| **A test layout shaped like `0x01C3`** | `14 64 w 5 [3:4 16 16 {0:0=(1),2=(18)}] 16` |
+| **A test layout with a union inside each array element** | `14 64 w 5 [3:4 16 16 {0:0=(1),2=(18)}] 16` |
 | **A byte-aligned envelope** | `5 b32a` |
 | **A `NetworkGuid`, which dissolves into its holder** | `32 16 16 8 8 8 8 8 8 8 8` |
 
-A disagreement is named by its opcode and side, then a path to its node: `[4]` is node 4 of the message's sequence, `.element` enters an array's element, and `.arm 0x02` enters a union's arm for selector 2. So in the layout shaped like `0x01C3` above, `[4].element[3].arm 0x02[0]` is the first node of arm 2 of the union inside the fifth node's element.
+A disagreement is named by its opcode and side, then a path to its node: `[4]` is node 4 of the message's sequence, `.element` enters an array's element, and `.arm 0x02` enters a union's arm for selector 2. So in that test layout, `[4].element[3].arm 0x02[0]` is the first node of arm 2 of the union inside the fifth node's element.
 
 ### The client-facts table
 
@@ -134,11 +134,22 @@ A summary beside it, `wire-facts-16042.meta.json`, records the format (schema 2)
 
 The table is our own numbers, kept beside the codec and public, so public CI checks it with no client data. It's regenerated for each client build outside the repository, and it holds for both the 64-bit and the 32-bit client of build 16042. Their trees agree on 1,146 of the 1,154 sides. Six, all envelopes, can't be compared between the two, and 2 differ only in that the 32-bit client also accepts two selector values far outside the range: 2^31 and all ones.
 
-**What it catches:** wrong widths, missing or extra fields, wrong enum widths, opcodes swapped between different layouts, and fields swapped in order when their widths differ. **What it can't see:** swaps of equal width, signedness, and meaning. Generated round-trip tests cover every declared message on top of it.
+**What it catches:** wrong widths, missing or extra fields, wrong enum widths, opcodes swapped between different layouts, fields swapped in order when their widths differ, and anywhere in a message's full layout: an array's element, a union arm that's missing or extra, a string of the wrong kind, a count or selector read from the wrong field. **What it can't see:** swaps of equal width, signedness, and meaning. Generated round-trip tests cover every declared message on top of it.
 
 ### The facts check
 
-The facts check is a pinned test, and with the old code deleted it's the proof the declarations stand on. Every declared message is compared with the client facts for its opcode, and each disagreement is pinned by opcode and side with its reason. The test fails on a disagreement that isn't pinned, and on a pinned one that no longer occurs, so the list only shrinks when a fix lands; a run with one pin moved to a message that agrees failed with exactly those two complaints. When the test was first pinned, at `eff7f77` (run [38723274664](https://github.com/NexusTomorrow/server/actions/runs/38723274664)), 811 of the 927 declared messages agreed with the client facts, and 194 facts rows had no declared message yet. The other 116 messages held 117 disagreements, pinned as 116 entries because one message has two problems on the same side:
+The facts check is a pinned test, and with the old code deleted it's the proof the declarations stand on. Every declared message's full layout tree is compared with the client's, node by node, and each disagreement is named by opcode, side and [path](#the-layout-tree), such as `0x01C3 client to server [4].element[3]`, and pinned with its reason. The test fails on a disagreement that isn't pinned, and on a pinned one that no longer occurs, so the list only shrinks when a fix lands; a run with one pin moved to a message that agrees failed with exactly those two complaints.
+
+Two pairs of forms are treated as equal before comparing, because the wire can't tell them apart:
+
+- an array counted by a 1-bit field, and a union of nothing or one element;
+- consecutive arrays that share one count and hold fields of one width, and a single array of their elements together.
+
+For a selector wider than 8 bits, the client facts hold its arms only at 0, 1, 2, 3, `0xFF`, `0x100`, its top bit alone and all ones, so other values aren't compared. A layout that contains itself is reported, not expanded. The three client envelopes with no tree are checked on the empty path.
+
+**At `d3aa2dd`** (run [38877084087](https://github.com/NexusTomorrow/server/actions/runs/38877084087)), comparing whole trees, 823 of the 927 declared messages agree with the client, and 157 disagreements are pinned. 153 of them are new, found below the empty path; most read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked. Of the 55 empty-path pins, 4 carry over and the other 51 are gone, replaced by the tree comparison's own. At `7072554` (run [38877202011](https://github.com/NexusTomorrow/server/actions/runs/38877202011)) every message the client registers is declared: the 192 nobody had declared got neutral declarations made to agree with the client's trees, so 1,015 of 1,119 agree and the 157 pins stand.
+
+The check began on the empty path alone. When it was first pinned, at `eff7f77` (run [38723274664](https://github.com/NexusTomorrow/server/actions/runs/38723274664)), 811 of the 927 declared messages agreed with the client facts, and 194 facts rows had no declared message yet. The other 116 messages held 117 disagreements, pinned as 116 entries because one message has two problems on the same side:
 
 | Pinned as | Entries | What it means |
 |---|---|---|
@@ -150,7 +161,7 @@ The facts check is a pinned test, and with the old code deleted it's the proof t
 | **Wrong direction** | 1 | Declared in a direction the client doesn't handle |
 | **No arm zero** | 1 | A union missing its first arm |
 
-The corrections brought it down. At `9a3a2c7` (run [38727448508](https://github.com/NexusTomorrow/server/actions/runs/38727448508)), 844 messages agreed and 84 disagreements were pinned; at `07ccf71` (run [38728379667](https://github.com/NexusTomorrow/server/actions/runs/38728379667)), 873 agree and 55 remain, and deleting the old code at `c5b0774` (run [38847142696](https://github.com/NexusTomorrow/server/actions/runs/38847142696)) changed neither number. Neither did taking the widths from the client's trees at `bd2ec2c` (run [38876037239](https://github.com/NexusTomorrow/server/actions/runs/38876037239)), though the list moved: five messages stopped disagreeing, and five began, each declaring as 64-bit fields what the client copies as bytes. The check still compares empty paths; comparing whole trees is the [message audit](Message-audit-design)'s next step. A few stay pinned on purpose, because their widths alone can't decide the right declaration. The message audit's full-layout check takes the rest over.
+The corrections brought it down. At `9a3a2c7` (run [38727448508](https://github.com/NexusTomorrow/server/actions/runs/38727448508)), 844 messages agreed and 84 disagreements were pinned; at `07ccf71` (run [38728379667](https://github.com/NexusTomorrow/server/actions/runs/38728379667)), 873 agree and 55 remain, and deleting the old code at `c5b0774` (run [38847142696](https://github.com/NexusTomorrow/server/actions/runs/38847142696)) changed neither number. Neither did taking the widths from the client's trees at `bd2ec2c` (run [38876037239](https://github.com/NexusTomorrow/server/actions/runs/38876037239)), though the list moved: five messages stopped disagreeing, and five began, each declaring as 64-bit fields what the client copies as bytes. Comparing whole trees replaced those numbers with the ones above.
 
 ### Irregular shapes
 
@@ -185,7 +196,7 @@ The codec is built in three stages, each ending green in CI:
 2. **The conversion:** the converter, the proof against a copy of the old models, and the declarations replacing the old ones.
 3. **The fixes:** one commit per cause the facts check reports, the opcode list's errata, and deleting the old code.
 
-Stages 1 and 2 are built. Stage 3 stripped the old `Read` and `Write` methods from the declarations (1,302 of them, with the 35 members and types only they used, both dispatch factories, the injected constructors and the reflection that registered message types, which the generated registries replace), settled the opcode list and the swapped fields, brought the facts check down to 55 pinned disagreements, and deleted the old code. It's paused there for the message audit on the [Roadmap](Roadmap), which takes over what's left.
+Stages 1 and 2 are built. Stage 3 stripped the old `Read` and `Write` methods from the declarations (1,302 of them, with the 35 members and types only they used, both dispatch factories, the injected constructors and the reflection that registered message types, which the generated registries replace), settled the opcode list and the swapped fields, brought the empty-path check down to 55 pinned disagreements, and deleted the old code. It's paused there for the message audit on the [Roadmap](Roadmap), which takes over what's left.
 
 **Retired at `c5b0774`:** `GamePacketReader`, `GamePacketWriter`, `IReadable`, `IWritable` and `MessageAttribute`; the old packet layer (the client and server packet types, the fragment buffer, the bit array and the packet exception); the converter, the frozen copy of the old models and the proof against them. Nothing in the tree reads or writes a message except the generated codec. Framing comes back with the core skeleton's transport, built on the codec with a caller and tests, and writing the frame length at its true 32 bits where the old code cast it to 16. `Network.World` and `Network.Auth` came under the analysers and nullable reference types at `9c93c58`, which leaves no project with either off.
 
@@ -205,7 +216,7 @@ Settled in the codec's first tasks:
 - **A value or count that doesn't fit its field throws a `CodecException`,** and so does a read past the end of a message's body. The old writer silently dropped the high bits, and the old reader returned `0xFF` past the end; both turned a bug into a wrong value on the wire. A signed field is range-checked the same way, against the range its width can hold.
 - **`[SInt(n)]` is two's complement in n bits, sign-extended on read; `[UInt(n)]` is unsigned.** The conversion kept each old field's bytes; which fields the client really treats as signed is checked field by field in the message audit.
 - **A union with no arm for selector 0 marks its layout incomplete,** and the facts check reports that opcode as a failure, since its empty path can't be known from the declaration.
-- **"Every message declared" meant every message the old code modelled.** 181 wire opcodes had no name, and the check across the whole registry counts and reports them without failing on them. The [message audit](Message-audit-design) widens it to every message the client registers, declaring those 181 under neutral names.
+- **"Every message declared" meant every message the old code modelled.** 181 wire opcodes had no name, and the check across the whole registry counts and reports them without failing on them. The [message audit](Message-audit-design) widened it to every message the client registers: at `7072554` all 1,119 are declared, the ones the old code never had under neutral names.
 
 Settled in stage 3, against the client:
 
