@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 7072554](https://img.shields.io/badge/bootstrap-7072554-6e7781)](https://github.com/NexusTomorrow/server/commit/7072554)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 64dba89](https://img.shields.io/badge/bootstrap-64dba89-6e7781)](https://github.com/NexusTomorrow/server/commit/64dba89)
 
 Running the test suite on your own machine, and running it in CI on GitHub's runners if you have write access to the repository. Why CI runs only when dispatched is on [Branches and workflow](Branches-and-workflow).
 
@@ -118,6 +118,7 @@ There are no test results to download, so read the log: `gh run view <run id> --
 |---|---|---|
 | **Commit messages** | A commit since `main` has no blank second line, a headline over 72 characters, or a full stop at its end. The log names the commit | Reword it. A commit already on a shared branch can't be, so check before you push |
 | **Em dashes** | A `.cs` or `.md` file holds an em dash. The log lists each line | Use a comma, a colon, parentheses or two sentences |
+| **Method words** | A `.cs` or `.md` file says how a fact about the client was found. The log lists each line | State the fact as a fact, and leave out how it was found |
 | **Build** | A compiler or analyser finding. Every warning is an error, style rules included, and a hot-path project also refuses its banned APIs | Fix it, or suppress the rule for that code with its reason, as `CONTRIBUTING.md` describes |
 | **Format** | `dotnet format` would change something | Build, run `dotnet format Source/NexusTomorrow.slnx`, and commit the result |
 

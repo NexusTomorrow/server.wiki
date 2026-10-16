@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 7072554](https://img.shields.io/badge/bootstrap-7072554-6e7781)](https://github.com/NexusTomorrow/server/commit/7072554)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 64dba89](https://img.shields.io/badge/bootstrap-64dba89-6e7781)](https://github.com/NexusTomorrow/server/commit/64dba89)
 
 How the repository's branches are laid out, how a change reaches `main`, and why the tests run only when someone asks for them. To run them yourself, see [Running the tests](Running-the-tests).
 
@@ -41,7 +41,7 @@ Repository-wide mechanical commits are listed in `.git-blame-ignore-revs`: today
 
 ### Tests run when dispatched
 
-The `Tests` workflow has one trigger: someone with write access dispatches it. Pushes and pull requests don't run it. Once dispatched, it checks the commit messages and scans for em dashes before it builds, so a run fails fast on the cheap checks, then confirms the formatting after the build and runs the tests.
+The `Tests` workflow has one trigger: someone with write access dispatches it. Pushes and pull requests don't run it. Once dispatched, it checks the commit messages and scans for em dashes and method words before it builds, so a run fails fast on the cheap checks, then confirms the formatting after the build and runs the tests.
 
 That's deliberate, for a public repository. A workflow that runs on pull requests runs code from anyone's fork on our runners, and dispatching keeps that decision with a person. On top of that:
 

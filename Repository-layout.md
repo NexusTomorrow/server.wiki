@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 7072554](https://img.shields.io/badge/bootstrap-7072554-6e7781)](https://github.com/NexusTomorrow/server/commit/7072554) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38877202011)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 64dba89](https://img.shields.io/badge/bootstrap-64dba89-6e7781)](https://github.com/NexusTomorrow/server/commit/64dba89) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38879621476)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -97,6 +97,7 @@ How to run them is in the repository's `README.md`. Their output is built from y
 | **Checkout** | Full history, so the commit check can see every commit since `main`; the token isn't kept in the checkout |
 | **Commit messages** | Every commit in `origin/main..HEAD`: a blank second line, a headline of 72 characters or fewer, no full stop at its end |
 | **Em dashes** | Fails on any em dash in a `.cs` or `.md` file, and lists where |
+| **Method words** | Fails on any word in a `.cs` or `.md` file, other than `CONTRIBUTING.md`, that says how a client fact was found, and lists where |
 | **Set up .NET** | Installs the SDK `global.json` asks for: the latest 10.0.4xx patch |
 | **Restore, build** | Against `Source/NexusTomorrow.slnx`, in Debug |
 | **Format** | `dotnet format Source/NexusTomorrow.slnx --verify-no-changes`, after the build, because it loads the codec's generator from the build output |
