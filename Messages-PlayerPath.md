@@ -1,11 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 58cb3ba](https://img.shields.io/badge/bootstrap-58cb3ba-6e7781)](https://github.com/NexusTomorrow/server/commit/58cb3ba)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 7c68ecc](https://img.shields.io/badge/bootstrap-7c68ecc-6e7781)](https://github.com/NexusTomorrow/server/commit/7c68ecc)
 
 Every message in the PlayerPath area: its opcode, direction, how far it is verified, and its fields.
 
-This grouping comes from where the declarations sit today. It claims nothing about what these messages do, and it changes when the client's areas are settled.
-
 > [!NOTE]
-> Generated from the message declarations at bootstrap `58cb3ba` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `7c68ecc` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -466,21 +464,25 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown0.Unknown2` | 32 | unsigned |
 | `Unknown0.Unknown3` | 32 | unsigned |
 
-### `0x06BC` Server06BC
+### `0x06BC` PathState
+
+The player's path state: the active path, each path's XP, which paths are unlocked, and the time the path-change cooldown is measured against.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x06BC` | server to client | unverified |
+| `0x06BC` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 3 | unsigned |
-| `Unknown1[0]` | 32 | unsigned |
-| `Unknown1[1]` | 32 | unsigned |
-| `Unknown1[2]` | 32 | unsigned |
-| `Unknown1[3]` | 32 | unsigned |
-| `Unknown2` | 4 | unsigned |
-| `Unknown3` | 32 | float |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ActivePath` | 3 | unsigned | The player's active path; the client's path lookups use it when they name no path. |
+| `PathXp[0]` | 32 | unsigned | The XP of each path, by path. |
+| `PathXp[1]` | 32 | unsigned | |
+| `PathXp[2]` | 32 | unsigned | |
+| `PathXp[3]` | 32 | unsigned | |
+| `UnlockedPaths` | 4 | unsigned | Which paths are unlocked: bit n for path n. |
+| `CooldownTime` | 32 | float | A number of days the client adds to its clock; it measures its path-change cooldown against the result. |
+
+Dropped until `PlayerUnit` has named the player. It replaces the client's path state; until the first one arrives the client drops its other path messages.
 
 ### `0x06BE` Server06BE
 

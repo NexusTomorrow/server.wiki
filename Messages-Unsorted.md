@@ -1,23 +1,25 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 58cb3ba](https://img.shields.io/badge/bootstrap-58cb3ba-6e7781)](https://github.com/NexusTomorrow/server/commit/58cb3ba)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 7c68ecc](https://img.shields.io/badge/bootstrap-7c68ecc-6e7781)](https://github.com/NexusTomorrow/server/commit/7c68ecc)
 
 Every message in the Unsorted area: its opcode, direction, how far it is verified, and its fields.
 
-This grouping comes from where the declarations sit today. It claims nothing about what these messages do, and it changes when the client's areas are settled.
-
 > [!NOTE]
-> Generated from the message declarations at bootstrap `58cb3ba` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `7c68ecc` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
-### `0x0061` Server0061
+### `0x0061` WorldEntryComplete
+
+Tells the client it has finished entering the world.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0061` | server to client | unverified |
+| `0x0061` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
+
+The client completes its world-entry checklist, which the loading screen waits on, and tells its interface the player has entered the world. No other message completes it, so the client needs this one to leave the loading screen. It reads the player's unit without checking it, so it comes after `PlayerUnit`; and it uses the zone id `WorldReady` carries, which the client works out just before sending that, so it follows `WorldReady`.
 
 ### `0x0070` Server0070
 
@@ -302,18 +304,22 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown0.Unknown0` | 14 | unsigned |
 | `Unknown0.Unknown1` | 32 | unsigned |
 
-### `0x00F1` Server00F1
+### `0x00F1` WorldSettings
+
+The settings of the world the client is entering.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00F1` | server to client | unverified |
+| `0x00F1` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 2 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 8 | unsigned |
-| `Unknown3` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Difficulty` | 2 | unsigned | The world's difficulty, as the client's interface shows it. Until this message arrives the client holds 2. |
+| `PrimeLevel` | 32 | unsigned | The world's prime level, as the client's interface shows it. |
+| `Flags` | 8 | unsigned | Flags. Bit 0: the world scales the player's level, as the client's interface shows it. Bits 2 and 3 each make the client run a delayed effect once it has entered the world, when `WorldEntryComplete` arrives. The client reads no other bit. |
+| `MovementInterval` | 32 | unsigned | How often the client sends its movement while it moves a unit: the period of its movement timer, which the client clamps to 25 to 1,000. |
+
+Taken in any state, after `EnterWorld`, which clears the difficulty and the readiness this message grants. On arrival the client sends `0x00D5` and `0x063B`. The client needs it to finish entering the world: it sends `WorldReady` only after it.
 
 ### `0x00FE` Server00FE
 
@@ -651,16 +657,20 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown0` | 14 | unsigned |
 | `Unknown1` | 16 | unsigned |
 
-### `0x019B` Server019B
+### `0x019B` PlayerUnit
+
+Names the player's own unit: the client takes it as the player and as the unit it moves.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x019B` | server to client | unverified |
+| `0x019B` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The player's unit, by the id its entity create gave it. |
+| `Unknown1` | 32 | unsigned | The client gives this value no meaning. |
+
+Taken after `EnterWorld`. The client refuses it while it already has a player, when no unit has the id (the player's entity create, `0x0262`, comes first), and when that unit has no faction. The client needs it to finish entering the world; until it arrives the client ignores `MovementControl` and `PathState`, and refuses the player's own state (`0x025E`).
 
 ### `0x01AB` Server01AB
 
@@ -3334,17 +3344,21 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown0` | 5 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
-### `0x0636` Message0636
+### `0x0636` MovementControl
+
+Gives the client control of a unit's movement.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0636` | server to client | unverified |
+| `0x0636` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 1 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Ticket` | 32 | unsigned | A value the client sends straight back in `0x0635`. |
+| `RebuildMovement` | 1 | unsigned | When set, the client rebuilds the movement state of the unit it moves from that unit's current state, at the current time. |
+| `UnitId` | 32 | unsigned | The unit to move. If it is not the unit the client moves, the client switches to it, or waits for that unit's entity create. |
+
+Taken only after `PlayerUnit`; before it the client ignores it. The client answers at once with `0x0635`. Unless it already moves the unit, it then takes the unit over and starts sending its movement (`0x0637`) and its zone changes (`0x063A`); when control comes back to the player's own unit after it was taken away, the client also sends `0x063A` at once. The client registers a writer for it as well.
 
 ### `0x0638` Message0638
 
@@ -4252,15 +4266,19 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 |---|---|---|
 | (none) | 0 | |
 
-### `0x00F2` Client00F2
+### `0x00F2` WorldReady
+
+Tells the server the client has loaded the world and its player.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00F2` | client to server | unverified |
+| `0x00F2` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 15 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ZoneId` | 15 | unsigned | A zone id the client takes from the unit it moves: its zone lookups use it with the world and the player's position, and it reports changes of it in `0x063A`. |
+
+Sent once per world by the client's world-entry checklist, once the world is loaded, `PlayerUnit` has named the player and `WorldSettings` has arrived. The client then stays on the loading screen until `WorldEntryComplete`.
 
 ### `0x012A` Client012A
 

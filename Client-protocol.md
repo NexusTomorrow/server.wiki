@@ -1,6 +1,6 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 58cb3ba](https://img.shields.io/badge/bootstrap-58cb3ba-6e7781)](https://github.com/NexusTomorrow/server/commit/58cb3ba) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38964363277)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 7c68ecc](https://img.shields.io/badge/bootstrap-7c68ecc-6e7781)](https://github.com/NexusTomorrow/server/commit/7c68ecc) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38972717843)
 
-How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the pregame conversation from logging in to entering the world. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are on [Messages-Pregame](Messages-Pregame), generated from the declarations; [Messages](Messages) lists every message by opcode.
+How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area; pregame's are all on [Messages-Pregame](Messages-Pregame).
 
 ## The shape
 
@@ -124,7 +124,35 @@ While the client sits on character select or realm select, it sends `PregameKeep
 
 ### Entering the world
 
-**`EnterWorld` (`0x00AD`) answers a pending `CharacterSelect`.** The client shows the world's loading screen and loads the world, around a point the message gives. That point isn't the character's position, which arrives later in the world's own messages. The same message changes world from inside the game. What follows, from the character's arrival to moving and chatting, belongs to the world areas the audit checks next; milestone one's list of messages is on the [Roadmap](Roadmap#milestone-one-exactly).
+**`EnterWorld` (`0x00AD`) answers a pending `CharacterSelect`.** The client shows the world's loading screen and loads the world, around a point the message gives. That point isn't the character's position, which arrives later in the world's own messages. The same message changes world from inside the game.
+
+**Then the server puts the player into the world, and the client says when it's ready.** The loading screen stays up until the server's last message:
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant W as World server
+    W->>C: EnterWorld 0x00AD
+    Note over C: loading screen, loads the world
+    W->>C: entity create 0x0262, the player's unit
+    W->>C: PlayerUnit 0x019B
+    W->>C: WorldSettings 0x00F1
+    W->>C: MovementControl 0x0636
+    W->>C: PathState 0x06BC
+    W->>C: the player's own state 0x025E
+    C->>W: WorldReady 0x00F2
+    W->>C: WorldEntryComplete 0x0061
+    Note over C: leaves the loading screen
+```
+
+1. The player's own unit arrives as an entity create (`0x0262`), and `PlayerUnit` (`0x019B`) names it as the player: the unit the client moves. The client refuses `PlayerUnit` when no unit has its id, so the create comes first.
+2. `WorldSettings` (`0x00F1`) can come any time after `EnterWorld`. It carries the world's difficulty and prime level for the interface, and how often the client sends its movement while it moves a unit.
+3. `MovementControl` (`0x0636`) hands the client a unit to move. The client sends the message's ticket straight back (`0x0635`), takes the unit over and starts sending its movement.
+4. `PathState` (`0x06BC`) sets the player's path: the active one, each path's XP and which paths are unlocked. The player's own state (`0x025E`) follows.
+5. Once the world is loaded, `PlayerUnit` has named the player and `WorldSettings` has arrived, the client sends `WorldReady` (`0x00F2`), once per world.
+6. The server answers with `WorldEntryComplete` (`0x0061`). No other message lets the client leave the loading screen.
+
+Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathState` and refuses the player's own state, so those three always follow it. What comes after the loading screen, from moving to chatting, belongs to the areas the audit checks next; milestone one's list of messages is on the [Roadmap](Roadmap#milestone-one-exactly).
 
 ### Leaving
 
@@ -150,6 +178,7 @@ While the client sits on character select or realm select, it sends `PregameKeep
 |---|---|
 | **Every message named here except `LoginRequest`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
 | **`LoginRequest` (`0x0592`)** | Verified to `Purpose`: what it's for is settled, but two of its fields and one block aren't yet |
+| **The entity create (`0x0262`) and the player's own state (`0x025E`)** | Not verified yet. Their place in world entry is established from the client; their fields aren't settled |
 | **The order and the conditions on each step** | Established from the client, not yet seen in a game. They become the check at milestone one |
 | **Sign-on** | Carried over from the old code, which a real client signs on against; not yet part of the audit |
 
@@ -159,7 +188,8 @@ While the client sits on character select or realm select, it sends `PregameKeep
 |---|---|
 | The greeting and the client's envelopes | `Source/NexusTomorrow.Network/Message/Model/` |
 | The login server's messages | `Source/NexusTomorrow.Network.Auth/Message/Model/` |
-| Character select, realm select and world entry | `Source/NexusTomorrow.Network.World/Message/Model/Pregame/` |
+| Character select, realm select and `EnterWorld` | `Source/NexusTomorrow.Network.World/Message/Model/Pregame/` |
+| The rest of world entry, one file per message until the client's areas are settled | `Source/NexusTomorrow.Network.World/Message/Model/` |
 | The sign-on exchange | `Source/NexusTomorrow.Network.Sts/` |
 | SRP6 and the packet cipher | `Source/NexusTomorrow.Cryptography/` |
 | The check that holds each message to its rung | `Tests/NexusTomorrow.Network.Codec.Tests/Verification/` |
