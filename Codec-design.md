@@ -173,7 +173,7 @@ Settled in the codec's first tasks:
 - **A value or count that doesn't fit its field throws a `CodecException`,** and so does a read past the end of a message's body. The old writer silently dropped the high bits, and the old reader returned `0xFF` past the end; both turned a bug into a wrong value on the wire. A signed field is range-checked the same way, against the range its width can hold.
 - **`[SInt(n)]` is two's complement in n bits, sign-extended on read; `[UInt(n)]` is unsigned.** The conversion kept each old field's bytes; which fields the client really treats as signed is checked field by field in the message audit.
 - **A union with no arm for selector 0 marks its layout incomplete,** and the facts check reports that opcode as a failure, since its empty path can't be known from the declaration.
-- **"Every message declared" means every message the old code modelled.** 181 wire opcodes have no name; the check across the whole registry counts and reports them without failing on them, because declaring one needs to know what its fields mean.
+- **"Every message declared" meant every message the old code modelled.** 181 wire opcodes had no name, and the check across the whole registry counts and reports them without failing on them. The [message audit](Message-audit-design) widens it to every message the client registers, declaring those 181 under neutral names.
 
 Settled in stage 3, against the client:
 
@@ -182,7 +182,7 @@ Settled in stage 3, against the client:
 
 ### Open
 
-- Nothing from the declaration design itself. What's left is the facts check's pinned list and the message audit on the [Roadmap](Roadmap), which checks every message's full layout, purpose and fields against the client.
+- Nothing from the declaration design itself. What's left is the facts check's pinned list, which the [message audit](Message-audit-design) takes over as it checks every message's full layout, purpose and fields against the client.
 
 ### Rejected
 
@@ -210,8 +210,8 @@ Settled in stage 3, against the client:
 
 ## Open questions
 
-- Which client fields are signed.
-- Element layouts beyond the empty path, and union arms other than the first, which the facts table doesn't hold yet.
+- Which client fields are signed, settled message by message at the audit's R3.
+- Element layouts beyond the empty path, and union arms other than the first, which the facts table doesn't hold yet. The audit's full-layout check adds them.
 - Whether the two old models that were never registered were meant to be live. They're converted either way.
 
 ## Where the code lives

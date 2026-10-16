@@ -94,7 +94,7 @@ The core is built as these systems. Each one's design is on this page until the 
 |---|---|---|
 | **Host** | Composition root, configuration, start-up and orderly shutdown | [Ownership and the tick](#ownership-and-the-tick), [Hosting](#hosting) |
 | **Gateway** | Client connections: framing, decryption, the opcode table, login, and each session's writer | [The gateway and the client ports](#the-gateway-and-the-client-ports) |
-| **Codec** | Reads and writes every message from one declaration | [Codec design](Codec-design) |
+| **Codec** | Reads and writes every message from one declaration | [Codec design](Codec-design), [Message audit design](Message-audit-design) |
 | **Owners** | The account, realm and map owners and their message queues | [Ownership and the tick](#ownership-and-the-tick) |
 | **Map scheduler** | Runs maps to their deadlines on the pool and dedicated threads | [Ownership and the tick](#ownership-and-the-tick) |
 | **Timer wheel** | Millisecond timers, waits and cooldowns per owner | [Ownership and the tick](#ownership-and-the-tick) |

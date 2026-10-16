@@ -18,6 +18,7 @@
 - [Server core design](Server-core-design)
 - [Roadmap](Roadmap)
 - [Codec design](Codec-design)
+- [Message audit design](Message-audit-design)
 
 **About this wiki**
 

@@ -1,0 +1,173 @@
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap c5b0774](https://img.shields.io/badge/bootstrap-c5b0774-6e7781)](https://github.com/NexusTomorrow/server/commit/c5b0774) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38847142696)
+
+How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It pauses the codec's third stage on the [Roadmap](Roadmap), and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
+
+## The idea
+
+### In short
+
+We assume every message, opcode and field we inherited is wrong until the client says otherwise, and check every one of them before more feature work. Each declaration records how far it has been verified, a test holds it there, and nothing below "fields verified" may be used. Until then a message carries a neutral name, and the results are published here as a protocol reference generated from the declarations.
+
+### Why
+
+**A misread is silent.** When the server sends a message the client reads differently, the client takes the wrong bits or the wrong meaning and carries on, and the symptom shows up far from the cause. The only defence is to know each message before anything depends on it.
+
+**The old code is wrong at every level.** Measured against the client, it has a mistyped opcode (`0x776E` for `0x076E`), one that isn't a client opcode at all (`0x0511`), a swapped pair (`0x0851` and `0x0852`), three messages declared in the wrong direction, 116 disagreements on the empty path alone, two reordered field pairs, nine command fields typed as integers where the client uses floats, and a vector named `Rotation` that's a start position. The layout check catches only some of that, and none of the meaning.
+
+**A name is a claim.** A message called `ServerItemAdd` tells the next person what it's for, and every name we inherited was a guess nobody checked. So a name has to be earned the same way a width is.
+
+## How it will work
+
+### The rungs
+
+Each message climbs five rungs, and reaches one only with every rung below it.
+
+| Rung | Name | Established when we know |
+|---|---|---|
+| **R0** | Identity | The opcode exists, and which way it travels |
+| **R1** | Layout | Every field, array element, union arm and string, in order, at its width |
+| **R2** | Purpose | What the message is for, and so its name |
+| **R3** | Fields | Each field's meaning: its unit, range or set of values, the table an id indexes, integer or float, signed or not |
+| **R4** | Conversation | When it may be sent, what has to come before it, and what the client does or sends in reply |
+
+R0 and R1 are checked mechanically, for every message at once. R2 and R3 are established for every message before more feature work, and each one also records the message's own side of the conversation: what state the client checks, and what it sends back. R4 needs the whole flow, so it's established flow by flow, milestone one's first; a message reaches it when every flow it takes part in is done.
+
+**Only what's established reaches a declaration.** A claim that isn't settled holds its message below the rung it would complete.
+
+### What a verified message looks like
+
+A verified declaration carries the client's own names for the message, its nested types and its fields, and its rung in a `[Verified]` attribute beside `[WireMessage]`:
+
+| Where | Says |
+|---|---|
+| **The type's `<summary>`** | What the message is for |
+| **Each member's `<summary>`** | The field's meaning, unit and range |
+| **`<remarks>`** | The conversation, where it's known |
+| **`[Verified(Rung.Fields)]`** | The highest rung reached: `Purpose`, `Fields` or `Conversation`. No attribute means R1 at most, since R0 and R1 come from the facts check |
+
+An enum-typed field gets its enum back only once its set of values is confirmed, and the enum's member names are checked against the values the client tells apart.
+
+### The test that holds it
+
+`RegistryVerificationTests`, beside the facts check, in the same shape:
+
+- **Every declared message is at `Fields` or above, or listed in a pinned `Unverified` set.** A listed message that reaches `Fields` fails as stale, so the list only ever shrinks. It starts as every declaration and ends empty.
+- **A message at `Purpose` or above has a `<summary>`.** At `Fields` or above, every wire member has one, and no member is still named `Unknown<n>` unless its summary says the client reads it and ignores it.
+- **Once the core skeleton adds dispatch, nothing below `Fields` can be used:** registering a handler for one, or sending one, fails a test over the dispatch table. Until then the shrinking list is the gate.
+
+The build writes XML documentation for `Network`, `Network.Auth` and `Network.World`. CS1591 stays off for their model folders, because the test enforces documentation by rung instead, and a message nobody has checked shouldn't be made to describe itself.
+
+### Neutral names
+
+Everything not yet verified gets a name built from its position, so nothing in the code claims a meaning nobody has checked, and anyone can check a name without a lookup table.
+
+| Thing | Neutral name | Example |
+|---|---|---|
+| **Opcode, one way** | `Client` or `Server` and four hex digits | `Client0094`, `Server01C2` |
+| **Opcode, both ways** | `Message` and four hex digits | `Message0635` |
+| **Message type** | Its opcode's name | `Server01C2` |
+| **Nested struct** | Its first holder (the lowest opcode), `Part`, and its order of first appearance | `Server01C2Part0` |
+| **Union interface** | Its holder, `Union`, and its order | `Client01C3Union0` |
+| **Union arm** | Its union, `Arm`, and the selector value in hex | `Client01C3Union0Arm05` |
+| **Field** | `Unknown` and its position in the declaration, from 0 | `Unknown0`, `Unknown1` |
+| **Enum-typed field** | The smallest unsigned integer that holds its width | `[UInt(5)] public byte Unknown3` |
+| **Pad** | A field like any other, since a pad claims the client ignores those bits | `[UInt(32)] public uint Unknown4` |
+
+**The old code's comments go too.** A comment on a model or a member is a claim of meaning just as a name is, so a declaration stays bare until it's verified.
+
+What stays:
+
+- **Encodings:** `[Float32]`, `[PackedFloat]`, `[SInt(n)]`, the string kinds, arrays, unions and blobs. They change how our code reads the bits, not which bits travel, and each one is confirmed or corrected at R3.
+- **The codec's value types:** `NetworkGuid`, `Vector2`, `Vector3` and `Quaternion`, which are shapes in the codec, not models.
+- **The feature folders** under `Message/Model/`, which group and claim nothing. A message moves folder when it turns out to belong elsewhere.
+- **`Game.Static`'s enums,** which serve the game side and the tables. The wire stops using them until a field's values are confirmed.
+
+**The opcode list becomes exactly the client's.** The 181 wire registrations it lacks are added under neutral names, and members the client doesn't register, such as `State` and `State2`, are removed with their declarations. The 13 registrations at `0x10000` and up aren't wire ids and stay out.
+
+### The full-layout check
+
+Today's facts table holds each message's widths on the empty path: every count at zero, every union at its first arm. R1 needs the whole layout.
+
+- **The facts table grows into a tree:** fields, arrays with their element layout, and unions with an arm for each selector value. It's still our own numbers, and still holds for both the 64-bit and the 32-bit client.
+- **The generator's layout grows into the same tree,** emitted for every declared message.
+- **The facts check compares trees,** field by field, element by element and arm by arm. A declared arm the client lacks, or a client arm the declaration lacks, is a disagreement, and every disagreement is pinned by opcode, side and path with its reason, as today.
+- **Every registration gets declared.** Each one with no declaration gets a neutral one generated from its tree, so the audit starts with every message declared and checked at R1.
+
+What R1 can't see: fields of equal width swapped, a float against an integer, signed against unsigned, and meaning. Those are R3.
+
+### Feature areas
+
+Messages are checked one feature area at a time (chat, guilds, housing and so on), because a feature's messages share code, tables and behaviour, and what's learned about one informs the rest. The client allocated each feature a contiguous block of opcodes, so the blocks give the areas. Milestone one's go first: pregame and realm, character select, world entry, entity commands and movement, and chat.
+
+Each area is reviewed on its own before its page of the protocol reference is generated again.
+
+### The protocol reference
+
+A tool in the repository, `Tools/NexusTomorrow.ProtocolReference`, loads the built `Network`, `Network.Auth` and `Network.World` assemblies, walks each one's generated `WireMessages` registry, reads the XML documentation the build writes, and generates this wiki's message pages:
+
+- **`Messages`:** an index of every message by opcode.
+- **`Messages-<area>`:** one reference page per feature area, with a section per message giving its opcode, direction, rung and purpose, a table of its fields with width, encoding and meaning, union arms and array elements nested under their holders, and the conversation in prose where it's known.
+
+A message below `Purpose` shows its opcode, direction and layout only, marked unverified. The pages are generated, so they follow [Documentation standards](Documentation-standards#generated-reference) exactly and are never edited by hand.
+
+### The order of the work
+
+1. **Delete the old code.** The proof against the old models paired declarations with them by name, so a rename would break it, and agreement with the old code is exactly what the audit stops trusting. Done at `c5b0774`.
+2. **The neutral rename,** one mechanical commit per project.
+3. **Bring `Network.World` and `Network.Auth` under the analysers.** After the rename, almost every finding the analysers have left there is a missing initializer, and every declaration the audit touches from then on lands under them.
+4. **R1 for everything:** the full-layout facts, the layout tree in the generator, and the tree check. The facts check's remaining pins fold into it.
+5. **R2 and R3 for every message, area by area,** milestone one's areas first, and R4 flow by flow.
+6. **Close:** a review of the whole audit, the protocol reference published, and the codec's third stage closed. Then build step 3 starts.
+
+## Decisions
+
+### Locked
+
+1. **Every inherited opcode and model is assumed wrong** until the client says otherwise.
+2. **Every message is checked up front,** for its purpose and its fields, before more feature work.
+3. **The verification level lives in each declaration,** and a test enforces it.
+4. **Everything unverified gets a neutral name:** messages, nested structs and fields. Enum-typed fields become plain integers until their values are confirmed.
+5. **The codec's third stage pauses** for the audit.
+6. **The results become a developer reference** on this wiki.
+
+### Open
+
+- Nothing in the design. The work is the open part, and the `Unverified` count shows how much is left at any point.
+
+### Rejected
+
+| Idea | What killed it |
+|---|---|
+| **Trusting the inherited names and layouts until something breaks** | A misread is silent and surfaces far from its cause, and the old code is already known to be wrong at every level |
+| **Checking a message when a feature first needs it** | Feature code would be written against a message before anyone knew what it meant. Checking up front means nothing is built on a guess |
+| **Keeping the old names until a message is checked** | A name claims a meaning. An old name nobody checked reads as fact to everyone who comes after |
+| **Recording each message's verification outside the code** | A list beside the code drifts from it. In the declaration, a test can hold it, and the generated reference can read it |
+| **Writing the protocol reference by hand** | 1,119 messages, each changing as it's checked. Generated from the declarations, the reference can't disagree with the code |
+
+## Verification status
+
+| Claim | Basis |
+|---|---|
+| **1,132 registrations, the same in the 64-bit and the 32-bit client:** 366 client to server, 718 server to client, 35 both ways, 13 that aren't wire ids | Established from the client |
+| **The empty-path layout of 873 of 927 declared messages** agrees with the client; 55 disagreements are pinned | CI run in the header badge |
+| **Full layouts:** array elements, every union arm, string contents | Not checked yet. R1 |
+| **Names, field meanings, integer or float, value sets** | Not checked yet: the old code's guesses. R2 and R3 |
+| **Order and preconditions** for milestone one's world entry and its other three flows | Established from the client; not yet seen in game, which happens once a server speaks them |
+| **The old code's errors** listed under Why | Each found against the client; the opcode errors and swapped pairs are already corrected |
+
+Each new test is shown to fail the way it should before it's trusted: a run with one rung lowered, one summary removed, and one arm dropped from a facts tree.
+
+## Open questions
+
+- Whether the full-layout facts reach every path, such as a union selector wider than 8 bits or an array gated by a flag. A path found later is added to them, and to the tree check.
+- The order of the feature areas after milestone one's.
+
+## Where the code lives
+
+| Piece | Path |
+|---|---|
+| The opcode list | `Source/NexusTomorrow.Network/Message/GameMessageOpcode.cs` |
+| The declarations | `Source/NexusTomorrow.Network/Message/Model/`, `Source/NexusTomorrow.Network.Auth/`, `Source/NexusTomorrow.Network.World/` |
+| The client facts table | `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl` |
+| The facts check | `Tests/NexusTomorrow.Network.Codec.Tests/Facts/` |
+| The generator's layouts | `Source/NexusTomorrow.Network.Codec.Generator/` |
