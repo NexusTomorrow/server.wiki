@@ -23,7 +23,7 @@ The order follows what each step needs to be tested at all.
 |---|---|---|---|
 | **1. Repository** | The seeded repository, cut to the leaves that carry over, renamed, with nullable reference types on, tests and CI | Builds green with the leaves alone | Done on `bootstrap`, two checks owed |
 | **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Stage 3 of 3: every model declared; corrections to the client under way, with 873 of 927 messages agreeing and 55 disagreements left |
-| **3. Core skeleton** | Owners, inboxes, the map scheduler, the timer wheel, the session layer and transport, the save pipeline, the command layer and CLI, the test harness | Harness scenarios for routing, the owner protocols, saves and the allocation gate pass | Planned |
+| **3. Core skeleton** | Owners and their message queues, the map scheduler, the timer wheel, the gateway and transport, the write-behind queue, the command layer and CLI, the test harness | Harness scenarios for routing, the owner protocols, saves and the allocation gate pass | Planned |
 | **4. Milestone one** | Pregame on the lifted login front door; character list, create and select; world entry; movement relay; seeing others; `/say` | The milestone scenarios pass, and an in-game pass shows no add-on errors | Planned |
 | **5. Console** | The web admin console and the player portal | Every command is refused without its permission and audited; the origin and second-factor rules hold | Planned |
 | **6. Systems** | The content pipeline and the world database conversion first; then events and the read model, quests and achievements, economy and social; the combat track with the geometry bake later | Each system's tests and in-game check | Planned |
@@ -72,13 +72,16 @@ The codec is built in three stages, and the first two are on `bootstrap`, each r
 
 **One plan per step,** written when the step before it is done.
 
+**One world.** An open-world zone is one map that every player in it shares, never split into layers or shards, so the people in a place can always see each other. Capacity work goes into making a crowded map cheaper to run, and once step 3 lands a load test measures how many players one map holds. [Server core design](Server-core-design#ownership-and-the-tick) has how.
+
+**Built to be hosted publicly.** The core is designed, built and documented for a public deployment: Linux as the reference host, client ports hardened against hostile input, backups with a tested restore, outside monitoring, and DDoS protection at the host. A fresh install still binds everything to loopback, so going public is configuration. [Server core design](Server-core-design#hosting) has the details.
+
 **Out of scope for the core:**
 
 | Area | Why |
 |---|---|
 | **Creature AI and the volume of combat rules** | The combat track's work. The core fixes the combat contract and the effect engine's shape |
 | **Content volume** | The core builds the pipeline; filling the world is content work |
-| **Public hosting** | Everything binds to loopback by default. Running a server for other people is a different project from building one |
 
 ### Rejected
 

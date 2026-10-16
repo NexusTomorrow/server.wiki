@@ -81,7 +81,7 @@ A rule that genuinely doesn't fit some code is switched off for that code, in `.
 
 ### A switch per project
 
-Code that runs on every tick or for every message is held to more than the general rules, because at 40 ticks a second across every map, an allocation or a blocking call isn't a style problem. A project opts in with `<HotPath>true</HotPath>`. `Directory.Build.targets` then adds the banned-API analyser with the list in `Build/HotPath/BannedSymbols.txt`, and raises the performance rules to errors through `Build/HotPath/HotPath.globalconfig`. The codec is the first project to set it; the map tick, replication, the session writer and the timer wheel join it when the core is built.
+Code that runs on every tick or for every message is held to more than the general rules, because at 40 ticks a second on every busy map, an allocation or a blocking call isn't a style problem. A project opts in with `<HotPath>true</HotPath>`. `Directory.Build.targets` then adds the banned-API analyser with the list in `Build/HotPath/BannedSymbols.txt`, and raises the performance rules to errors through `Build/HotPath/HotPath.globalconfig`. The codec is the first project to set it; the map tick, replication, the session writer and the timer wheel join it when the core is built.
 
 | Banned | Why |
 |---|---|

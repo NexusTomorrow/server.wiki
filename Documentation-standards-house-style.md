@@ -101,7 +101,7 @@ In running prose, a plain link (`[#1](...)`) is fine.
 - **No em dashes.** Use a comma, a colon, parentheses or two sentences, in headings too.
 - Short paragraphs, two to four sentences. A paragraph that runs past six lines is hiding a list.
 - Guides use "you". Reference is impersonal. Explanation and Design use "we" for choices we made.
-- Direct verbs, and the mechanism rather than the adjective: "the map drains its inbox at the start of every tick" beats "the map is responsive".
+- Direct verbs, and the mechanism rather than the adjective: "the map drains its message queue at the start of every tick" beats "the map is responsive".
 - No marketing, no filler openers, no decorative emoji.
 
 ## Pictures

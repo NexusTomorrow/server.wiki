@@ -1,12 +1,12 @@
 ![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781)
 
-The design for the server core we're building: how one process splits the game between owners, how every message is declared, how state reaches the database, and how we check all of it against the client. It's agreed and mostly not built yet; [Roadmap](Roadmap) says in what order it gets built and how far along that is. Creature AI, the volume of combat rules and the volume of content are out of scope here: this page fixes their shape, not their contents.
+The design for the server core we're building: how one process splits the game between owners, how every message is declared, how state reaches the database, how the core is hosted, and how we check all of it against the client. It's agreed and mostly not built yet; [Roadmap](Roadmap) says in what order it gets built and how far along that is. Creature AI, the volume of combat rules and the volume of content are out of scope here: this page fixes their shape, not their contents.
 
 ## The idea
 
 ### In short
 
-One process holds three kinds of owner (the account, the realm, and one per map instance), each single-threaded over its own state and reached only through its inbox, and the tag the client already puts on every message decides which one gets it. Every message is declared once, with the width of every field, and its reader and writer are generated from that declaration and checked against the client's own layouts. Ground truth is the client and play, never agreement with another server.
+One process holds three kinds of owner (the account, the realm, and one per map instance), each single-threaded over its own state and reached only through its message queue. A gateway holds every client connection and routes each message by an opcode table, checked against the tag the client already puts on every message. Every message is declared once, with the width of every field, and its reader and writer are generated from that declaration and checked against the client's own layouts. An open-world zone is one map that everyone in it shares. The core is built to be hosted publicly, and ground truth is the client and play, never agreement with another server.
 
 ### Why a new core
 
@@ -14,7 +14,7 @@ NexusTomorrow started from NexusForever's `game_rework` branch. We kept the leav
 
 **The trunk gets rewritten either way.** The player core, maps, the send path and persistence are mostly plumbing that this design replaces, whichever route we took.
 
-**The riskiest systems need mechanisms the old trunk doesn't have:** one event dispatch, transfers between owners, replication that serialises a change once, server-side geometry, a settled content API. Retrofitting them into code written on the assumption they don't exist costs more than building on them from the start.
+**The riskiest systems need mechanisms the old trunk doesn't have:** one event dispatch, transfers between owners, replication that serializes a change once, server-side geometry, a settled content API. Retrofitting them into code written on the assumption they don't exist costs more than building on them from the start.
 
 **Most of the future is new behaviour anyway.** The old server sent 270 of its 609 message models. The game rules port: about 40 to 45% of the old game code is rules that carry over nearly as written.
 
@@ -26,14 +26,15 @@ The client is fixed, and these facts about it shape everything below.
 
 | Fact | What it decides |
 |---|---|
-| **Every in-game client message carries a routing tag:** 3 in the world, 11 realm, 19 account. Pregame messages carry none | Three owning sides, and inbound routing comes from the client |
-| **One socket per session**, and the client changes server only at login or Realm Select | Maps in other processes would need a gateway; one process needs none |
+| **Every in-game client message carries a routing tag:** 3 in the world, 11 realm, 19 account. Pregame messages carry none | Three owning sides; the opcode table routes to them and checks the client's tag |
+| **One socket per session**, and the client changes server only at login or Realm Select | Maps in other processes would need every session relayed to them; in one process the gateway hands each message straight to its owner |
 | **The client owns its own movement** and drops server movement for a unit it controls | Corrections revoke control, move with a time reset, and grant it back |
-| **Replication is absolute snapshots**, with no culling or cap on the client, and duplicate creates are ignored | Interest management is ours, and resending current state is always safe |
-| **The update interval is 125 ms by default**, settable from 25 to 1,000 ms per instance, with a clock per entity | The tick rate and the broadcast cadence are ours to choose |
+| **Replication is absolute snapshots**, with no culling or cap on the client, and duplicate creates are ignored | AOI (area of interest, who is sent what) is ours, and resending current state is always safe |
+| **The client never extrapolates another entity:** after its last movement key, it holds there until the next one arrives | Sending a distant entity fewer keys means playing it later, not just sending less |
+| **The update interval is 125 ms by default**, settable from 25 to 1,000 ms per instance, with a clock per entity | The tick rate and the update interval are ours to choose, per instance |
 | **The server decides every spell outcome**; the client predicts only the global cooldown | Every hit test and all combat geometry live on the server |
 | **The client evaluates the same table rows the server must:** spell conditions, target rules, prerequisites, telegraph shapes | Shared evaluators have to agree with the client's |
-| **The transport pings with raw opcode 0 every 500 ms** and expects opcode 1 back | The session layer answers it |
+| **The transport pings with raw opcode 0 every 500 ms** and expects opcode 1 back | The gateway answers it |
 | **384 game tables**, all loaded by the client, with their schema embedded | All 384 are typed data, and the client's schema is the authority |
 | **Never shipped with the client:** spawns, patrols, loot, vendor stock, creature AI, encounter scripts, trigger volumes | Ours to invent or source |
 | **A cast is sent once its blocker has 500 ms or less left** | The server keeps one pending cast per caster, not a tolerance |
@@ -46,42 +47,52 @@ The client is fixed, and these facts about it shape everything below.
 
 ```mermaid
 flowchart TD
-    CL["Client connections"] --> SE["Session layer"]
+    CL["Client connections"] --> GW["Gateway"]
     WEB["Console, portal, CLI"] --> CMD["Command layer"]
-    SE -->|tag 19| AC["Account owner"]
-    SE -->|tag 11| RE["Realm owner"]
-    SE -->|tag 3| MA["Map owners"]
+    GW -->|tag 19| AC["Account owner"]
+    GW -->|tag 11| RE["Realm owner"]
+    GW -->|tag 3| MA["Map owners"]
+    GW -->|telemetry, reports| OPS["Operations sink"]
     CMD --> AC & RE & MA
-    AC & RE & MA --> SW["Save worker"]
-    SW --> DB[("PostgreSQL 18")]
+    AC & RE & MA -->|saves, loads| WB["Write-behind queue"]
+    WB --> DB[("PostgreSQL 18")]
 ```
 
 | Owner | Holds | Runs on |
 |---|---|---|
 | **Account** | Accounts, entitlements, account currency, account-wide collections | Its own thread |
-| **Realm** | Characters at rest, social, guilds, mail, matching | Its own thread |
-| **Map**, one per map instance | The world: its entities, and the characters in it | A fixed pool of dedicated threads, each map ticking to its own deadline |
+| **Realm** | Characters at rest, presence, chat, social, guilds, groups, housing communities, mail, matching | Its own thread, built as modules |
+| **Map**, one per map instance | The world: its entities, and the characters in it | A shared pool for the long tail of maps, or a dedicated thread for a heavy one; each map runs on one thread at a time, to its own deadline |
 
-The session layer frames, decrypts and unwraps each message, reads its tag and posts it to the owner's inbox. It never touches game state. Pregame messages carry no tag, so login goes to the account owner and character select to the realm. Everything else in the process, the web host and the save worker included, talks to owners by message.
+The gateway frames, decrypts and unwraps each message, looks up its opcode's row in the opcode table, checks the client's tag against it and posts the message to the owner's message queue. It also runs the login exchange itself, and never touches game state. Pregame messages carry no tag, so login goes to the account owner and character select to the realm. Everything else in the process, the web host and the write-behind queue included, talks to owners by message.
 
 ### Knobs
 
 | Knob | Default | Sets |
 |---|---|---|
-| **`TickMs`** | `25` | The map tick: 40 Hz |
-| **`ReplicationEveryTicks`** | `5` | The broadcast cadence: 125 ms, sent to the client explicitly |
-| **`MapThreads`** | not set yet | The size of the map thread pool |
+| **`TickMs`** | `25`; `125` for housing plots and small social instances | The map tick per instance type, 40 Hz in the open world. It divides 250 ms |
+| **`ReplicationEveryTicks`** | `5`; `2` for housing plots and small social instances | The update interval per instance type, 125 or 250 ms, sent to the client explicitly |
+| **`MapPoolThreads`** | not set yet | The shared pool that runs the long tail of maps |
+| **`DedicatedMapThreads`** | not set yet | How many threads heavy maps may hold between them |
 | **`CastQueueWindowMs`** | `500` | How early a queued cast may arrive, the client's own default |
 | **`EventCascadeLimit`** | not set yet | How deep events raised by event handlers may chain in one drain |
-| **`MaxUnsentBytesPerSession`** | not set yet | When a session that can't keep up is dropped |
+| **`MaxUnsentBytesPerSession`** | not set yet | The soft limit on a session's unsent backlog |
+| **`UnsentOverLimitSeconds`** | about `10` | How long a backlog may stay over the soft limit |
+| **`HardUnsentBytesPerSession`** | several times the soft limit | The backlog that drops a session at once |
+| **`SaveWorkers`**, **`LoadWorkers`** | not set yet | The write-behind queue's two worker pools |
 | **`IdBlockSize`** | `1000` | How many ids a sequence hands out per refill |
+| **Client listener addresses** | loopback | Where the STS, Auth and World ports listen |
 | **`ConsoleUrl`** | loopback | Where the admin console listens |
+
+Which map types start on a dedicated thread, and how many overruns promote a pool map, are data as well. AOI and sleeping cells have their own settings, listed with them below.
 
 ## Decisions
 
 ### Ownership and the tick
 
-**A character belongs to the realm at rest and to its map while in the world.** On world entry the realm checks the character out to the map, which owns it until it leaves or logs out and then checks it back in. Maps feed the realm a location record for `/who`, friends and local chat.
+**One world.** An open-world zone is one map instance that every player in it shares, never copied into layers, shards or channels, so the people in a place can always see and interact with each other. A crowded zone is answered by making its map's tick cheaper: AOI, update rates, a dedicated thread. Instanced content (dungeons, raids, PvP, housing) stays instanced, as the game designed it. That makes one map's capacity the ceiling on how many players can gather in one place, and the load test under [Hosting](#hosting) measures exactly that.
+
+**A character belongs to the realm at rest and to its map while in the world.** On world entry the realm hands the character off to the map, which owns it until it leaves or logs out and then hands it back. Maps feed the realm a location record for `/who`, friends and local chat.
 
 **Seven request-and-reply protocols cover every message whose first check and owner differ.** The client tags a message by where its first check runs, not by who owns the result, so forwarding is normal and the boundary doesn't move.
 
@@ -92,41 +103,86 @@ The session layer frames, decrypts and unwraps each message, reads its tag and p
 | **P3** | Escrow, map to realm | Sending mail, listing on the market |
 | **P4** | Release, realm to map | Taking mail, market fills, the guild bank |
 | **P5** | Account spend | The storefront, account currency |
-| **P6** | Character check-out and check-in | World entry and exit |
+| **P6** | Character handoff, realm to map and back | World entry and exit |
 | **P7** | Map to map, through the realm | Housing donations and placement |
 
-Every account change a map asks for goes reserve, confirm, apply, commit.
+Every account change a map asks for goes reserve, confirm, apply, commit: the Try-Confirm/Cancel (TCC) pattern.
 
-**The map tick runs in a fixed order:** drain the inbox, run due timers, update active entities, drain the event queue, flush replication every fifth tick, and hand dirty state to the save worker. A missed tick is skipped, not replayed, and every tick records its duration and allocations.
+**The realm is built as modules:** presence, chat, social, guilds, groups, housing communities and the realm core, each owning its data and calling the others directly on the realm's thread. Moving one into an owner of its own later is a table edit and a thread, taken when the load test shows the realm is the bottleneck, presence and chat first. A map keeps the same kind of seams (positions, combat, inventory and economy, progression, housing) on its one thread.
 
-**Every rule is in milliseconds, never in ticks.** Timers, cooldowns and effect ticks live on a timer wheel, so the tick rate only sets the quantisation. Cooldowns are absolute timestamps.
+**Maps share a pool, and heavy maps get their own thread.** A pool sized to the cores runs the long tail (housing plots, small instances, quiet zones), earliest deadline first, each tick run to completion. Map types named in data as heavy (capital cities, raids, warplots) start on a dedicated thread, and a pool map that keeps overrunning its tick is promoted to one and returns to the pool when it settles. Pool and dedicated threads together stay within the cores left after the gateway, the realm and account owners and the garbage collector.
 
-**Queued work holds ids, never references.** Inbox messages, timers and continuations look their entity up again when they run, and drop out if it's gone.
+**The map tick runs in a fixed order:** drain the message queue, run due timers, update active entities, drain the event queue, flush replication on the update interval, and hand dirty state to the write-behind queue. A missed tick is skipped, not replayed, and every tick records its duration and allocations.
+
+**The tick and the update interval are set per instance type,** as data in the world files, with a runtime-settings override per type that takes effect at the next map load.
+
+- The tick divides 250 ms (25, 50, 125 or 250 ms), so every effect tick on a multiple of 250 ms, 98% of them, still lands exactly.
+- The update interval is a whole number of ticks inside the client's 25 to 1,000 ms, sent to the client, and fixed for the instance's lifetime.
+- The open world, capitals, dungeons, raids and PvP start at a 25 ms tick and 125 ms updates; whether PvP needs a shorter interval is the load test's call. Housing plots and small social instances start at a 125 ms tick and 250 ms updates. All of them get tuned from play at milestone one.
+
+**Every rule is in milliseconds, never in ticks.** Timers, cooldowns and effect ticks live on a timer wheel, so the tick rate only sets the quantization. Cooldowns are absolute timestamps.
+
+**Queued work holds ids, never references.** Queued messages, timers and continuations look their entity up again when they run, and drop out if it's gone.
+
+**Only what a player can reach runs.** Each grid cell in a map carries an awake flag, recomputed when a player crosses a cell boundary.
+
+| State | When | What runs |
+|---|---|---|
+| **Awake** | A player is within the wake radius | Full AI, sent to clients |
+| **Offline** | An ambient population with no player near | A zone director moves the population's record at its own cadence; no creatures exist |
+| **Asleep** | Static and named spawns with no player near | Nothing. Respawns and cooldowns stay correct because timers are absolute |
+
+The radii nest (fold back beyond become real, become real at or beyond wake, wake beyond AOI's admit radius), so nothing is ever seen asleep and records don't thrash, and a cap limits how many records turn real per check. Creatures in combat, encounters in progress and map-level systems (public events, respawn timers, the director) stay awake regardless. The settings are the wake radius, the become-real and fold-back radii, records turned real per check, and the director's cadence per map type. The core builds the cell flags, the skipping, a slot in the tick for map-level systems on their own cadence, and the call that turns a record into creatures and back; what the director decides belongs to the combat track.
 
 **Nothing ticks or saves in step.** Each map's first deadline and its save sweep are jittered.
 
-**A stalled owner is reported, not waited on.** A watchdog reports an owner that stops completing ticks or draining its inbox, with its stack; in the test harness, a stall fails the test.
+**A stalled owner is reported, not waited on.** A watchdog reports an owner that stops completing ticks or draining its message queue, with its stack; in the test harness, a stall fails the test.
 
 **A failure costs one session or one entity, not the server.** A message handler that throws is logged with the message and the session, that session is disconnected, and the tick goes on. A map update that throws skips that entity for the tick and counts the fault; repeated faults stop the map, disconnecting its players with their state as of the last confirmed save. No catch hides an error.
 
-**Shutdown is orderly:** stop accepting connections, drain the inboxes, check every character in, wait for every save, exit.
+**Shutdown is orderly:** stop accepting connections, drain the message queues, hand every character back to the realm, wait for every save, exit.
 
 > [!NOTE]
 > On Windows the core waits on a high-resolution timer, because .NET's timers there step in 10 to 16 ms increments, too coarse for a 25 ms tick. On Linux it sleeps.
+
+### The gateway and the client ports
+
+**The gateway routes by an opcode table,** one row per client opcode: its owner, its message priority, its rate limit per session (a token bucket, with a rate and a burst), the action past that limit (drop, log, kick or ban) and a kill switch, flipped through the runtime settings so an exploited system can be turned off without a restart. The client supplies the routing tag, so the gateway checks it against the row and disconnects on a mismatch. CI checks the table against the client facts: every opcode the client sends has a row, and every row's tag is the one the client uses. Client telemetry, bug reports, tickets and surveys go to an operations sink and never reach a map.
+
+**Each message queue drains by priority.** High-priority messages (movement, casts, targeting) drain in full every tick, held in check by their rate limits so they can't starve the rest. Normal messages drain within a time budget per tick with a guaranteed floor, and the leftovers wait a tick.
+
+**The gateway runs the login exchange itself:** the STS exchange and its SRP6 proof, reading the salt and verifier with an async read, which it can do because it owns no game state. The account owner only decides: banned or suspended, already online, issuing and checking the game token and the realm session key, and loading entitlements.
+
+- **An unknown account gets a fake but stable salt and verifier,** so the exchange looks the same either way and never reveals which accounts exist.
+- **A second login replaces the first.** The old session is dropped, and its character is handed back and saved before the new session can select it.
+- **Tokens and session keys are single use** and expire within about a minute.
+
+**The client ports take hostile input.** The inbound frame size is capped: the frame length is 32 bits wide, and the codec's reader already bounds every count and string by the bits left in the body, so the frame is the one unbounded allocation. Every client port limits connections per IP and times out a connection that hasn't logged in, login attempts are rate-limited on STS and Auth, and a session that sends past its overall message rate limit is dropped.
 
 ### Entities, replication and the codec
 
 **Entities are classes in a shallow hierarchy that mirrors the client's entity types:** world entities, units, players, creatures and the rest. A player's state is a set of components, each registered once against a lifecycle: load from the saved character, tick only if it opts in, snapshot for saving, send on world entry at a declared position, dispose. The world-entry order is client protocol, so a start-up check fails if a component skips the lifecycle or is missing from the order.
 
-**A change is serialised once.** Each entity keeps a dirty set; at the flush, each changed message is written once into a pooled buffer and fanned out to every session whose interest list holds that entity. Each session's single writer then encrypts its own copy with its own key.
+**A change is serialized once.** Each entity keeps a dirty set; at the flush, each changed message is written once into a pooled buffer and fanned out to every session whose AOI list holds that entity. Each session's single writer then encrypts its own copy with its own key.
 
-**A slow client catches up instead of replaying.** A newer update of the same kind for the same entity replaces an unsent older one in a session's queue. Past `MaxUnsentBytesPerSession`, the session is disconnected, and no other session waits on it.
+**A slow client catches up instead of replaying.** A newer update of the same kind for the same entity replaces an unsent older one in a session's send queue (conflation), so what lingers in a lagging backlog is events and entry bursts. Two limits decide when a session is dropped, and no other session ever waits on it:
 
-**Interest management lives inside each map:** admit at one radius and drop at a larger one, a cap per viewer, group members first, and a limit on swaps per check. The numbers get their defaults from play at milestone one.
+- **Past the soft limit,** `MaxUnsentBytesPerSession`, a session is dropped only if its backlog stays above it for `UnsentOverLimitSeconds`, so world entry, a packed capital or a decorated house never trips it.
+- **Past the hard limit,** `HardUnsentBytesPerSession`, it's dropped at once, which bounds memory against a client that reads slowly on purpose.
+
+The console shows each session's backlog.
+
+**AOI lives inside each map, and everyone in range is visible.** An entity is admitted at one radius and dropped at a larger one, with a limit on swaps per check. Distance sets how often an entity updates, not whether it's seen: nearby entities at the instance's update interval, distant ones in slower tiers.
+
+- **A slower tier sends fewer keys and plays the entity later,** by a timestamp offset per tier. The client never extrapolates, so fewer keys on the old schedule would make a distant player stop and start. An entity that changes tier gets a `TimeReset`, so its stream never switches clocks silently.
+- **Creatures go as path or spline segments** the client plays on its own, which costs little at any distance.
+- **A per-viewer cap stays only as a safety valve,** set high per map type and filled by priority: group first, then target, then whoever is attacking the viewer, then nearest.
+
+The settings are the admit and drop radii, the tiers and their update rates, the safety cap per map type, the priority order and swaps per check, with defaults set from play at milestone one. The cost is that a crowded map's outbound traffic grows with what its players can see, which the load test measures.
 
 **Movement is validated and relayed.** The server checks speed, jump distance, clock skew and any displacement the client runs itself, and keeps each entity's timestamps monotonic. On a violation it revokes control (`0x0639`), moves the unit with a time reset, and grants control back (`0x0636`).
 
-**Transport is Kestrel's socket handling,** with `NoDelay` on, one flush per session per tick, the frame length written at the header's true width, and the client's transport ping answered.
+**Transport is Kestrel's socket handling,** with `NoDelay` on, send backpressure, one flush per session per tick, the frame length written at the header's true width, and the client's transport ping answered.
 
 **Each message is declared once.** A declaration is a C# type marked with its opcode and direction, every field carrying its bit width and signedness, plus four computed shapes: a string, a counted array, a union picked by a type field, and a byte-aligned blob. A source generator writes the reader, writer and size for both directions, so the test harness's client side comes from the same declaration as the server's. **A field without an explicit width is a build error.** A one-off converter turns the old message models into declarations. [Codec design](Codec-design) has the declaration format, the generator's rules, the facts table and the conversion.
 
@@ -152,13 +208,17 @@ Every account change a map asks for goes reserve, confirm, apply, commit.
 
 **Ids come from sequences in blocks** of `IdBlockSize`, handed out in memory and refilled off the tick, so an id exists before the save does.
 
-**A dirty mark clears only when its commit is confirmed.** An owner snapshots its dirty state on its own thread into an immutable change set, and a worker applies it with a pooled `DbContext`, one `SaveChanges` and Npgsql's retry strategy.
+**No owner waits on the database once the server runs.** Owners ask, workers read, and the results come back as messages; only loading at start-up, before an owner ticks, is exempt. The character list and the full load at character select run on load workers. Each load carries a ticket, so a result nobody still wants is dropped, and the result arrives as a message rather than an `await` on the realm's thread, so the realm can't skip re-checking what changed while it waited. The account owner's entitlements and a housing map's plot load the same way, and a map receives its character in the handoff.
 
-- **One save in flight per character.** A newer snapshot waits and carries both dirty sets, so two saves never commit out of order.
-- **A failed save is retried, never dropped.** The change set is kept and retried with backoff while owners keep their dirty state. The console shows the backlog, and new logins are refused while the database is unreachable.
+**A dirty mark clears only when its commit is confirmed.** An owner snapshots its dirty state on its own thread into an immutable change set and hands it to the write-behind queue, where a save worker applies it with a pooled `DbContext`, one `SaveChanges` and Npgsql's retry strategy.
+
+**The write-behind queue keeps saves and loads in order.** Every change set names the persistent keys it touches: character, account, guild, plot. A sequencer keeps one queue per key, all in a single arrival order, and hands a set to a free worker once the set heads every one of its keys' queues, so a transfer that touches several keys stays ordered with no deadlock and no starvation. The sequencer only keeps the books; it never touches the database.
+
+- **One database operation per key is in flight.** A load queues behind any save for the same character, and a newer snapshot merges into a waiting save for the same key, carrying both dirty sets. A transfer that touches several keys never merges.
+- **A failed save is retried, never dropped.** The change set is retried with backoff and holds only its own keys, while owners keep their dirty state. The console shows the backlog, and new logins are refused while the database is unreachable.
 - **Transfers are all or nothing.** A trade is one change set holding both characters, committed before either client hears about it. Escrow and account spend commit both owners' rows in one transaction.
 
-What survives a crash: everything committed. What's lost: anything since the last commit, bounded by the save interval. Transfers are never half done.
+The connection pool is sized to the workers plus the console. What survives a crash: everything committed. What's lost: anything since the last commit, bounded by the save interval. Transfers are never half done.
 
 ### Authority and combat
 
@@ -182,6 +242,8 @@ What survives a crash: everything committed. What's lost: anything since the las
 
 **World data is files, and the database is built from them.** One JSONL file per zone, one record per line: spawns, trigger volumes, spline bindings, our vendor stock and loot, creature overrides, script bindings. Records are sorted by id with a fixed key order and canonical numbers, and hold no client strings. An importer rebuilds the read-only `content` schema from the files in one transaction.
 
+**A private pack can layer over the public files.** Should a licence ever bring server data that can't be public, such as drops, spawns or creature AI, the importer layers a pack from the server's own disk over the public `Content/` files, the private one winning. Public CI validates the public pack and the local tier validates the private one. Nothing from a private pack reaches the repository: no ids, constants or names in code, tests or commits. Behaviour in it is data the public engine runs, because on the FSF's reading a private script assembly loaded into the server would form one combined program with it under the AGPL.
+
 **Ids are permanent.** A spawn id carries its zone: the world id in the high bits and a per-zone sequence below.
 
 **The existing world database is converted once,** by a direct parser: 78,031 spawns plus hand-built instances.
@@ -203,11 +265,11 @@ What survives a crash: everything committed. What's lost: anything since the las
 
 ### Admin console and player portal
 
-**Every admin action is a typed command,** declaring its parameters, its permission and its owning side. The in-game GM chat, the web console and a local CLI all dispatch the same commands. The dispatcher checks the permission server-side, refuses a console-only command from in game, posts the command to the owner's inbox, waits for the reply and writes one audit record (actor, front end, action, target, details, address, outcome, denials included). The console never writes state an owner holds, so an online character is changed by its map.
+**Every admin action is a typed command,** declaring its parameters, its permission and its owning side. The in-game GM chat, the web console and a local CLI all dispatch the same commands. The dispatcher checks the permission server-side, refuses a console-only command from in game, posts the command to the owner's message queue, waits for the reply and writes one audit record (actor, front end, action, target, details, address, outcome, denials included). The console never writes state an owner holds, so an online character is changed by its map.
 
 **Permissions are the old role-based set, lifted,** with one dotted key per command. Built-in roles can't be deleted. Commands too dangerous without a second factor (role changes, bulk deletes, settings) are console-only, since the game client can't do two-factor.
 
-**The web host is Blazor Server inside the process,** on its own listener, bound to loopback. Exposing it later is a TLS reverse proxy and a configuration change, never a code change.
+**The web host is Blazor Server inside the process,** on its own listener, bound to loopback. Exposing it is a TLS reverse proxy and a configuration change, never a code change.
 
 **Signing in to the web uses the same credential as the game.** Holding any console permission requires an enrolled TOTP second factor, enforced at the admin gate and when a role is granted. Sessions live on the server with expiry and revocation, sign-in attempts are rate-limited, antiforgery is on, and the host refuses to start without a configured Data Protection key.
 
@@ -215,7 +277,25 @@ What survives a crash: everything committed. What's lost: anything since the las
 
 **Runtime settings are a typed registry** (type, limits, default, description, when a change takes effect). Owners read an immutable snapshot at the start of each tick, swapped by the command layer, and the audit records old and new values.
 
-The command layer and the CLI ship with milestone one, because the test harness drives the server through them. The web console and the player portal, which replaces creating accounts by console command, follow right after.
+**The player portal replaces creating accounts by console command.** It covers registration with email verification, password reset (which writes a new SRP6 verifier), account settings, two-factor enrolment, character pages, and a link to the running server's source, which the AGPL's section 13 owes every player. The message of the day carries the same link.
+
+The command layer and the CLI ship with milestone one, because the test harness drives the server through them. The web console and the player portal follow right after.
+
+### Hosting
+
+**The core is built to be hosted publicly, and a fresh install is safe by default.** Every listener binds to loopback until it's configured otherwise, which still suits hosting for yourself beside your client. A public deployment is configuration, never a code change.
+
+**Linux is the reference host,** Ubuntu LTS, the same as the CI runner. Windows stays supported for development and for hosting beside the client; the map tick's wait is the only code that differs by OS. Before Linux is called the reference, the table and map extraction runs once on Linux, since the client's paths come from a case-insensitive file system.
+
+**A public deployment adds what one process can't do for itself:**
+
+- PostgreSQL backups with point-in-time recovery, and a restore that's been tested;
+- metrics exported from `System.Diagnostics.Metrics` to an outside collector through OpenTelemetry, as well as to the console;
+- a host with network-level DDoS protection, since nothing inside the process stops a flood.
+
+**A load test finds the ceiling.** Once the core skeleton lands, a harness scenario puts hundreds of headless clients in one map. Its numbers say how many players one place holds, whether PvP needs a shorter update interval, and when anything below has to change.
+
+**It stays one process until one of three things holds:** one machine is no longer enough, which the load test says; script faults the process can't survive (a stack overflow, running out of memory, a loop that never yields) take the server down; or garbage-collection pauses shared by every map exceed the tick budget. The split then is map-host processes, each running a pool of maps behind a gateway, with the realm and account in a core process. Layering isn't one of the options.
 
 ### Verification
 
@@ -257,12 +337,16 @@ The command layer and the CLI ship with milestone one, because the test harness 
 | Idea | What killed it |
 |---|---|
 | **Refactoring the old trunk in place** | The riskiest systems need mechanisms it doesn't have, and retrofitting them into code that assumes they don't exist costs more than building on them |
-| **Maps in separate processes** | The client holds one socket per session and changes server only at login or Realm Select, so separate map processes need a gateway in front of them. One process needs none |
+| **Layering an open-world zone** into copies, shards or channels | Players in one place have to be able to see and interact with each other. A crowded zone gets a cheaper tick instead |
+| **Maps in separate processes from the start** | The client holds one socket per session and changes server only at login or Realm Select, so separate map processes need every session relayed to them. One process relays nothing, and the split waits for one of the three triggers under [Hosting](#hosting) |
+| **A thread per map** | Every house is an instance, so thousands of mostly idle threads would each wake for their own tick, and once they outnumber the cores they're preempted mid-tick |
 | **An actor framework for the owners** | None of them has a tick boundary, and the map tick is the unit everything else is timed against |
 | **An entity component system** | The client fixes the entity vocabulary and takes every change as its own message, so an ECS's flexibility buys nothing the client can use |
+| **Routing on the client's tag alone** | The client supplies the tag. The opcode table decides, and a tag that disagrees with it disconnects |
+| **A per-viewer cap that hides players in range** | In one world everyone in range is seen. Distance changes how often an entity updates, not whether it's there |
 | **Checking our behaviour against another server** | Agreement proves agreement, not correctness. The client and play are the reference |
 | **Default field widths in the codec** | The old models' default 64-bit width for enums caused most of the 70 layout mismatches found against the client |
-| **Rules counted in ticks** | Changing the tick rate would change every rule. In milliseconds, the rate is only a quantisation knob |
+| **Rules counted in ticks** | Changing the tick rate would change every rule. In milliseconds, the rate is only a quantization knob |
 | **Clearing dirty state before the commit confirms** | A failed write then loses the change silently |
 | **Saving a transfer as two saves** | The one save-ordering item duplication on record in another emulator came from exactly that |
 | **A tolerance for early casts** | The client sends a queued cast inside a 500 ms window on purpose; a pending slot matches what it does |
@@ -276,15 +360,19 @@ The command layer and the CLI ship with milestone one, because the test harness 
 |---|---|
 | **The client facts** in the table above | Established from the 16042 client and its tables, each checked on its own |
 | **The telegraph hit rule** | Inferred, not yet seen in game: the first thing checked once combat runs |
+| **The AOI tiers** | Designed from how the client plays other entities, not yet seen in game: checked at milestone one's "see another player move" |
 | **Prerequisites: 170, 38 and 65 of 273** | Counted from the tables |
+| **98% of effect ticks on a multiple of 250 ms** | Counted from the tables |
 | **The old server's figures** (270 of 609 models sent, 40 to 45% of game code portable, 70 layout mismatches) | Counted from the old code |
-| **40 Hz** | Chosen. Confirmed by measurement once the loop runs |
+| **The tick rates,** 40 Hz and 8 Hz for housing | Chosen. Confirmed by measurement once the loop runs |
+| **How many players one map holds** | Not known. Measured by the load test |
 | **Stun and root, and the client's own movement** | Not known. The interim default holds until an in-game check |
 | **The world database's 78,031 spawns** | Counted from its files |
 
 ## Open questions
 
-- **Tick rate:** 40 Hz is chosen; measure once the loop runs.
-- **Milestone one:** an in-game pass that opens every window once, and whether pregame sends what the client needs to offer the Expert start and the level-50 entry.
+- **Tick rates:** 40 Hz for most maps and 8 Hz for housing are chosen; measure once the loop runs.
+- **Milestone one:** an in-game pass that opens every window once; whether pregame sends what the client needs to offer the Expert start and the level-50 entry; whether a distant player in a slower AOI tier moves smoothly on another client, and how a tier change looks.
+- **The load test:** how many players one map holds, whether PvP needs a shorter update interval, and whether a lagging session's distant entities should move to slower tiers before it's dropped.
 - **Collection scope:** per character or per account, settled for each collection type before its system is built.
-- **The combat track:** a general creature AI by archetype and difficulty, fed by per-creature ability lists that never shipped; whether stun and root block the player's own movement on the client; ForcedMove's details; the signal selector values and what a spell's script id means at run time; the meaning of the many `GameFormula` rows beyond those named here; collision and line of sight through the geometry bake.
+- **The combat track:** a general creature AI by archetype and difficulty, fed by per-creature ability lists that never shipped; the living world as the direction for creature behaviour, with a director per zone keeping off-screen life as records; lag compensation for telegraph hits, testing a target where its own client reported it at the moment of the hit and bounding how far back; whether stun and root block the player's own movement on the client; ForcedMove's details; the signal selector values and what a spell's script id means at run time; the meaning of the many `GameFormula` rows beyond those named here; collision and line of sight through the geometry bake.
