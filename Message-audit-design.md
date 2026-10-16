@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap fadf745](https://img.shields.io/badge/bootstrap-fadf745-6e7781)](https://github.com/NexusTomorrow/server/commit/fadf745) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38852302801)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 9c93c58](https://img.shields.io/badge/bootstrap-9c93c58-6e7781)](https://github.com/NexusTomorrow/server/commit/9c93c58) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38852967763)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It pauses the codec's third stage on the [Roadmap](Roadmap), and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -114,7 +114,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 
 1. **Delete the old code.** The proof against the old models paired declarations with them by name, so a rename would break it, and agreement with the old code is exactly what the audit stops trusting. Done at `c5b0774`.
 2. **The neutral rename:** the names, then each file renamed for its type, then the enums the wire no longer uses. Every layout is bit for bit what it was. Done at `86b7f28`, and the `[Verified]` attribute and its test followed at `fadf745`.
-3. **Bring `Network.World` and `Network.Auth` under the analysers.** After the rename, almost every finding the analysers have left there is a missing initializer, and every declaration the audit touches from then on lands under them.
+3. **Bring `Network.World` and `Network.Auth` under the analysers.** The rename had already cleared every naming finding, and the rest were 388 members with no initializer and four public fields, so every declaration the audit touches from here lands under the analysers and nullable reference types. Every layout is bit for bit what it was. Done at `9c93c58`.
 4. **R1 for everything:** the full-layout facts, the layout tree in the generator, and the tree check. The facts check's remaining pins fold into it.
 5. **R2 and R3 for every message, area by area,** milestone one's areas first, and R4 flow by flow.
 6. **Close:** a review of the whole audit, the protocol reference published, and the codec's third stage closed. Then build step 3 starts.

@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap fadf745](https://img.shields.io/badge/bootstrap-fadf745-6e7781)](https://github.com/NexusTomorrow/server/commit/fadf745) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38852302801)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 9c93c58](https://img.shields.io/badge/bootstrap-9c93c58-6e7781)](https://github.com/NexusTomorrow/server/commit/9c93c58) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38852967763)
 
 The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
 
@@ -56,7 +56,7 @@ Done on `bootstrap`:
 - the eleven projects that carried over renamed to `NexusTomorrow.*`;
 - the SDK pinned, central package management, and a test workflow that runs only when dispatched;
 - the SRP6 session key fixed to always be 64 bytes (it came out at 63 bytes on roughly one login in 256, which would give the client and server different world ciphers);
-- nullable reference types on in nine of the eleven projects, with `Network.Auth` and `Network.World` left for step 2;
+- nullable reference types on in nine of the eleven projects, with `Network.Auth` and `Network.World` left for step 2, which has since turned them on;
 - the code standard adopted and enforced in the build, with the tree normalized, formatted and renamed to it.
 
 Two run-time checks are owed before `bootstrap` merges into `main`, both on a machine with a client: `MapGenerator` extracting tables from a real client, and `ClientConnector` writing its `config.json` from the first-run prompts and starting the client. Both changed shape in the nullable work, and only a real run proves the reflection-bound settings they now read.

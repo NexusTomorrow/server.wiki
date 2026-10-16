@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap fadf745](https://img.shields.io/badge/bootstrap-fadf745-6e7781)](https://github.com/NexusTomorrow/server/commit/fadf745)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 9c93c58](https://img.shields.io/badge/bootstrap-9c93c58-6e7781)](https://github.com/NexusTomorrow/server/commit/9c93c58)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/bootstrap/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -54,7 +54,7 @@ A class is `sealed` unless it was built to be inherited from. The JIT can devirt
 
 ### Nullable on everywhere
 
-Nullable reference types are on in every project, and nullable warnings are errors. The one exception is the two message-declaration projects, `Network.World` and `Network.Auth`, which come under the rule when the message audit brings them under the analysers. A lookup that can miss returns `T?` and its callers handle the miss; `!` appears only where a null is impossible, with a comment saying why. A `required` configuration member is also validated where it's bound, because the configuration binder sets members through reflection and ignores `required`.
+Nullable reference types are on in every project, and nullable warnings are errors. A lookup that can miss returns `T?` and its callers handle the miss; `!` appears only where a null is impossible, with a comment saying why. A `required` configuration member is also validated where it's bound, because the configuration binder sets members through reflection and ignores `required`.
 
 ### Imperative commits with a blank line
 
@@ -74,9 +74,6 @@ A rule that genuinely doesn't fit some code is switched off for that code, in `.
 | **`GameTable/Model`** | CA1051 | Table row models are field records the loader fills by position, so their fields stay public fields |
 | **`ClientConnector/Native`** | CA1051, CA1707 | Win32 interop structs keep the API's names and field layout, which the marshaller reads |
 | **`Network.Codec.Generator`** | RS2008 | Release tracking serves analysers published as packages; this generator ships only inside the repository, built with the projects that use it |
-| **`Network.World`**, **`Network.Auth`**, and `Network`'s message models | IDE1006 | Kept until the message audit brings the declarations under the analysers, its next step now that they carry neutral names |
-| **`Network.World`**, **`Network.Auth`** | Every analyser, in their project files | The same declarations, switched off as a whole until that step, when the analysers come on and the suppression goes |
-| **`Network.World`**, **`Network.Auth`** | The generator's `NTC003` and `NTC006`, with `<NoWarn>` | The declarations keep the old code's widths until the message audit checks each one's full layout against the client. Every declaration in the two projects is affected, so the suppression is project-wide |
 | **`Network.World`**, **`Network.Auth`** with `<NoWarn>`; `Network`'s message models and opcode list in `.editorconfig` | CS1591 | Wire declarations carry the summaries their verification rung requires, which the registry verification tests enforce. The opcode list is a data declaration |
 
 ## The hot-path tier

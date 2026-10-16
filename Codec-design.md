@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap fadf745](https://img.shields.io/badge/bootstrap-fadf745-6e7781)](https://github.com/NexusTomorrow/server/commit/fadf745) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38852302801)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 9c93c58](https://img.shields.io/badge/bootstrap-9c93c58-6e7781)](https://github.com/NexusTomorrow/server/commit/9c93c58) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38852967763)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -91,7 +91,7 @@ The generator refuses to emit code for a type that breaks a rule, and the build 
 
 A type with any error gets no generated code at all, and neither does a type that nests or derives from it. So a bad declaration fails at the declaration, never somewhere in generated code.
 
-The generator places each diagnostic on its declaration's syntax tree, so `.editorconfig` severities and `#pragma` reach it exactly as they reach the compiler's own: a warning such as `NTC003` can be suppressed for one file, with its reason. Until the message audit checks each declaration's full layout against the client, `Network.World` and `Network.Auth` suppress `NTC003` and `NTC006` for the whole project with `<NoWarn>`, since their declarations still carry the old code's widths where nothing has corrected them yet.
+The generator places each diagnostic on its declaration's syntax tree, so `.editorconfig` severities and `#pragma` reach it exactly as they reach the compiler's own: a warning such as `NTC003` can be suppressed for one file, with its reason. No project suppresses either warning today.
 
 ### The client-facts table
 
@@ -156,7 +156,7 @@ The codec is built in three stages, each ending green in CI:
 
 Stages 1 and 2 are built. Stage 3 stripped the old `Read` and `Write` methods from the declarations (1,302 of them, with the 35 members and types only they used, both dispatch factories, the injected constructors and the reflection that registered message types, which the generated registries replace), settled the opcode list and the swapped fields, brought the facts check down to 55 pinned disagreements, and deleted the old code. It's paused there for the message audit on the [Roadmap](Roadmap), which takes over what's left.
 
-**Retired at `c5b0774`:** `GamePacketReader`, `GamePacketWriter`, `IReadable`, `IWritable` and `MessageAttribute`; the old packet layer (the client and server packet types, the fragment buffer, the bit array and the packet exception); the converter, the frozen copy of the old models and the proof against them. Nothing in the tree reads or writes a message except the generated codec. Framing comes back with the core skeleton's transport, built on the codec with a caller and tests, and writing the frame length at its true 32 bits where the old code cast it to 16. `Network.World` and `Network.Auth` turn nullable reference types on with the audit's rename, which leaves no project with them off.
+**Retired at `c5b0774`:** `GamePacketReader`, `GamePacketWriter`, `IReadable`, `IWritable` and `MessageAttribute`; the old packet layer (the client and server packet types, the fragment buffer, the bit array and the packet exception); the converter, the frozen copy of the old models and the proof against them. Nothing in the tree reads or writes a message except the generated codec. Framing comes back with the core skeleton's transport, built on the codec with a caller and tests, and writing the frame length at its true 32 bits where the old code cast it to 16. `Network.World` and `Network.Auth` came under the analysers and nullable reference types at `9c93c58`, which leaves no project with either off.
 
 ## Decisions
 
