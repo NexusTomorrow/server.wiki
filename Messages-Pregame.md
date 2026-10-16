@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 7c68ecc](https://img.shields.io/badge/bootstrap-7c68ecc-6e7781)](https://github.com/NexusTomorrow/server/commit/7c68ecc)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap f1e5c15](https://img.shields.io/badge/bootstrap-f1e5c15-6e7781)](https://github.com/NexusTomorrow/server/commit/f1e5c15)
 
 Every message in the Pregame area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `7c68ecc` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `f1e5c15` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -428,7 +428,7 @@ The realm's current notices, each in several languages.
 | `Notices` | | array, counted by `Notices count` | The notices. The client replaces the ones it holds with these. |
 | `Notices[].Unknown0` | 32 | unsigned | The client gives this value no meaning. |
 | `Notices[].Translations count` | 8 | unsigned | |
-| `Notices[].Translations` | | array, counted by `Notices[].Translations count` | The notice's text per language: the client shows the string at its language number less one, and the first string when that one is empty. It does not check that index against the notice's own string count, so every notice carries a string for every language. |
+| `Notices[].Translations` | | array, counted by `Notices[].Translations count` | The notice's text per language: the client shows the string at its language id less one (the id its Language table gives the language), and the first string when that one is empty. It does not check that index against the notice's own string count, and the ids are not consecutive, so every notice carries strings through the highest language id less one, with any string at an index no language uses. |
 | `Notices[].Translations[]` | varies | wide string | |
 
 Arrives inside an envelope; the client takes it in any state.
@@ -606,70 +606,70 @@ The client sends it under the connection's current key, and right after sending 
 
 ### `0x0592` LoginRequest
 
-The client's login request on the login connection, its answer to a valid `ServerHello`.
+The client's login request on the login connection, its answer to a valid `ServerHello`: its build, the account and the game token the STS issued, and a description of the client and its machine.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0592` | client to server | purpose |
+| `0x0592` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 64 | unsigned |
-| `Unknown2` | varies | terminated wide string |
-| `Unknown3` | | the fields below |
-| `Unknown3.Data1` | 32 | signed |
-| `Unknown3.Data2` | 16 | signed |
-| `Unknown3.Data3` | 16 | signed |
-| `Unknown3.Data4[0]` | 8 | unsigned |
-| `Unknown3.Data4[1]` | 8 | unsigned |
-| `Unknown3.Data4[2]` | 8 | unsigned |
-| `Unknown3.Data4[3]` | 8 | unsigned |
-| `Unknown3.Data4[4]` | 8 | unsigned |
-| `Unknown3.Data4[5]` | 8 | unsigned |
-| `Unknown3.Data4[6]` | 8 | unsigned |
-| `Unknown3.Data4[7]` | 8 | unsigned |
-| `Unknown4` | | the fields below |
-| `Unknown4.Data1` | 32 | signed |
-| `Unknown4.Data2` | 16 | signed |
-| `Unknown4.Data3` | 16 | signed |
-| `Unknown4.Data4[0]` | 8 | unsigned |
-| `Unknown4.Data4[1]` | 8 | unsigned |
-| `Unknown4.Data4[2]` | 8 | unsigned |
-| `Unknown4.Data4[3]` | 8 | unsigned |
-| `Unknown4.Data4[4]` | 8 | unsigned |
-| `Unknown4.Data4[5]` | 8 | unsigned |
-| `Unknown4.Data4[6]` | 8 | unsigned |
-| `Unknown4.Data4[7]` | 8 | unsigned |
-| `Unknown5` | 32 | unsigned |
-| `Unknown6` | 32 | unsigned |
-| `Unknown7` | 32 | unsigned |
-| `Unknown8` | 32 | unsigned |
-| `Unknown9` | | the fields below |
-| `Unknown9.Unknown0` | | the fields below |
-| `Unknown9.Unknown0.Unknown0` | varies | wide string |
-| `Unknown9.Unknown0.Unknown1` | varies | wide string |
-| `Unknown9.Unknown0.Unknown2` | varies | wide string |
-| `Unknown9.Unknown0.Unknown3` | 32 | unsigned |
-| `Unknown9.Unknown0.Unknown4` | 32 | unsigned |
-| `Unknown9.Unknown0.Unknown5` | 32 | unsigned |
-| `Unknown9.Unknown0.Unknown6` | 32 | unsigned |
-| `Unknown9.Unknown0.Unknown7` | 32 | unsigned |
-| `Unknown9.Unknown1` | 32 | unsigned |
-| `Unknown9.Unknown2` | | the fields below |
-| `Unknown9.Unknown2.Unknown0` | varies | wide string |
-| `Unknown9.Unknown2.Unknown1` | 32 | unsigned |
-| `Unknown9.Unknown2.Unknown2` | 32 | unsigned |
-| `Unknown9.Unknown2.Unknown3` | 32 | unsigned |
-| `Unknown9.Unknown2.Unknown4` | 32 | unsigned |
-| `Unknown9.Unknown2.Unknown5` | 32 | unsigned |
-| `Unknown9.Unknown3` | 32 | unsigned |
-| `Unknown9.Unknown4` | 32 | unsigned |
-| `Unknown9.Unknown5` | 32 | unsigned |
-| `Unknown9.Unknown6` | 32 | unsigned |
-| `Unknown10` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Build` | 32 | unsigned | The client's build, 16042. |
+| `Fingerprint` | 64 | unsigned | A fingerprint of the client's install: a fixed seed folded, byte by byte, over the SHA-1 digests of the running executable and of its patch index file. The same install sends the same value on every login. |
+| `AccountName` | varies | terminated wide string | The account name the player logged in with, as typed. At most 251 characters. |
+| `StsUserId` | | the fields below | The user id the STS returned when the login finished, parsed from its text form. |
+| `StsUserId.Data1` | 32 | signed | The first 32 bits. |
+| `StsUserId.Data2` | 16 | signed | The next 16 bits. |
+| `StsUserId.Data3` | 16 | signed | The 16 bits after those. |
+| `StsUserId.Data4[0]` | 8 | unsigned | The last eight bytes, in order. |
+| `StsUserId.Data4[1]` | 8 | unsigned | |
+| `StsUserId.Data4[2]` | 8 | unsigned | |
+| `StsUserId.Data4[3]` | 8 | unsigned | |
+| `StsUserId.Data4[4]` | 8 | unsigned | |
+| `StsUserId.Data4[5]` | 8 | unsigned | |
+| `StsUserId.Data4[6]` | 8 | unsigned | |
+| `StsUserId.Data4[7]` | 8 | unsigned | |
+| `GameToken` | | the fields below | The game token the STS issued for this login, parsed from its text form. |
+| `GameToken.Data1` | 32 | signed | The first 32 bits. |
+| `GameToken.Data2` | 16 | signed | The next 16 bits. |
+| `GameToken.Data3` | 16 | signed | The 16 bits after those. |
+| `GameToken.Data4[0]` | 8 | unsigned | The last eight bytes, in order. |
+| `GameToken.Data4[1]` | 8 | unsigned | |
+| `GameToken.Data4[2]` | 8 | unsigned | |
+| `GameToken.Data4[3]` | 8 | unsigned | |
+| `GameToken.Data4[4]` | 8 | unsigned | |
+| `GameToken.Data4[5]` | 8 | unsigned | |
+| `GameToken.Data4[6]` | 8 | unsigned | |
+| `GameToken.Data4[7]` | 8 | unsigned | |
+| `ClientAddress` | 32 | unsigned | The client's own IPv4 address on its STS connection, as its socket reports the local end, as a host-order integer: a.b.c.d is (a << 24) \| (b << 16) \| (c << 8) \| d. |
+| `LanguageId` | 32 | unsigned | The client's interface language, as an id in the client's Language table. |
+| `GameMode` | 32 | unsigned | The client's game mode, set when it starts: 0 by default, and any value of 2 or more becomes 0. |
+| `Unknown8` | 32 | unsigned | The client gives this value no meaning. It always sends 0. |
+| `Machine` | | the fields below | A description of the client's machine. |
+| `Machine.Processor` | | the fields below | The processor. |
+| `Machine.Processor.Manufacturer` | varies | wide string | The processor's manufacturer. |
+| `Machine.Processor.Name` | varies | wide string | The processor's name. |
+| `Machine.Processor.Description` | varies | wide string | The processor's description. |
+| `Machine.Processor.Family` | 32 | unsigned | The processor's family code. |
+| `Machine.Processor.Level` | 32 | unsigned | The processor's level. |
+| `Machine.Processor.Revision` | 32 | unsigned | The processor's revision; 0 when Windows gives none. |
+| `Machine.Processor.ClockMhz` | 32 | unsigned | The processor's maximum clock speed, in MHz. |
+| `Machine.Processor.Cores` | 32 | unsigned | The processor's core count; its logical processor count when Windows reports no cores. |
+| `Machine.MemoryMb` | 32 | unsigned | The machine's physical memory, in MiB, rounded up. |
+| `Machine.Adapter` | | the fields below | The default display adapter. |
+| `Machine.Adapter.Description` | varies | wide string | The adapter's description. |
+| `Machine.Adapter.VendorId` | 32 | unsigned | The adapter's vendor id. |
+| `Machine.Adapter.DeviceId` | 32 | unsigned | The adapter's device id. |
+| `Machine.Adapter.SubsystemId` | 32 | unsigned | The adapter's subsystem id. |
+| `Machine.Adapter.Revision` | 32 | unsigned | The adapter's revision. |
+| `Machine.Adapter.MemoryMb` | 32 | unsigned | The adapter's memory, in MiB. Windows' own figure stops at 4095. |
+| `Machine.Architecture` | 32 | unsigned | The processor architecture: 0x10000 plus a code, 1 for x86, 2 for x64, 3 for IA-64, 4 for ARM and 0 for any other. |
+| `Machine.OsVersion` | 32 | unsigned | The Windows version, as (major << 16) \| minor. |
+| `Machine.OsServicePack` | 32 | unsigned | The Windows service pack, as (major << 16) \| minor. |
+| `Machine.OsEdition` | 32 | unsigned | The Windows edition: the suite mask in bits 16 to 31, the product type in bits 8 to 15, and in bits 0 to 3 whether Windows is Server R2, Media Center, Starter and Tablet PC. |
+| `RealmDataCenterId` | 32 | unsigned | The realm data center the client was started for, as an id in the client's RealmDataCenter table. |
 
-The client sends it only once it has an account name, and then waits for `LoginAccepted` or `LoginDenied`.
+The client sends it once per login connection, inside a `ClientEnvelope`, only once it has an account name, and then waits for `LoginAccepted` or `LoginDenied`.
 
 ### `0x06E8` PtrCopyCurrentCharacter
 
@@ -845,7 +845,7 @@ The realm-select screen's list of realms, and the realm notices.
 | `Notices` | | array, counted by `Notices count` | The realm notices. The client replaces the ones it holds with these. |
 | `Notices[].Unknown0` | 32 | unsigned | The client gives this value no meaning. |
 | `Notices[].Translations count` | 8 | unsigned | |
-| `Notices[].Translations` | | array, counted by `Notices[].Translations count` | The notice's text per language: the client shows the string at its language number less one, and the first string when that one is empty. It does not check that index against the notice's own string count, so every notice carries a string for every language. |
+| `Notices[].Translations` | | array, counted by `Notices[].Translations count` | The notice's text per language: the client shows the string at its language id less one (the id its Language table gives the language), and the first string when that one is empty. It does not check that index against the notice's own string count, and the ids are not consecutive, so every notice carries strings through the highest language id less one, with any string at an index no language uses. |
 | `Notices[].Translations[]` | varies | wide string | |
 
 The client registers a writer for it as well. When a client-side switch is set, the client selects a realm from the list on its own: the first whose `Flags` has bit 0 set, else the first.

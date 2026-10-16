@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 7c68ecc](https://img.shields.io/badge/bootstrap-7c68ecc-6e7781)](https://github.com/NexusTomorrow/server/commit/7c68ecc)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap f1e5c15](https://img.shields.io/badge/bootstrap-f1e5c15-6e7781)](https://github.com/NexusTomorrow/server/commit/f1e5c15)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `7c68ecc` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `f1e5c15` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -674,7 +674,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x058C` | [Server058C](Messages-Leaderboard#0x058c-server058c) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
 | `0x058F` | [WorldHello](Messages-Pregame#0x058f-worldhello) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x0591` | [LoginAccepted](Messages-Pregame#0x0591-loginaccepted) | server to client | fields | [Pregame](Messages-Pregame) |
-| `0x0592` | [LoginRequest](Messages-Pregame#0x0592-loginrequest) | client to server | purpose | [Pregame](Messages-Pregame) |
+| `0x0592` | [LoginRequest](Messages-Pregame#0x0592-loginrequest) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x0594` | [WorldLogout](Messages-Pregame#0x0594-worldlogout) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x0597` | [Client0597](Messages-Info#0x0597-client0597) | client to server | unverified | [Info](Messages-Info) |
 | `0x0598` | [Server0598](Messages-Info#0x0598-server0598) | server to client | unverified | [Info](Messages-Info) |
@@ -1161,7 +1161,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Option](Messages-Option) | 7 | 0 |
 | [Pet](Messages-Pet) | 14 | 0 |
 | [PlayerPath](Messages-PlayerPath) | 59 | 1 |
-| [Pregame](Messages-Pregame) | 43 | 40 |
+| [Pregame](Messages-Pregame) | 43 | 41 |
 | [PublicEvent](Messages-PublicEvent) | 28 | 0 |
 | [Pvp](Messages-Pvp) | 16 | 0 |
 | [Reputation](Messages-Reputation) | 3 | 0 |

@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 7c68ecc](https://img.shields.io/badge/bootstrap-7c68ecc-6e7781)](https://github.com/NexusTomorrow/server/commit/7c68ecc) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38972717843)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap f1e5c15](https://img.shields.io/badge/bootstrap-f1e5c15-6e7781)](https://github.com/NexusTomorrow/server/commit/f1e5c15) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38973272246)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area; pregame's are all on [Messages-Pregame](Messages-Pregame).
 
@@ -74,7 +74,7 @@ On a world connection the client checks neither. It reads only the realm id, and
 
 ### Logging in
 
-1. The login server greets the client with a bare `ServerHello`. If the greeting passes its checks, the client answers with `LoginRequest` (`0x0592`), once it has an account name.
+1. The login server greets the client with a bare `ServerHello`. If the greeting passes its checks, the client answers with `LoginRequest` (`0x0592`), once it has an account name: its build, the account name as typed, the user id and game token sign-on gave it, and a description of the client and its machine.
 2. The server accepts with `LoginAccepted` (`0x0591`) or refuses with `LoginDenied` (`0x063D`). A refusal carries a result the client turns into a message of its own, then it closes its connections and returns to the login screen.
 3. After accepting, the server sends `RealmHandoff` (`0x03DB`). Realm notices (`RealmNotices`, `0x0763`) can arrive at any point.
 
@@ -176,8 +176,7 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 
 | Part | Basis |
 |---|---|
-| **Every message named here except `LoginRequest`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
-| **`LoginRequest` (`0x0592`)** | Verified to `Purpose`: what it's for is settled, but two of its fields and one block aren't yet |
+| **Every message named here** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
 | **The entity create (`0x0262`) and the player's own state (`0x025E`)** | Not verified yet. Their place in world entry is established from the client; their fields aren't settled |
 | **The order and the conditions on each step** | Established from the client, not yet seen in a game. They become the check at milestone one |
 | **Sign-on** | Carried over from the old code, which a real client signs on against; not yet part of the audit |
