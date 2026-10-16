@@ -1,4 +1,4 @@
-![index, committed](https://img.shields.io/badge/index-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781)
+![index, committed](https://img.shields.io/badge/index-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781)
 
 The contract for writing on this wiki, so nobody has to second-guess how a page should be written, formatted or placed. Every page answers two questions before its first sentence: what **kind** of page it is, and how much you should **trust** it. How the words and markup look is on [Documentation standards house style](Documentation-standards-house-style).
 
@@ -110,7 +110,7 @@ Guides, reference, explanation and index pages are only ever `committed` or `sup
 Every page opens with one row of badges, then a blank line, then the opening paragraph:
 
 ```markdown
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127)
 ```
 
 | Badge | Required on | Content |
@@ -180,7 +180,7 @@ Where the code keeps an enumerable thing as a registry, such as its messages, ru
 - **Never edit a generated page by hand.** Change the code or its documentation comments, and generate it again.
 - **No hand-written table copies a registry.** Link to the generated page. A second copy starts going stale on its first commit.
 - A generated page opens with a `NOTE` saying it's generated and from what, and carries the same badges as any reference page.
-- **A generated set comes with its own index page,** and Home and the sidebar list that index rather than every page in the set. The message reference is one: `Messages` lists every message and links each area's page.
+- **A generated set comes with its own index page,** and Home and the sidebar list that index rather than every page in the set. The message reference is one: [Messages](Messages) lists every message and links each area's page.
 
 ### What doesn't belong here
 

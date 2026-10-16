@@ -1,4 +1,4 @@
-![index, committed](https://img.shields.io/badge/index-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781)
+![index, committed](https://img.shields.io/badge/index-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781)
 
 NexusTomorrow is a server for the WildStar client, build 16042 (the game's final patch), written in C# on .NET 10. It started from [NexusForever](https://github.com/NexusForever/NexusForever)'s `game_rework` branch and is building its own server core, so it doesn't run a game server yet.
 
@@ -36,6 +36,7 @@ Why things are the way they are.
 Facts to look up.
 
 - [Repository layout](Repository-layout) - the root files, every project and what it depends on, the tests and the workflow.
+- [Messages](Messages) - every client message by opcode, with its direction, how far it's verified, and a page per area giving each one's fields. Generated from the declarations.
 
 ### Design
 

@@ -1,0 +1,124 @@
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 58cb3ba](https://img.shields.io/badge/bootstrap-58cb3ba-6e7781)](https://github.com/NexusTomorrow/server/commit/58cb3ba)
+
+Every message in the ICComm area: its opcode, direction, how far it is verified, and its fields.
+
+This grouping comes from where the declarations sit today. It claims nothing about what these messages do, and it changes when the client's areas are settled.
+
+> [!NOTE]
+> Generated from the message declarations at bootstrap `58cb3ba` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+
+## Server to client
+
+### `0x0547` Server0547
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0547` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 3 | unsigned |
+| `Unknown1` | 4 | unsigned |
+| `Unknown2` | varies | wide string |
+
+### `0x0548` Server0548
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0548` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 3 | unsigned |
+| `Unknown1` | 64 | unsigned |
+| `Unknown2` | varies | wide string |
+
+### `0x054A` Server054A
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x054A` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 64 | unsigned |
+
+### `0x054C` Server054C
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x054C` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 64 | unsigned |
+| `Unknown1` | 32 | unsigned |
+| `Unknown2` | 4 | unsigned |
+
+### `0x054D` Server054D
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x054D` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 64 | unsigned |
+| `Unknown1` | 32 | unsigned |
+| `Unknown2` | varies | wide string |
+
+### `0x054E` Server054E
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x054E` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 64 | unsigned |
+| `Unknown1` | varies | narrow string |
+| `Unknown2` | varies | wide string |
+
+## Client to server
+
+### `0x0546` Client0546
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0546` | client to server | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 3 | unsigned |
+| `Unknown1` | 64 | unsigned |
+| `Unknown2` | varies | wide string |
+
+### `0x0549` Client0549
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0549` | client to server | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 64 | unsigned |
+
+### `0x054B` Client054B
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x054B` | client to server | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 64 | unsigned |
+| `Unknown1` | 32 | unsigned |
+| `Unknown2` | varies | narrow string |
+| `Unknown3` | varies | wide string |
+
+## Where the code lives
+
+| Piece | Path |
+|---|---|
+| Message declarations | `Source/NexusTomorrow.Network.World/Message/Model/ICComm/` |
+| This page's generator | `Tools/NexusTomorrow.ProtocolReference/` |

@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap c6b56e9](https://img.shields.io/badge/bootstrap-c6b56e9-6e7781)](https://github.com/NexusTomorrow/server/commit/c6b56e9) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38955532713)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 58cb3ba](https://img.shields.io/badge/bootstrap-58cb3ba-6e7781)](https://github.com/NexusTomorrow/server/commit/58cb3ba) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38964363277)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It runs alongside the core skeleton on the [Roadmap](Roadmap), milestone one's messages first, and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -6,7 +6,7 @@ How we establish exactly how to talk to the 16042 client, for every message it r
 
 ### In short
 
-We assume every message, opcode and field we inherited is wrong until the client says otherwise, and check every one of them before anything uses it, milestone one's first. Each declaration records how far it has been verified, a test holds it there, and nothing below "fields verified" may be used. Until then a message carries a neutral name, and the results are published here as a protocol reference generated from the declarations.
+We assume every message, opcode and field we inherited is wrong until the client says otherwise, and check every one of them before anything uses it, milestone one's first. Each declaration records how far it has been verified, a test holds it there, and nothing below "fields verified" may be used. Until then a message carries a neutral name, and the results are published here as a [protocol reference](Messages) generated from the declarations.
 
 ### Why
 
@@ -107,10 +107,10 @@ Each area is reviewed on its own before its page of the protocol reference is ge
 
 A tool in the repository, `Tools/NexusTomorrow.ProtocolReference`, loads the built `Network`, `Network.Auth` and `Network.World` assemblies, walks each one's generated `WireMessages` registry, reads the XML documentation the build writes, and generates this wiki's message pages:
 
-- **`Messages`:** an index of every message by opcode.
+- **[`Messages`](Messages):** an index of every message by opcode.
 - **`Messages-<area>`:** one reference page per feature area, with a section per message giving its opcode, direction, rung and purpose, a table of its fields with width, encoding and meaning, union arms and array elements nested under their holders, and the conversation in prose where it's known.
 
-A message below `Purpose` shows its opcode, direction and layout only, marked unverified. The pages are generated, so they follow [Documentation standards](Documentation-standards#generated-reference) exactly and are never edited by hand.
+A message below `Purpose` shows its opcode, direction and layout only, marked unverified, and an area with no message at `Purpose` says its name is only a grouping. The pages are generated, so they follow [Documentation standards](Documentation-standards#generated-reference) exactly and are never edited by hand. The tool is in at `58cb3ba`, and its pages are generated again at each commit that moves a declaration they show.
 
 ### The order of the work
 
@@ -119,7 +119,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 3. **Bring `Network.World` and `Network.Auth` under the analysers.** The rename had already cleared every naming finding, and the rest were 388 members with no initializer and four public fields, so every declaration the audit touches from here lands under the analysers and nullable reference types. Every layout is bit for bit what it was. Done at `9c93c58`.
 4. **R1 for everything:** the full-layout facts, the layout tree in the generator, and the tree check. The facts check's remaining pins fold into it. The tree notation and the generator's trees are in at `9f13a55`, the client's trees in the facts table at `bd2ec2c`, the tree check at `d3aa2dd`, and every registration declared at `7072554`. Done at `64dba89`, after a review of the whole step.
 5. **R2 and R3 for every message, area by area,** milestone one's areas first, and R4 flow by flow. Under way: pregame (login, realm select and character select) is merged, at `cd601a0`, at `25218fd` once the values the client's interface names were checked, at `585b32a` with the character list, and at `b9b7eea` with character creation: 40 of its 42 messages are at `Fields`. `LoginRequest` (`0x0592`) stays at `Purpose`, since two of its fields and one block aren't read yet and the server only reads it; `0x03EF` stays unverified, because the client gives it no purpose. What pregame's messages do, and the conversation they make, is on [Client protocol](Client-protocol).
-6. **Close:** a review of the whole audit, and the protocol reference published. The codec's third stage closed after its own review at `c6b56e9`, and step 3 didn't wait for the audit to close: the core skeleton is built on the messages already verified, as decision 2 below now reads.
+6. **Close:** a review of the whole audit, and the protocol reference generated from the result. The codec's third stage closed after its own review at `c6b56e9`, and step 3 didn't wait for the audit to close: the core skeleton is built on the messages already verified, as decision 2 below now reads.
 
 ## Decisions
 
@@ -130,7 +130,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 3. **The verification level lives in each declaration,** and a test enforces it.
 4. **Everything unverified gets a neutral name:** messages, nested structs and fields. Enum-typed fields become plain integers until their values are confirmed.
 5. **The codec's third stage paused** for the audit, and closed after its review at `c6b56e9`.
-6. **The results become a developer reference** on this wiki.
+6. **The results become a developer reference** on this wiki: [Messages](Messages).
 
 ### Open
 
@@ -155,6 +155,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 | **The client's full layouts** hold for both the 64-bit and the 32-bit client on 1,145 of 1,154 sides | Established from the client. Of the 9 others, 6 are envelopes, 3 differ in two selector values far out of range, and `0x098B` also in one arm, left for its area |
 | **Names, field meanings, integer or float, value sets** | Not checked yet. The old code's guesses are out of the code since the rename at `86b7f28`. R2 and R3 |
 | **Every message is held to its rung** | `RegistryVerificationTests` in the CI run in the header badge: 1,119 declared, 40 read to fields, 1,079 pinned as unverified |
+| **The reference shows each message's full layout as declared** | The protocol reference's walk, in the CI run in the header badge: all 1,119 declared messages walked into page rows, none differing from its generated layout tree |
 | **The 41 named pregame messages' purposes, and the field meanings of the 40 at `Fields`** | Two independent readings of the client agreeing on every stated fact, and a review of the area. Their order in the game's own flow is R4, still to be seen in game |
 | **Order and preconditions** for milestone one's world entry and its other three flows | Established from the client; not yet seen in game, which happens once a server speaks them |
 | **The old code's errors** listed under Why | Each found against the client; the opcode errors and swapped pairs are already corrected |
@@ -176,3 +177,4 @@ Each new test is shown to fail the way it should before it's trusted: a run with
 | `[Verified]` and `Rung` | `Source/NexusTomorrow.Network/Message/VerifiedAttribute.cs` |
 | The verification check, its pinned list and its rules | `Tests/NexusTomorrow.Network.Codec.Tests/Verification/` |
 | The generator's layouts | `Source/NexusTomorrow.Network.Codec.Generator/` |
+| The protocol reference generator and its walk | `Tools/NexusTomorrow.ProtocolReference/`, `Tests/NexusTomorrow.ProtocolReference.Tests/` |

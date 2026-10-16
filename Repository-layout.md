@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap c6b56e9](https://img.shields.io/badge/bootstrap-c6b56e9-6e7781)](https://github.com/NexusTomorrow/server/commit/c6b56e9) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38955532713)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 58cb3ba](https://img.shields.io/badge/bootstrap-58cb3ba-6e7781)](https://github.com/NexusTomorrow/server/commit/58cb3ba) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38964363277)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -22,8 +22,9 @@ What's in the repository today: the files at its root, every project and what it
 
 | Folder | Holds |
 |---|---|
-| **`Source/`** | Every project, and the solution `Source/NexusTomorrow.slnx` |
+| **`Source/`** | Every project a server is built from, and the solution `Source/NexusTomorrow.slnx` |
 | **`Tests/`** | One test project per project under test |
+| **`Tools/`** | Tools for the repository itself: the protocol reference generator |
 | **`Build/HotPath/`** | The hot-path ban list (`BannedSymbols.txt`) and the rules it raises to errors (`HotPath.globalconfig`) |
 | **`.github/workflows/`** | The `Tests` workflow |
 
@@ -58,6 +59,12 @@ Every project builds with the analysers on, nullable reference types on and ever
 
 How to run them is in the repository's `README.md`. Their output is built from your client and never goes in the repository.
 
+One more sits under `Tools/`, since it serves the repository rather than a server:
+
+| Project | Does | References |
+|---|---|---|
+| **`NexusTomorrow.ProtocolReference`** | Generates this wiki's [message reference](Messages), an index by opcode and a page per area, from the declarations' generated registries and their XML documentation. It reads no client files | `Network`, `Network.Auth`, `Network.World` |
+
 ### Packages
 
 | Package | Used by |
@@ -82,8 +89,9 @@ How to run them is in the repository's `README.md`. Their output is built from y
 | **`NexusTomorrow.Cryptography.Tests`** | The SRP6 session key is always 64 bytes |
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
+| **`NexusTomorrow.ProtocolReference.Tests`** | The pages on test messages against hand-written pages; an unverified message shown as layout only; the index in opcode order; areas taken from the model folders; and the walk, which turns every declared message into its page rows and requires them to reproduce its generated layout tree |
 
-263 tests in all, in five xUnit v3 test applications on Microsoft Testing Platform: 192 in the codec's, 64 in the generator's, and 7 in the other three. The facts check and the verification check, among the codec's tests, each cover every declared message.
+271 tests in all, in six xUnit v3 test applications on Microsoft Testing Platform: 192 in the codec's, 64 in the generator's, 8 in the protocol reference's, and 7 in the other three. The facts check and the verification check, among the codec's tests, and the protocol reference's walk each cover every declared message.
 
 ### The workflow
 
@@ -123,6 +131,7 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 | The codec | `Source/NexusTomorrow.Network.Codec/` |
 | The generator | `Source/NexusTomorrow.Network.Codec.Generator/` |
 | The client facts table | `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl` |
+| The protocol reference generator | `Tools/NexusTomorrow.ProtocolReference/` |
 | The hot-path switch and list | `Directory.Build.targets`, `Build/HotPath/` |
 | Tests | `Tests/NexusTomorrow.*.Tests/` |
 | Package versions | `Directory.Packages.props` |
