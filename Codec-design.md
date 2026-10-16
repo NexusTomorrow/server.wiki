@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 86b7f28](https://img.shields.io/badge/bootstrap-86b7f28-6e7781)](https://github.com/NexusTomorrow/server/commit/86b7f28) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38851638578)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap fadf745](https://img.shields.io/badge/bootstrap-fadf745-6e7781)](https://github.com/NexusTomorrow/server/commit/fadf745) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38852302801)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -53,6 +53,7 @@ Wire order is declaration order. The width and the signedness are always explici
 | **`[Blob(...)]`** | Bytes | Optional alignment, a length, raw bytes |
 | **`[Pad(n)]`** | A `Pad` field | Zeros on write, skipped on read |
 | **`[NotOnWire]`** | Any member | Left out of the layout |
+| **`[Verified(rung)]`** | A message | Nothing on the wire: how far the message has been checked against the client, as the [message audit](Message-audit-design) describes |
 
 On a collection, the scalar attribute describes the element: `[Array(CountBits = 3), UInt(18)] List<uint>`. A member whose type is a `[WireStruct]` needs no attribute. A layout may derive from another `[WireStruct]`, and a message from another message; either way, the base's fields come first. A message can also sit inside another layout, as a member or a list element, since the client nests whole message bodies in lists (`0x0260` carries a list of `0x025F` bodies), unless it holds an aligned blob, which needs the byte boundary only a message's start guarantees.
 

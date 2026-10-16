@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 86b7f28](https://img.shields.io/badge/bootstrap-86b7f28-6e7781)](https://github.com/NexusTomorrow/server/commit/86b7f28)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap fadf745](https://img.shields.io/badge/bootstrap-fadf745-6e7781)](https://github.com/NexusTomorrow/server/commit/fadf745)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/bootstrap/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -44,7 +44,9 @@ One level of indentation less in every file, and the default in .NET's own templ
 
 ### Summaries where they carry meaning
 
-Every public type and member gets a `/// <summary>`, except in data declarations: wire messages, game table row models and enums. There the type gets one, and a member only when its name can't carry its meaning: units, a bit layout, why an unknown value is still unknown. A wire field's name and width already are its documentation, and ten thousand summaries saying "The item id." would be noise that drifts.
+Every public type and member gets a `/// <summary>`, except in data declarations. Game table row models and enums document the type, and a member only when its name can't carry its meaning: units, a bit layout, why an unknown value is still unknown. Ten thousand summaries saying "The item id." would be noise that drifts.
+
+Wire messages are documented by how far they've been checked against the client, because their documentation is what that check found. A message at the `Purpose` rung has a summary on its type; at `Fields`, every wire member of every layout it reaches has one too, and a member that keeps a neutral name there has to say the client reads it and ignores it. The registry verification tests hold every message to its rung, so the compiler's missing-summary warning, CS1591, doesn't govern wire declarations. A message nobody has checked carries no documentation rather than a guess.
 
 ### Sealed by default
 
@@ -75,6 +77,7 @@ A rule that genuinely doesn't fit some code is switched off for that code, in `.
 | **`Network.World`**, **`Network.Auth`**, and `Network`'s message models | IDE1006 | Kept until the message audit brings the declarations under the analysers, its next step now that they carry neutral names |
 | **`Network.World`**, **`Network.Auth`** | Every analyser, in their project files | The same declarations, switched off as a whole until that step, when the analysers come on and the suppression goes |
 | **`Network.World`**, **`Network.Auth`** | The generator's `NTC003` and `NTC006`, with `<NoWarn>` | The declarations keep the old code's widths until the message audit checks each one's full layout against the client. Every declaration in the two projects is affected, so the suppression is project-wide |
+| **`Network.World`**, **`Network.Auth`** with `<NoWarn>`; `Network`'s message models and opcode list in `.editorconfig` | CS1591 | Wire declarations carry the summaries their verification rung requires, which the registry verification tests enforce. The opcode list is a data declaration |
 
 ## The hot-path tier
 
@@ -126,3 +129,4 @@ And analysers only catch intent. The truth is a measurement: once the core exist
 | Line endings | `.gitattributes` |
 | Commits `git blame` skips | `.git-blame-ignore-revs` |
 | The rules as a contributor reads them | `CONTRIBUTING.md` |
+| The documentation each verification rung requires | `Tests/NexusTomorrow.Network.Codec.Tests/Verification/` |

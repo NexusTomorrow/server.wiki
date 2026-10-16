@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 86b7f28](https://img.shields.io/badge/bootstrap-86b7f28-6e7781)](https://github.com/NexusTomorrow/server/commit/86b7f28) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38851638578)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap fadf745](https://img.shields.io/badge/bootstrap-fadf745-6e7781)](https://github.com/NexusTomorrow/server/commit/fadf745) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38852302801)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It pauses the codec's third stage on the [Roadmap](Roadmap), and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -49,13 +49,13 @@ An enum-typed field gets its enum back only once its set of values is confirmed,
 
 ### The test that holds it
 
-`RegistryVerificationTests`, beside the facts check, in the same shape:
+`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `fadf745` it reads "927 declared messages: 0 read to fields; 927 unverified."
 
 - **Every declared message is at `Fields` or above, or listed in a pinned `Unverified` set.** A listed message that reaches `Fields` fails as stale, so the list only ever shrinks. It starts as every declaration and ends empty.
 - **A message at `Purpose` or above has a `<summary>`.** At `Fields` or above, every wire member has one, and no member is still named `Unknown<n>` unless its summary says the client reads it and ignores it.
 - **Once the core skeleton adds dispatch, nothing below `Fields` can be used:** registering a handler for one, or sending one, fails a test over the dispatch table. Until then the shrinking list is the gate.
 
-The build writes XML documentation for `Network`, `Network.Auth` and `Network.World`. CS1591 stays off for their model folders, because the test enforces documentation by rung instead, and a message nobody has checked shouldn't be made to describe itself.
+The build writes XML documentation for `Network`, `Network.Auth` and `Network.World`, and the test reads it. CS1591 is off for the wire declarations, because the test enforces documentation by rung instead, and a message nobody has checked shouldn't be made to describe itself.
 
 ### Neutral names
 
@@ -113,7 +113,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 ### The order of the work
 
 1. **Delete the old code.** The proof against the old models paired declarations with them by name, so a rename would break it, and agreement with the old code is exactly what the audit stops trusting. Done at `c5b0774`.
-2. **The neutral rename:** the names, then each file renamed for its type, then the enums the wire no longer uses. Every layout is bit for bit what it was. Done at `86b7f28`.
+2. **The neutral rename:** the names, then each file renamed for its type, then the enums the wire no longer uses. Every layout is bit for bit what it was. Done at `86b7f28`, and the `[Verified]` attribute and its test followed at `fadf745`.
 3. **Bring `Network.World` and `Network.Auth` under the analysers.** After the rename, almost every finding the analysers have left there is a missing initializer, and every declaration the audit touches from then on lands under them.
 4. **R1 for everything:** the full-layout facts, the layout tree in the generator, and the tree check. The facts check's remaining pins fold into it.
 5. **R2 and R3 for every message, area by area,** milestone one's areas first, and R4 flow by flow.
@@ -152,6 +152,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 | **The empty-path layout of 873 of 927 declared messages** agrees with the client; 55 disagreements are pinned | CI run in the header badge |
 | **Full layouts:** array elements, every union arm, string contents | Not checked yet. R1 |
 | **Names, field meanings, integer or float, value sets** | Not checked yet. The old code's guesses are out of the code since the rename at `86b7f28`. R2 and R3 |
+| **Every message is held to its rung** | `RegistryVerificationTests` in the CI run in the header badge: 927 declared, none read to fields, all 927 pinned as unverified |
 | **Order and preconditions** for milestone one's world entry and its other three flows | Established from the client; not yet seen in game, which happens once a server speaks them |
 | **The old code's errors** listed under Why | Each found against the client; the opcode errors and swapped pairs are already corrected |
 
@@ -170,4 +171,6 @@ Each new test is shown to fail the way it should before it's trusted: a run with
 | The declarations | `Source/NexusTomorrow.Network/Message/Model/`, `Source/NexusTomorrow.Network.Auth/`, `Source/NexusTomorrow.Network.World/` |
 | The client facts table | `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl` |
 | The facts check | `Tests/NexusTomorrow.Network.Codec.Tests/Facts/` |
+| `[Verified]` and `Rung` | `Source/NexusTomorrow.Network/Message/VerifiedAttribute.cs` |
+| The verification check, its pinned list and its rules | `Tests/NexusTomorrow.Network.Codec.Tests/Verification/` |
 | The generator's layouts | `Source/NexusTomorrow.Network.Codec.Generator/` |
