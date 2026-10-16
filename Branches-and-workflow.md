@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap fadf745](https://img.shields.io/badge/bootstrap-fadf745-6e7781)](https://github.com/NexusTomorrow/server/commit/fadf745)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap cb985d3](https://img.shields.io/badge/bootstrap-cb985d3-6e7781)](https://github.com/NexusTomorrow/server/commit/cb985d3)
 
 How the repository's branches are laid out, how a change reaches `main`, and why the tests run only when someone asks for them. To run them yourself, see [Running the tests](Running-the-tests).
 
@@ -25,7 +25,7 @@ There's one remote, `origin`, which is [`NexusTomorrow/server`](https://github.c
 
 The seed came in with its full history, so every original author's commits are still there and still theirs. `git log --follow` traces a file that came over from NexusForever back through the rename to its first commit; seven very small files, mostly tiny interfaces, changed too much in the rename for git to see it, and show as a delete and an add. Our own work starts where the seed ends.
 
-Repository-wide mechanical commits are listed in `.git-blame-ignore-revs`: today the line-ending normalization, the formatting pass and the renames that brought the tree to the [code standard](Code-standard). GitHub's blame view skips them on its own; locally, `git config blame.ignoreRevsFile .git-blame-ignore-revs` does the same.
+Repository-wide mechanical commits are listed in `.git-blame-ignore-revs`: today the line-ending normalization, the formatting pass, the renames that brought the tree to the [code standard](Code-standard), and the neutral rename of the wire models. GitHub's blame view skips them on its own; locally, `git config blame.ignoreRevsFile .git-blame-ignore-revs` does the same.
 
 ## Why it's built this way
 

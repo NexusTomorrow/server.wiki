@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 2ee1445](https://img.shields.io/badge/bootstrap-2ee1445-6e7781)](https://github.com/NexusTomorrow/server/commit/2ee1445)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap cb985d3](https://img.shields.io/badge/bootstrap-cb985d3-6e7781)](https://github.com/NexusTomorrow/server/commit/cb985d3)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/bootstrap/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -46,7 +46,7 @@ One level of indentation less in every file, and the default in .NET's own templ
 
 Every public type and member gets a `/// <summary>`, except in data declarations. Game table row models and enums document the type, and a member only when its name can't carry its meaning: units, a bit layout, why an unknown value is still unknown. Ten thousand summaries saying "The item id." would be noise that drifts.
 
-Wire messages are documented by how far they've been checked against the client, because their documentation is what that check found. A message at the `Purpose` rung has a summary on its type; at `Fields`, every wire member of every layout it reaches has one too, and a member that keeps a neutral name there has to say the client reads it and ignores it. The registry verification tests hold every message to its rung, so the compiler's missing-summary warning, CS1591, doesn't govern wire declarations. A message nobody has checked carries no documentation rather than a guess.
+Wire messages are documented by how far they've been checked against the client, because their documentation is what that check found. A message at the `Purpose` rung has a name for what it does in place of its neutral number, and a summary on its type. At `Fields`, every wire member of every layout it reaches has a summary too, whatever its accessibility, and a member that keeps its neutral `Unknown<n>` name begins its summary with "The client gives this value no meaning." The registry verification tests hold every message to its rung, so the compiler's missing-summary warning, CS1591, doesn't govern wire declarations. A message nobody has checked carries no documentation rather than a guess.
 
 ### Sealed by default
 
