@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 9f13a55](https://img.shields.io/badge/bootstrap-9f13a55-6e7781)](https://github.com/NexusTomorrow/server/commit/9f13a55) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38863032351)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap bd2ec2c](https://img.shields.io/badge/bootstrap-bd2ec2c-6e7781)](https://github.com/NexusTomorrow/server/commit/bd2ec2c) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38876037239)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -83,7 +83,7 @@ How to run them is in the repository's `README.md`. Their output is built from y
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
 
-251 tests in all, in five xUnit v3 test applications on Microsoft Testing Platform: 180 in the codec's, 64 in the generator's, and 7 in the other three. The facts check and the verification check, among the codec's tests, each cover every declared message.
+252 tests in all, in five xUnit v3 test applications on Microsoft Testing Platform: 181 in the codec's, 64 in the generator's, and 7 in the other three. The facts check and the verification check, among the codec's tests, each cover every declared message.
 
 ### The workflow
 

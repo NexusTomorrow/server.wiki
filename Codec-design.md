@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 9f13a55](https://img.shields.io/badge/bootstrap-9f13a55-6e7781)](https://github.com/NexusTomorrow/server/commit/9f13a55) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38863032351)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap bd2ec2c](https://img.shields.io/badge/bootstrap-bd2ec2c-6e7781)](https://github.com/NexusTomorrow/server/commit/bd2ec2c) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38876037239)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -124,13 +124,15 @@ A disagreement is named by its opcode and side, then a path to its node: `[4]` i
 
 ### The client-facts table
 
-One JSON Lines row per wire opcode, 1,119 rows: 366 client to server, 718 server to client and 35 both ways. A row holds the direction, and for each side whether the layout is fixed or computed, its total bits on the empty path, its field widths in order, and where its computed parts (strings, arrays, unions, blobs) sit:
+One JSON Lines row per wire opcode, 1,119 rows: 366 client to server, 718 server to client and 35 both ways. A row holds the direction, and for each side whether the layout is fixed or computed, its total bits on the empty path, its field widths in order, where its computed parts (strings, arrays, unions, blobs) sit, and the client's full [layout tree](#the-layout-tree), in the same notation as `WireLayout.TreeText`. The widths are taken from the tree, so where the client copies raw bytes they're bytes:
 
 ```json
-{"op":407,"dir":"c2s","c2s":{"kind":"fixed","bits":64,"widths":[64]}}
+{"op":154,"dir":"c2s","c2s":{"kind":"fixed","bits":81,"widths":[32,16,32,1],"tree":"32 16 32 1"}}
 ```
 
-The table is our own numbers, kept beside the codec and public, so public CI checks it with no client data. It's regenerated for each client build outside the repository. Every row holds for both the 64-bit and the 32-bit client of build 16042: 1,112 rows are identical between them, none differs, and 3 rows are still empty for both.
+A summary beside it, `wire-facts-16042.meta.json`, records the format (schema 2), the build and the row count. Three sides carry widths but no tree, all of them client envelopes (`0x0244`, `0x025C` and `0x038C`); the summary counts them, they're checked on the empty path, and every other side's tree is held to the widths it gives. An empty message's tree is the empty string.
+
+The table is our own numbers, kept beside the codec and public, so public CI checks it with no client data. It's regenerated for each client build outside the repository, and it holds for both the 64-bit and the 32-bit client of build 16042. Their trees agree on 1,146 of the 1,154 sides. Six, all envelopes, can't be compared between the two, and 2 differ only in that the 32-bit client also accepts two selector values far outside the range: 2^31 and all ones.
 
 **What it catches:** wrong widths, missing or extra fields, wrong enum widths, opcodes swapped between different layouts, and fields swapped in order when their widths differ. **What it can't see:** swaps of equal width, signedness, and meaning. Generated round-trip tests cover every declared message on top of it.
 
@@ -148,7 +150,7 @@ The facts check is a pinned test, and with the old code deleted it's the proof t
 | **Wrong direction** | 1 | Declared in a direction the client doesn't handle |
 | **No arm zero** | 1 | A union missing its first arm |
 
-The corrections brought it down. At `9a3a2c7` (run [38727448508](https://github.com/NexusTomorrow/server/actions/runs/38727448508)), 844 messages agreed and 84 disagreements were pinned; at `07ccf71` (run [38728379667](https://github.com/NexusTomorrow/server/actions/runs/38728379667)), 873 agree and 55 remain, and deleting the old code at `c5b0774` (run [38847142696](https://github.com/NexusTomorrow/server/actions/runs/38847142696)) changed neither number. A few stay pinned on purpose, because their widths alone can't decide the right declaration. The message audit's full-layout check takes the rest over.
+The corrections brought it down. At `9a3a2c7` (run [38727448508](https://github.com/NexusTomorrow/server/actions/runs/38727448508)), 844 messages agreed and 84 disagreements were pinned; at `07ccf71` (run [38728379667](https://github.com/NexusTomorrow/server/actions/runs/38728379667)), 873 agree and 55 remain, and deleting the old code at `c5b0774` (run [38847142696](https://github.com/NexusTomorrow/server/actions/runs/38847142696)) changed neither number. Neither did taking the widths from the client's trees at `bd2ec2c` (run [38876037239](https://github.com/NexusTomorrow/server/actions/runs/38876037239)), though the list moved: five messages stopped disagreeing, and five began, each declaring as 64-bit fields what the client copies as bytes. The check still compares empty paths; comparing whole trees is the [message audit](Message-audit-design)'s next step. A few stay pinned on purpose, because their widths alone can't decide the right declaration. The message audit's full-layout check takes the rest over.
 
 ### Irregular shapes
 

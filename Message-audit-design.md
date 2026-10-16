@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 9f13a55](https://img.shields.io/badge/bootstrap-9f13a55-6e7781)](https://github.com/NexusTomorrow/server/commit/9f13a55) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38863032351)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap bd2ec2c](https://img.shields.io/badge/bootstrap-bd2ec2c-6e7781)](https://github.com/NexusTomorrow/server/commit/bd2ec2c) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38876037239)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It pauses the codec's third stage on the [Roadmap](Roadmap), and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -88,7 +88,7 @@ What stays:
 
 Today's facts table holds each message's widths on the empty path: every count at zero, every union at its first arm. R1 needs the whole layout.
 
-- **The facts table grows into a tree:** fields, arrays with their element layout, and unions with an arm for each selector value. It's still our own numbers, and still holds for both the 64-bit and the 32-bit client.
+- **The facts table grows into a tree:** fields, arrays with their element layout, and unions with an arm for each selector value. It's still our own numbers, and still holds for both the 64-bit and the 32-bit client. Built at `bd2ec2c`: every side carries its tree except three client envelopes, which keep their widths and are checked on the empty path.
 - **The generator's layout grows into the same tree,** emitted for every declared message. Built at `9f13a55`, in the notation on [Codec design](Codec-design#the-layout-tree), and held to the empty path the facts check already proves.
 - **The facts check compares trees,** field by field, element by element and arm by arm. A declared arm the client lacks, or a client arm the declaration lacks, is a disagreement, and every disagreement is pinned by opcode, side and path with its reason, as today.
 - **Every registration gets declared.** Each one with no declaration gets a neutral one generated from its tree, so the audit starts with every message declared and checked at R1.
@@ -115,7 +115,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 1. **Delete the old code.** The proof against the old models paired declarations with them by name, so a rename would break it, and agreement with the old code is exactly what the audit stops trusting. Done at `c5b0774`.
 2. **The neutral rename:** the names, then each file renamed for its type, then the enums the wire no longer uses. Every layout is bit for bit what it was. Done at `86b7f28`, and the `[Verified]` attribute and its test followed at `fadf745`.
 3. **Bring `Network.World` and `Network.Auth` under the analysers.** The rename had already cleared every naming finding, and the rest were 388 members with no initializer and four public fields, so every declaration the audit touches from here lands under the analysers and nullable reference types. Every layout is bit for bit what it was. Done at `9c93c58`.
-4. **R1 for everything:** the full-layout facts, the layout tree in the generator, and the tree check. The facts check's remaining pins fold into it. Under way: the tree notation and the generator's trees are in at `9f13a55`.
+4. **R1 for everything:** the full-layout facts, the layout tree in the generator, and the tree check. The facts check's remaining pins fold into it. Under way: the tree notation and the generator's trees are in at `9f13a55`, and the client's trees in the facts table at `bd2ec2c`.
 5. **R2 and R3 for every message, area by area,** milestone one's areas first, and R4 flow by flow.
 6. **Close:** a review of the whole audit, the protocol reference published, and the codec's third stage closed. Then build step 3 starts.
 
