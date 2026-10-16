@@ -177,7 +177,7 @@ Settled in the codec's first tasks:
 
 Settled in stage 3, against the client:
 
-- **The opcode list's errata.** A layout the old code filed under `0x776E`, a typo, moves to `0x076E`, and one filed under `0x0511`, which isn't a client opcode, moves to `0x0513`. `0x07DF` is declared once. The layouts under `0x0851` and `0x0852` swap to the opcodes the client uses for them. `0x0635` is declared in both directions, and one message the old code declared both ways is client to server only, as the client handles them. The opcode list has since been rebuilt as exactly the client's 1,119 wire opcodes, under neutral names.
+- **The opcode list's errata.** A layout the old code filed under `0x776E`, a typo, moves to `0x076E`, and one filed under `0x0511`, which isn't a client opcode, moves to `0x0513`. `0x07DF` is declared once. The layouts under `0x0851` and `0x0852` swap to the opcodes the client uses for them. `0x0635` is declared in both directions, and `0x03B3`, which the old code declared both ways, client to server only, as the client handles them. The opcode list has since been rebuilt as exactly the client's 1,119 wire opcodes, under neutral names.
 - **The two swapped field pairs,** in `0x0094` and `0x0198`, take the client's order.
 
 ### Open
