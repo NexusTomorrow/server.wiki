@@ -152,7 +152,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 |---|---|
 | **1,132 registrations, the same in the 64-bit and the 32-bit client:** 366 client to server, 718 server to client, 35 both ways, 13 that aren't wire ids | Established from the client |
 | **The full layout of 1,022 of the 1,119 declared messages** agrees with the client: every field, array element, union arm and string. 152 disagreements are pinned, to be settled area by area | The tree check, in the CI run in the header badge |
-| **The client's full layouts** hold for both the 64-bit and the 32-bit client on 1,146 of 1,154 sides | Established from the client; the 8 others are envelopes, and two selector values far out of range |
+| **The client's full layouts** hold for both the 64-bit and the 32-bit client on 1,145 of 1,154 sides | Established from the client. Of the 9 others, 6 are envelopes, 3 differ in two selector values far out of range, and `0x098B` also in one arm, left for its area |
 | **Names, field meanings, integer or float, value sets** | Not checked yet. The old code's guesses are out of the code since the rename at `86b7f28`. R2 and R3 |
 | **Every message is held to its rung** | `RegistryVerificationTests` in the CI run in the header badge: 1,119 declared, 24 read to fields, 1,095 pinned as unverified |
 | **The 41 pregame messages' names and purposes, and the field meanings of the 24 at `Fields`** | Two independent readings of the client agreeing on every stated fact, and a review of the area. Their order in the game's own flow is R4, still to be seen in game |
