@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap c5b0774](https://img.shields.io/badge/bootstrap-c5b0774-6e7781)](https://github.com/NexusTomorrow/server/commit/c5b0774) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38847142696)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 86b7f28](https://img.shields.io/badge/bootstrap-86b7f28-6e7781)](https://github.com/NexusTomorrow/server/commit/86b7f28) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38851638578)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It pauses the codec's third stage on the [Roadmap](Roadmap), and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -14,7 +14,7 @@ We assume every message, opcode and field we inherited is wrong until the client
 
 **The old code is wrong at every level.** Measured against the client, it has a mistyped opcode (`0x776E` for `0x076E`), one that isn't a client opcode at all (`0x0511`), a swapped pair (`0x0851` and `0x0852`), three messages declared in the wrong direction, 116 disagreements on the empty path alone, two reordered field pairs, nine command fields typed as integers where the client uses floats, and a vector named `Rotation` that's a start position. The layout check catches only some of that, and none of the meaning.
 
-**A name is a claim.** A message called `ServerItemAdd` tells the next person what it's for, and every name we inherited was a guess nobody checked. So a name has to be earned the same way a width is.
+**A name is a claim.** The old code called `0x0111` `ServerItemAdd`, and a name like that tells everyone after what the message is for, whether or not anyone checked. Every name we inherited was a guess of that kind, so a name has to be earned the same way a width is.
 
 ## How it will work
 
@@ -82,7 +82,7 @@ What stays:
 - **The feature folders** under `Message/Model/`, which group and claim nothing. A message moves folder when it turns out to belong elsewhere.
 - **`Game.Static`'s enums,** which serve the game side and the tables. The wire stops using them until a field's values are confirmed.
 
-**The opcode list becomes exactly the client's.** The 181 wire registrations it lacks are added under neutral names, and members the client doesn't register, such as `State` and `State2`, are removed with their declarations. The 13 registrations at `0x10000` and up aren't wire ids and stay out.
+**The opcode list is exactly the client's:** 1,119 wire opcodes, the 181 the old list lacked among them under neutral names. Members the client doesn't register, `State` and `State2`, are gone with their declarations, and the 13 registrations at `0x10000` and up aren't wire ids and stay out.
 
 ### The full-layout check
 
@@ -113,7 +113,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 ### The order of the work
 
 1. **Delete the old code.** The proof against the old models paired declarations with them by name, so a rename would break it, and agreement with the old code is exactly what the audit stops trusting. Done at `c5b0774`.
-2. **The neutral rename,** one mechanical commit per project.
+2. **The neutral rename:** the names, then each file renamed for its type, then the enums the wire no longer uses. Every layout is bit for bit what it was. Done at `86b7f28`.
 3. **Bring `Network.World` and `Network.Auth` under the analysers.** After the rename, almost every finding the analysers have left there is a missing initializer, and every declaration the audit touches from then on lands under them.
 4. **R1 for everything:** the full-layout facts, the layout tree in the generator, and the tree check. The facts check's remaining pins fold into it.
 5. **R2 and R3 for every message, area by area,** milestone one's areas first, and R4 flow by flow.
@@ -151,7 +151,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 | **1,132 registrations, the same in the 64-bit and the 32-bit client:** 366 client to server, 718 server to client, 35 both ways, 13 that aren't wire ids | Established from the client |
 | **The empty-path layout of 873 of 927 declared messages** agrees with the client; 55 disagreements are pinned | CI run in the header badge |
 | **Full layouts:** array elements, every union arm, string contents | Not checked yet. R1 |
-| **Names, field meanings, integer or float, value sets** | Not checked yet: the old code's guesses. R2 and R3 |
+| **Names, field meanings, integer or float, value sets** | Not checked yet. The old code's guesses are out of the code since the rename at `86b7f28`. R2 and R3 |
 | **Order and preconditions** for milestone one's world entry and its other three flows | Established from the client; not yet seen in game, which happens once a server speaks them |
 | **The old code's errors** listed under Why | Each found against the client; the opcode errors and swapped pairs are already corrected |
 

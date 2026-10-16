@@ -38,7 +38,7 @@ The client is fixed, and these facts about it shape everything below.
 | **384 game tables**, all loaded by the client, with their schema embedded | All 384 are typed data, and the client's schema is the authority |
 | **Never shipped with the client:** spawns, patrols, loot, vendor stock, creature AI, encounter scripts, trigger volumes | Ours to invent or source |
 | **A cast is sent once its blocker has 500 ms or less left** | The server keeps one pending cast per caster, not a tolerance |
-| **Crowd control needs two messages with one id:** the `CCStateSet` effect and `ServerEntityCCStateSet` (`0x087F`) | Crowd control is a two-message protocol |
+| **Crowd control needs two messages with one id:** the `CCStateSet` spell effect and message `0x087F` | Crowd control is a two-message protocol |
 | **Effect ticks never run on the client**, and effect flag `0x2` means "until removed" | The server emits every tick's result |
 
 ## How it fits together
@@ -256,7 +256,7 @@ The connection pool is sized to the workers plus the console. What survives a cr
 
 **Telegraphs are nine shapes.** A target is hit when its centre lies inside the shape grown by its hit radius (not grown under flag `0x200`), gated by the effect's phase flags.
 
-**Crowd control is two messages with one id**, the `CCStateSet` effect and `ServerEntityCCStateSet` (`0x087F`), removed with `0x0880`, and timed by the same `GameFormula` curve the client displays. The rating curves are one shared family, for the same reason.
+**Crowd control is two messages with one id**, the `CCStateSet` spell effect and message `0x087F`, removed with `0x0880`, and timed by the same `GameFormula` curve the client displays. The rating curves are one shared family, for the same reason.
 
 **Two interim defaults hold until the evidence exists.** Line of sight passes, counted and logged, until the geometry bake exists. The server revokes a player's movement control for the length of a stun or root, until an in-game check shows whether the client already blocks its own movement.
 

@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap c5b0774](https://img.shields.io/badge/bootstrap-c5b0774-6e7781)](https://github.com/NexusTomorrow/server/commit/c5b0774)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 86b7f28](https://img.shields.io/badge/bootstrap-86b7f28-6e7781)](https://github.com/NexusTomorrow/server/commit/86b7f28)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/bootstrap/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -24,9 +24,9 @@ The code we started from followed NexusForever's house style: British spelling, 
 
 ### American spelling in identifiers
 
-The client's own names are American, and so are .NET's (`Initialize`, `Color`). The old code modelled the client's `HousingNeighborhoodInfo` table as `HousingNeighbourhoodInfoEntry`, and even had a `Neighbourhood` class living in `Neighborhood.cs`. So a message or table field takes the client's own name where the client has one: the table model is now `HousingNeighborhoodInfoEntry`, and the opcode list says `ServerPathInitialize`. Spelling in comments and prose isn't policed.
+The client's own names are American, and so are .NET's (`Initialize`, `Color`). The old code modelled the client's `HousingNeighborhoodInfo` table as `HousingNeighbourhoodInfoEntry`, and even had a `Neighbourhood` class living in `Neighborhood.cs`. So a table or a message takes the client's own name where the client has one: the table model is now `HousingNeighborhoodInfoEntry`. Spelling in comments and prose isn't policed.
 
-The wire models in `Network.World` and `Network.Auth` still carry the old code's names. Each takes the client's own name once it's been checked against the client; until then it gets a neutral name, so the code never claims a meaning nobody has checked. Opcode `0x0178` is the first: it's `Server0178`.
+A wire message only gets a name once it's been checked against the client. Until then it's named after its opcode and its fields by position, so `0x009A` is `Client009A` with fields `Unknown0` to `Unknown3`, and the code never claims a meaning nobody has checked. The [message audit](Message-audit-design) has the whole scheme.
 
 ### Underscored fields, and `s_` for statics
 
@@ -52,7 +52,7 @@ A class is `sealed` unless it was built to be inherited from. The JIT can devirt
 
 ### Nullable on everywhere
 
-Nullable reference types are on in every project, and nullable warnings are errors. The one exception is the two message-declaration projects, `Network.World` and `Network.Auth`, which come under the rule with the message audit's rename. A lookup that can miss returns `T?` and its callers handle the miss; `!` appears only where a null is impossible, with a comment saying why. A `required` configuration member is also validated where it's bound, because the configuration binder sets members through reflection and ignores `required`.
+Nullable reference types are on in every project, and nullable warnings are errors. The one exception is the two message-declaration projects, `Network.World` and `Network.Auth`, which come under the rule when the message audit brings them under the analysers. A lookup that can miss returns `T?` and its callers handle the miss; `!` appears only where a null is impossible, with a comment saying why. A `required` configuration member is also validated where it's bound, because the configuration binder sets members through reflection and ignores `required`.
 
 ### Imperative commits with a blank line
 
@@ -72,8 +72,8 @@ A rule that genuinely doesn't fit some code is switched off for that code, in `.
 | **`GameTable/Model`** | CA1051 | Table row models are field records the loader fills by position, so their fields stay public fields |
 | **`ClientConnector/Native`** | CA1051, CA1707 | Win32 interop structs keep the API's names and field layout, which the marshaller reads |
 | **`Network.Codec.Generator`** | RS2008 | Release tracking serves analysers published as packages; this generator ships only inside the repository, built with the projects that use it |
-| **`Network.World`**, **`Network.Auth`**, and `Network`'s message models | IDE1006 | The declarations still carry the old code's member names until each is renamed under the message audit, which then brings them under the naming rules |
-| **`Network.World`**, **`Network.Auth`** | Every analyser, in their project files | The same declarations, switched off as a whole until the audit's rename, when the analysers come on and the suppression goes |
+| **`Network.World`**, **`Network.Auth`**, and `Network`'s message models | IDE1006 | Kept until the message audit brings the declarations under the analysers, its next step now that they carry neutral names |
+| **`Network.World`**, **`Network.Auth`** | Every analyser, in their project files | The same declarations, switched off as a whole until that step, when the analysers come on and the suppression goes |
 | **`Network.World`**, **`Network.Auth`** | The generator's `NTC003` and `NTC006`, with `<NoWarn>` | The declarations keep the old code's widths until the message audit checks each one's full layout against the client. Every declaration in the two projects is affected, so the suppression is project-wide |
 
 ## The hot-path tier

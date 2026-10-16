@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap c5b0774](https://img.shields.io/badge/bootstrap-c5b0774-6e7781)](https://github.com/NexusTomorrow/server/commit/c5b0774) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38847142696)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 86b7f28](https://img.shields.io/badge/bootstrap-86b7f28-6e7781)](https://github.com/NexusTomorrow/server/commit/86b7f28) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38851638578)
 
 The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
 
@@ -31,20 +31,20 @@ The order follows what each step needs to be tested at all.
 
 ### Milestone one, exactly
 
-World entry takes these server messages, and no more:
+World entry takes these server messages and no more, sent in this order:
 
-| Message | Opcode | Note |
+| Opcode | What it does | Note |
 |---|---|---|
-| **`ServerChangeWorld`** | `0x00AD` | |
-| **`ServerEntityCreate`**, the player's own | `0x0262` | |
-| **`ServerPlayerChanged`** | `0x019B` | |
-| **`ServerInstanceSettings`** | `0x00F1` | Sent on every world entry, carrying the update interval |
-| **`ServerMovementControl`** | `0x0636` | |
-| **`ServerPlayerCreate`** | `0x025E` | A stub at this stage |
-| **`ServerPlayerEnteredWorld`** | `0x0061` | |
-| **`ServerPathInitialize`** | `0x06BC` | The one message whose absence shows an add-on error |
+| **`0x00AD`** | Moves the client into a world, with its position and facing | First. The client accepts it only once a character is selected |
+| **`0x0262`** | Creates the player's own unit | |
+| **`0x019B`** | Binds that unit as the player | Fails if the unit doesn't exist yet |
+| **`0x00F1`** | The instance's settings, among them the update interval | Sent on every world entry |
+| **`0x0636`** | Grants the player control of the unit | The only way to grant it; without it the player can't move |
+| **`0x025E`** | The character's own data: money, inventory, experience and the like | A stub at this stage |
+| **`0x0061`** | Ends the loading screen | |
+| **`0x06BC`** | The player's path | The one message whose absence shows an add-on error |
 
-Seeing others adds their `ServerEntityCreate`, their `ServerEntityCommand` relayed, and a destroy when they leave. `/say` adds `ServerChatAccept` to the sender and `ServerChat` to listeners, on the client's built-in Say channel (type 4, id 0).
+Seeing others adds their create (`0x0262`), their movement relayed (`0x0638`), and a destroy when they leave. `/say` adds `0x01C2` to the sender, which is how it sees its own line, and `0x01C8` to listeners, on the client's built-in Say channel (type 4, id 0).
 
 ## Where it stands
 

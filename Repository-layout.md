@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap c5b0774](https://img.shields.io/badge/bootstrap-c5b0774-6e7781)](https://github.com/NexusTomorrow/server/commit/c5b0774) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38847142696)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 86b7f28](https://img.shields.io/badge/bootstrap-86b7f28-6e7781)](https://github.com/NexusTomorrow/server/commit/86b7f28) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38851638578)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -42,12 +42,12 @@ Every library targets `net10.0`, except the generator, which targets `netstandar
 | **`NexusTomorrow.GameTable`** | Typed loading of the client's game tables (`.tbl`) and text tables | `Game.Static`, `Shared` | On |
 | **`NexusTomorrow.Network.Codec`** | The bit reader and writer, the declaration attributes, the layout types, and the client facts table. Hot path | | On |
 | **`NexusTomorrow.Network.Codec.Generator`** | The source generator that writes each declared type's reader, writer and layout, and its diagnostics `NTC001` to `NTC013` | | On |
-| **`NexusTomorrow.Network`** | The opcode list, the `[WireMessage]` attribute, the few messages every server shares (the hello, and the encrypted and packed envelopes), `NetworkGuid`, and the network configuration | `Network.Codec`, `Shared`; the generator | On |
+| **`NexusTomorrow.Network`** | The opcode list, exactly the client's 1,119 wire opcodes; the `[WireMessage]` attribute; the three messages both the auth and world servers use (`0x0003`, `0x0244`, `0x025C`); `NetworkGuid`; and the network configuration | `Network.Codec`, `Shared`; the generator | On |
 | **`NexusTomorrow.Network.Sts`** | Message models for the STS login protocol, in XML | | On |
 | **`NexusTomorrow.Network.Auth`** | Message declarations for the auth server; the generated reader and writer are their only code | `Game.Static`, `Network`; the generator | Off |
 | **`NexusTomorrow.Network.World`** | Message declarations for the world server; the generated reader and writer are their only code | `Game.Static`, `Network`; the generator | Off |
 
-Every project builds with every warning as an error. The two with nullable reference types off also switch their analysers off, until the message audit renames their declarations and brings them under both. `Network`, `Network.Auth` and `Network.World` run the generator, which writes each model's reader, writer and size, and one `WireMessages` registry per assembly with a factory per direction keyed by opcode. Nothing else in the tree reads or writes a message.
+Every project builds with every warning as an error. The two with nullable reference types off also switch their analysers off, until the message audit brings their declarations under both, its next step. `Network`, `Network.Auth` and `Network.World` run the generator, which writes each model's reader, writer and size, and one `WireMessages` registry per assembly with a factory per direction keyed by opcode. Nothing else in the tree reads or writes a message.
 
 ### Tools
 
@@ -107,7 +107,8 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 
 ## Known edges
 
-- `NexusTomorrow.Network.Auth` and `NexusTomorrow.Network.World` still opt out of nullable reference types, switch their analysers off, and suppress the generator's `NTC003` and `NTC006` with `<NoWarn>`, until the message audit renames their declarations and checks each one's full layout against the client. Their model classes keep the old code's names until then, so `ServerPathInitialise` the class answers to `ServerPathInitialize` (`0x06BC`) the opcode.
+- `NexusTomorrow.Network.Auth` and `NexusTomorrow.Network.World` still opt out of nullable reference types, switch their analysers off, and suppress the generator's `NTC003` and `NTC006` with `<NoWarn>`, until the message audit brings them under the analysers and checks each declaration's full layout against the client.
+- Every message, nested type and field carries a neutral name built from its opcode and position (`Client009A`, `Unknown0`) until it's checked against the client. None has been yet.
 - The facts check pins 55 disagreements with the client facts, each with its reason. The message audit's full-layout check takes them over.
 - There's no message framing yet. The old code's framing was deleted with its packet layer, unused; framing comes back with the core skeleton's transport, built on the codec.
 - `MapGenerator` and `ClientConnector` haven't been run against a real client since the nullable work changed how they read their settings.

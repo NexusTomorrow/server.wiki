@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap c5b0774](https://img.shields.io/badge/bootstrap-c5b0774-6e7781)](https://github.com/NexusTomorrow/server/commit/c5b0774) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38847142696)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 86b7f28](https://img.shields.io/badge/bootstrap-86b7f28-6e7781)](https://github.com/NexusTomorrow/server/commit/86b7f28) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38851638578)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -22,20 +22,20 @@ A field's width is a fact about the wire. Writing it down once, where the compil
 
 ### A declaration
 
-`ClientCastSpell` (`0x009A`) is four fixed fields, 81 bits in all:
+`0x009A` is a client-to-server message of four fixed fields, 81 bits in all. Nobody has checked yet what it's for, so it carries neutral names:
 
 ```csharp
-[WireMessage(GameMessageOpcode.ClientCastSpell, Direction.ClientToServer)]
-public sealed partial class ClientCastSpell
+[WireMessage(GameMessageOpcode.Client009A, Direction.ClientToServer)]
+public sealed partial class Client009A
 {
-    [UInt(32)] public uint ClientSpellCastUniqueId { get; set; }
-    [UInt(16)] public ushort BagIndex { get; set; }
-    [UInt(32)] public uint TargetUnitId { get; set; }
-    [UInt(1)] public bool ButtonPressed { get; set; }
+    [UInt(32)] public uint Unknown0 { get; private set; }
+    [UInt(16)] public ushort Unknown1 { get; private set; }
+    [UInt(32)] public uint Unknown2 { get; private set; }
+    [UInt(1)] public bool Unknown3 { get; private set; }
 }
 ```
 
-Wire order is declaration order. The width and the signedness are always explicit, never inferred from the C# type, because a float can travel as an integer and a narrow signed field can be read as unsigned.
+Wire order is declaration order. The width and the signedness are always explicit, never inferred from the C# type, because a float can travel as an integer and a narrow signed field can be read as unsigned. Once the [message audit](Message-audit-design) has established what the message and its fields mean, it takes the client's names, a summary on the type and on each field, and a `[Verified]` attribute saying how far it's been checked.
 
 ### The attribute set
 
@@ -54,7 +54,7 @@ Wire order is declaration order. The width and the signedness are always explici
 | **`[Pad(n)]`** | A `Pad` field | Zeros on write, skipped on read |
 | **`[NotOnWire]`** | Any member | Left out of the layout |
 
-On a collection, the scalar attribute describes the element: `[Array(CountBits = 3), UInt(18)] List<uint>`. A member whose type is a `[WireStruct]` needs no attribute. A layout may derive from another `[WireStruct]`, and a message from another message; either way, the base's fields come first. A message can also sit inside another layout, as a member or a list element, since the client nests whole message bodies in lists (`ServerMissileActorListAdd` carries `ServerMissileActorAdd`), unless it holds an aligned blob, which needs the byte boundary only a message's start guarantees.
+On a collection, the scalar attribute describes the element: `[Array(CountBits = 3), UInt(18)] List<uint>`. A member whose type is a `[WireStruct]` needs no attribute. A layout may derive from another `[WireStruct]`, and a message from another message; either way, the base's fields come first. A message can also sit inside another layout, as a member or a list element, since the client nests whole message bodies in lists (`0x0260` carries a list of `0x025F` bodies), unless it holds an aligned blob, which needs the byte boundary only a message's start guarantees.
 
 ### Where it lives
 
@@ -112,11 +112,11 @@ The facts check is a pinned test, and with the old code deleted it's the proof t
 |---|---|---|
 | **Bits differ** | 65 | Real wire bugs: a different number of bits on the wire, so the client misreads everything after the field, such as 14 bits read where 32 are written |
 | **Fields differ** | 41 | The same bits, with the client's fields drawn differently: 16 raw bytes where the client reads a GUID, two 32-bit halves where it reads one 64-bit integer, a flag and a 31-bit pad where it reads 32 bits. Nothing changes on the wire, but each is redeclared to the client's own fields |
-| **Reordered** | 2 | `ClientAuctionCancel` and `ServerP2PTradeUpdateMoney`, whose two fields are swapped |
+| **Reordered** | 2 | `0x0094` and `0x0198`, each with two fields swapped |
 | **Part missing** | 4 | The declaration lacks an array or string the client has |
 | **No facts row** | 2 | The two opcodes the old enum got wrong |
 | **Wrong direction** | 1 | Declared in a direction the client doesn't handle |
-| **No arm zero** | 1 | The survey union, missing its first arm |
+| **No arm zero** | 1 | A union missing its first arm |
 
 The corrections brought it down. At `9a3a2c7` (run [38727448508](https://github.com/NexusTomorrow/server/actions/runs/38727448508)), 844 messages agreed and 84 disagreements were pinned; at `07ccf71` (run [38728379667](https://github.com/NexusTomorrow/server/actions/runs/38728379667)), 873 agree and 55 remain, and deleting the old code at `c5b0774` (run [38847142696](https://github.com/NexusTomorrow/server/actions/runs/38847142696)) changed neither number. A few stay pinned on purpose, because their widths alone can't decide the right declaration. The message audit's full-layout check takes the rest over.
 
@@ -124,14 +124,14 @@ The corrections brought it down. At `9a3a2c7` (run [38727448508](https://github.
 
 The old code had shapes a plain list of fields can't say. This is how each is declared:
 
-- **Union families are wire interfaces,** each arm with its `[UnionCase]`: the chat formats, `/who` parameters, auction filters, customer surveys, combat log entries, entity commands and entity models.
-- **Story actors write their shared fields after their own,** which inheritance can't express, so each actor arm declares the shared fields after its own, in wire order. Story actors and quest Lua events sit in a holder that keeps their type, because the selector is written per element.
-- **The byte-aligned envelopes are blobs** whose 32-bit length counts itself; the packed world message aligns after its first 5 bits.
+- **A union family is a wire interface,** each arm with its `[UnionCase]`.
+- **A family whose arms write the shared fields after their own,** which inheritance can't express, declares the shared fields in each arm, after its own, in wire order. Where the selector is written per element, the arms sit in a holder that keeps it.
+- **The byte-aligned envelopes are blobs** whose 32-bit length counts itself; the packed one aligns after its first 5 bits.
 - **The network guid is a 128-bit struct** of four fields.
-- **Byte buffers are byte arrays,** fixed where their size is, counted for the zone map.
-- **Column-by-column records are parallel lists sharing one count,** and the mission and recruitment fields written inline are structs of their own.
-- **Fixed-count lists are arrays.** The guild's ranks are padded to 10 by their initializer.
-- **Values the old code packed in its body are declared fields:** the split 32-bit statistics, the craft stats bytes and the guild operation's argument.
+- **Byte buffers are byte arrays,** fixed where their size is fixed, counted where it isn't.
+- **Column-by-column records are parallel lists sharing one count,** and fields the old code wrote inline as a group are structs of their own.
+- **Fixed-count lists are arrays,** padded to their count by their initializer.
+- **Values the old code packed in its body are declared fields.**
 - **A list with no count before it gets the count the client reads** there.
 - **A member the old code wrote wider than its type,** chiefly an enum at the old 64-bit default, was declared at its type's width followed by a pad making up the rest, so no bits changed. The facts check then corrects each width to the client's.
 
@@ -177,8 +177,8 @@ Settled in the codec's first tasks:
 
 Settled in stage 3, against the client:
 
-- **The opcode list's errata.** The guild recruitment details request moves from `0x776E` to `0x076E`, and the neighbour invite response from `0x0511`, which isn't a client opcode, to `0x0513`. `0x07DF` is declared once, as `ClientSelectRealm`. The two craft requests swap to the client's opcodes for their layouts. `0x0635` is declared in both directions, and the account friend invite client to server only, as the client handles them.
-- **The two swapped field pairs** take the client's order: the auction cancel's item id and the trade money update's unit id come first.
+- **The opcode list's errata.** A layout the old code filed under `0x776E`, a typo, moves to `0x076E`, and one filed under `0x0511`, which isn't a client opcode, moves to `0x0513`. `0x07DF` is declared once. The layouts under `0x0851` and `0x0852` swap to the opcodes the client uses for them. `0x0635` is declared in both directions, and one message the old code declared both ways is client to server only, as the client handles them. The opcode list has since been rebuilt as exactly the client's 1,119 wire opcodes, under neutral names.
+- **The two swapped field pairs,** in `0x0094` and `0x0198`, take the client's order.
 
 ### Open
 
