@@ -97,7 +97,9 @@ What R1 can't see: fields of equal width swapped, a float against an integer, si
 
 ### Feature areas
 
-Messages are checked one feature area at a time (chat, guilds, housing and so on), because a feature's messages share code, tables and behaviour, and what's learned about one informs the rest. Milestone one's go first: pregame and realm, character select, world entry, entity commands and movement, and chat. Where one area ends and the next begins is still being settled, since the first area's messages don't all fall in one block of opcodes. An area's name groups messages; it doesn't claim anything about what they do.
+Messages are checked one feature area at a time (chat, guilds, housing and so on), because a feature's messages share code, tables and behaviour, and what's learned about one informs the rest. Milestone one's go first: pregame and realm, character select, world entry, entity commands and movement, and chat. The rest follow by size, largest first.
+
+**Areas come from the client.** A message belongs to the client feature it serves, and the declarations will sit in one folder per area. Neither the opcode numbers nor the old code's folders draw the lines: the client didn't allocate opcodes in feature blocks, and only 7 of the old code's 40 folders span a contiguous run of opcodes. A message whose feature isn't settled yet keeps a provisional folder until its area's check settles it. The area names are ours, plain feature words, and a name groups messages without claiming anything about what they do.
 
 Each area is reviewed on its own before its page of the protocol reference is generated again.
 
@@ -161,7 +163,6 @@ Each new test is shown to fail the way it should before it's trusted: a run with
 ## Open questions
 
 - Whether the full-layout facts reach every path, such as a union selector wider than 8 bits or an array gated by a flag. A path found later is added to them, and to the tree check.
-- How a feature area's boundary is drawn, and the order of the areas after milestone one's.
 
 ## Where the code lives
 
