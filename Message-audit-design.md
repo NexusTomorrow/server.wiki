@@ -138,11 +138,11 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 
 | Idea | What killed it |
 |---|---|
-| **Trusting the inherited names and layouts until something breaks** | A misread is silent and surfaces far from its cause, and the old code is already known to be wrong at every level |
-| **Checking a message when a feature first needs it** | Feature code would be written against a message before anyone knew what it meant. Checking up front means nothing is built on a guess |
-| **Keeping the old names until a message is checked** | A name claims a meaning. An old name nobody checked reads as fact to everyone who comes after |
-| **Recording each message's verification outside the code** | A list beside the code drifts from it. In the declaration, a test can hold it, and the generated reference can read it |
-| **Writing the protocol reference by hand** | 1,119 messages, each changing as it's checked. Generated from the declarations, the reference can't disagree with the code |
+| **Checking only the messages the core uses, when it first uses them,** with the mechanical layout check for the rest | Every message is checked up front instead, so no feature is built on a message nobody has checked, and the whole protocol is known before step 3 |
+| **Recording each message's verification level in a separate list, held by review** | The level lives in each declaration with a test, so the build holds it, and anyone reading the code can see what's trusted |
+| **Keeping the old code's names as labels until a message is checked** | Neutral names instead, so nothing public asserts a meaning nobody has checked, and no check starts out anchored on the old code's guess |
+| **Renaming only the messages, or only the messages and their fields** | Everything goes neutral, nested structs and enum-typed fields included, for the same reason |
+| **Finishing the codec's third stage first, then auditing** | Once the proof against the old code was deleted, the rest of the third stage would have rested on the empty-path check alone |
 
 ## Verification status
 
