@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 585b32a](https://img.shields.io/badge/bootstrap-585b32a-6e7781)](https://github.com/NexusTomorrow/server/commit/585b32a) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38935110817)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap b9b7eea](https://img.shields.io/badge/bootstrap-b9b7eea-6e7781)](https://github.com/NexusTomorrow/server/commit/b9b7eea) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38939303230)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -108,7 +108,7 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 
 ## Known edges
 
-- Every message, nested type and field carries a neutral name built from its opcode and position (`Client009A`, `Unknown0`) until it's checked against the client. The first area, pregame, has been: its messages carry the names the check gave them and sit in `Message/Model/Pregame/` and the `Network` and `Network.Auth` model folders. The verification check pins the 1,080 messages not yet read to their fields as unverified. The ones the old code never had sit in the world model folders by opcode range, a grouping that claims nothing.
+- Every message, nested type and field carries a neutral name built from its opcode and position (`Client009A`, `Unknown0`) until it's checked against the client. The first area, pregame, has been: its messages carry the names the check gave them and sit in `Message/Model/Pregame/` and the `Network` and `Network.Auth` model folders. The verification check pins the 1,079 messages not yet read to their fields as unverified. The ones the old code never had sit in the world model folders by opcode range, a grouping that claims nothing.
 - The facts check pins 152 disagreements with the client's full layouts, each with its reason. The message audit settles them as it checks each feature area.
 - There's no message framing yet. The old code's framing was deleted with its packet layer, unused; framing comes back with the core skeleton's transport, built on the codec.
 - `MapGenerator` and `ClientConnector` haven't been run against a real client since the nullable work changed how they read their settings.
