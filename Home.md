@@ -44,7 +44,7 @@ What we intend to build.
 - [Server core design](Server-core-design) - one process and one world, owners reached through the gateway's opcode table, declared messages, public hosting, and the client as ground truth.
 - [Roadmap](Roadmap) - the six build steps, milestone one exactly, and where each step stands.
 - [Codec design](Codec-design) - one declaration per message with explicit widths, a generated reader and writer, and the client-facts table that checks them.
-- [Message audit design](Message-audit-design) - every message checked against the client before more feature work: verification rungs, neutral names, the full-layout check and the generated protocol reference.
+- [Message audit design](Message-audit-design) - every message checked against the client before the core uses it, milestone one's first: verification rungs, neutral names, the full-layout check and the generated protocol reference.
 
 ## About
 

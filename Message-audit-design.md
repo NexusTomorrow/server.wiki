@@ -1,12 +1,12 @@
 ![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap c6b56e9](https://img.shields.io/badge/bootstrap-c6b56e9-6e7781)](https://github.com/NexusTomorrow/server/commit/c6b56e9) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38955532713)
 
-How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It pauses the codec's third stage on the [Roadmap](Roadmap), and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
+How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It runs alongside the core skeleton on the [Roadmap](Roadmap), milestone one's messages first, and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
 
 ## The idea
 
 ### In short
 
-We assume every message, opcode and field we inherited is wrong until the client says otherwise, and check every one of them before more feature work. Each declaration records how far it has been verified, a test holds it there, and nothing below "fields verified" may be used. Until then a message carries a neutral name, and the results are published here as a protocol reference generated from the declarations.
+We assume every message, opcode and field we inherited is wrong until the client says otherwise, and check every one of them before anything uses it, milestone one's first. Each declaration records how far it has been verified, a test holds it there, and nothing below "fields verified" may be used. Until then a message carries a neutral name, and the results are published here as a protocol reference generated from the declarations.
 
 ### Why
 
@@ -30,7 +30,7 @@ Each message climbs five rungs, and reaches one only with every rung below it.
 | **R3** | Fields | Each field's meaning: its unit, range or set of values, the table an id indexes, integer or float, signed or not |
 | **R4** | Conversation | When it may be sent, what has to come before it, and what the client does or sends in reply |
 
-R0 and R1 are checked mechanically, for every message at once. R2 and R3 are established for every message before more feature work, and each one also records the message's own side of the conversation: what state the client checks, and what it sends back. R4 needs the whole flow, so it's established flow by flow, milestone one's first; a message reaches it when every flow it takes part in is done.
+R0 and R1 are checked mechanically, for every message at once. R2 and R3 are established for every message, milestone one's first and each one before the core uses it, and each one also records the message's own side of the conversation: what state the client checks, and what it sends back. R4 needs the whole flow, so it's established flow by flow, milestone one's first; a message reaches it when every flow it takes part in is done.
 
 **Only what's established reaches a declaration.** A fact reaches a declaration only when two independent readings of the client agree on it, and a claim that isn't settled holds its message below the rung it would complete. A message whose values the client names only in its interface stays at `Purpose` until those names are checked too.
 
@@ -119,17 +119,17 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 3. **Bring `Network.World` and `Network.Auth` under the analysers.** The rename had already cleared every naming finding, and the rest were 388 members with no initializer and four public fields, so every declaration the audit touches from here lands under the analysers and nullable reference types. Every layout is bit for bit what it was. Done at `9c93c58`.
 4. **R1 for everything:** the full-layout facts, the layout tree in the generator, and the tree check. The facts check's remaining pins fold into it. The tree notation and the generator's trees are in at `9f13a55`, the client's trees in the facts table at `bd2ec2c`, the tree check at `d3aa2dd`, and every registration declared at `7072554`. Done at `64dba89`, after a review of the whole step.
 5. **R2 and R3 for every message, area by area,** milestone one's areas first, and R4 flow by flow. Under way: pregame (login, realm select and character select) is merged, at `cd601a0`, at `25218fd` once the values the client's interface names were checked, at `585b32a` with the character list, and at `b9b7eea` with character creation: 40 of its 42 messages are at `Fields`. `LoginRequest` (`0x0592`) stays at `Purpose`, since two of its fields and one block aren't read yet and the server only reads it; `0x03EF` stays unverified, because the client gives it no purpose. What pregame's messages do, and the conversation they make, is on [Client protocol](Client-protocol).
-6. **Close:** a review of the whole audit, the protocol reference published, and the codec's third stage closed. Then build step 3 starts.
+6. **Close:** a review of the whole audit, and the protocol reference published. The codec's third stage closed after its own review at `c6b56e9`, and step 3 didn't wait for the audit to close: the core skeleton is built on the messages already verified, as decision 2 below now reads.
 
 ## Decisions
 
 ### Locked
 
 1. **Every inherited opcode and model is assumed wrong** until the client says otherwise.
-2. **Every message is checked up front,** for its purpose and its fields, before more feature work.
+2. **Every message is checked before anything uses it,** for its purpose and its fields. Milestone one's messages go first, the core skeleton is built on them as they're verified, and the remaining areas are checked alongside the build. This changed on 2026-10-16 from "every message before any more feature work", so the project can stop depending on the old server sooner; the gate in decision 3 is what keeps the core off anything unchecked.
 3. **The verification level lives in each declaration,** and a test enforces it.
 4. **Everything unverified gets a neutral name:** messages, nested structs and fields. Enum-typed fields become plain integers until their values are confirmed.
-5. **The codec's third stage pauses** for the audit.
+5. **The codec's third stage paused** for the audit, and closed after its review at `c6b56e9`.
 6. **The results become a developer reference** on this wiki.
 
 ### Open
@@ -140,7 +140,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 
 | Idea | What killed it |
 |---|---|
-| **Checking only the messages the core uses, when it first uses them,** with the mechanical layout check for the rest | Every message is checked up front instead, so no feature is built on a message nobody has checked, and the whole protocol is known before step 3 |
+| **Checking only the messages the core uses, when it first uses them,** with the mechanical layout check for the rest | Every message is still checked, not only the ones the core uses, and no feature is built on a message nobody has checked. Since 2026-10-16 milestone one's go first and the rest follow alongside the build |
 | **Recording each message's verification level in a separate list, held by review** | The level lives in each declaration with a test, so the build holds it, and anyone reading the code can see what's trusted |
 | **Keeping the old code's names as labels until a message is checked** | Neutral names instead, so nothing public asserts a meaning nobody has checked, and no check starts out anchored on the old code's guess |
 | **Renaming only the messages, or only the messages and their fields** | Everything goes neutral, nested structs and enum-typed fields included, for the same reason |
