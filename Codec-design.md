@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 64dba89](https://img.shields.io/badge/bootstrap-64dba89-6e7781)](https://github.com/NexusTomorrow/server/commit/64dba89) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38879621476)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap cd601a0](https://img.shields.io/badge/bootstrap-cd601a0-6e7781)](https://github.com/NexusTomorrow/server/commit/cd601a0) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38915570345)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -130,7 +130,7 @@ One JSON Lines row per wire opcode, 1,119 rows: 366 client to server, 718 server
 {"op":154,"dir":"c2s","c2s":{"kind":"fixed","bits":81,"widths":[32,16,32,1],"tree":"32 16 32 1"}}
 ```
 
-A summary beside it, `wire-facts-16042.meta.json`, records the format (schema 2), the build and the row count. Three sides carry widths but no tree, all of them client envelopes (`0x0244`, `0x025C` and `0x038C`); the summary counts them, they're checked on the empty path, and every other side's tree is held to the widths it gives. An empty message's tree is the empty string.
+A summary beside it, `wire-facts-16042.meta.json`, records the format (schema 2), the build and the row count. Three sides carry widths but no tree, all of them client envelopes: `ClientEnvelope` (`0x0244`), `NestedMessage` (`0x025C`) and `0x038C`; the summary counts them, they're checked on the empty path, and every other side's tree is held to the widths it gives. An empty message's tree is the empty string.
 
 The table is our own numbers, kept beside the codec and public, so public CI checks it with no client data. It's regenerated for each client build outside the repository, and it holds for both the 64-bit and the 32-bit client of build 16042. Their trees agree on 1,146 of the 1,154 sides. Six, all envelopes, can't be compared between the two, and 2 differ only in that the 32-bit client also accepts two selector values far outside the range: 2^31 and all ones.
 
@@ -147,7 +147,7 @@ Two pairs of forms are treated as equal before comparing, because the wire can't
 
 For a selector wider than 8 bits, the client facts hold its arms only at 0, 1, 2, 3, `0xFF`, `0x100`, its top bit alone and all ones, so other values aren't compared. A layout that contains itself is reported, not expanded. The three client envelopes with no tree are checked on the empty path.
 
-**At `d3aa2dd`** (run [38877084087](https://github.com/NexusTomorrow/server/actions/runs/38877084087)), comparing whole trees, 823 of the 927 declared messages agree with the client, and 157 disagreements are pinned. 153 of them are new, found below the empty path; most read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked. Of the 55 empty-path pins, 4 carry over and the other 51 are gone, replaced by the tree comparison's own. At `7072554` (run [38877202011](https://github.com/NexusTomorrow/server/actions/runs/38877202011)) every message the client registers is declared: the 192 nobody had declared got neutral declarations made to agree with the client's trees, so 1,015 of 1,119 agree and the 157 pins stand.
+**At `d3aa2dd`** (run [38877084087](https://github.com/NexusTomorrow/server/actions/runs/38877084087)), comparing whole trees, 823 of the 927 declared messages agree with the client, and 157 disagreements are pinned. 153 of them are new, found below the empty path; most read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked. Of the 55 empty-path pins, 4 carry over and the other 51 are gone, replaced by the tree comparison's own. At `7072554` (run [38877202011](https://github.com/NexusTomorrow/server/actions/runs/38877202011)) every message the client registers is declared: the 192 nobody had declared got neutral declarations made to agree with the client's trees, so 1,015 of 1,119 agree and the 157 pins stand. At `cd601a0` (run [38915570345](https://github.com/NexusTomorrow/server/actions/runs/38915570345)), 1,022 agree and 152 are pinned: checking the first area corrected ten rows of the facts table itself, where an array began a field late or a list sat in the wrong place (`0x010B`, `0x0247`, `0x025E`, `0x0262`, `0x0427`, `0x067B`, `0x0761`, `0x0856`, `0x090B`, `0x098B`), and the area's own corrections settled pins of their own.
 
 The check began on the empty path alone. When it was first pinned, at `eff7f77` (run [38723274664](https://github.com/NexusTomorrow/server/actions/runs/38723274664)), 811 of the 927 declared messages agreed with the client facts, and 194 facts rows had no declared message yet. The other 116 messages held 117 disagreements, pinned as 116 entries because one message has two problems on the same side:
 
@@ -220,7 +220,7 @@ Settled in the codec's first tasks:
 
 Settled in stage 3, against the client:
 
-- **The opcode list's errata.** A layout the old code filed under `0x776E`, a typo, moves to `0x076E`, and one filed under `0x0511`, which isn't a client opcode, moves to `0x0513`. `0x07DF` is declared once. The layouts under `0x0851` and `0x0852` swap to the opcodes the client uses for them. `0x0635` is declared in both directions, and `0x03B3`, which the old code declared both ways, client to server only, as the client handles them. The opcode list has since been rebuilt as exactly the client's 1,119 wire opcodes, under neutral names.
+- **The opcode list's errata.** A layout the old code filed under `0x776E`, a typo, moves to `0x076E`, and one filed under `0x0511`, which isn't a client opcode, moves to `0x0513`. `0x07DF`, now `RealmChoice`, is declared once. The layouts under `0x0851` and `0x0852` swap to the opcodes the client uses for them. `0x0635` is declared in both directions, and `0x03B3`, which the old code declared both ways, client to server only, as the client handles them. The opcode list has since been rebuilt as exactly the client's 1,119 wire opcodes, under neutral names.
 - **The two swapped field pairs,** in `0x0094` and `0x0198`, take the client's order.
 
 ### Open
@@ -242,6 +242,7 @@ Settled in stage 3, against the client:
 | Claim | Basis |
 |---|---|
 | **The old models' idioms and counts** (2,175 default-width calls, 55 types both ways, 5 that disagree, 26 irregular) | Counted from the old models' source |
+| **The facts table checks itself too** | The first area's check found ten rows of the table wrong, each corrected at `614a690`; the checks run against each other, not only against the declarations |
 | **70 layout mismatches** | The old models checked against the client's layout facts |
 | **1,119 facts rows and their split** | The facts as recorded for build 16042 |
 | **93% and 98% automatic** | Estimates from the idiom counts. The converter's first run took 87%, and 93% once dependents followed |
