@@ -86,6 +86,32 @@ The gateway frames, decrypts and unwraps each message, looks up its opcode's row
 
 Which map types start on a dedicated thread, and how many overruns promote a pool map, are data as well. AOI and sleeping cells have their own settings, listed with them below.
 
+### The systems
+
+The core is built as these systems. Each one's design is on this page until the work to build it is planned; then it moves to a page of its own, and an explanation and reference pages follow once it lands, as [Documentation standards](Documentation-standards#a-systems-pages) describes. This table always points at a system's current page.
+
+| System | Does | Described on |
+|---|---|---|
+| **Host** | Composition root, configuration, start-up and orderly shutdown | [Ownership and the tick](#ownership-and-the-tick), [Hosting](#hosting) |
+| **Gateway** | Client connections: framing, decryption, the opcode table, login, and each session's writer | [The gateway and the client ports](#the-gateway-and-the-client-ports) |
+| **Codec** | Reads and writes every message from one declaration | [Codec design](Codec-design) |
+| **Owners** | The account, realm and map owners and their message queues | [Ownership and the tick](#ownership-and-the-tick) |
+| **Map scheduler** | Runs maps to their deadlines on the pool and dedicated threads | [Ownership and the tick](#ownership-and-the-tick) |
+| **Timer wheel** | Millisecond timers, waits and cooldowns per owner | [Ownership and the tick](#ownership-and-the-tick) |
+| **Event stream** | Typed game events per owner, dispatched from a queue | [Events and read models](#events-and-read-models) |
+| **Read model** | What a map needs from the realm or account, pushed as refreshes | [Events and read models](#events-and-read-models) |
+| **Entities** | World entities, units, players and creatures, and player components | [Entities, replication and the codec](#entities-replication-and-the-codec) |
+| **Replication** | Dirty sets, AOI, serializing once, the flush | [Entities, replication and the codec](#entities-replication-and-the-codec) |
+| **Persistence** | Change sets, the write-behind queue, id blocks, one context per schema | [Persistence](#persistence) |
+| **Rules** | The cast evaluator, the effect engine and the shared formula curves | [Authority and combat](#authority-and-combat) |
+| **Content** | Tables, content files, the importer and validator, trigger volumes | [Content and encounters](#content-and-encounters) |
+| **Encounters** | C# scripts bound by data id, the signal router, waits | [Content and encounters](#content-and-encounters) |
+| **Command layer** | Typed admin commands, permission checks and the audit | [Admin console and player portal](#admin-console-and-player-portal) |
+| **Web host** | The admin console and the player portal | [Admin console and player portal](#admin-console-and-player-portal) |
+| **CLI** | The local command front end | [Admin console and player portal](#admin-console-and-player-portal) |
+| **Harness** | The server in-process with headless clients, and its controls | [Verification](#verification) |
+| **Tools** | Bring-up, the model converter, the content importer and validator, later the geometry bake | [Repository and releases](#repository-and-releases) |
+
 ## Decisions
 
 ### Ownership and the tick

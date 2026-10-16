@@ -12,6 +12,8 @@ This wiki holds two different things: documentation of what's built, and thinkin
 
 Diátaxis has no slot for a design, because a design isn't documentation of a product; it's a record of a decision. That gap is where the RFD half lives. Kind governs a page's shape, and status governs its authority.
 
+**Three kinds of reader come here:** contributors working on the code, operators hosting a server, and anyone following the design. A guide is written for one of the first two, and says which in its opening paragraph.
+
 ## Page kinds
 
 Five kinds. Every page is exactly one of them.
@@ -41,7 +43,7 @@ Reference describes the machinery. It's led by the thing it documents, not by wh
 - **Its structure mirrors the system's structure.** One chapter per component or phase, in the order the code runs them. If the code is reorganized, the page is reorganized.
 - It's austere. State the fact, not the reason and not the recipe, and link out for both.
 - Tables are the default shape for anything enumerable: fields, opcodes, flags, ports, projects.
-- **Every reference page ends with a "Where the code lives" table:** piece and path, paths in backticks and repo-relative.
+- **Every reference page ends with a "Where the code lives" table:** piece and path, paths in backticks and repo-relative. So does every other page with a ref badge, because that table is how a changed path finds the pages that describe it.
 - No instructions. If you find yourself writing "you should", you're writing a guide.
 
 ### Explanation
@@ -83,7 +85,7 @@ Diátaxis's compass, applied to a paragraph or to a whole page:
 
 Then one more question, which sits outside the compass: **is it built?** Built means committed to the repository, on `bootstrap` or `main`. If not, it's a Design page wherever the compass points.
 
-If a draft resists the compass, it's almost always two pages. Split it. A built system usually ends up as an Explanation hub carrying the why, the vocabulary and how the pieces hook together, plus one Reference page per moving part, plus the Design page it grew out of. None of them restates another.
+If a draft resists the compass, it's almost always two pages. Split it. A built system ends up as a fixed set of pages, described under [A system's pages](#a-systems-pages).
 
 ## Trust
 
@@ -115,7 +117,7 @@ Every page opens with one row of badges, then a blank line, then the opening par
 |---|---|---|
 | **Kind and status** | every page | `<kind>-<status>-<status colour>`, with alt text "kind, status" |
 | **Verified** | every page stating a number, path or behaviour | The ISO date it was last checked. Dashes in a badge are doubled: `2026--10--15` |
-| **Ref** | every page checked against code | `<branch>-<short commit>`, grey, linked to the commit. The commit has to be pushed, or the link goes nowhere |
+| **Ref** | every page checked against code; never an index page, which holds no facts about code | `<branch>-<short commit>`, grey, linked to the commit. The commit has to be pushed, or the link goes nowhere |
 | **Run** | pages backed by a test run | `run-<date>`, linked to the workflow run |
 
 Grey is for facts; only the status badge carries colour, so the eye lands on trust first.
@@ -158,6 +160,27 @@ Where a thing goes, in the order the questions should be asked.
 
 **Pull requests track work. The wiki tracks understanding.** A page links to the pull request that changed it with a live state badge, and never writes the state out by hand, because that copy goes stale.
 
+### A system's pages
+
+The server is built as the systems listed on [Server core design](Server-core-design#the-systems), and each one collects the same set of pages over its life. They're named after the system, so a system's pages sit together in the page list.
+
+| Page | Kind | Arrives |
+|---|---|---|
+| **`<System>-design`** | Design | When the work to build the system is planned. Its decisions move off Server core design onto their own page: moved, not copied |
+| **`<System>`** | Explanation | When the system lands. It carries the why, how the system hooks to its neighbours, its vocabulary and its knobs, and it links the rest as the system's hub |
+| **`<System>-<part>`** | Reference | When the system lands, one per moving part with facts to look up |
+| **A goal, as a gerund** | Guide | Only where someone does something with the system: adding a message, adding a command, hosting a server |
+
+None of them restates another. Once the hub and its references exist, the design page moves to `committed` or `superseded` as [Shipping a design](#shipping-a-design) says, and the systems table on Server core design points at the hub.
+
+### Generated reference
+
+Where the code keeps an enumerable thing as a registry, such as its messages, runtime settings, commands, permissions or events, the reference page for it is generated from the built code by a tool in the repository, and committed here under the ref badge of the commit it was generated from.
+
+- **Never edit a generated page by hand.** Change the code or its documentation comments, and generate it again.
+- **No hand-written table copies a registry.** Link to the generated page. A second copy starts going stale on its first commit.
+- A generated page opens with a `NOTE` saying it's generated and from what, and carries the same badges as any reference page.
+
 ### What doesn't belong here
 
 - Changelogs, session notes, scratch files and tool output. If a page would be read once and never again, it isn't a wiki page.
@@ -170,7 +193,7 @@ Required sections per kind, grouped into chapters as the house style describes. 
 
 | Kind | Required sections |
 |---|---|
-| **Guide** | What you'll have; how it works, briefly; the procedure in performance order; troubleshooting; a quick reference table where one helps |
+| **Guide** | What you'll have; how it works, briefly; the procedure in performance order; troubleshooting; a quick reference table where one helps; where the code lives |
 | **Reference** | One chapter per component or phase, in code order; tables for every enumerable set; known edges; where the code lives |
 | **Explanation** | The shape of the machine and how the pieces hook together; vocabulary, if the system introduces terms; the knobs, at a level that survives a refactor; where the code lives |
 | **Design** | The whole idea in three sentences or fewer; why; the decisions, locked or open; rejected, with what killed each one; verification status; open questions |
@@ -202,9 +225,17 @@ When the code lands, the truth moves off the design page and onto Reference and 
 
 When a change touches something a page describes, re-badge that page in the same piece of work. Wiki edits aren't a separate task from the work; they're part of it.
 
+A page is due for a check when any path in its "Where the code lives" table changed since the commit its ref badge names:
+
+```powershell
+git diff --name-only <badge commit>..origin/bootstrap -- <paths from the table>
+```
+
+Empty output means the code it describes hasn't moved, so a re-verify touches only the pages that print something.
+
 ### Home is the index
 
-[Home](Home) lists every live page exactly once, grouped by kind, each with a one-line hook. Tombstones aren't listed. A page that isn't on Home doesn't exist as far as a reader is concerned, so adding the link is part of creating the page. The sidebar carries the same list.
+[Home](Home) lists every live page exactly once, each with a one-line hook. While the wiki is small it groups pages by kind. Once it passes about twenty pages it groups them by area instead, a system or a reader's concern such as hosting, with each page's kind beside it, because readers come looking for a system rather than a kind of page. Tombstones aren't listed. A page that isn't on Home doesn't exist as far as a reader is concerned, so adding the link is part of creating the page. The sidebar carries the same list.
 
 ### Commits
 
@@ -227,7 +258,7 @@ One logical change per commit. Pull before you write, because more than one of u
 5. Every path, identifier and command is backticked, and paths are repo-relative.
 6. No em dashes, and Canadian spelling in prose.
 7. Internal links use page names, external links are real URLs, nothing is a bare URL, and pull requests carry live state badges.
-8. A "Where the code lives" table, if it's a reference or explanation page.
+8. A "Where the code lives" table on every page with a ref badge.
 9. Diagrams top-down and narrow enough to clear the viewer's controls.
 10. Nothing from the "doesn't belong here" list.
 11. Linked from Home and the sidebar under its kind.

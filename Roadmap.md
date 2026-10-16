@@ -104,3 +104,11 @@ The codec is built in three stages, and the first two are on `bootstrap`, each r
 
 - Whether pregame sends what the client needs to offer the Expert start and the level-50 entry.
 - Which systems in step 6 come after events and the read model, beyond the order above.
+
+## Where the code lives
+
+| Piece | Path |
+|---|---|
+| What each step delivers | `Source/`, `Tools/` |
+| The tests behind each step's status | `Tests/` |
+| The CI workflow that runs them | `.github/workflows/test.yml` |

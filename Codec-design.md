@@ -291,3 +291,15 @@ Settled in stage 3, against the client:
 - Which client fields are signed.
 - Element layouts beyond the empty path, and union arms other than the first, which the facts table doesn't hold yet.
 - Whether the two old models that were never registered were meant to be live. They're converted either way.
+
+## Where the code lives
+
+| Piece | Path |
+|---|---|
+| The codec: the bit reader and writer and the declaration attributes | `Source/NexusTomorrow.Network.Codec/` |
+| The client facts table | `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl` |
+| The source generator | `Source/NexusTomorrow.Network.Codec.Generator/` |
+| The message declarations | `Source/NexusTomorrow.Network.World/`, `Source/NexusTomorrow.Network.Auth/` |
+| The model converter | `Tools/NexusTomorrow.ModelConverter/` |
+| The equivalence harness and the frozen old code it checks against | `Tests/NexusTomorrow.Network.Equivalence.Tests/`, `Tests/NexusTomorrow.Network.Legacy/` |
+| The codec's and the generator's tests | `Tests/NexusTomorrow.Network.Codec.Tests/`, `Tests/NexusTomorrow.Network.Codec.Generator.Tests/` |

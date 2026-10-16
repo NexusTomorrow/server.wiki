@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 4bb1920](https://img.shields.io/badge/bootstrap-4bb1920-6e7781)](https://github.com/NexusTomorrow/server/commit/4bb1920)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 07ccf71](https://img.shields.io/badge/bootstrap-07ccf71-6e7781)](https://github.com/NexusTomorrow/server/commit/07ccf71)
 
 Running the test suite on your own machine, and running it in CI on GitHub's runners if you have write access to the repository. Why CI runs only when dispatched is on [Branches and workflow](Branches-and-workflow).
 
@@ -136,3 +136,11 @@ The workflow doesn't run on pull requests. A maintainer dispatches it on your br
 | **Watch a run** | `gh run watch <run id> --repo NexusTomorrow/server` |
 | **Get the results** | `gh run download <run id> --repo NexusTomorrow/server --name test-results` |
 | **Read a failed build** | `gh run view <run id> --repo NexusTomorrow/server --log-failed` |
+
+## Where the code lives
+
+| Piece | Path |
+|---|---|
+| The SDK band and the test runner | `global.json` |
+| The CI workflow and its checks | `.github/workflows/test.yml` |
+| Suppressing a rule with its reason | `CONTRIBUTING.md` |

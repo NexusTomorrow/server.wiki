@@ -93,6 +93,7 @@ In running prose, a plain link (`[#1](...)`) is fine.
 - A space between value and unit: `2.3 GB`, `25 ms`.
 - Thousands separators from four digits up: `1,028`.
 - Bit patterns in hex with a `0x` prefix, in backticks: `0x087F`.
+- **A message is named with its opcode beside it:** `ServerEntityCCStateSet` (`0x087F`). The client fixes the opcode; the name is ours, and it can change as each message is checked against the client. Where the two disagree, the opcode is right.
 - Dates in ISO form, `YYYY-MM-DD`, everywhere. Never "last Tuesday".
 
 ### Spelling and voice
