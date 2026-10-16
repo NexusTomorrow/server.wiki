@@ -180,6 +180,7 @@ Where the code keeps an enumerable thing as a registry, such as its messages, ru
 - **Never edit a generated page by hand.** Change the code or its documentation comments, and generate it again.
 - **No hand-written table copies a registry.** Link to the generated page. A second copy starts going stale on its first commit.
 - A generated page opens with a `NOTE` saying it's generated and from what, and carries the same badges as any reference page.
+- **A generated set comes with its own index page,** and Home and the sidebar list that index rather than every page in the set. The message reference is one: `Messages` lists every message and links each area's page.
 
 ### What doesn't belong here
 
@@ -246,7 +247,7 @@ Empty output means the code it describes hasn't moved, so a re-verify touches on
 
 ### Home is the index
 
-[Home](Home) lists every live page exactly once, each with a one-line hook. While the wiki is small it groups pages by kind. Once it passes about twenty pages it groups them by area instead, a system or a reader's concern such as hosting, with each page's kind beside it, because readers come looking for a system rather than a kind of page. Tombstones aren't listed. A page that isn't on Home doesn't exist as far as a reader is concerned, so adding the link is part of creating the page. The sidebar carries the same list.
+[Home](Home) lists every live page exactly once, each with a one-line hook, except the pages of a generated set, which Home reaches through the set's index. While the wiki is small it groups pages by kind. Once it passes about twenty pages it groups them by area instead, a system or a reader's concern such as hosting, with each page's kind beside it, because readers come looking for a system rather than a kind of page. Tombstones aren't listed. A page that isn't on Home doesn't exist as far as a reader is concerned, so adding the link is part of creating the page. The sidebar carries the same list.
 
 ### Commits
 
@@ -272,7 +273,7 @@ One logical change per commit. Pull before you write, because more than one of u
 8. A "Where the code lives" table on every page with a ref badge.
 9. Diagrams top-down and narrow enough to clear the viewer's controls.
 10. Nothing from the "doesn't belong here" list.
-11. Linked from Home and the sidebar under its kind.
+11. Linked from Home and the sidebar under its kind, or from its generated set's index.
 12. If it replaces or is replaced by another page, both directions are stated.
 
 ## Sources
