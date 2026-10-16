@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 09b1435](https://img.shields.io/badge/bootstrap-09b1435-6e7781)](https://github.com/NexusTomorrow/server/commit/09b1435)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap c5b0774](https://img.shields.io/badge/bootstrap-c5b0774-6e7781)](https://github.com/NexusTomorrow/server/commit/c5b0774)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/bootstrap/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -18,7 +18,7 @@ CI adds three checks: before it builds, every commit message since `main` and a 
 
 ### Where it came from
 
-The code we started from followed NexusForever's house style: British spelling, a region around injected fields, enum values aligned on the `=`, past-tense commit messages. We kept it while we were contributing upstream, because matching the maintainer's style is part of being a good contributor. With no upstream left to match, every rule had to earn its place again. We picked the standard in one go, before the codec converter writes about 1,250 files in it, so nothing gets restyled twice.
+The code we started from followed NexusForever's house style: British spelling, a region around injected fields, enum values aligned on the `=`, past-tense commit messages. We kept it while we were contributing upstream, because matching the maintainer's style is part of being a good contributor. With no upstream left to match, every rule had to earn its place again. We picked the standard in one go, before the codec's converter rewrote about 1,250 files, so nothing was restyled twice.
 
 ## Our choices, and why
 
@@ -26,7 +26,7 @@ The code we started from followed NexusForever's house style: British spelling, 
 
 The client's own names are American, and so are .NET's (`Initialize`, `Color`). The old code modelled the client's `HousingNeighborhoodInfo` table as `HousingNeighbourhoodInfoEntry`, and even had a `Neighbourhood` class living in `Neighborhood.cs`. So a message or table field takes the client's own name where the client has one: the table model is now `HousingNeighborhoodInfoEntry`, and the opcode list says `ServerPathInitialize`. Spelling in comments and prose isn't policed.
 
-The wire models in `Network.World` keep their old names for now. The codec's converter rewrites them, and its equivalence check pairs old and new types by name, so they're renamed after the conversion, one area at a time.
+The wire models in `Network.World` and `Network.Auth` still carry the old code's names. Each takes the client's own name once it's been checked against the client; until then it gets a neutral name, so the code never claims a meaning nobody has checked. Opcode `0x0178` is the first: it's `Server0178`.
 
 ### Underscored fields, and `s_` for statics
 
@@ -52,7 +52,7 @@ A class is `sealed` unless it was built to be inherited from. The JIT can devirt
 
 ### Nullable on everywhere
 
-Nullable reference types are on in every project, and nullable warnings are errors. A lookup that can miss returns `T?` and its callers handle the miss; `!` appears only where a null is impossible, with a comment saying why. A `required` configuration member is also validated where it's bound, because the configuration binder sets members through reflection and ignores `required`.
+Nullable reference types are on in every project, and nullable warnings are errors. The one exception is the two message-declaration projects, `Network.World` and `Network.Auth`, which come under the rule with the message audit's rename. A lookup that can miss returns `T?` and its callers handle the miss; `!` appears only where a null is impossible, with a comment saying why. A `required` configuration member is also validated where it's bound, because the configuration binder sets members through reflection and ignores `required`.
 
 ### Imperative commits with a blank line
 
@@ -71,11 +71,10 @@ A rule that genuinely doesn't fit some code is switched off for that code, in `.
 | **`Game.Static`**, **`GameTable`** | CA1707, CA1711, CA1720 | Data-shape code keeps the client's own names: its enum values, type names and value kinds |
 | **`GameTable/Model`** | CA1051 | Table row models are field records the loader fills by position, so their fields stay public fields |
 | **`ClientConnector/Native`** | CA1051, CA1707 | Win32 interop structs keep the API's names and field layout, which the marshaller reads |
-| **`GameMessageOpcode.cs`** | CA1707 | One opcode keeps the old code's number-based name, `Server_0x178_SoundTrigger`, while the legacy snapshot that names it stands; it's renamed when the snapshot goes, and the suppression with it |
-| **The packet primitives the codec retires** | IDE1006, CA1720, CA1816, CA2208 | Replaced in the codec step; fixing code that's about to be deleted is wasted work |
-| **`Network.World`**, **`Network.Auth`** | Every analyser, in their project files | Their models are declarations that still keep the old code's member names, until the codec's last task brings them under the analysers and removes the suppression |
-| **`Network.World`**, **`Network.Auth`** | The generator's `NTC003` and `NTC006`, with `<NoWarn>` | The converted models keep the old code's widths on purpose, so they can be proven byte for byte; the codec's third stage settles each width from the client facts. Every converted model in the two projects is affected, so the suppression is project-wide |
-| **The legacy snapshot**, `Tests/NexusTomorrow.Network.Legacy` | Every analyser; CS0436 | An unchanged copy of the old models that the conversion is proven against, so it keeps them exactly as they were. Its copies shadow the originals it references, and they're the ones it compares. It goes in the codec's third stage |
+| **`Network.Codec.Generator`** | RS2008 | Release tracking serves analysers published as packages; this generator ships only inside the repository, built with the projects that use it |
+| **`Network.World`**, **`Network.Auth`**, and `Network`'s message models | IDE1006 | The declarations still carry the old code's member names until each is renamed under the message audit, which then brings them under the naming rules |
+| **`Network.World`**, **`Network.Auth`** | Every analyser, in their project files | The same declarations, switched off as a whole until the audit's rename, when the analysers come on and the suppression goes |
+| **`Network.World`**, **`Network.Auth`** | The generator's `NTC003` and `NTC006`, with `<NoWarn>` | The declarations keep the old code's widths until the message audit checks each one's full layout against the client. Every declaration in the two projects is affected, so the suppression is project-wide |
 
 ## The hot-path tier
 

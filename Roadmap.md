@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 07ccf71](https://img.shields.io/badge/bootstrap-07ccf71-6e7781)](https://github.com/NexusTomorrow/server/commit/07ccf71) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38728379667)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap c5b0774](https://img.shields.io/badge/bootstrap-c5b0774-6e7781)](https://github.com/NexusTomorrow/server/commit/c5b0774) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38847142696)
 
 The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
 
@@ -63,7 +63,7 @@ Two run-time checks are owed before `bootstrap` merges into `main`, both on a ma
 
 ### Step 2
 
-The codec is built in three stages, and the first two are on `bootstrap`, each reviewed. Stage 1 is the machinery: the bit reader and writer, the hot-path switch, the declaration language, the source generator, and the client facts table with its check. Stage 2 declared every one of the old message models, 1,254 of them, and proved 1,227 declared types bit for bit against the old code; the 26 it couldn't prove are defects in the old code. Stage 3, now under way, fixes those defects and everything else the facts check reports, settles the opcode list, and deletes the old code. The code standard is enforced, so the converter writes in the final style from the start. The design, and what's still open in it, is on [Codec design](Codec-design).
+The codec is built in three stages, and the first two are on `bootstrap`, each reviewed. Stage 1 is the machinery: the bit reader and writer, the hot-path switch, the declaration language, the source generator, and the client facts table with its check. Stage 2 declared every one of the old message models, 1,254 of them, and proved 1,227 declared types bit for bit against the old code; the 26 it couldn't prove are defects in the old code. Stage 3 has settled the opcode list and the swapped fields, brought the facts check down to 55 pinned disagreements, and deleted the old code: its reader and writer, its packet layer, the converter, and the copy of the old models the conversion was proven against. The facts check is the proof that remains. The design, and what's still open in it, is on [Codec design](Codec-design).
 
 **Stage 3 is paused for an audit of every message.** We assume every message and opcode we inherited is wrong until the client says otherwise. Before any more feature work, every message the client registers is checked against the client: its full layout first, then what it's for and what each of its fields means, and for the flows milestone one needs, the order the client expects. Each declaration records how far it has been verified, and a test holds every message to that, so nothing is used before it's verified. Until a message is verified it carries a neutral name and its fields carry no meaning, so the code never claims something nobody has checked. The results are published on this wiki as a protocol reference generated from the declarations, and step 3 starts once the audit closes.
 
@@ -98,7 +98,7 @@ The codec is built in three stages, and the first two are on `bootstrap`, each r
 
 | Claim | Basis |
 |---|---|
-| **Steps 1 and 2 so far build and their tests pass** | The CI run in the header badge: 268 of 268, step 1's seven among them |
+| **Steps 1 and 2 so far build and their tests pass** | The CI run in the header badge: 215 of 215, step 1's seven among them |
 | **The SRP6 key fix** | A test that fails on the old derivation and passes on the new one |
 | **`MapGenerator` and `ClientConnector` still work** | Not run since the nullable work. Owed, as above |
 | **Milestone one's message list** | Established from the client; the in-game pass that opens every window once is still to do |

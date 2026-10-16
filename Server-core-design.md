@@ -110,7 +110,7 @@ The core is built as these systems. Each one's design is on this page until the 
 | **Web host** | The admin console and the player portal | [Admin console and player portal](#admin-console-and-player-portal) |
 | **CLI** | The local command front end | [Admin console and player portal](#admin-console-and-player-portal) |
 | **Harness** | The server in-process with headless clients, and its controls | [Verification](#verification) |
-| **Tools** | Bring-up, the model converter, the content importer and validator, later the geometry bake | [Repository and releases](#repository-and-releases) |
+| **Tools** | Bring-up, the content importer and validator, later the geometry bake | [Repository and releases](#repository-and-releases) |
 
 ## Decisions
 
@@ -210,7 +210,7 @@ The settings are the admit and drop radii, the tiers and their update rates, the
 
 **Transport is Kestrel's socket handling,** with `NoDelay` on, send backpressure, one flush per session per tick, the frame length written at the header's true width, and the client's transport ping answered.
 
-**Each message is declared once.** A declaration is a C# type marked with its opcode and direction, every field carrying its bit width and signedness, plus four computed shapes: a string, a counted array, a union picked by a type field, and a byte-aligned blob. A source generator writes the reader, writer and size for both directions, so the test harness's client side comes from the same declaration as the server's. **A field without an explicit width is a build error.** A one-off converter turns the old message models into declarations. [Codec design](Codec-design) has the declaration format, the generator's rules, the facts table and the conversion.
+**Each message is declared once.** A declaration is a C# type marked with its opcode and direction, every field carrying its bit width and signedness, plus four computed shapes: a string, a counted array, a union picked by a type field, and a byte-aligned blob. A source generator writes the reader, writer and size for both directions, so the test harness's client side comes from the same declaration as the server's. **A field without an explicit width is a build error.** A one-off converter turned the old message models into declarations, and was deleted once its work was proven. [Codec design](Codec-design) has the declaration format, the generator's rules, the facts table and the conversion.
 
 ### Events and read models
 
@@ -352,7 +352,7 @@ The command layer and the CLI ship with milestone one, because the test harness 
 
 ### Repository and releases
 
-**The layout** is `Source/`, `Content/` (the public per-zone files), `Tests/` and `Tools/` (bring-up, the model converter, the content importer and validator), with the client-facts table beside the codec. What's there today is on [Repository layout](Repository-layout).
+**The layout** is `Source/`, `Content/` (the public per-zone files), `Tests/` and `Tools/` (bring-up, the content importer and validator), with the client-facts table beside the codec. What's there today is on [Repository layout](Repository-layout).
 
 **Bring-up is one PowerShell script:** check prerequisites, extract tables and maps from your own client, start PostgreSQL (installed, or one container), run the migrations, import content, start the server. It uses the same binary and configuration shape as a real deployment.
 

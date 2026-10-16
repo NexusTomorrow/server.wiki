@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap 07ccf71](https://img.shields.io/badge/bootstrap-07ccf71-6e7781)](https://github.com/NexusTomorrow/server/commit/07ccf71) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38728379667)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781) [![bootstrap c5b0774](https://img.shields.io/badge/bootstrap-c5b0774-6e7781)](https://github.com/NexusTomorrow/server/commit/c5b0774) [![run 2026-10-15](https://img.shields.io/badge/run-2026--10--15-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38847142696)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -24,7 +24,6 @@ What's in the repository today: the files at its root, every project and what it
 |---|---|
 | **`Source/`** | Every project, and the solution `Source/NexusTomorrow.slnx` |
 | **`Tests/`** | One test project per project under test |
-| **`Tools/`** | One-off tools that work on the code itself; today the model converter, deleted when the codec step ends |
 | **`Build/HotPath/`** | The hot-path ban list (`BannedSymbols.txt`) and the rules it raises to errors (`HotPath.globalconfig`) |
 | **`.github/workflows/`** | The `Tests` workflow |
 
@@ -43,12 +42,12 @@ Every library targets `net10.0`, except the generator, which targets `netstandar
 | **`NexusTomorrow.GameTable`** | Typed loading of the client's game tables (`.tbl`) and text tables | `Game.Static`, `Shared` | On |
 | **`NexusTomorrow.Network.Codec`** | The bit reader and writer, the declaration attributes, the layout types, and the client facts table. Hot path | | On |
 | **`NexusTomorrow.Network.Codec.Generator`** | The source generator that writes each declared type's reader, writer and layout, and its diagnostics `NTC001` to `NTC013` | | On |
-| **`NexusTomorrow.Network`** | The old bit-level reader and writer, message framing, the opcode list, and the `[WireMessage]` attribute beside it | `Cryptography`, `Network.Codec`, `Shared` | On |
+| **`NexusTomorrow.Network`** | The opcode list, the `[WireMessage]` attribute, the few messages every server shares (the hello, and the encrypted and packed envelopes), `NetworkGuid`, and the network configuration | `Network.Codec`, `Shared`; the generator | On |
 | **`NexusTomorrow.Network.Sts`** | Message models for the STS login protocol, in XML | | On |
 | **`NexusTomorrow.Network.Auth`** | Message declarations for the auth server; the generated reader and writer are their only code | `Game.Static`, `Network`; the generator | Off |
 | **`NexusTomorrow.Network.World`** | Message declarations for the world server; the generated reader and writer are their only code | `Game.Static`, `Network`; the generator | Off |
 
-The two projects with nullable reference types off are the ones the codec's conversion replaces; they're converted as part of it. Every project builds with every warning as an error; those two also switch their analysers off until then. `Network`, `Network.Auth` and `Network.World` run the generator, which writes each model's reader, writer and size, and one `WireMessages` registry per assembly with a factory per direction keyed by opcode. The old bit reader and writer still sit in `Network` until stage 3 deletes them; only the legacy snapshot uses them now.
+Every project builds with every warning as an error. The two with nullable reference types off also switch their analysers off, until the message audit renames their declarations and brings them under both. `Network`, `Network.Auth` and `Network.World` run the generator, which writes each model's reader, writer and size, and one `WireMessages` registry per assembly with a factory per direction keyed by opcode. Nothing else in the tree reads or writes a message.
 
 ### Tools
 
@@ -56,16 +55,15 @@ The two projects with nullable reference types off are the ones the codec's conv
 |---|---|---|
 | **`NexusTomorrow.MapGenerator`** | Extracts the game tables and localization files from your client, and generates `.nfmap` map files from its area files | `GameTable`, `IO`, `Shared` |
 | **`NexusTomorrow.ClientConnector`** | Starts your client with a server's address on its command line. Windows only | `Shared` |
-| **`NexusTomorrow.ModelConverter`**, in `Tools/` | Converts the old message models into codec declarations, in place, and reports every type it leaves alone. One-off | `Game.Static`, `Network` |
 
-How to run the first two is in the repository's `README.md`. Their output is built from your client and never goes in the repository. The converter reads only our own source.
+How to run them is in the repository's `README.md`. Their output is built from your client and never goes in the repository.
 
 ### Packages
 
 | Package | Used by |
 |---|---|
 | **`Microsoft.Extensions.*`** (configuration, dependency injection, logging, options) | `Shared`, `Network`, `GameTable`, `MapGenerator`, the tests |
-| **`Microsoft.CodeAnalysis.CSharp`**, **`Microsoft.CodeAnalysis.Analyzers`** | The generator and its tests; the converter and its tests |
+| **`Microsoft.CodeAnalysis.CSharp`**, **`Microsoft.CodeAnalysis.Analyzers`** | The generator and its tests |
 | **`Microsoft.CodeAnalysis.BannedApiAnalyzers`** | Every hot-path project, added by `Directory.Build.targets` |
 | **`NLog`** | `Shared` |
 | **`Newtonsoft.Json`** | `GameTable`, `ClientConnector` |
@@ -79,19 +77,13 @@ How to run the first two is in the repository's `README.md`. Their output is bui
 
 | Project | Tests |
 |---|---|
-| **`NexusTomorrow.Network.Codec.Tests`** | The bit reader and writer against hand-derived bytes and against the old reader and writer; strings and packed floats; generated code on test messages of every member shape; the facts check over every message `Network`, `Network.Auth` and `Network.World` declare, with each disagreement pinned |
+| **`NexusTomorrow.Network.Codec.Tests`** | The bit reader and writer against hand-derived bytes; strings and packed floats; generated code on test messages of every member shape; the facts check over every message `Network`, `Network.Auth` and `Network.World` declare, with each disagreement pinned |
 | **`NexusTomorrow.Network.Codec.Generator.Tests`** | Every diagnostic, and the source the generator emits |
-| **`NexusTomorrow.ModelConverter.Tests`** | Each conversion pattern, on models compiled against the real old reader and writer |
-| **`NexusTomorrow.Network.Equivalence.Tests`** | That every converted type writes and reads the same bytes as its old twin in the legacy snapshot, and that the harness catches the mistakes it's built to catch. Temporary, deleted with the snapshot |
 | **`NexusTomorrow.Cryptography.Tests`** | The SRP6 session key is always 64 bytes |
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
 
-268 tests in all, in seven xUnit v3 test applications on Microsoft Testing Platform: 146 in the codec's, 64 in the generator's, 30 in the equivalence harness's, 21 in the converter's, and 7 in the other three. One of the equivalence tests covers every converted type.
-
-### The legacy snapshot
-
-`Tests/NexusTomorrow.Network.Legacy` holds no tests. It's an unchanged copy of the old message models from `Network.World`, `Network.Auth` and `Network`, compiled against the old reader and writer, so the conversion can be proven to produce the same bytes as the code it replaces. It's temporary: the codec's third stage deletes it along with the old primitives.
+215 tests in all, in five xUnit v3 test applications on Microsoft Testing Platform: 144 in the codec's, 64 in the generator's, and 7 in the other three. The facts check, among the codec's tests, covers every declared message.
 
 ### The workflow
 
@@ -115,10 +107,9 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 
 ## Known edges
 
-- `NexusTomorrow.Network.Auth` and `NexusTomorrow.Network.World` still opt out of nullable reference types, switch their analysers off, and suppress the generator's `NTC003` and `NTC006` with `<NoWarn>`, until the codec's third stage settles each width from the client facts and brings them under the analysers. Their model classes keep their old names until then too, so `ServerPathInitialise` the class answers to `ServerPathInitialize` the opcode.
-- The facts check pins 55 disagreements with the client facts, each with its reason, until the codec's third stage fixes them.
-- The legacy snapshot is a second copy of every old model, about 1,180 files, until stage 3 deletes it. Its copies shadow the originals it references, on purpose: they're the ones it compares.
-- `GameMessageOpcode.cs` still names one opcode by its number, `Server_0x178_SoundTrigger`. The duplicate value it used to declare is settled.
+- `NexusTomorrow.Network.Auth` and `NexusTomorrow.Network.World` still opt out of nullable reference types, switch their analysers off, and suppress the generator's `NTC003` and `NTC006` with `<NoWarn>`, until the message audit renames their declarations and checks each one's full layout against the client. Their model classes keep the old code's names until then, so `ServerPathInitialise` the class answers to `ServerPathInitialize` (`0x06BC`) the opcode.
+- The facts check pins 55 disagreements with the client facts, each with its reason. The message audit's full-layout check takes them over.
+- There's no message framing yet. The old code's framing was deleted with its packet layer, unused; framing comes back with the core skeleton's transport, built on the codec.
 - `MapGenerator` and `ClientConnector` haven't been run against a real client since the nullable work changed how they read their settings.
 - The old server's login front door, permissions and GM command definitions aren't here yet. They were part of the trunk that was deleted, and come back lifted from the old code when the core is ready for them.
 
@@ -130,7 +121,6 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 | Projects | `Source/NexusTomorrow.*/` |
 | The codec | `Source/NexusTomorrow.Network.Codec/` |
 | The generator | `Source/NexusTomorrow.Network.Codec.Generator/` |
-| The converter | `Tools/NexusTomorrow.ModelConverter/` |
 | The client facts table | `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl` |
 | The hot-path switch and list | `Directory.Build.targets`, `Build/HotPath/` |
 | Tests | `Tests/NexusTomorrow.*.Tests/` |
