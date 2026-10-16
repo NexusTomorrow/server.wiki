@@ -97,7 +97,7 @@ What R1 can't see: fields of equal width swapped, a float against an integer, si
 
 ### Feature areas
 
-Messages are checked one feature area at a time (chat, guilds, housing and so on), because a feature's messages share code, tables and behaviour, and what's learned about one informs the rest. The client allocated each feature a contiguous block of opcodes, so the blocks give the areas. Milestone one's go first: pregame and realm, character select, world entry, entity commands and movement, and chat.
+Messages are checked one feature area at a time (chat, guilds, housing and so on), because a feature's messages share code, tables and behaviour, and what's learned about one informs the rest. Milestone one's go first: pregame and realm, character select, world entry, entity commands and movement, and chat. Where one area ends and the next begins is still being settled, since the first area's messages don't all fall in one block of opcodes. An area's name groups messages; it doesn't claim anything about what they do.
 
 Each area is reviewed on its own before its page of the protocol reference is generated again.
 
@@ -161,7 +161,7 @@ Each new test is shown to fail the way it should before it's trusted: a run with
 ## Open questions
 
 - Whether the full-layout facts reach every path, such as a union selector wider than 8 bits or an array gated by a flag. A path found later is added to them, and to the tree check.
-- The order of the feature areas after milestone one's.
+- How a feature area's boundary is drawn, and the order of the areas after milestone one's.
 
 ## Where the code lives
 
