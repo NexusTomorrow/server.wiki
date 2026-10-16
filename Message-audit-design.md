@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 9c93c58](https://img.shields.io/badge/bootstrap-9c93c58-6e7781)](https://github.com/NexusTomorrow/server/commit/9c93c58) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38852967763)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 2ee1445](https://img.shields.io/badge/bootstrap-2ee1445-6e7781)](https://github.com/NexusTomorrow/server/commit/2ee1445) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38855029660)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It pauses the codec's third stage on the [Roadmap](Roadmap), and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -52,7 +52,7 @@ An enum-typed field gets its enum back only once its set of values is confirmed,
 `RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `fadf745` it reads "927 declared messages: 0 read to fields; 927 unverified."
 
 - **Every declared message is at `Fields` or above, or listed in a pinned `Unverified` set.** A listed message that reaches `Fields` fails as stale, so the list only ever shrinks. It starts as every declaration and ends empty.
-- **A message at `Purpose` or above has a `<summary>`.** At `Fields` or above, every wire member has one, and no member is still named `Unknown<n>` unless its summary says the client reads it and ignores it.
+- **A message at `Purpose` or above has a `<summary>`.** At `Fields` or above, every wire member of every layout it reaches has one, whatever the member's accessibility and whichever model project holds the layout, and no member is still named `Unknown<n>` unless its summary says the client reads it and ignores it.
 - **Once the core skeleton adds dispatch, nothing below `Fields` can be used:** registering a handler for one, or sending one, fails a test over the dispatch table. Until then the shrinking list is the gate.
 
 The build writes XML documentation for `Network`, `Network.Auth` and `Network.World`, and the test reads it. CS1591 is off for the wire declarations, because the test enforces documentation by rung instead, and a message nobody has checked shouldn't be made to describe itself.

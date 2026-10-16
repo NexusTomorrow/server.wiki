@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 9c93c58](https://img.shields.io/badge/bootstrap-9c93c58-6e7781)](https://github.com/NexusTomorrow/server/commit/9c93c58) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38852967763)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 2ee1445](https://img.shields.io/badge/bootstrap-2ee1445-6e7781)](https://github.com/NexusTomorrow/server/commit/2ee1445) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38855029660)
 
 The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
 
@@ -98,7 +98,7 @@ The codec is built in three stages, and the first two are on `bootstrap`, each r
 
 | Claim | Basis |
 |---|---|
-| **Steps 1 and 2 so far build and their tests pass** | The CI run in the header badge: 221 of 221, step 1's seven among them |
+| **Steps 1 and 2 so far build and their tests pass** | The CI run in the header badge: 223 of 223, step 1's seven among them |
 | **The SRP6 key fix** | A test that fails on the old derivation and passes on the new one |
 | **`MapGenerator` and `ClientConnector` still work** | Not run since the nullable work. Owed, as above |
 | **Milestone one's message list** | Established from the client; the in-game pass that opens every window once is still to do |
