@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap cb985d3](https://img.shields.io/badge/bootstrap-cb985d3-6e7781)](https://github.com/NexusTomorrow/server/commit/cb985d3) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38857101195)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 9f13a55](https://img.shields.io/badge/bootstrap-9f13a55-6e7781)](https://github.com/NexusTomorrow/server/commit/9f13a55) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38863032351)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -59,11 +59,11 @@ On a collection, the scalar attribute describes the element: `[Array(CountBits =
 
 ### Where it lives
 
-The bit reader and writer, the attributes and the layout types live in their own project, `NexusTomorrow.Network.Codec`. It's the first project marked as hot path, so the build bans LINQ, reflection, boxing conversions, streams and blocking calls in it (the [code standard](Code-standard) has the list). The reader and writer are `ref struct`s over spans, least significant bit first as the client reads and writes, and neither has a default width.
+The bit reader and writer, the attributes, the layout types and the layout tree live in their own project, `NexusTomorrow.Network.Codec`. It's the first project marked as hot path, so the build bans LINQ, reflection, boxing conversions, streams and blocking calls in it (the [code standard](Code-standard) has the list). The reader and writer are `ref struct`s over spans, least significant bit first as the client reads and writes, and neither has a default width.
 
 ### What the generator writes
 
-For each declared type: a reader, a writer, a size in bits, a constant for fixed layouts, and the widths on its empty path, so the facts check can compare declarations without running anything. One registry per assembly, `WireMessages`, holds every message's layout and a factory per direction keyed by opcode; it replaces the old reflection walk that found message types at start-up. The write path allocates nothing: the size picks a pooled buffer, and the writer fills a span. A test measures a generated `Write` and requires zero allocated bytes, since the build's banned-API check can't see generated code.
+For each declared type: a reader, a writer, a size in bits, a constant for fixed layouts, the widths on its empty path, and its full [layout tree](#the-layout-tree), so the facts check can compare declarations without running anything. The tree is `WireLayout.TreeText`, and `WireLayout.Tree` parses it on first use. `[WireLayoutData]` carries it as well, so a struct declared in another assembly nests into its holder's tree, and a test holds every declared message's tree to the empty path the facts check already proves. One registry per assembly, `WireMessages`, holds every message's layout and a factory per direction keyed by opcode; it replaces the old reflection walk that found message types at start-up. The write path allocates nothing: the size picks a pooled buffer, and the writer fills a span. A test measures a generated `Write` and requires zero allocated bytes, since the build's banned-API check can't see generated code.
 
 **A union's selector comes from its arm.** The writer takes the selector value from the arm's `[UnionCase]` and sets the selector property to match, so the two can't disagree. In the old code the selector was a separate property set by the caller. On read, an unknown selector throws; it never stops reading quietly.
 
@@ -92,6 +92,35 @@ The generator refuses to emit code for a type that breaks a rule, and the build 
 A type with any error gets no generated code at all, and neither does a type that nests or derives from it. So a bad declaration fails at the declaration, never somewhere in generated code.
 
 The generator places each diagnostic on its declaration's syntax tree, so `.editorconfig` severities and `#pragma` reach it exactly as they reach the compiler's own: a warning such as `NTC003` can be suppressed for one file, with its reason. No project suppresses either warning today.
+
+### The layout tree
+
+Every layout, a declaration's or the client's, can be written as one tree in one line of text. The codec reads and writes that text with `WireTree.Parse` and `WireTree.Format`, as `WireNode`s.
+
+A tree is a sequence of nodes in wire order. Structs dissolve into it: a nested struct's or a base type's nodes sit inline in the sequence that holds them, a fixed array repeats its element inline, a vector is one field per component, and a pad is fields of at most 64 bits. Only arrays and unions nest, because only they hold a sequence of their own.
+
+| Text | Node | Empty path |
+|---|---|---|
+| **`32`** | A field of 32 bits, 1 to 64. Selectors and counts are fields too | `32` |
+| **`w`** | A wide string: a 1-bit form flag, a 7 or 15-bit length, then UTF-16 units | `1 7` |
+| **`n`** | A narrow string: the same header, then bytes | `1 7` |
+| **`t`** | A terminated wide string: a 16-bit count including the terminator, then the units | `16 16` written, `16` read |
+| **`b32`**, **`b32a`** | A blob with a 32-bit length; `a` when it starts on a byte boundary | The alignment bits, then `32` |
+| **`[3:...]`** | An array whose count is the field at index 3 of the same sequence; the element's sequence follows the colon | Nothing |
+| **`{3:0=(...),2=(...)}`** | A union whose selector is the field at index 3, with one arm per selector value, ascending, in decimal | Arm 0's empty path |
+| **`?`** | A layout that contains itself, not expanded | Stops |
+
+Nodes are separated by one space. An index counts nodes, not bits, in the sequence the array or union sits in, and the node it names must be a field that comes earlier.
+
+| Layout | Tree |
+|---|---|
+| **`0x009A`**, four fixed fields | `32 16 32 1` |
+| **Three strings, one of each kind** | `w n t` |
+| **A test layout shaped like `0x01C3`** | `14 64 w 5 [3:4 16 16 {0:0=(1),2=(18)}] 16` |
+| **A byte-aligned envelope** | `5 b32a` |
+| **A `NetworkGuid`, which dissolves into its holder** | `32 16 16 8 8 8 8 8 8 8 8` |
+
+A disagreement is named by its opcode and side, then a path to its node: `[4]` is node 4 of the message's sequence, `.element` enters an array's element, and `.arm 0x02` enters a union's arm for selector 2. So in the layout shaped like `0x01C3` above, `[4].element[3].arm 0x02[0]` is the first node of arm 2 of the union inside the fifth node's element.
 
 ### The client-facts table
 

@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap cb985d3](https://img.shields.io/badge/bootstrap-cb985d3-6e7781)](https://github.com/NexusTomorrow/server/commit/cb985d3) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38857101195)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 9f13a55](https://img.shields.io/badge/bootstrap-9f13a55-6e7781)](https://github.com/NexusTomorrow/server/commit/9f13a55) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38863032351)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -40,7 +40,7 @@ Every library targets `net10.0`, except the generator, which targets `netstandar
 | **`NexusTomorrow.IO`** | Readers for the client's area files; reader and writer for the server's map format, `.nfmap` | | On |
 | **`NexusTomorrow.Game.Static`** | The game's enums and flags, one folder per system | | On |
 | **`NexusTomorrow.GameTable`** | Typed loading of the client's game tables (`.tbl`) and text tables | `Game.Static`, `Shared` | On |
-| **`NexusTomorrow.Network.Codec`** | The bit reader and writer, the declaration attributes, the layout types, and the client facts table. Hot path | | On |
+| **`NexusTomorrow.Network.Codec`** | The bit reader and writer, the declaration attributes, the layout types and the layout tree with its text form, and the client facts table. Hot path | | On |
 | **`NexusTomorrow.Network.Codec.Generator`** | The source generator that writes each declared type's reader, writer and layout, and its diagnostics `NTC001` to `NTC013` | | On |
 | **`NexusTomorrow.Network`** | The opcode list, exactly the client's 1,119 wire opcodes; the `[WireMessage]` attribute, and `[Verified]` with its `Rung`; the three messages both the auth and world servers use (`0x0003`, `0x0244`, `0x025C`); `NetworkGuid`; and the network configuration | `Network.Codec`, `Shared`; the generator | On |
 | **`NexusTomorrow.Network.Sts`** | Message models for the STS login protocol, in XML | | On |
@@ -83,7 +83,7 @@ How to run them is in the repository's `README.md`. Their output is built from y
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
 
-224 tests in all, in five xUnit v3 test applications on Microsoft Testing Platform: 153 in the codec's, 64 in the generator's, and 7 in the other three. The facts check and the verification check, among the codec's tests, each cover every declared message.
+251 tests in all, in five xUnit v3 test applications on Microsoft Testing Platform: 180 in the codec's, 64 in the generator's, and 7 in the other three. The facts check and the verification check, among the codec's tests, each cover every declared message.
 
 ### The workflow
 
