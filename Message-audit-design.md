@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 25218fd](https://img.shields.io/badge/bootstrap-25218fd-6e7781)](https://github.com/NexusTomorrow/server/commit/25218fd) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38925236863)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap 585b32a](https://img.shields.io/badge/bootstrap-585b32a-6e7781)](https://github.com/NexusTomorrow/server/commit/585b32a) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/38935110817)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It pauses the codec's third stage on the [Roadmap](Roadmap), and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -49,7 +49,7 @@ An enum-typed field gets its enum back only once its set of values is confirmed,
 
 ### The test that holds it
 
-`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `25218fd`, with the first area merged, it reads "1119 declared messages: 36 read to fields; 1083 unverified."
+`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `585b32a`, with the first area merged, it reads "1119 declared messages: 39 read to fields; 1080 unverified."
 
 - **Every declared message is at `Fields` or above, or listed in a pinned `Unverified` set.** A listed message that reaches `Fields` fails as stale, so the list only ever shrinks. It starts as every declaration and ends empty.
 - **A message at `Purpose` or above has a name of its own and a `<summary>`.** Its neutral `Client`, `Server` or `Message` number gives way to a name for what it does. At `Fields` or above, every wire member of every layout it reaches has a summary, whatever the member's accessibility and whichever model project holds the layout, and a member still named `Unknown<n>` begins its summary with "The client gives this value no meaning." One sentence covers both directions: a value the client ignores when it reads, and one it writes with no meaning.
@@ -118,7 +118,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 2. **The neutral rename:** the names, then each file renamed for its type, then the enums the wire no longer uses. Every layout is bit for bit what it was. Done at `86b7f28`, and the `[Verified]` attribute and its test followed at `fadf745`.
 3. **Bring `Network.World` and `Network.Auth` under the analysers.** The rename had already cleared every naming finding, and the rest were 388 members with no initializer and four public fields, so every declaration the audit touches from here lands under the analysers and nullable reference types. Every layout is bit for bit what it was. Done at `9c93c58`.
 4. **R1 for everything:** the full-layout facts, the layout tree in the generator, and the tree check. The facts check's remaining pins fold into it. The tree notation and the generator's trees are in at `9f13a55`, the client's trees in the facts table at `bd2ec2c`, the tree check at `d3aa2dd`, and every registration declared at `7072554`. Done at `64dba89`, after a review of the whole step.
-5. **R2 and R3 for every message, area by area,** milestone one's areas first, and R4 flow by flow. Under way: pregame (login, realm select and character select) is merged, at `cd601a0` and then `25218fd` once the values the client's interface names were checked, with 36 messages at `Fields`. Five stay at `Purpose` until both readings agree on their last fields: `LoginRequest` (`0x0592`), `EnterWorld` (`0x00AD`), `CharacterList` (`0x0117`), `DeletedCharacterList` (`0x0116`) and `CharacterCreate` (`0x025B`).
+5. **R2 and R3 for every message, area by area,** milestone one's areas first, and R4 flow by flow. Under way: pregame (login, realm select and character select) is merged, at `cd601a0`, at `25218fd` once the values the client's interface names were checked, and at `585b32a` with the character list, with 39 messages at `Fields`. Two stay at `Purpose` until both readings agree on their last fields: `LoginRequest` (`0x0592`) and `CharacterCreate` (`0x025B`).
 6. **Close:** a review of the whole audit, the protocol reference published, and the codec's third stage closed. Then build step 3 starts.
 
 ## Decisions
@@ -154,8 +154,8 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 | **The full layout of 1,022 of the 1,119 declared messages** agrees with the client: every field, array element, union arm and string. 152 disagreements are pinned, to be settled area by area | The tree check, in the CI run in the header badge |
 | **The client's full layouts** hold for both the 64-bit and the 32-bit client on 1,145 of 1,154 sides | Established from the client. Of the 9 others, 6 are envelopes, 3 differ in two selector values far out of range, and `0x098B` also in one arm, left for its area |
 | **Names, field meanings, integer or float, value sets** | Not checked yet. The old code's guesses are out of the code since the rename at `86b7f28`. R2 and R3 |
-| **Every message is held to its rung** | `RegistryVerificationTests` in the CI run in the header badge: 1,119 declared, 36 read to fields, 1,083 pinned as unverified |
-| **The 41 pregame messages' names and purposes, and the field meanings of the 36 at `Fields`** | Two independent readings of the client agreeing on every stated fact, and a review of the area. Their order in the game's own flow is R4, still to be seen in game |
+| **Every message is held to its rung** | `RegistryVerificationTests` in the CI run in the header badge: 1,119 declared, 39 read to fields, 1,080 pinned as unverified |
+| **The 41 pregame messages' names and purposes, and the field meanings of the 39 at `Fields`** | Two independent readings of the client agreeing on every stated fact, and a review of the area. Their order in the game's own flow is R4, still to be seen in game |
 | **Order and preconditions** for milestone one's world entry and its other three flows | Established from the client; not yet seen in game, which happens once a server speaks them |
 | **The old code's errors** listed under Why | Each found against the client; the opcode errors and swapped pairs are already corrected |
 
