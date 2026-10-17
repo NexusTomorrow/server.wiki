@@ -6,7 +6,7 @@ The design for the server core we're building: how one process splits the game b
 
 ### In short
 
-One process holds three kinds of owner (the account, the realm, and one per map instance), each single-threaded over its own state and reached only through its message queue. A gateway holds every client connection and routes each message by an opcode table, checked against the tag the client already puts on most of its messages. Every message is declared once, with the width of every field, and its reader and writer are generated from that declaration and checked against the client's own layouts. An open-world zone is one map that everyone in it shares. The core is built to be hosted publicly, and ground truth is the client and play, never agreement with another server.
+One process holds three kinds of owner (the account, the realm, and one per map instance), each single-threaded over its own state and reached only through its message queue. A gateway holds every client connection and routes each message by an opcode table, checked against the tag the client already puts on most of its messages. Every message is declared once, with the width of every field, and its reader and writer are generated from that declaration and checked against the client's own layouts. An open-world zone is one map that everyone in it shares. The core is built to be hosted publicly, and ground truth is the client and play, never agreement with another server. In pattern terms, the owners are actors built by hand around a game loop, and entities are classes composed from components, not an entity component system.
 
 ### Why a new core
 
@@ -322,4 +322,7 @@ Every admin action is a typed command, whichever front end it comes from; the co
 - **The update interval:** the client sends its own movement at the interval in `WorldSettings`; whether it also plays out other entities' movement at that interval.
 - **The load test:** how many players one map holds, whether PvP needs a shorter update interval, and whether a lagging session's distant entities should move to slower tiers before it's dropped.
 - **Collection scope:** per character or per account, settled for each collection type before its system is built.
+- **Visibility beyond distance:** how stealth and phasing hide a unit from some viewers in range, beside the rule that distance alone never hides anyone. Settled before the combat track and questing.
+- **Instance lockouts:** which owner holds them, how they're saved, and how a group's lock works. Settled before dungeons.
+- **World sockets:** the map's state for the props the game swaps on its sockets for dynamic events, and what drives it. Settled with the content pipeline.
 - **The combat track:** a general creature AI by archetype and difficulty, fed by per-creature ability lists that never shipped; the living world as the direction for creature behaviour, with a director per zone keeping off-screen life as records; lag compensation for telegraph hits, testing a target where its own client reported it at the moment of the hit and bounding how far back; whether stun and root block the player's own movement on the client; ForcedMove's details; the signal selector values and what a spell's script id means at run time; the meaning of the many `GameFormula` rows beyond those named here; collision and line of sight through the geometry bake.
