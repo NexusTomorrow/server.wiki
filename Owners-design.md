@@ -30,7 +30,7 @@ The client already splits the game three ways: most of its messages travel under
 
 **A character belongs to the realm at rest and to its map while in the world.** On world entry the realm hands the character off to the map, which owns it until it leaves or logs out and then hands it back. Maps feed the realm a location record for `/who`, friends and local chat.
 
-**Request-and-reply protocols carry every message whose first check and owner differ.** The client tags a message by where its first check runs, not by who owns the result, so forwarding is normal and the boundary doesn't move. Seven are designed; two more flows need one each, as Open below says.
+**Request-and-reply protocols carry every message whose first check and owner differ.** The client tags a message by where its first check runs, not by who owns the result, so forwarding is normal and the boundary doesn't move. Nine are designed, and the set grows as the message audit finds flows; if a busy flow ever crosses owners, the owner split is revisited rather than the protocols stretched.
 
 | Protocol | Direction | Used by |
 |---|---|---|
@@ -41,8 +41,10 @@ The client already splits the game three ways: most of its messages travel under
 | **P5** | Account spend | The storefront, account currency |
 | **P6** | Character handoff, realm to map and back | World entry and exit |
 | **P7** | Map to map, through the realm | Housing donations and placement |
+| **P8** | Account to realm | Account-wide friends and presence, for the realm's social module |
+| **P9** | Account grant to a map | Claims and character purchases from the storefront, into the inventory of the map holding the character |
 
-Every account change a map asks for goes reserve, confirm, apply, commit: the Try-Confirm/Cancel (TCC) pattern.
+Every account change a map asks for, and every account grant a map receives, goes reserve, confirm, apply, commit: the Try-Confirm/Cancel (TCC) pattern.
 
 **The realm is built as modules:** presence, chat, social, guilds, groups, housing communities and the realm core, each owning its data and calling the others directly on the realm's thread. Moving one into an owner of its own later is a table edit and a thread, taken when the load test shows the realm is the bottleneck, presence and chat first. A map keeps the same kind of seams (positions, combat, inventory and economy, progression, housing) on its one thread.
 
@@ -74,7 +76,6 @@ Every account change a map asks for goes reserve, confirm, apply, commit: the Tr
 ### Open
 
 - Start locations come from content once the content pipeline exists.
-- **Two flows have no protocol yet:** the account side to the realm, where account-wide friends and presence travel under tag 19 while the realm owns social; and the account side to a map, where claims and character purchases from the storefront, also under 19, put items into a map-owned inventory. Both are rare traffic; every busy feature (movement, spells, items, loot, quests, vendors, crafting) travels under tag 3 and is owned by the map, so it needs no forward.
 
 ### Rejected
 

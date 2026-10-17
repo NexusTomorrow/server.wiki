@@ -115,7 +115,7 @@ The systems step 3 builds first, the host, the gateway, the owners, persistence,
 
 ### Ownership and the tick
 
-**One world.** An open-world zone is one map instance that every player in it shares, never copied into layers, shards or channels, so the people in a place can always see and interact with each other. A crowded zone is answered by making its map's tick cheaper: AOI, update rates, a dedicated thread. Instanced content (dungeons, raids, PvP, housing) stays instanced, as the game designed it. That makes one map's capacity the ceiling on how many players can gather in one place, and the load test under [Hosting](#hosting) measures exactly that.
+**One world.** An open-world zone is one map instance that every player in it shares, never copied into layers, shards or channels, so the people in a place can always see and interact with each other. A crowded zone is answered by making its map's tick cheaper: AOI, update rates, a dedicated thread. Instanced content (dungeons, raids, PvP, housing) stays instanced, as the game designed it. The four classic starting zones are open world in the client's tables, so each is one shared map too; the new-player tutorial and the maps around it carry a marker no continent has, and are likely instanced once it's understood. That makes one map's capacity the ceiling on how many players can gather in one place, and the load test under [Hosting](#hosting) measures exactly that.
 
 The owners themselves, their message queues, how a character passes between them and the protocols between them are on [Owners design](Owners-design). What follows is how maps share the process and keep time.
 
@@ -161,7 +161,7 @@ The console shows each session's backlog.
 
 **AOI lives inside each map, and everyone in range is visible.** An entity is admitted at one radius and dropped at a larger one, with a limit on swaps per check. Distance sets how often an entity updates, not whether it's seen: nearby entities at the instance's update interval, distant ones in slower tiers.
 
-- **A slower tier sends fewer keys and plays the entity later,** by a timestamp offset per tier. The client never extrapolates, so fewer keys on the old schedule would make a distant player stop and start. An entity that changes tier gets a `TimeReset`, so its stream never switches clocks silently.
+- **A slower tier sends fewer keys and plays the entity later,** by a timestamp offset of its own. The client plays each entity's keys at their own timestamps, not at the update interval, and never extrapolates. So a tier's rate is ours to choose, as long as its offset covers its key spacing and jitter; fewer keys on the old schedule would make a distant player stop and start. An entity that changes tier must get a `TimeReset`: without one, an entity moving to a faster tier stalls, because the client holds an older key at its newest key's time.
 - **Creatures go as path or spline segments** the client plays on its own, which costs little at any distance.
 - **A per-viewer cap stays only as a safety valve,** set high per map type and filled by priority: group first, then target, then whoever is attacking the viewer, then nearest.
 
@@ -289,6 +289,7 @@ Every admin action is a typed command, whichever front end it comes from; the co
 |---|---|
 | **Refactoring the old trunk in place** | The riskiest systems need mechanisms it doesn't have, and retrofitting them into code that assumes they don't exist costs more than building on them |
 | **Layering an open-world zone** into copies, shards or channels | Players in one place have to be able to see and interact with each other. A crowded zone gets a cheaper tick instead |
+| **Copies of each starting zone, 20 players apiece,** as the original servers ran them | The client's tables make the starting zones open world, and a server this size never sees the launch-day crowds the copies were for. The load test can reopen it |
 | **Maps in separate processes from the start** | The client holds one socket per session and changes server only at login or Realm Select, so separate map processes need every session relayed to them. One process relays nothing, and the split waits for one of the three triggers under [Hosting](#hosting) |
 | **A thread per map** | Every house is an instance, so thousands of mostly idle threads would each wake for their own tick, and once they outnumber the cores they're preempted mid-tick |
 | **An entity component system** | The client fixes the entity vocabulary and takes every change as its own message, so an ECS's flexibility buys nothing the client can use |
@@ -308,7 +309,7 @@ Every admin action is a typed command, whichever front end it comes from; the co
 | **The correction recipe:** revoke, move with a time reset, grant back | Inferred from how the client owns its movement; the revoke itself resets the unit's clock. Seen in game once the map side runs |
 | **What each routing tag stands for** | Read from which messages travel under it; the [message audit](Message-audit-design) has verified the tag values, not yet their meaning |
 | **The telegraph hit rule** | Inferred, not yet seen in game: the first thing checked once combat runs |
-| **The AOI tiers** | Designed from how the client plays other entities, not yet seen in game: checked at milestone one's "see another player move" |
+| **The AOI tiers** | Designed from how the client plays other entities, which two independent readings of the client agree on; not yet seen in game: checked at milestone one's "see another player move" |
 | **Prerequisites: 170, 38 and 65 of 273** | Counted from the tables |
 | **98% of effect ticks on a multiple of 250 ms** | Counted from the tables |
 | **The old server's figures** (270 of 609 models sent, 40 to 45% of game code portable, 70 layout mismatches) | Counted from the old code |
@@ -321,7 +322,6 @@ Every admin action is a typed command, whichever front end it comes from; the co
 
 - **Tick rates:** 40 Hz for most maps and 8 Hz for housing are chosen; measure once the loop runs.
 - **Milestone one:** an in-game pass that opens every window once; what character select needs to offer every creation option, on [Owners design](Owners-design#open-questions); whether a distant player in a slower AOI tier moves smoothly on another client, and how a tier change looks.
-- **The update interval:** the interval in `WorldSettings` is the period of the client's own movement timer; whether it also governs how the client plays out other entities' movement.
 - **The load test:** how many players one map holds, whether PvP needs a shorter update interval, and whether a lagging session's distant entities should move to slower tiers before it's dropped.
 - **Collection scope:** per character or per account, settled for each collection type before its system is built.
 - **Visibility beyond distance:** how stealth and phasing hide a unit from some viewers in range, beside the rule that distance alone never hides anyone. Settled before the combat track and questing.
