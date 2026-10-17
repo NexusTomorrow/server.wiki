@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 1b7e100](https://img.shields.io/badge/bootstrap-1b7e100-6e7781)](https://github.com/NexusTomorrow/server/commit/1b7e100)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 48bb36d](https://img.shields.io/badge/bootstrap-48bb36d-6e7781)](https://github.com/NexusTomorrow/server/commit/48bb36d)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `1b7e100` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `48bb36d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -362,7 +362,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x025A` | [Server025A](Messages-Costume#0x025a-server025a) | server to client | unverified | [Costume](Messages-Costume) |
 | `0x025B` | [CharacterCreate](Messages-Pregame#0x025b-charactercreate) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x025C` | [NestedMessage](Messages-Pregame#0x025c-nestedmessage) | client to server | fields | [Pregame](Messages-Pregame) |
-| `0x025E` | [Server025E](Messages-Unsorted#0x025e-server025e) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x025E` | [PlayerState](Messages-Unsorted#0x025e-playerstate) | server to client | purpose | [Unsorted](Messages-Unsorted) |
 | `0x025F` | [Server025F](Messages-Spell#0x025f-server025f) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0260` | [Server0260](Messages-Spell#0x0260-server0260) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0261` | [Server0261](Messages-Spell#0x0261-server0261) | server to client | unverified | [Spell](Messages-Spell) |

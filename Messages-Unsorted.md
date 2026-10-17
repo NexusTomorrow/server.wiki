@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 1b7e100](https://img.shields.io/badge/bootstrap-1b7e100-6e7781)](https://github.com/NexusTomorrow/server/commit/1b7e100)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 48bb36d](https://img.shields.io/badge/bootstrap-48bb36d-6e7781)](https://github.com/NexusTomorrow/server/commit/48bb36d)
 
 Every message in the Unsorted area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `1b7e100` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `48bb36d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -670,7 +670,7 @@ Names the player's own unit: the client takes it as the player and as the unit i
 | `UnitId` | 32 | unsigned | The player's unit, by the id its `UnitCreate` gave it. |
 | `Unknown1` | 32 | unsigned | The client gives this value no meaning. |
 
-Taken after `EnterWorld`. The client refuses it while it already has a player, when no unit has the id (the player's `UnitCreate` comes first), and when that unit has no base faction. It takes the unit as the player and as the unit it moves before it checks the base faction, and a refusal for the faction undoes neither, so the client keeps that player and goes on refusing `PlayerUnit` while it has it. The client needs it to finish entering the world; until it arrives the client ignores `MovementControl` and `PathState`, and refuses the player's own state (`0x025E`).
+Taken after `EnterWorld`. The client refuses it while it already has a player, when no unit has the id (the player's `UnitCreate` comes first), and when that unit has no base faction. It takes the unit as the player and as the unit it moves before it checks the base faction, and a refusal for the faction undoes neither, so the client keeps that player and goes on refusing `PlayerUnit` while it has it. The client needs it to finish entering the world; until it arrives the client ignores `MovementControl` and `PathState`, and refuses the player's own state (`PlayerState`).
 
 ### `0x01AB` Server01AB
 
@@ -991,11 +991,13 @@ Taken after `EnterWorld`. The client refuses it while it already has a player, w
 | `Unknown0[1]` | 32 | unsigned |
 | `Unknown0[2]` | 32 | unsigned |
 
-### `0x025E` Server025E
+### `0x025E` PlayerState
+
+The player's own state: the amount of each currency, experience, item proficiencies, entitlements and other values the client keeps for the player.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x025E` | server to client | unverified |
+| `0x025E` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1062,7 +1064,7 @@ Taken after `EnterWorld`. The client refuses it while it already has a player, w
 | `Unknown5` | 32 | unsigned |
 | `Unknown6` | 32 | unsigned |
 | `Unknown7` | 3 | unsigned |
-| `Unknown8` | 16 | unsigned |
+| `Unknown8` | 16 | signed |
 | `Unknown9` | 32 | unsigned |
 | `Unknown10` | | the fields below |
 | `Unknown10.Unknown0` | 14 | unsigned |
@@ -1603,6 +1605,8 @@ Taken after `EnterWorld`. The client refuses it while it already has a player, w
 | `Unknown22` | | array, counted by `Unknown22 count` |
 | `Unknown22[].Unknown0` | 14 | unsigned |
 | `Unknown22[].Unknown1` | 32 | unsigned |
+
+Taken only after `PlayerUnit`; before it the client refuses it and keeps none of it. The client sends nothing in reply, and does not need it to finish entering the world.
 
 ### `0x0262` UnitCreate
 
@@ -4301,7 +4305,7 @@ Sent once per world by the client's world-entry checklist, once the world is loa
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `Unknown0` | 32 | float |
 
 ### `0x012A` Client012A
 

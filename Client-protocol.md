@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 1b7e100](https://img.shields.io/badge/bootstrap-1b7e100-6e7781)](https://github.com/NexusTomorrow/server/commit/1b7e100) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39057431917)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 48bb36d](https://img.shields.io/badge/bootstrap-48bb36d-6e7781)](https://github.com/NexusTomorrow/server/commit/48bb36d) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39061867784)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area; pregame's are all on [Messages-Pregame](Messages-Pregame).
 
@@ -143,7 +143,7 @@ sequenceDiagram
     C->>W: MovementControlReceipt 0x0635
     C->>W: ZoneChange 0x063A
     W->>C: PathState 0x06BC
-    W->>C: the player's own state 0x025E
+    W->>C: PlayerState 0x025E
     C->>W: WorldReady 0x00F2
     W->>C: WorldEntryComplete 0x0061
     Note over C: leaves the loading screen
@@ -152,11 +152,11 @@ sequenceDiagram
 1. The player's own unit arrives in a `UnitCreate` (`0x0262`), and `PlayerUnit` (`0x019B`) names it as the player: the unit the client moves. The client refuses `PlayerUnit` when no unit has its id, so the create comes first. It also refuses one whose unit has no base faction, but only after taking that unit as the player, and the refusal undoes nothing: the client keeps that player and refuses every later `PlayerUnit` while it has it. So the player's unit carries its base faction from the start.
 2. `WorldSettings` (`0x00F1`) can come any time after `EnterWorld`. It carries the world's difficulty and prime level for the interface, and the period of the client's movement timer.
 3. `MovementControl` (`0x0636`) hands the client a unit to move. The client sends the message's ticket straight back in a `MovementControlReceipt` (`0x0635`), takes the unit over and starts sending its movement (`ClientMovement`, `0x0637`). On some takeovers of the player's own unit it also sends a `ZoneChange` (`0x063A`) at once: always the first, and typically one after a `MovementControlEnd`. A mark on the unit the client last moved decides it: a `MovementControlEnd` sets the mark, a new unit starts with it, and taking a unit over clears it.
-4. `PathState` (`0x06BC`) sets the player's path: the active one, each path's XP and which paths are unlocked. The player's own state (`0x025E`) follows.
+4. `PathState` (`0x06BC`) sets the player's path: the active one, each path's XP and which paths are unlocked. `PlayerState` (`0x025E`) follows with the player's own values, kept apart from the unit: the amount of each currency, experience, item proficiencies, entitlements and the like. The client sends nothing back, and doesn't need it to finish entering the world.
 5. Once the world is loaded, `PlayerUnit` has named the player and `WorldSettings` has arrived, the client sends `WorldReady` (`0x00F2`), once per world.
 6. The server answers with `WorldEntryComplete` (`0x0061`). No other message lets the client leave the loading screen.
 
-Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathState` and refuses the player's own state, so those three always follow it.
+Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathState` and refuses `PlayerState`, keeping none of it, so those three always follow it.
 
 **Moving.** The client stamps its movement with its own clock, never the server's. Each time its movement timer runs it checks the zone of the unit it moves, and sends a `ZoneChange` when that changes; the zone id is the same one `WorldReady` carries. A `MovementControlEnd` (`0x0639`) takes control back: the client sends no more movement until the next `MovementControl`, and drops what it gathered but hadn't sent. Other units' movement reaches it in `UnitMovement` (`0x0638`). What comes after, from the movement messages' fields to chatting, belongs to the areas the audit checks next; milestone one's list of messages is on the [Roadmap](Roadmap#milestone-one-exactly).
 
@@ -182,9 +182,8 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 
 | Part | Basis |
 |---|---|
-| **Every message named here but `UnitCreate`, `ClientMovement` and `UnitMovement`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
-| **`UnitCreate` (`0x0262`), `ClientMovement` (`0x0637`) and `UnitMovement` (`0x0638`)** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields |
-| **The player's own state (`0x025E`)** | Not verified yet. Its place in world entry is established from the client; its fields aren't settled |
+| **Every message named here but `UnitCreate`, `PlayerState`, `ClientMovement` and `UnitMovement`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
+| **`UnitCreate` (`0x0262`), `PlayerState` (`0x025E`), `ClientMovement` (`0x0637`) and `UnitMovement` (`0x0638`)** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields |
 | **The order and the conditions on each step** | Established from the client, not yet seen in a game. They become the check at milestone one |
 | **Sign-on** | Carried over from the old code, which a real client signs on against; not yet part of the audit |
 
