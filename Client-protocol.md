@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap ee2b70d](https://img.shields.io/badge/bootstrap-ee2b70d-6e7781)](https://github.com/NexusTomorrow/server/commit/ee2b70d) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39006780626)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 7e90db0](https://img.shields.io/badge/bootstrap-7e90db0-6e7781)](https://github.com/NexusTomorrow/server/commit/7e90db0) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39049099887)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area; pregame's are all on [Messages-Pregame](Messages-Pregame).
 
@@ -147,7 +147,7 @@ sequenceDiagram
     Note over C: leaves the loading screen
 ```
 
-1. The player's own unit arrives in a `UnitCreate` (`0x0262`), and `PlayerUnit` (`0x019B`) names it as the player: the unit the client moves. The client refuses `PlayerUnit` when no unit has its id, so the create comes first.
+1. The player's own unit arrives in a `UnitCreate` (`0x0262`), and `PlayerUnit` (`0x019B`) names it as the player: the unit the client moves. The client refuses `PlayerUnit` when no unit has its id, so the create comes first. It also refuses one whose unit has no base faction, but only after taking that unit as the player, and the refusal undoes nothing: the client keeps that player and refuses every later `PlayerUnit` while it has it. So the player's unit carries its base faction from the start.
 2. `WorldSettings` (`0x00F1`) can come any time after `EnterWorld`. It carries the world's difficulty and prime level for the interface, and how often the client sends its movement while it moves a unit.
 3. `MovementControl` (`0x0636`) hands the client a unit to move. The client sends the message's ticket straight back (`0x0635`), takes the unit over and starts sending its movement.
 4. `PathState` (`0x06BC`) sets the player's path: the active one, each path's XP and which paths are unlocked. The player's own state (`0x025E`) follows.

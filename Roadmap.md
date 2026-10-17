@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap ee2b70d](https://img.shields.io/badge/bootstrap-ee2b70d-6e7781)](https://github.com/NexusTomorrow/server/commit/ee2b70d) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39006780626)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 7e90db0](https://img.shields.io/badge/bootstrap-7e90db0-6e7781)](https://github.com/NexusTomorrow/server/commit/7e90db0) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39049099887)
 
 The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
 
@@ -37,7 +37,7 @@ The conversation that leads up to it, from logging in to the end of the loading 
 |---|---|---|
 | **`0x00AD`** `EnterWorld` | Moves the client into a world, with a point for the world to load around. The character's own position comes later, from the world | First. The client accepts it only once a character is selected |
 | **`0x0262`** `UnitCreate` | Creates the player's own unit | Verified to its purpose; its fields aren't yet |
-| **`0x019B`** `PlayerUnit` | Names that unit as the player, the unit the client moves | Refused if the unit doesn't exist yet |
+| **`0x019B`** `PlayerUnit` | Names that unit as the player, the unit the client moves | Refused if the unit doesn't exist yet or has no base faction; a faction refusal can't be retried |
 | **`0x00F1`** `WorldSettings` | The world's settings, among them how often the client sends its movement | Sent on every world entry |
 | **`0x0636`** `MovementControl` | Gives the client control of the unit's movement | The only way to grant it; without it the player can't move |
 | **`0x06BC`** `PathState` | The player's path | The one message whose absence shows an add-on error |

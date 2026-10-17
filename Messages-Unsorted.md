@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap ee2b70d](https://img.shields.io/badge/bootstrap-ee2b70d-6e7781)](https://github.com/NexusTomorrow/server/commit/ee2b70d)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 7e90db0](https://img.shields.io/badge/bootstrap-7e90db0-6e7781)](https://github.com/NexusTomorrow/server/commit/7e90db0)
 
 Every message in the Unsorted area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `ee2b70d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `7e90db0` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -670,7 +670,7 @@ Names the player's own unit: the client takes it as the player and as the unit i
 | `UnitId` | 32 | unsigned | The player's unit, by the id its `UnitCreate` gave it. |
 | `Unknown1` | 32 | unsigned | The client gives this value no meaning. |
 
-Taken after `EnterWorld`. The client refuses it while it already has a player, when no unit has the id (the player's `UnitCreate` comes first), and when that unit has no faction. The client needs it to finish entering the world; until it arrives the client ignores `MovementControl` and `PathState`, and refuses the player's own state (`0x025E`).
+Taken after `EnterWorld`. The client refuses it while it already has a player, when no unit has the id (the player's `UnitCreate` comes first), and when that unit has no base faction. It takes the unit as the player and as the unit it moves before it checks the base faction, and a refusal for the faction undoes neither, so the client keeps that player and goes on refusing `PlayerUnit` while it has it. The client needs it to finish entering the world; until it arrives the client ignores `MovementControl` and `PathState`, and refuses the player's own state (`0x025E`).
 
 ### `0x01AB` Server01AB
 
@@ -1606,7 +1606,7 @@ Taken after `EnterWorld`. The client refuses it while it already has a player, w
 
 ### `0x0262` UnitCreate
 
-Creates a unit in the client's world under an id the client then knows it by: its type and the data that type carries, values set on the unit by id, the commands applied to it, its faction, and its display and outfit.
+Creates a unit in the client's world under an id the client then knows it by: its type and the data that type carries, its stats and other values set by id, the commands applied to it, the spells created on it, its faction, and its display and outfit.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
@@ -2108,7 +2108,7 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Unknown19` | 17 | unsigned |
 | `Unknown20` | 15 | unsigned |
 
-The client ignores a create for an id it already has, and that unit keeps what it had. It refuses a unit whose type (`Unknown1`) is 21, 26 or 28, a unit with a command it cannot apply, a type-20 unit whose `Unknown0` or `Unknown1` is 0 or whose `Unknown3` is above 17, and a type-23 unit whose `Unknown3` is above 17. The player's unit comes from this message before `PlayerUnit` names it, and can be named only when `Unknown12` is an id in the client's Faction2 table. If `MovementControl` named the id before the unit existed, the client takes control of the unit as it creates it.
+The client ignores a create for an id it already has, and that unit keeps what it had. Among the units it refuses are a unit whose type (`Unknown1`) is 21, 26 or 28, a unit with a command it cannot apply, a unit that names a creature the client does not have unless its type is 10 or 16, a type-20 unit whose `Unknown0` or `Unknown1` is 0 or whose `Unknown3` is above 17, and a type-23 unit whose `Unknown3` is above 17. The player's unit comes from this message before `PlayerUnit` names it, and the client refuses that `PlayerUnit` unless `Unknown12` is an id in the client's Faction2 table. If `MovementControl` named the id before the unit existed, the client takes control of the unit as it creates it.
 
 ### `0x0355` Server0355
 
