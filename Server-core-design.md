@@ -31,7 +31,7 @@ The client is fixed, and these facts about it shape everything below.
 | **The client owns its own movement** and drops server movement for a unit it controls | Corrections revoke control, move with a time reset, and grant it back |
 | **Replication is absolute snapshots**, with no culling or cap on the client, and duplicate creates are ignored | AOI (area of interest, who is sent what) is ours, and resending current state is always safe |
 | **The client never extrapolates another entity:** after its last movement key, it holds there until the next one arrives | Sending a distant entity fewer keys means playing it later, not just sending less |
-| **The update interval is 125 ms by default**, settable from 25 to 1,000 ms per instance in `WorldSettings` (`0x00F1`), with a clock per entity. The client sends its own movement at that interval | The tick rate and the update interval are ours to choose, per instance |
+| **The update interval is 125 ms by default**, settable from 25 to 1,000 ms per instance in `WorldSettings` (`0x00F1`), with a clock per entity. The client sends its own movement at that interval, and keeps a value set in one world until the next world's `WorldSettings` | The tick rate and the update interval are ours to choose, per instance |
 | **The server decides every spell outcome**; the client predicts only the global cooldown | Every hit test and all combat geometry live on the server |
 | **The client evaluates the same table rows the server must:** spell conditions, target rules, prerequisites, telegraph shapes | Shared evaluators have to agree with the client's |
 | **The transport pings with raw opcode 0 every 500 ms** and expects opcode 1 back | The gateway answers it |
@@ -304,6 +304,8 @@ Every admin action is a typed command, whichever front end it comes from; the co
 | Claim | Basis |
 |---|---|
 | **The client facts** in the table above | Established from the 16042 client and its tables, each checked on its own |
+| **No extrapolation, absolute snapshots with duplicate creates ignored, the 125 ms default, and the client owning its movement** | Checked again to the message audit's standard, two independent readings each, on 2026-10-17 |
+| **The correction recipe:** revoke, move with a time reset, grant back | Inferred from how the client owns its movement; the revoke itself resets the unit's clock. Seen in game once the map side runs |
 | **What each routing tag stands for** | Read from which messages travel under it; the [message audit](Message-audit-design) has verified the tag values, not yet their meaning |
 | **The telegraph hit rule** | Inferred, not yet seen in game: the first thing checked once combat runs |
 | **The AOI tiers** | Designed from how the client plays other entities, not yet seen in game: checked at milestone one's "see another player move" |

@@ -41,7 +41,7 @@ The conversation that leads up to it, from logging in to the end of the loading 
 | **`0x00F1`** `WorldSettings` | The world's settings, among them how often the client sends its movement | Sent on every world entry |
 | **`0x0636`** `MovementControl` | Gives the client control of the unit's movement | The only way to grant it; without it the player can't move |
 | **`0x06BC`** `PathState` | The player's path | The one message whose absence shows an add-on error |
-| **`0x025E`** | The character's own data: its items, abilities, currencies and experience. Most of the client's interface waits for it | Never a stub: even the first one has to be complete and well formed. Not verified yet |
+| **`0x025E`** | The character's own data: its items, abilities, currencies and experience. Most of the client's interface waits for it | Never a stub: even the first one has to be well formed, though its lists can start empty. Not verified yet |
 | **`0x00F2`** `WorldReady`, from the client | Says the world and the player are loaded | Sent once `PlayerUnit` and `WorldSettings` have arrived |
 | **`0x0061`** `WorldEntryComplete` | Ends the loading screen | The answer to `WorldReady`, and the only way to end it |
 

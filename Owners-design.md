@@ -30,7 +30,7 @@ The client already splits the game three ways: most of its messages travel under
 
 **A character belongs to the realm at rest and to its map while in the world.** On world entry the realm hands the character off to the map, which owns it until it leaves or logs out and then hands it back. Maps feed the realm a location record for `/who`, friends and local chat.
 
-**Seven request-and-reply protocols cover every message whose first check and owner differ.** The client tags a message by where its first check runs, not by who owns the result, so forwarding is normal and the boundary doesn't move.
+**Request-and-reply protocols carry every message whose first check and owner differ.** The client tags a message by where its first check runs, not by who owns the result, so forwarding is normal and the boundary doesn't move. Seven are designed; two more flows need one each, as Open below says.
 
 | Protocol | Direction | Used by |
 |---|---|---|
@@ -74,6 +74,7 @@ Every account change a map asks for goes reserve, confirm, apply, commit: the Tr
 ### Open
 
 - Start locations come from content once the content pipeline exists.
+- **Two flows have no protocol yet:** the account side to the realm, where account-wide friends and presence travel under tag 19 while the realm owns social; and the account side to a map, where claims and character purchases from the storefront, also under 19, put items into a map-owned inventory. Both are rare traffic; every busy feature (movement, spells, items, loot, quests, vendors, crafting) travels under tag 3 and is owned by the map, so it needs no forward.
 
 ### Rejected
 
