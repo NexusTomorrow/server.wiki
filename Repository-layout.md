@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 7e90db0](https://img.shields.io/badge/bootstrap-7e90db0-6e7781)](https://github.com/NexusTomorrow/server/commit/7e90db0) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39049099887)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap cb7a9f0](https://img.shields.io/badge/bootstrap-cb7a9f0-6e7781)](https://github.com/NexusTomorrow/server/commit/cb7a9f0) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39054474869)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
 
@@ -84,14 +84,14 @@ One more sits under `Tools/`, since it serves the repository rather than a serve
 
 | Project | Tests |
 |---|---|
-| **`NexusTomorrow.Network.Codec.Tests`** | The bit reader and writer against hand-derived bytes; strings and packed floats; generated code on test messages of every member shape; the facts check over every message `Network`, `Network.Auth` and `Network.World` declare, with each disagreement pinned; the verification check, which holds every declared message to its rung and the documentation it requires, with every message below `Fields` pinned |
+| **`NexusTomorrow.Network.Codec.Tests`** | The bit reader and writer against hand-derived bytes; strings and packed floats; generated code on test messages of every member shape; the facts check over every message `Network`, `Network.Auth` and `Network.World` declare, with each disagreement pinned; the verification check, which holds every declared message to its rung and the documentation it requires, with every message below `Fields` pinned; and the split gate, which fails a message at `Fields` that splits a value the client reads whole |
 | **`NexusTomorrow.Network.Codec.Generator.Tests`** | Every diagnostic, and the source the generator emits |
 | **`NexusTomorrow.Cryptography.Tests`** | The SRP6 session key is always 64 bytes |
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
 | **`NexusTomorrow.ProtocolReference.Tests`** | The pages on test messages against hand-written pages; an unverified message shown as layout only; the index in opcode order; areas taken from the model folders; pages written as UTF-8 without a byte order mark, with LF line ends; a regenerated set removing the message pages it no longer has and nothing else; and the walk, which turns every declared message into its page rows and requires them to reproduce its generated layout tree |
 
-289 tests in all, in six xUnit v3 test applications on Microsoft Testing Platform: 208 in the codec's, 64 in the generator's, 10 in the protocol reference's, and 7 in the other three. The facts check and the verification check, among the codec's tests, and the protocol reference's walk each cover every declared message.
+318 tests in all, in six xUnit v3 test applications on Microsoft Testing Platform: 237 in the codec's, 64 in the generator's, 10 in the protocol reference's, and 7 in the other three. The facts check and the verification check, among the codec's tests, and the protocol reference's walk each cover every declared message.
 
 ### The workflow
 
@@ -117,7 +117,7 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 ## Known edges
 
 - Every message, nested type and field carries a neutral name built from its opcode and position (`Client009A`, `Unknown0`) until it's checked against the client. The first two areas, pregame and world entry, have been, and their messages carry the names the check gave them. Pregame's sit in `Message/Model/Pregame/` and the `Network` and `Network.Auth` model folders; world entry's sit in the world model root and its `PlayerPath/` folder until the client's areas are settled. The verification check pins the 1,071 messages not yet read to their fields as unverified. The ones the old code never had sit in the world model folders by opcode range, a grouping that claims nothing.
-- The facts check pins 104 disagreements with the client's full layouts, each with its reason. The message audit settles them as it checks each feature area.
+- The facts check pins 43 disagreements with the client's full layouts, each with its reason. The message audit settles them as it checks each feature area.
 - There's no message framing yet. The old code's framing was deleted with its packet layer, unused; framing comes back with the core skeleton's transport, built on the codec.
 - `MapGenerator` and `ClientConnector` haven't been run against a real client since the nullable work changed how they read their settings.
 - The old server's login front door, permissions and GM command definitions aren't here yet. They were part of the trunk that was deleted, and come back lifted from the old code when the core is ready for them.

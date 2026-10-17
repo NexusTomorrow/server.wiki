@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 7e90db0](https://img.shields.io/badge/bootstrap-7e90db0-6e7781)](https://github.com/NexusTomorrow/server/commit/7e90db0) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39049099887)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap cb7a9f0](https://img.shields.io/badge/bootstrap-cb7a9f0-6e7781)](https://github.com/NexusTomorrow/server/commit/cb7a9f0) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39054474869)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It runs alongside the core skeleton on the [Roadmap](Roadmap), milestone one's messages first, and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -25,7 +25,7 @@ Each message climbs five rungs, and reaches one only with every rung below it.
 | Rung | Name | Established when we know |
 |---|---|---|
 | **R0** | Identity | The opcode exists, and which way it travels |
-| **R1** | Layout | Every field, array element, union arm and string, in order, at its width |
+| **R1** | Layout | The same bits on every path: every field, array element, union arm and string, in order, at its width, with a run of fields free to be split differently where nothing depends on the split |
 | **R2** | Purpose | What the message is for, and so its name |
 | **R3** | Fields | Each field's meaning: its unit, range or set of values, the table an id indexes, integer or float, signed or not |
 | **R4** | Conversation | When it may be sent, what has to come before it, and what the client does or sends in reply |
@@ -93,7 +93,7 @@ Today's facts table holds each message's widths on the empty path: every count a
 - **The facts check compares trees,** field by field, element by element and arm by arm. A declared arm the client lacks, or a client arm the declaration lacks, is a disagreement, and every disagreement is pinned by opcode, side and path with its reason, as today. Built at `d3aa2dd`, with the rules on [Codec design](Codec-design#the-facts-check).
 - **Every registration gets declared.** Each one with no declaration gets a neutral one generated from its tree, so the audit starts with every message declared and checked at R1. Built at `7072554`: 192 new declarations, all agreeing with the client, filed in the world model folders by opcode range.
 
-What R1 can't see: fields of equal width swapped, a float against an integer, signed against unsigned, and meaning. Those are R3.
+What R1 can't see: fields of equal width swapped, a float against an integer, signed against unsigned, meaning, and whether the fields are drawn as the client draws them. Those are R3, and a message at `Fields` may not split a value the client reads whole.
 
 ### Feature areas
 
@@ -151,7 +151,8 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 | Claim | Basis |
 |---|---|
 | **1,132 registrations, the same in the 64-bit and the 32-bit client:** 366 client to server, 718 server to client, 35 both ways, 13 that aren't wire ids | Established from the client |
-| **The full layout of 1,030 of the 1,119 declared messages** agrees with the client: every field, array element, union arm and string. 104 disagreements are pinned, to be settled area by area | The tree check, in the CI run in the header badge |
+| **The full layout of 1,087 of the 1,119 declared messages** puts the same bits on every path as the client's. 43 disagreements are pinned, to be settled area by area | The tree check, in the CI run in the header badge |
+| **No message at `Fields` splits a value the client reads whole** | The split gate, in the CI run in the header badge: 48 messages at fields, 0 splits settled |
 | **The client's full layouts** hold for both the 64-bit and the 32-bit client on 1,145 of 1,154 sides | Established from the client. Of the 9 others, 6 are envelopes, 3 differ in two selector values far out of range, and `0x098B` also in one arm, left for its area |
 | **Names, field meanings, integer or float, value sets** | Not checked yet. The old code's guesses are out of the code since the rename at `86b7f28`. R2 and R3 |
 | **Every message is held to its rung** | `RegistryVerificationTests` in the CI run in the header badge: 1,119 declared, 48 read to fields, 1,071 pinned as unverified |
