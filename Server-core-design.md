@@ -31,7 +31,7 @@ The client is fixed, and these facts about it shape everything below.
 | **The client owns its own movement** and drops server movement for a unit it controls | Corrections revoke control, move with a time reset, and grant it back |
 | **Replication is absolute snapshots**, with no culling or cap on the client, and duplicate creates are ignored | AOI (area of interest, who is sent what) is ours, and resending current state is always safe |
 | **The client never extrapolates another entity:** after its last movement key, it holds there until the next one arrives | Sending a distant entity fewer keys means playing it later, not just sending less |
-| **The update interval is 125 ms by default**, settable from 25 to 1,000 ms per instance, with a clock per entity | The tick rate and the update interval are ours to choose, per instance |
+| **The update interval is 125 ms by default**, settable from 25 to 1,000 ms per instance in `WorldSettings` (`0x00F1`), with a clock per entity. The client sends its own movement at that interval | The tick rate and the update interval are ours to choose, per instance |
 | **The server decides every spell outcome**; the client predicts only the global cooldown | Every hit test and all combat geometry live on the server |
 | **The client evaluates the same table rows the server must:** spell conditions, target rules, prerequisites, telegraph shapes | Shared evaluators have to agree with the client's |
 | **The transport pings with raw opcode 0 every 500 ms** and expects opcode 1 back | The gateway answers it |
@@ -71,7 +71,7 @@ The gateway frames, decrypts and unwraps each message, looks up its opcode's row
 | Knob | Default | Sets |
 |---|---|---|
 | **`TickMs`** | `25`; `125` for housing plots and small social instances | The map tick per instance type, 40 Hz in the open world. It divides 250 ms |
-| **`ReplicationEveryTicks`** | `5`; `2` for housing plots and small social instances | The update interval per instance type, 125 or 250 ms, sent to the client explicitly |
+| **`ReplicationEveryTicks`** | `5`; `2` for housing plots and small social instances | The update interval per instance type, 125 or 250 ms, sent to the client in `WorldSettings` (`0x00F1`) |
 | **`MapPoolThreads`** | not set yet | The shared pool that runs the long tail of maps |
 | **`DedicatedMapThreads`** | not set yet | How many threads heavy maps may hold between them |
 | **`CastQueueWindowMs`** | `500` | How early a queued cast may arrive, the client's own default |
@@ -318,6 +318,7 @@ Every admin action is a typed command, whichever front end it comes from; the co
 
 - **Tick rates:** 40 Hz for most maps and 8 Hz for housing are chosen; measure once the loop runs.
 - **Milestone one:** an in-game pass that opens every window once; what character select needs to offer every creation option, on [Owners design](Owners-design#open-questions); whether a distant player in a slower AOI tier moves smoothly on another client, and how a tier change looks.
+- **The update interval:** the client sends its own movement at the interval in `WorldSettings`; whether it also plays out other entities' movement at that interval.
 - **The load test:** how many players one map holds, whether PvP needs a shorter update interval, and whether a lagging session's distant entities should move to slower tiers before it's dropped.
 - **Collection scope:** per character or per account, settled for each collection type before its system is built.
 - **The combat track:** a general creature AI by archetype and difficulty, fed by per-creature ability lists that never shipped; the living world as the direction for creature behaviour, with a director per zone keeping off-screen life as records; lag compensation for telegraph hits, testing a target where its own client reported it at the moment of the hit and bounding how far back; whether stun and root block the player's own movement on the client; ForcedMove's details; the signal selector values and what a spell's script id means at run time; the meaning of the many `GameFormula` rows beyond those named here; collision and line of sight through the geometry bake.

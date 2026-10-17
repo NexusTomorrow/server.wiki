@@ -41,11 +41,13 @@ The conversation that leads up to it, from logging in to the end of the loading 
 | **`0x00F1`** `WorldSettings` | The world's settings, among them how often the client sends its movement | Sent on every world entry |
 | **`0x0636`** `MovementControl` | Gives the client control of the unit's movement | The only way to grant it; without it the player can't move |
 | **`0x06BC`** `PathState` | The player's path | The one message whose absence shows an add-on error |
-| **`0x025E`** | The character's own data: money, inventory, experience and the like | A stub at this stage. Not verified yet |
+| **`0x025E`** | The character's own data: its items, abilities, currencies and experience. Most of the client's interface waits for it | Never a stub: even the first one has to be complete and well formed. Not verified yet |
 | **`0x00F2`** `WorldReady`, from the client | Says the world and the player are loaded | Sent once `PlayerUnit` and `WorldSettings` have arrived |
 | **`0x0061`** `WorldEntryComplete` | Ends the loading screen | The answer to `WorldReady`, and the only way to end it |
 
 Seeing others adds their create (`0x0262`), their movement relayed (`0x0638`), and a destroy when they leave. `/say` adds `0x01C2` to the sender, which is how it sees its own line, and `0x01C8` to listeners, on the client's built-in Say channel (type 4, id 0).
+
+The core sends none of these until it's verified to its fields, so the entity create (`0x0262`), the player's own data (`0x025E`), the world's wrapper (`0x038C`), the movement messages and chat are the audit's path to milestone one.
 
 ## Where it stands
 
@@ -106,7 +108,7 @@ The codec is built in three stages, and the first two are on `bootstrap`, each r
 
 ## Open questions
 
-- Whether pregame sends what the client needs to offer the Expert start and the level-50 entry.
+- Whether character select needs the account messages the old server sent with the list (`0x0968` and its neighbours) for the client to offer every creation option, the Expert start and the level-50 entry among them.
 - Which systems in step 6 come after events and the read model, beyond the order above.
 
 ## Where the code lives
