@@ -46,6 +46,12 @@ What we intend to build.
 - [Roadmap](Roadmap) - the six build steps, milestone one exactly, and where each step stands.
 - [Codec design](Codec-design) - one declaration per message with explicit widths, a generated reader and writer, and the client-facts table that checks them.
 - [Message audit design](Message-audit-design) - every message checked against the client before the core uses it, milestone one's first: verification rungs, neutral names, the full-layout check and the generated protocol reference.
+- [Host design](Host-design) - the one process: its composition, the settings it checks at start, and the order it starts and stops in.
+- [Gateway design](Gateway-design) - the client ports and every connection: sign-on, the verification gate, the opcode table, keys and hostile input.
+- [Owners design](Owners-design) - one thread per owner over its message queue: the account and realm owners, the protocols between owners, failure and the watchdog.
+- [Persistence design](Persistence-design) - one PostgreSQL 18 database with a schema per owner, id blocks, and the write-behind queue that keeps every key's work in order.
+- [Command layer design](Command-layer-design) - typed admin commands for every front end, checked on the server and audited, and the first account commands.
+- [Harness design](Harness-design) - the real server in-process with headless clients, its controls, and the pregame scenarios.
 
 ## About
 

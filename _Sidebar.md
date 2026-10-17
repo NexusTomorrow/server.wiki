@@ -21,6 +21,12 @@
 - [Roadmap](Roadmap)
 - [Codec design](Codec-design)
 - [Message audit design](Message-audit-design)
+- [Host design](Host-design)
+- [Gateway design](Gateway-design)
+- [Owners design](Owners-design)
+- [Persistence design](Persistence-design)
+- [Command layer design](Command-layer-design)
+- [Harness design](Harness-design)
 
 **About this wiki**
 
