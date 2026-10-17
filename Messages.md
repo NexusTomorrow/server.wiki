@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781) [![bootstrap f1e5c15](https://img.shields.io/badge/bootstrap-f1e5c15-6e7781)](https://github.com/NexusTomorrow/server/commit/f1e5c15)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap c136cc7](https://img.shields.io/badge/bootstrap-c136cc7-6e7781)](https://github.com/NexusTomorrow/server/commit/c136cc7)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `f1e5c15` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `c136cc7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -366,7 +366,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x025F` | [Server025F](Messages-Spell#0x025f-server025f) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0260` | [Server0260](Messages-Spell#0x0260-server0260) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0261` | [Server0261](Messages-Spell#0x0261-server0261) | server to client | unverified | [Spell](Messages-Spell) |
-| `0x0262` | [Server0262](Messages-Unsorted#0x0262-server0262) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0262` | [UnitCreate](Messages-Unsorted#0x0262-unitcreate) | server to client | purpose | [Unsorted](Messages-Unsorted) |
 | `0x0263` | [Server0263](Messages-Spell#0x0263-server0263) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0264` | [Server0264](Messages-Spell#0x0264-server0264) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0265` | [Client0265](Messages-Unsorted#0x0265-client0265) | client to server | unverified | [Unsorted](Messages-Unsorted) |
