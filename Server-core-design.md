@@ -31,7 +31,7 @@ The client is fixed, and these facts about it shape everything below.
 | **The client owns its own movement** and drops server movement for a unit it controls | Corrections revoke control, move with a time reset, and grant it back |
 | **Replication is absolute snapshots**, with no culling or cap on the client, and duplicate creates are ignored | AOI (area of interest, who is sent what) is ours, and resending current state is always safe |
 | **The client never extrapolates another entity:** after its last movement key, it holds there until the next one arrives | Sending a distant entity fewer keys means playing it later, not just sending less |
-| **The update interval is 125 ms by default**, settable from 25 to 1,000 ms per instance in `WorldSettings` (`0x00F1`), with a clock per entity. The client sends its own movement at that interval, and keeps a value set in one world until the next world's `WorldSettings` | The tick rate and the update interval are ours to choose, per instance |
+| **The update interval is 125 ms by default**, settable from 25 to 1,000 ms per instance in `WorldSettings` (`0x00F1`), with a clock per entity. It's the period of the client's movement timer, though the client also sends movement outside it, and a value set in one world holds until the next world's `WorldSettings` | The tick rate and the update interval are ours to choose, per instance |
 | **The server decides every spell outcome**; the client predicts only the global cooldown | Every hit test and all combat geometry live on the server |
 | **The client evaluates the same table rows the server must:** spell conditions, target rules, prerequisites, telegraph shapes | Shared evaluators have to agree with the client's |
 | **The transport pings with raw opcode 0 every 500 ms** and expects opcode 1 back | The gateway answers it |
@@ -167,7 +167,7 @@ The console shows each session's backlog.
 
 The settings are the admit and drop radii, the tiers and their update rates, the safety cap per map type, the priority order and swaps per check, with defaults set from play at milestone one. The cost is that a crowded map's outbound traffic grows with what its players can see, which the load test measures.
 
-**Movement is validated and relayed.** The server checks speed, jump distance, clock skew and any displacement the client runs itself, and keeps each entity's timestamps monotonic. On a violation it revokes control (`0x0639`), moves the unit with a time reset, and grants control back (`0x0636`).
+**Movement is validated and relayed.** The server checks speed, jump distance, clock skew and any displacement the client runs itself, and keeps each entity's timestamps monotonic. On a violation it revokes control (`MovementControlEnd`, `0x0639`), moves the unit with a time reset, and grants control back (`MovementControl`, `0x0636`).
 
 **Each message is declared once.** A declaration is a C# type marked with its opcode and direction, every field carrying its bit width and signedness, plus four computed shapes: a string, a counted array, a union picked by a type field, and a byte-aligned blob. A source generator writes the reader, writer and size for both directions, so the test harness's client side comes from the same declaration as the server's. **A field without an explicit width is a build error.** A one-off converter turned the old message models into declarations, and was deleted once its work was proven. [Codec design](Codec-design) has the declaration format, the generator's rules, the facts table and the conversion.
 
@@ -321,7 +321,7 @@ Every admin action is a typed command, whichever front end it comes from; the co
 
 - **Tick rates:** 40 Hz for most maps and 8 Hz for housing are chosen; measure once the loop runs.
 - **Milestone one:** an in-game pass that opens every window once; what character select needs to offer every creation option, on [Owners design](Owners-design#open-questions); whether a distant player in a slower AOI tier moves smoothly on another client, and how a tier change looks.
-- **The update interval:** the client sends its own movement at the interval in `WorldSettings`; whether it also plays out other entities' movement at that interval.
+- **The update interval:** the interval in `WorldSettings` is the period of the client's own movement timer; whether it also governs how the client plays out other entities' movement.
 - **The load test:** how many players one map holds, whether PvP needs a shorter update interval, and whether a lagging session's distant entities should move to slower tiers before it's dropped.
 - **Collection scope:** per character or per account, settled for each collection type before its system is built.
 - **Visibility beyond distance:** how stealth and phasing hide a unit from some viewers in range, beside the rule that distance alone never hides anyone. Settled before the combat track and questing.

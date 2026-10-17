@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap cb7a9f0](https://img.shields.io/badge/bootstrap-cb7a9f0-6e7781)](https://github.com/NexusTomorrow/server/commit/cb7a9f0) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39054474869)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 1b7e100](https://img.shields.io/badge/bootstrap-1b7e100-6e7781)](https://github.com/NexusTomorrow/server/commit/1b7e100) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39057431917)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area; pregame's are all on [Messages-Pregame](Messages-Pregame).
 
@@ -140,6 +140,8 @@ sequenceDiagram
     W->>C: PlayerUnit 0x019B
     W->>C: WorldSettings 0x00F1
     W->>C: MovementControl 0x0636
+    C->>W: MovementControlReceipt 0x0635
+    C->>W: ZoneChange 0x063A
     W->>C: PathState 0x06BC
     W->>C: the player's own state 0x025E
     C->>W: WorldReady 0x00F2
@@ -148,13 +150,15 @@ sequenceDiagram
 ```
 
 1. The player's own unit arrives in a `UnitCreate` (`0x0262`), and `PlayerUnit` (`0x019B`) names it as the player: the unit the client moves. The client refuses `PlayerUnit` when no unit has its id, so the create comes first. It also refuses one whose unit has no base faction, but only after taking that unit as the player, and the refusal undoes nothing: the client keeps that player and refuses every later `PlayerUnit` while it has it. So the player's unit carries its base faction from the start.
-2. `WorldSettings` (`0x00F1`) can come any time after `EnterWorld`. It carries the world's difficulty and prime level for the interface, and how often the client sends its movement while it moves a unit.
-3. `MovementControl` (`0x0636`) hands the client a unit to move. The client sends the message's ticket straight back (`0x0635`), takes the unit over and starts sending its movement.
+2. `WorldSettings` (`0x00F1`) can come any time after `EnterWorld`. It carries the world's difficulty and prime level for the interface, and the period of the client's movement timer.
+3. `MovementControl` (`0x0636`) hands the client a unit to move. The client sends the message's ticket straight back in a `MovementControlReceipt` (`0x0635`), takes the unit over and starts sending its movement (`ClientMovement`, `0x0637`). When it takes over the player's own unit for the first time, or again after a `MovementControlEnd`, it also sends a `ZoneChange` (`0x063A`) at once.
 4. `PathState` (`0x06BC`) sets the player's path: the active one, each path's XP and which paths are unlocked. The player's own state (`0x025E`) follows.
 5. Once the world is loaded, `PlayerUnit` has named the player and `WorldSettings` has arrived, the client sends `WorldReady` (`0x00F2`), once per world.
 6. The server answers with `WorldEntryComplete` (`0x0061`). No other message lets the client leave the loading screen.
 
-Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathState` and refuses the player's own state, so those three always follow it. What comes after the loading screen, from moving to chatting, belongs to the areas the audit checks next; milestone one's list of messages is on the [Roadmap](Roadmap#milestone-one-exactly).
+Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathState` and refuses the player's own state, so those three always follow it.
+
+**Moving.** The client stamps its movement with its own clock, never the server's. Each time its movement timer runs it checks the zone of the unit it moves, and sends a `ZoneChange` when that changes; the zone id is the same one `WorldReady` carries. A `MovementControlEnd` (`0x0639`) takes control back: the client sends no more movement until the next `MovementControl`, and drops what it gathered but hadn't sent. Other units' movement reaches it in `UnitMovement` (`0x0638`). What comes after, from the movement messages' fields to chatting, belongs to the areas the audit checks next; milestone one's list of messages is on the [Roadmap](Roadmap#milestone-one-exactly).
 
 ### Leaving
 
@@ -178,8 +182,8 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 
 | Part | Basis |
 |---|---|
-| **Every message named here but `UnitCreate`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
-| **`UnitCreate` (`0x0262`)** | Verified to `Purpose`: what it's for is settled, but not yet its fields |
+| **Every message named here but `UnitCreate`, `ClientMovement` and `UnitMovement`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
+| **`UnitCreate` (`0x0262`), `ClientMovement` (`0x0637`) and `UnitMovement` (`0x0638`)** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields |
 | **The player's own state (`0x025E`)** | Not verified yet. Its place in world entry is established from the client; its fields aren't settled |
 | **The order and the conditions on each step** | Established from the client, not yet seen in a game. They become the check at milestone one |
 | **Sign-on** | Carried over from the old code, which a real client signs on against; not yet part of the audit |

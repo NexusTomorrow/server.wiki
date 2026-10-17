@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap cb7a9f0](https://img.shields.io/badge/bootstrap-cb7a9f0-6e7781)](https://github.com/NexusTomorrow/server/commit/cb7a9f0)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 1b7e100](https://img.shields.io/badge/bootstrap-1b7e100-6e7781)](https://github.com/NexusTomorrow/server/commit/1b7e100)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `cb7a9f0` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `1b7e100` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -77,7 +77,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00DA` | [Client00DA](Messages-Friendship#0x00da-client00da) | client to server | unverified | [Friendship](Messages-Friendship) |
 | `0x00DC` | [CharacterCreateResult](Messages-Pregame#0x00dc-charactercreateresult) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x00DD` | [Server00DD](Messages-Unsorted#0x00dd-server00dd) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x00DE` | [Client00DE](Messages-Unsorted#0x00de-client00de) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x00DE` | [Dash](Messages-Unsorted#0x00de-dash) | client to server | purpose | [Unsorted](Messages-Unsorted) |
 | `0x00DF` | [Server00DF](Messages-Friendship#0x00df-server00df) | server to client | unverified | [Friendship](Messages-Friendship) |
 | `0x00E0` | [Server00E0](Messages-Unsorted#0x00e0-server00e0) | server to client | unverified | [Unsorted](Messages-Unsorted) |
 | `0x00E1` | [Server00E1](Messages-Unsorted#0x00e1-server00e1) | server to client | unverified | [Unsorted](Messages-Unsorted) |
@@ -104,7 +104,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00F8` | [Server00F8](Messages-PlayerPath#0x00f8-server00f8) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x00F9` | [Client00F9](Messages-PlayerPath#0x00f9-client00f9) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x00FA` | [Server00FA](Messages-PlayerPath#0x00fa-server00fa) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x00FB` | [Client00FB](Messages-Friendship#0x00fb-client00fb) | client to server | unverified | [Friendship](Messages-Friendship) |
+| `0x00FB` | [Client00FB](Messages-Unsorted#0x00fb-client00fb) | client to server | unverified | [Unsorted](Messages-Unsorted) |
 | `0x00FC` | [Client00FC](Messages-Friendship#0x00fc-client00fc) | client to server | unverified | [Friendship](Messages-Friendship) |
 | `0x00FD` | [Client00FD](Messages-Friendship#0x00fd-client00fd) | client to server | unverified | [Friendship](Messages-Friendship) |
 | `0x00FE` | [Server00FE](Messages-Unsorted#0x00fe-server00fe) | server to client | unverified | [Unsorted](Messages-Unsorted) |
@@ -342,7 +342,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x023D` | [Client023D](Messages-Unsorted#0x023d-client023d) | client to server | unverified | [Unsorted](Messages-Unsorted) |
 | `0x023E` | [Client023E](Messages-Unsorted#0x023e-client023e) | client to server | unverified | [Unsorted](Messages-Unsorted) |
 | `0x023F` | [Client023F](Messages-Unsorted#0x023f-client023f) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0240` | [Client0240](Messages-Unsorted#0x0240-client0240) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0240` | [FrameTimeReport](Messages-Unsorted#0x0240-frametimereport) | client to server | purpose | [Unsorted](Messages-Unsorted) |
 | `0x0241` | [PregameKeepAlive](Messages-Pregame#0x0241-pregamekeepalive) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x0244` | [ClientEnvelope](Messages-Pregame#0x0244-clientenvelope) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x0247` | [Server0247](Messages-Unsorted#0x0247-server0247) | server to client | unverified | [Unsorted](Messages-Unsorted) |
@@ -745,12 +745,12 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0628` | [Server0628](Messages-Unsorted#0x0628-server0628) | server to client | unverified | [Unsorted](Messages-Unsorted) |
 | `0x062A` | [Message062A](Messages-Leaderboard#0x062a-message062a) | both ways | unverified | [Leaderboard](Messages-Leaderboard) |
 | `0x0634` | [Message0634](Messages-Leaderboard#0x0634-message0634) | both ways | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x0635` | [Message0635](Messages-Unsorted#0x0635-message0635) | both ways | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0635` | [MovementControlReceipt](Messages-Unsorted#0x0635-movementcontrolreceipt) | client to server | fields | [Unsorted](Messages-Unsorted) |
 | `0x0636` | [MovementControl](Messages-Unsorted#0x0636-movementcontrol) | server to client | fields | [Unsorted](Messages-Unsorted) |
-| `0x0637` | [Message0637](Messages-Unsorted#0x0637-message0637) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0638` | [Message0638](Messages-Unsorted#0x0638-message0638) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0639` | [Message0639](Messages-Unsorted#0x0639-message0639) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x063A` | [Message063A](Messages-Unsorted#0x063a-message063a) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0637` | [ClientMovement](Messages-Unsorted#0x0637-clientmovement) | client to server | purpose | [Unsorted](Messages-Unsorted) |
+| `0x0638` | [UnitMovement](Messages-Unsorted#0x0638-unitmovement) | server to client | purpose | [Unsorted](Messages-Unsorted) |
+| `0x0639` | [MovementControlEnd](Messages-Unsorted#0x0639-movementcontrolend) | server to client | fields | [Unsorted](Messages-Unsorted) |
+| `0x063A` | [ZoneChange](Messages-Unsorted#0x063a-zonechange) | client to server | fields | [Unsorted](Messages-Unsorted) |
 | `0x063B` | [Client063B](Messages-Leaderboard#0x063b-client063b) | client to server | unverified | [Leaderboard](Messages-Leaderboard) |
 | `0x063D` | [LoginDenied](Messages-Pregame#0x063d-logindenied) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x063E` | [Message063E](Messages-Leaderboard#0x063e-message063e) | both ways | unverified | [Leaderboard](Messages-Leaderboard) |
@@ -1143,7 +1143,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Crafting](Messages-Crafting) | 24 | 0 |
 | [Entity](Messages-Entity) | 6 | 0 |
 | [Fortune](Messages-Fortune) | 8 | 0 |
-| [Friendship](Messages-Friendship) | 115 | 0 |
+| [Friendship](Messages-Friendship) | 114 | 0 |
 | [GalacticArchive](Messages-GalacticArchive) | 4 | 0 |
 | [GenericUnlock](Messages-GenericUnlock) | 16 | 0 |
 | [Guild](Messages-Guild) | 59 | 0 |
@@ -1169,7 +1169,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Spell](Messages-Spell) | 53 | 0 |
 | [Story](Messages-Story) | 11 | 0 |
 | [Support](Messages-Support) | 8 | 0 |
-| [Unsorted](Messages-Unsorted) | 257 | 6 |
+| [Unsorted](Messages-Unsorted) | 258 | 9 |
 | [Utility](Messages-Utility) | 42 | 0 |
 | [Who](Messages-Who) | 2 | 0 |
 

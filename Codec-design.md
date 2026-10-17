@@ -1,4 +1,4 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap cb7a9f0](https://img.shields.io/badge/bootstrap-cb7a9f0-6e7781)](https://github.com/NexusTomorrow/server/commit/cb7a9f0) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39054474869)
+![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 1b7e100](https://img.shields.io/badge/bootstrap-1b7e100-6e7781)](https://github.com/NexusTomorrow/server/commit/1b7e100) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39057431917)
 
 How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
 
@@ -225,7 +225,7 @@ Settled in the codec's first tasks:
 
 Settled in stage 3, against the client:
 
-- **The opcode list's errata.** A layout the old code filed under `0x776E`, a typo, moves to `0x076E`, and one filed under `0x0511`, which isn't a client opcode, moves to `0x0513`. `0x07DF`, now `RealmChoice`, is declared once. The layouts under `0x0851` and `0x0852` swap to the opcodes the client uses for them. `0x0635` is declared in both directions, and `0x03B3`, which the old code declared both ways, client to server only, as the client handles them. The opcode list has since been rebuilt as exactly the client's 1,119 wire opcodes, under neutral names.
+- **The opcode list's errata.** A layout the old code filed under `0x776E`, a typo, moves to `0x076E`, and one filed under `0x0511`, which isn't a client opcode, moves to `0x0513`. `0x07DF`, now `RealmChoice`, is declared once. The layouts under `0x0851` and `0x0852` swap to the opcodes the client uses for them. `0x0635` and `0x03B3`, which the old code declared both ways, are declared client to server only, as the client handles them. The opcode list has since been rebuilt as exactly the client's 1,119 wire opcodes, under neutral names.
 - **The two swapped field pairs,** in `0x0094` and `0x0198`, take the client's order.
 
 ### Open
