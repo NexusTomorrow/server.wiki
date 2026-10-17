@@ -49,9 +49,11 @@ The client is fixed, and these facts about it shape everything below.
 flowchart TD
     CL["Client connections"] --> GW["Gateway"]
     WEB["Console, portal, CLI"] --> CMD["Command layer"]
-    GW -->|tag 19| AC["Account owner"]
-    GW -->|tag 11| RE["Realm owner"]
-    GW -->|tag 3| MA["Map owners"]
+    GW -->|account rows| AC["Account owner"]
+    GW -->|realm rows| RE["Realm owner"]
+    GW -->|map rows| MA["Map owners"]
+    AC -->|P8| RE
+    AC <-->|P5, P9| MA
     GW -->|telemetry, reports| OPS["Operations sink"]
     CMD --> AC & RE & MA
     AC & RE & MA -->|saves, loads| WB["Write-behind queue"]
