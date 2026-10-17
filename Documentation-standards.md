@@ -190,12 +190,12 @@ Where the code keeps an enumerable thing as a registry, such as its messages, ru
 
 ### Facts about the client
 
-The server has to agree with a client it can't change, so much of this wiki is facts about that client: what each message is for, what each field means (its units, its range, its set of values, which table an id indexes), the order the client expects things in, and how it behaves. **A fact about the client is stated as a fact,** the same way as a fact about our own code: "every in-game message carries a routing tag". Naming a client table or message is fine, and how sure we are of a fact goes in the badges and the Verification status section.
+The server has to agree with a client it can't change, so much of this wiki is facts about that client: what each message is for, what each field means (its units, its range, its set of values, which table an id indexes), the order the client expects things in, and how it behaves. **A fact about the client is stated as a fact,** the same way as a fact about our own code: "a message of a given opcode always travels under the same tag". Naming a client table or message is fine, and so is using an identifier the client ships in plain view, such as a table's column or a value its tables or its public add-on interface name, where a verified declaration needs it. A name found only inside the executable, or a whole table of names copied at once, stays off. How sure we are of a fact goes in the badges and the Verification status section.
 
 What stays off the wiki is the client itself and how it was read:
 
 - addresses, decompiled code, disassembly, and the names or output of any tool used to read it;
-- the client's own strings: its interface text, its script text and the names of its script events;
+- the client's own text: its interface text and its script text;
 - dumps of its game tables, and long excerpts of anything it ships;
 - how a fact was found. Say what's true, never the method.
 
