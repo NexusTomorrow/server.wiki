@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap c136cc7](https://img.shields.io/badge/bootstrap-c136cc7-6e7781)](https://github.com/NexusTomorrow/server/commit/c136cc7) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39003475287)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap ee2b70d](https://img.shields.io/badge/bootstrap-ee2b70d-6e7781)](https://github.com/NexusTomorrow/server/commit/ee2b70d) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39006780626)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area; pregame's are all on [Messages-Pregame](Messages-Pregame).
 
@@ -50,7 +50,9 @@ The client drops any server message that arrives bare, except a `ServerHello` on
 - A world connection starts under that same fixed key.
 - Once the client has greeted a world server, it switches that connection to a key derived from the session key the login server handed it.
 
-**Two more wrappers sit inside the envelope.** Character creation travels as a `NestedMessage` (`0x025C`): one already-encoded message, unencrypted inside the envelope. It's the only message the client sends that way. In the world, the message inside the envelope is `0x038C`, which carries the game message and the routing tag that says which part of the server owns it ([Server core design](Server-core-design#what-the-client-fixes) lists the tags).
+**Inside the envelope, a message travels on its own or under a tag.** A `TaggedMessage` (`0x038C`) carries one whole message under a 5-bit tag, 0x03, 0x0B or 0x13, and a message of a given opcode always travels under the same tag. The client sends tagged messages before the world as well as in it: at character select, one goes out under tag 0x13. Other messages go on their own with no tag, among them `LoginRequest`, `WorldHello`, `CharacterListRequest`, `CharacterSelect`, `CharacterDelete` and `PregameKeepAlive`. What each tag value is for isn't established yet; [Server core design](Server-core-design#what-the-client-fixes) has how the design reads them.
+
+**Character creation travels as a `NestedMessage` (`0x025C`):** one already-encoded message, unencrypted inside the envelope. It's the only message the client sends that way.
 
 ### The greeting checks the build
 

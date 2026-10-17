@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap c136cc7](https://img.shields.io/badge/bootstrap-c136cc7-6e7781)](https://github.com/NexusTomorrow/server/commit/c136cc7)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap ee2b70d](https://img.shields.io/badge/bootstrap-ee2b70d-6e7781)](https://github.com/NexusTomorrow/server/commit/ee2b70d)
 
 Running the test suite on your own machine, and running it in CI on GitHub's runners if you have write access to the repository. Why CI runs only when dispatched is on [Branches and workflow](Branches-and-workflow).
 

@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781)
 
 The design for the gateway: the part of the server that holds every client connection, from sign-on to the world, turns what arrives into checked messages for the owners, and writes each session's replies. Step 3's first stage builds it for the pregame connections, and in-world routing follows with the map side; [Roadmap](Roadmap) says how far that has got. The messages themselves are on [Client protocol](Client-protocol) and in the [message reference](Messages).
 
@@ -10,7 +10,7 @@ The gateway owns the three client ports and every connection on them. It frames,
 
 ### Why
 
-The client holds one socket per session and tags each in-game message with where its first check runs, so one place has to hold the sockets and decide where every message goes. Keeping that place free of game state lets it do the slow part of a login, reading the account's credentials, without holding up an owner. And since the ports face whoever can reach them, the limits belong at the door.
+The client holds one socket per session and tags most of its messages with where their first check runs, so one place has to hold the sockets and decide where every message goes. Keeping that place free of game state lets it do the slow part of a login, reading the account's credentials, without holding up an owner. And since the ports face whoever can reach them, the limits belong at the door.
 
 ## How it fits together
 
@@ -40,7 +40,7 @@ The owners are on [Owners design](Owners-design), and the account directory, the
 
 **A message gets in only through the verification gate.** The gateway handles a client message only when its declaration is verified to `Fields` or beyond and the opcode table has a row for it. One below `Fields` is dropped and counted, never read, and the session carries on; sending one is an error in our own code. [Message audit design](Message-audit-design) has the rungs.
 
-**The gateway routes by an opcode table,** one row per client opcode: its owner, its message priority, its rate limit per session (a token bucket, with a rate and a burst), the action past that limit (drop, log, kick or ban) and a kill switch, flipped through the runtime settings so an exploited system can be turned off without a restart. The client supplies the routing tag, so the gateway checks it against the row and disconnects on a mismatch. CI checks the table against the client facts: every opcode the client sends has a row, and every row's tag is the one the client uses. Client telemetry, bug reports, tickets and surveys go to an operations sink and never reach a map.
+**The gateway routes by an opcode table,** one row per client opcode: its owner, its message priority, its rate limit per session (a token bucket, with a rate and a burst), the action past that limit (drop, log, kick or ban) and a kill switch, flipped through the runtime settings so an exploited system can be turned off without a restart. For a message that travels tagged, the client supplies the routing tag, so the gateway checks it against the row and disconnects on a mismatch; an untagged one is routed by its row alone. CI checks the table against the client facts: every opcode the client sends has a row, and every row's tag is the one the client uses. Client telemetry, bug reports, tickets and surveys go to an operations sink and never reach a map.
 
 **The gateway runs the login exchange itself:** the STS exchange and its SRP6 proof, reading the salt and verifier with an async read, which it can do because it owns no game state. The account owner only decides: banned or suspended, already online, issuing and checking the game token and the realm session key, and loading entitlements.
 
@@ -68,7 +68,7 @@ The owners are on [Owners design](Owners-design), and the account directory, the
 
 ### Open
 
-- In-world routing arrives with the map side: the world's wrapper (`0x038C`) carries each game message with its routing tag (3 map, 11 realm, 19 account), checked against the opcode table's owner.
+- Tagged routing arrives with the map side: a `TaggedMessage` (`0x038C`) carries a message under its opcode's tag (3, 11 or 19), checked against the opcode table's owner.
 
 ### Rejected
 

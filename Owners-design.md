@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781)
 
 The design for the owners: the account owner, the realm owner and one owner per map instance, each holding its side of the game on one thread and reached only through its message queue. Step 3's first stage builds the owner base, the account owner and the realm owner; the map owners come with the map side, and how maps are scheduled and timed stays on [Server core design](Server-core-design#ownership-and-the-tick). [Roadmap](Roadmap) says how far the build has got.
 
@@ -10,7 +10,7 @@ An owner is one thread over one message queue. It holds its side's state and cha
 
 ### Why
 
-The client already splits the game three ways: every in-game message carries a routing tag for the account, the realm or the world. An owner per side follows that split, and one thread per owner makes each side's rules easy to reason about, because only one message changes its state at a time.
+The client already splits the game three ways: most of its messages travel under one of three routing tags, fixed per opcode, which we read as the account, the realm and the world. An owner per side follows that split, and one thread per owner makes each side's rules easy to reason about, because only one message changes its state at a time.
 
 ## Decisions
 
@@ -85,7 +85,8 @@ Every account change a map asks for goes reserve, confirm, apply, commit: the Tr
 
 | Claim | Basis |
 |---|---|
-| **The three routing tags** | Established from the client |
+| **The three routing tag values, fixed per opcode** | Established from the client and verified by the message audit |
+| **What each tag stands for** | Read from which messages travel under it; not yet established by the audit |
 | **The name lengths** | Established from the client |
 | **That a selected character can't enter the world yet** | By design until the map side; the client shows its general selection message |
 

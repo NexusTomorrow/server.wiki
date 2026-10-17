@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781)
 
 The design for the server core we're building: how one process splits the game between owners, how every message is declared, how state reaches the database, how the core is hosted, and how we check all of it against the client. It's agreed and mostly not built yet; [Roadmap](Roadmap) says in what order it gets built and how far along that is. Creature AI, the volume of combat rules and the volume of content are out of scope here: this page fixes their shape, not their contents.
 
@@ -6,7 +6,7 @@ The design for the server core we're building: how one process splits the game b
 
 ### In short
 
-One process holds three kinds of owner (the account, the realm, and one per map instance), each single-threaded over its own state and reached only through its message queue. A gateway holds every client connection and routes each message by an opcode table, checked against the tag the client already puts on every message. Every message is declared once, with the width of every field, and its reader and writer are generated from that declaration and checked against the client's own layouts. An open-world zone is one map that everyone in it shares. The core is built to be hosted publicly, and ground truth is the client and play, never agreement with another server.
+One process holds three kinds of owner (the account, the realm, and one per map instance), each single-threaded over its own state and reached only through its message queue. A gateway holds every client connection and routes each message by an opcode table, checked against the tag the client already puts on most of its messages. Every message is declared once, with the width of every field, and its reader and writer are generated from that declaration and checked against the client's own layouts. An open-world zone is one map that everyone in it shares. The core is built to be hosted publicly, and ground truth is the client and play, never agreement with another server.
 
 ### Why a new core
 
@@ -26,7 +26,7 @@ The client is fixed, and these facts about it shape everything below.
 
 | Fact | What it decides |
 |---|---|
-| **Every in-game client message carries a routing tag:** 3 in the world, 11 realm, 19 account. Pregame messages carry none | Three owning sides; the opcode table routes to them and checks the client's tag |
+| **Most client messages travel under a routing tag, one fixed per opcode:** 3, 11 or 19, which we read as the world, the realm and the account. Some go untagged, the login and character select's requests among them, and some tagged ones go before the world | Three owning sides; the opcode table routes to them and checks the client's tag |
 | **One socket per session**, and the client changes server only at login or Realm Select | Maps in other processes would need every session relayed to them; in one process the gateway hands each message straight to its owner |
 | **The client owns its own movement** and drops server movement for a unit it controls | Corrections revoke control, move with a time reset, and grant it back |
 | **Replication is absolute snapshots**, with no culling or cap on the client, and duplicate creates are ignored | AOI (area of interest, who is sent what) is ours, and resending current state is always safe |
@@ -64,7 +64,7 @@ flowchart TD
 | **Realm** | Characters at rest, presence, chat, social, guilds, groups, housing communities, mail, matching | Its own thread, built as modules |
 | **Map**, one per map instance | The world: its entities, and the characters in it | A shared pool for the long tail of maps, or a dedicated thread for a heavy one; each map runs on one thread at a time, to its own deadline |
 
-The gateway frames, decrypts and unwraps each message, looks up its opcode's row in the opcode table, checks the client's tag against it and posts the message to the owner's message queue. It also runs the login exchange itself, and never touches game state. Pregame messages carry no tag, so login goes to the account owner and character select to the realm. Everything else in the process, the web host and the write-behind queue included, talks to owners by message.
+The gateway frames, decrypts and unwraps each message, looks up its opcode's row in the opcode table, checks the client's tag against it and posts the message to the owner's message queue. It also runs the login exchange itself, and never touches game state. A message the client sends untagged is routed by its row alone, so login goes to the account owner and character select to the realm. Everything else in the process, the web host and the write-behind queue included, talks to owners by message.
 
 ### Knobs
 
@@ -304,6 +304,7 @@ Every admin action is a typed command, whichever front end it comes from; the co
 | Claim | Basis |
 |---|---|
 | **The client facts** in the table above | Established from the 16042 client and its tables, each checked on its own |
+| **What each routing tag stands for** | Read from which messages travel under it; the [message audit](Message-audit-design) has verified the tag values, not yet their meaning |
 | **The telegraph hit rule** | Inferred, not yet seen in game: the first thing checked once combat runs |
 | **The AOI tiers** | Designed from how the client plays other entities, not yet seen in game: checked at milestone one's "see another player move" |
 | **Prerequisites: 170, 38 and 65 of 273** | Counted from the tables |

@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap c136cc7](https://img.shields.io/badge/bootstrap-c136cc7-6e7781)](https://github.com/NexusTomorrow/server/commit/c136cc7)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap ee2b70d](https://img.shields.io/badge/bootstrap-ee2b70d-6e7781)](https://github.com/NexusTomorrow/server/commit/ee2b70d)
 
 Every message in the Unsorted area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `c136cc7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `ee2b70d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -4769,16 +4769,20 @@ Sent once per world by the client's world-entry checklist, once the world is loa
 | `Unknown3` | 1 | unsigned |
 | `Unknown4` | 1 | unsigned |
 
-### `0x038C` Client038C
+### `0x038C` TaggedMessage
+
+One whole client message, under a tag that depends on which message it is.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x038C` | client to server | unverified |
+| `0x038C` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 5 | unsigned |
-| `Unknown1` | varies | byte block, 32-bit length, byte-aligned, the length counts itself |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Tag` | 5 | unsigned | The tag: 0x03, 0x0B or 0x13. A message of a given opcode always travels under the same tag. |
+| `Payload` | varies | byte block, 32-bit length, byte-aligned, the length counts itself | One whole message, from the next byte boundary: its own 32-bit length (counting those four bytes), then its 16-bit opcode and its body. |
+
+The client sends it before the world as well as in it: at character select, a `Client082D` goes out inside one under tag 0x13.
 
 ### `0x03E7` Client03E7
 

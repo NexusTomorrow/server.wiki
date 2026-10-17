@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap c136cc7](https://img.shields.io/badge/bootstrap-c136cc7-6e7781)](https://github.com/NexusTomorrow/server/commit/c136cc7)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap ee2b70d](https://img.shields.io/badge/bootstrap-ee2b70d-6e7781)](https://github.com/NexusTomorrow/server/commit/ee2b70d)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `c136cc7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `ee2b70d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -412,7 +412,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x037E` | [Client037E](Messages-Unsorted#0x037e-client037e) | client to server | unverified | [Unsorted](Messages-Unsorted) |
 | `0x037F` | [Server037F](Messages-Unsorted#0x037f-server037f) | server to client | unverified | [Unsorted](Messages-Unsorted) |
 | `0x038B` | [Client038B](Messages-Costume#0x038b-client038b) | client to server | unverified | [Costume](Messages-Costume) |
-| `0x038C` | [Client038C](Messages-Unsorted#0x038c-client038c) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x038C` | [TaggedMessage](Messages-Unsorted#0x038c-taggedmessage) | client to server | fields | [Unsorted](Messages-Unsorted) |
 | `0x038F` | [Message038F](Messages-Friendship#0x038f-message038f) | both ways | unverified | [Friendship](Messages-Friendship) |
 | `0x0397` | [Client0397](Messages-Friendship#0x0397-client0397) | client to server | unverified | [Friendship](Messages-Friendship) |
 | `0x0398` | [Client0398](Messages-Friendship#0x0398-client0398) | client to server | unverified | [Friendship](Messages-Friendship) |
@@ -1169,7 +1169,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Spell](Messages-Spell) | 53 | 0 |
 | [Story](Messages-Story) | 11 | 0 |
 | [Support](Messages-Support) | 8 | 0 |
-| [Unsorted](Messages-Unsorted) | 257 | 5 |
+| [Unsorted](Messages-Unsorted) | 257 | 6 |
 | [Utility](Messages-Utility) | 42 | 0 |
 | [Who](Messages-Who) | 2 | 0 |
 

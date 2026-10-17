@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap c136cc7](https://img.shields.io/badge/bootstrap-c136cc7-6e7781)](https://github.com/NexusTomorrow/server/commit/c136cc7)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap ee2b70d](https://img.shields.io/badge/bootstrap-ee2b70d-6e7781)](https://github.com/NexusTomorrow/server/commit/ee2b70d)
 
 Every message in the Pregame area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `c136cc7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `ee2b70d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -507,7 +507,7 @@ A client message encrypted for the connection it is sent on. The client sends ev
 |---|---|---|---|
 | `Payload` | varies | byte block, 32-bit length, the length counts itself | One whole message, which begins with its own 32-bit length (counting those four bytes). The length travels in clear and the bytes after it are encrypted with the key of the connection it is sent on. |
 
-In the world, the message inside is `Client038C` (0x038C), which carries the game message.
+The message inside is either a `TaggedMessage` (0x038C), which carries another message under a tag, or a message on its own with no tag. The client sends tagged messages before the world as well as in it. Those it sends on their own include `LoginRequest` (0x0592), `WorldHello` (0x058F), `CharacterListRequest` (0x07E0), `CharacterSelect` (0x07DD), `CharacterDelete` (0x0352), `PregameKeepAlive` (0x0241) and `NestedMessage` (0x025C).
 
 ### `0x025B` CharacterCreate
 
