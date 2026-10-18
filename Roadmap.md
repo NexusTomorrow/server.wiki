@@ -66,7 +66,7 @@ Both run-time checks the nullable work left owed are done, on a machine with a c
 
 ### Step 2
 
-The codec is built and on `main`: the bit reader and writer, the hot-path switch, the declaration language, the source generator, and the client facts table with its check. All 1,119 of the client's messages are declared, and the facts check is the proof: 1,087 agree with the client's full layouts, and 43 disagreements are pinned, each with its reason. The design is on [Codec design](Codec-design).
+The codec is built and on `main`: the bit reader and writer, the hot-path switch, the declaration language, the source generator, and the client facts table with its check. All 1,119 of the client's messages are declared, and the facts check is the proof: 1,087 agree with the client's full layouts, and 43 disagreements are pinned, each with its reason. How it works is on [Codec](Codec), and how it was built on [Codec design](Codec-design).
 
 **An audit of every message carries on alongside the build.** We assume every message and opcode we inherited is wrong until the client says otherwise, and check each one against the client: its layout, then what it's for and what each field means, and for milestone one's flows, the order the client expects. Each declaration records how far it's verified, a test holds it there, and until then it carries a neutral name, so nothing is used before it's checked. The design is on [Message audit design](Message-audit-design), and the results are the generated [protocol reference](Messages).
 

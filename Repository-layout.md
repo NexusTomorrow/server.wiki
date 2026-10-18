@@ -1,6 +1,6 @@
 ![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
 
-What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core's first stage, the pregame server, is built; its systems are on [Host](Host), [Gateway](Gateway), [Owners](Owners), [Persistence](Persistence), [Command layer](Command-layer) and [Harness](Harness), the codec on [Codec design](Codec-design), and the rest of the design on [Server core design](Server-core-design).
+What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core's first stage, the pregame server, is built; its systems are on [Host](Host), [Gateway](Gateway), [Owners](Owners), [Persistence](Persistence), [Command layer](Command-layer) and [Harness](Harness), the codec on [Codec](Codec), and the rest of the design on [Server core design](Server-core-design).
 
 ## The root
 

@@ -45,7 +45,7 @@ Grouped by area, each with its kind: guides give steps, references give facts to
 
 - [Client protocol](Client-protocol) (explanation) - how the client talks to a server: its connections, the envelopes and keys, and the conversation from login to the end of the loading screen, as far as it's verified.
 - [Messages](Messages) (reference) - every client message by opcode, with its direction, how far it's verified, and a page per area giving each one's fields. Generated from the declarations.
-- [Codec design](Codec-design) (design) - one declaration per message with explicit widths, a generated reader and writer, and the client-facts table that checks them.
+- [Codec](Codec) (explanation), with [Codec declarations](Codec-declarations), [Codec layout tree](Codec-layout-tree) and [Codec facts check](Codec-facts-check) (reference) - one declaration per message with explicit widths, a generated reader and writer, and the client-facts table that checks them. [Codec design](Codec-design) (design, superseded) keeps how it was built.
 - [Message audit design](Message-audit-design) (design) - every message checked against the client before the core uses it: verification rungs, neutral names, the full-layout check and the generated reference.
 
 ### This wiki

@@ -25,7 +25,7 @@
 
 - [Client protocol](Client-protocol)
 - [Messages](Messages)
-- [Codec design](Codec-design)
+- [Codec](Codec) · [declarations](Codec-declarations) · [layout tree](Codec-layout-tree) · [facts check](Codec-facts-check) · [design](Codec-design)
 - [Message audit design](Message-audit-design)
 
 **This wiki**

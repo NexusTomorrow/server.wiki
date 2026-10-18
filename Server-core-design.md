@@ -89,7 +89,7 @@ The core is built as these systems. Each one's design is on this page until the 
 |---|---|---|
 | **Host** | Composition root, configuration, start-up and orderly shutdown | [Host](Host), [Host design](Host-design) |
 | **Gateway** | Client connections: framing, decryption, the opcode table, login, and each session's writer | [Gateway](Gateway), [Gateway design](Gateway-design) |
-| **Codec** | Reads and writes every message from one declaration | [Codec design](Codec-design), [Message audit design](Message-audit-design) |
+| **Codec** | Reads and writes every message from one declaration | [Codec](Codec), [Message audit design](Message-audit-design) |
 | **Owners** | The account, realm and map owners and their message queues | [Owners](Owners), [Owners design](Owners-design) |
 | **Map scheduler** | Runs maps to their deadlines on the pool and dedicated threads | [Map scheduler design](Map-scheduler-design) |
 | **Timer wheel** | Millisecond timers, waits and cooldowns per owner | [Timer wheel design](Timer-wheel-design) |
@@ -150,7 +150,7 @@ The settings are the admit and drop radii, the tiers and their update rates, the
 
 **Movement is validated and relayed.** The server checks speed, jump distance, clock skew and any displacement the client runs itself, and keeps each entity's timestamps monotonic. On a violation it revokes control (`MovementControlEnd`, `0x0639`), moves the unit with a time reset, and grants control back (`MovementControl`, `0x0636`).
 
-**Each message is declared once.** A declaration is a C# type marked with its opcode and direction, every field carrying its bit width and signedness, plus four computed shapes: a string, a counted array, a union picked by a type field, and a byte-aligned blob. A source generator writes the reader, writer and size for both directions, so the test harness's client side comes from the same declaration as the server's. **A field without an explicit width is a build error.** A one-off converter turned the old message models into declarations, and was deleted once its work was proven. [Codec design](Codec-design) has the declaration format, the generator's rules, the facts table and the conversion.
+**Each message is declared once.** A declaration is a C# type marked with its opcode and direction, every field carrying its bit width and signedness, plus four computed shapes: a string, a counted array, a union picked by a type field, and a byte-aligned blob. A source generator writes the reader, writer and size for both directions, so the test harness's client side comes from the same declaration as the server's. **A field without an explicit width is a build error.** A one-off converter turned the old message models into declarations, and was deleted once its work was proven. [Codec](Codec) has how it fits together, its reference pages the declaration format, the generator's rules and the facts table, and [Codec design](Codec-design) the conversion.
 
 ### Events and read models
 

@@ -1,6 +1,6 @@
 ![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
 
-How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It runs alongside the core skeleton on the [Roadmap](Roadmap), milestone one's messages first, and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
+How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It runs alongside the core skeleton on the [Roadmap](Roadmap), milestone one's messages first, and builds on the declarations and facts check described on [Codec](Codec). What the server does with each message is out of scope: that starts with the core skeleton.
 
 ## The idea
 
@@ -91,8 +91,8 @@ What stays:
 Today's facts table holds each message's widths on the empty path: every count at zero, every union at its first arm. R1 needs the whole layout.
 
 - **The facts table grows into a tree:** fields, arrays with their element layout, and unions with an arm for each selector value. It's still our own numbers, and still holds for both the 64-bit and the 32-bit client. Built at `bd2ec2c`: every side carries its tree except three client envelopes, which keep their widths and are checked on the empty path.
-- **The generator's layout grows into the same tree,** emitted for every declared message. Built at `9f13a55`, in the notation on [Codec design](Codec-design#the-layout-tree), and held to the empty path the facts check already proves.
-- **The facts check compares trees,** field by field, element by element and arm by arm. A declared arm the client lacks, or a client arm the declaration lacks, is a disagreement, and every disagreement is pinned by opcode, side and path with its reason, as today. Built at `d3aa2dd`, with the rules on [Codec design](Codec-design#the-facts-check).
+- **The generator's layout grows into the same tree,** emitted for every declared message. Built at `9f13a55`, in the notation on [Codec layout tree](Codec-layout-tree), and held to the empty path the facts check already proves.
+- **The facts check compares trees,** field by field, element by element and arm by arm. A declared arm the client lacks, or a client arm the declaration lacks, is a disagreement, and every disagreement is pinned by opcode, side and path with its reason, as today. Built at `d3aa2dd`, with the rules on [Codec facts check](Codec-facts-check).
 - **Every registration gets declared.** Each one with no declaration gets a neutral one generated from its tree, so the audit starts with every message declared and checked at R1. Built at `7072554`: 192 new declarations, all agreeing with the client, filed in the world model folders by opcode range.
 
 What R1 can't see: fields of equal width swapped, a float against an integer, signed against unsigned, meaning, and whether the fields are drawn as the client draws them. Those are R3, and a message at `Fields` may not split a value the client reads whole.
