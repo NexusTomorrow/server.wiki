@@ -15,6 +15,8 @@
 - [Host](Host) · [design](Host-design)
 - [Gateway](Gateway) · [design](Gateway-design) · [opcode table](Gateway-opcode-table)
 - [Owners](Owners) · [design](Owners-design)
+- [Map scheduler design](Map-scheduler-design)
+- [Timer wheel design](Timer-wheel-design)
 - [Persistence](Persistence) · [design](Persistence-design)
 - [Command layer](Command-layer) · [design](Command-layer-design) · [commands](Command-layer-commands)
 - [Harness](Harness) · [design](Harness-design)

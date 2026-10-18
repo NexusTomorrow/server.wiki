@@ -72,10 +72,6 @@ The gateway frames, decrypts and unwraps each message, looks up its opcode's row
 
 | Knob | Default | Sets |
 |---|---|---|
-| **`TickMs`** | `25`; `125` for housing plots and small social instances | The map tick per instance type, 40 Hz in the open world. It divides 250 ms |
-| **`ReplicationEveryTicks`** | `5`; `2` for housing plots and small social instances | The update interval per instance type, 125 or 250 ms, sent to the client in `WorldSettings` (`0x00F1`) |
-| **`MapPoolThreads`** | not set yet | The shared pool that runs the long tail of maps |
-| **`DedicatedMapThreads`** | not set yet | How many threads heavy maps may hold between them |
 | **`CastQueueWindowMs`** | `500` | How early a queued cast may arrive, the client's own default |
 | **`EventCascadeLimit`** | not set yet | How deep events raised by event handlers may chain in one drain |
 | **`MaxUnsentBytesPerSession`** | not set yet | The soft limit on a session's unsent backlog |
@@ -83,7 +79,7 @@ The gateway frames, decrypts and unwraps each message, looks up its opcode's row
 | **`HardUnsentBytesPerSession`** | several times the soft limit | The backlog that drops a session at once |
 | **`ConsoleUrl`** | loopback | Where the admin console listens |
 
-Which map types start on a dedicated thread, and how many overruns promote a pool map, are data as well. AOI and sleeping cells have their own settings, listed with them below. The gateway's, the owners' and persistence's knobs are on their own design pages.
+AOI and sleeping cells have their own settings, listed with them below. The gateway's, the owners', persistence's and the map scheduler's knobs, the tick and the update interval among them, are on their own design pages.
 
 ### The systems
 
@@ -95,8 +91,8 @@ The core is built as these systems. Each one's design is on this page until the 
 | **Gateway** | Client connections: framing, decryption, the opcode table, login, and each session's writer | [Gateway](Gateway), [Gateway design](Gateway-design) |
 | **Codec** | Reads and writes every message from one declaration | [Codec design](Codec-design), [Message audit design](Message-audit-design) |
 | **Owners** | The account, realm and map owners and their message queues | [Owners](Owners), [Owners design](Owners-design) |
-| **Map scheduler** | Runs maps to their deadlines on the pool and dedicated threads | [Ownership and the tick](#ownership-and-the-tick) |
-| **Timer wheel** | Millisecond timers, waits and cooldowns per owner | [Ownership and the tick](#ownership-and-the-tick) |
+| **Map scheduler** | Runs maps to their deadlines on the pool and dedicated threads | [Map scheduler design](Map-scheduler-design) |
+| **Timer wheel** | Millisecond timers, waits and cooldowns per owner | [Timer wheel design](Timer-wheel-design) |
 | **Event stream** | Typed game events per owner, dispatched from a queue | [Events and read models](#events-and-read-models) |
 | **Read model** | What a map needs from the realm or account, pushed as refreshes | [Events and read models](#events-and-read-models) |
 | **Entities** | World entities, units, players and creatures, and player components | [Entities, replication and the codec](#entities-replication-and-the-codec) |
@@ -119,19 +115,7 @@ The systems step 3 builds first, the host, the gateway, the owners, persistence,
 
 **One world.** An open-world zone is one map instance that every player in it shares, never copied into layers, shards or channels, so the people in a place can always see and interact with each other. A crowded zone is answered by making its map's tick cheaper: AOI, update rates, a dedicated thread. Instanced content (dungeons, raids, PvP, housing) stays instanced, as the game designed it. The four classic starting zones are open world in the client's tables, so each is one shared map too; the new-player tutorial and the maps around it carry a marker no continent has, and are likely instanced once it's understood. That makes one map's capacity the ceiling on how many players can gather in one place, and the load test under [Hosting](#hosting) measures exactly that.
 
-The owners themselves, their message queues, how a character passes between them and the protocols between them are on [Owners design](Owners-design). What follows is how maps share the process and keep time.
-
-**Maps share a pool, and heavy maps get their own thread.** A pool sized to the cores runs the long tail (housing plots, small instances, quiet zones), earliest deadline first, each tick run to completion. Map types named in data as heavy (capital cities, raids, warplots) start on a dedicated thread, and a pool map that keeps overrunning its tick is promoted to one and returns to the pool when it settles. Pool and dedicated threads together stay within the cores left after the gateway, the realm and account owners and the garbage collector.
-
-**The map tick runs in a fixed order:** drain the message queue, run due timers, update active entities, drain the event queue, flush replication on the update interval, and hand dirty state to the write-behind queue. A missed tick is skipped, not replayed, and every tick records its duration and allocations.
-
-**The tick and the update interval are set per instance type,** as data in the world files, with a runtime-settings override per type that takes effect at the next map load.
-
-- The tick divides 250 ms (25, 50, 125 or 250 ms), so every effect tick on a multiple of 250 ms, 98% of them, still lands exactly.
-- The update interval is a whole number of ticks inside the client's 25 to 1,000 ms, sent to the client, and fixed for the instance's lifetime.
-- The open world, capitals, dungeons, raids and PvP start at a 25 ms tick and 125 ms updates; whether PvP needs a shorter interval is the load test's call. Housing plots and small social instances start at a 125 ms tick and 250 ms updates. All of them get tuned from play at milestone one.
-
-**Every rule is in milliseconds, never in ticks.** Timers, cooldowns and effect ticks live on a timer wheel, so the tick rate only sets the quantization. Cooldowns are absolute timestamps.
+The owners themselves, their message queues, how a character passes between them, the protocols between them and what a map's tick does are on [Owners design](Owners-design). How maps share the process, the tick and the update interval included, is on [Map scheduler design](Map-scheduler-design), and how owners keep time on [Timer wheel design](Timer-wheel-design). What follows is the rule for what runs at all.
 
 **Only what a player can reach runs.** Each grid cell in a map carries an awake flag, recomputed when a player crosses a cell boundary.
 
@@ -142,11 +126,6 @@ The owners themselves, their message queues, how a character passes between them
 | **Asleep** | Static and named spawns with no player near | Nothing. Respawns and cooldowns stay correct because timers are absolute |
 
 The radii nest (fold back beyond become real, become real at or beyond wake, wake beyond AOI's admit radius), so nothing is ever seen asleep and records don't thrash, and a cap limits how many records turn real per check. Creatures in combat, encounters in progress and map-level systems (public events, respawn timers, the director) stay awake regardless. The settings are the wake radius, the become-real and fold-back radii, records turned real per check, and the director's cadence per map type. The core builds the cell flags, the skipping, a slot in the tick for map-level systems on their own cadence, and the call that turns a record into creatures and back; what the director decides belongs to the combat track.
-
-**Nothing ticks or saves in step.** Each map's first deadline and its save sweep are jittered.
-
-> [!NOTE]
-> On Windows the core waits on a high-resolution timer, because .NET's timers there step in 10 to 16 ms increments, too coarse for a 25 ms tick. On Linux it sleeps.
 
 ### Entities, replication and the codec
 
@@ -293,12 +272,10 @@ Every admin action is a typed command, whichever front end it comes from; the co
 | **Layering an open-world zone** into copies, shards or channels | Players in one place have to be able to see and interact with each other. A crowded zone gets a cheaper tick instead |
 | **Copies of each starting zone, 20 players apiece,** as the original servers ran them | The client's tables make the starting zones open world, and a server this size never sees the launch-day crowds the copies were for. The load test can reopen it |
 | **Maps in separate processes from the start** | The client holds one socket per session and changes server only at login or Realm Select, so separate map processes need every session relayed to them. One process relays nothing, and the split waits for one of the three triggers under [Hosting](#hosting) |
-| **A thread per map** | Every house is an instance, so thousands of mostly idle threads would each wake for their own tick, and once they outnumber the cores they're preempted mid-tick |
 | **An entity component system** | The client fixes the entity vocabulary and takes every change as its own message, so an ECS's flexibility buys nothing the client can use |
 | **A per-viewer cap that hides players in range** | In one world everyone in range is seen. Distance changes how often an entity updates, not whether it's there |
 | **Checking our behaviour against another server** | Agreement proves agreement, not correctness. The client and play are the reference |
 | **Default field widths in the codec** | The old models' default 64-bit width for enums caused most of the 70 layout mismatches found against the client |
-| **Rules counted in ticks** | Changing the tick rate would change every rule. In milliseconds, the rate is only a quantization knob |
 | **A tolerance for early casts** | The client sends a queued cast inside a 500 ms window on purpose; a pending slot matches what it does |
 | **Reloading scripts while the server runs, in the first version** | A restart is cheap until it's the bottleneck |
 
@@ -313,16 +290,13 @@ Every admin action is a typed command, whichever front end it comes from; the co
 | **The telegraph hit rule** | Inferred, not yet seen in game: the first thing checked once combat runs |
 | **The AOI tiers** | Designed from how the client plays other entities, which two independent readings of the client agree on; not yet seen in game: checked at milestone one's "see another player move" |
 | **Prerequisites: 170, 38 and 65 of 273** | Counted from the tables |
-| **98% of effect ticks on a multiple of 250 ms** | Counted from the tables |
 | **The old server's figures** (270 of 609 models sent, 40 to 45% of game code portable, 70 layout mismatches) | Counted from the old code |
-| **The tick rates,** 40 Hz and 8 Hz for housing | Chosen. Confirmed by measurement once the loop runs |
 | **How many players one map holds** | Not known. Measured by the load test |
 | **Stun and root, and the client's own movement** | Not known. The interim default holds until an in-game check |
 | **The world database's 78,031 spawns** | Counted from its files |
 
 ## Open questions
 
-- **Tick rates:** 40 Hz for most maps and 8 Hz for housing are chosen; measure once the loop runs.
 - **Milestone one:** an in-game pass that opens every window once; what character select needs to offer every creation option, on [Owners design](Owners-design#open-questions); whether a distant player in a slower AOI tier moves smoothly on another client, and how a tier change looks.
 - **The load test:** how many players one map holds, whether PvP needs a shorter update interval, and whether a lagging session's distant entities should move to slower tiers before it's dropped.
 - **Collection scope:** per character or per account, settled for each collection type before its system is built.

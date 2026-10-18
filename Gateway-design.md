@@ -1,6 +1,6 @@
 ![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
 
-The design for the gateway: the part of the server that holds every client connection, from sign-on to the world, turns what arrives into checked messages for the owners, and writes each session's replies. Step 3's first stage builds it for the pregame connections, and in-world routing follows with the map side; [Roadmap](Roadmap) says how far that has got. The messages themselves are on [Client protocol](Client-protocol) and in the [message reference](Messages).
+The design for the gateway: the part of the server that holds every client connection, from sign-on to the world, turns what arrives into checked messages for the owners, and writes each session's replies. Step 3's first stage builds it for the pregame connections, and its second stage adds in-world routing to the maps; [Roadmap](Roadmap) says how far that has got. The messages themselves are on [Client protocol](Client-protocol) and in the [message reference](Messages).
 
 > [!NOTE]
 > **Step 3's first stage of this design is built.** [Gateway](Gateway) describes what's built; this page stays the direction for the rest.
@@ -27,6 +27,7 @@ flowchart TD
     LC -->|"redeem the game token"| AO
     WC -->|"redeem the session key"| AO
     WC -->|"list, create, delete, rename, select"| RO["Realm owner"]
+    WC -->|"tagged world messages"| MO["The session's map"]
 ```
 
 The owners are on [Owners design](Owners-design), and the account directory, the one read the gateway makes itself, is on [Persistence design](Persistence-design).
@@ -41,9 +42,20 @@ The owners are on [Owners design](Owners-design), and the account directory, the
 
 **Transport is Kestrel's socket handling,** with `NoDelay` on, send backpressure, the frame length written at the header's true width, and the client's transport ping answered. In the world, each session flushes once per tick.
 
-**A message gets in only through the verification gate.** The gateway handles a client message only when its declaration is verified to `Fields` or beyond and the opcode table has a row for it. One below `Fields` is dropped and counted, never read, and the session carries on. Sending is gated per member: a message may be sent once it's at `Purpose` and every member the server sets is verified, the rest going as defaults (decided 2026-10-18, built with the map side). [Message audit design](Message-audit-design) has the rungs.
+**A message gets in only through the verification gate.** The gateway handles a client message only when the opcode table has a row for it and its declaration is verified to `Fields` or beyond, or, for a row marked to read only verified members, to `Purpose` with every member its handler reads verified. One short of that is dropped and counted, never read, and the session carries on. Sending is gated per member the same way: a message may be sent once it's at `Purpose` and every member the server sets is verified, the rest going as defaults. Both were decided on 2026-10-18 and are built with the second stage; [Message audit design](Message-audit-design) has the rungs.
 
 **The gateway routes by an opcode table,** one row per client opcode: its owner, its message priority, its rate limit per session (a token bucket, with a rate and a burst), the action past that limit (drop, log, kick or ban) and a kill switch, flipped through the runtime settings so an exploited system can be turned off without a restart. For a message that travels tagged, the client supplies the routing tag, so the gateway checks it against the row and disconnects on a mismatch; an untagged one is routed by its row alone. CI checks the table against the client facts: every opcode the client sends has a row, and every row's tag is the one the client uses. Client telemetry, bug reports, tickets and surveys go to an operations sink and never reach a map.
+
+**A tagged message is opened, checked, then routed.** `TaggedMessage` (`0x038C`) carries one whole message under a tag. The gateway reads the inner opcode and checks, in order:
+
+| Check | If it fails |
+|---|---|
+| The wrapper holds exactly one message, not another wrapper, with nothing left over | The session ends |
+| The opcode has a row | Dropped and counted before its body is read; the session carries on |
+| The tag is the row's: a tagged row's message under its own tag, an untagged row's never under one | The session ends |
+| The opcode isn't switched off, and the gate admits it | Dropped and counted |
+
+The row, never the tag, names the owner, and the row's priority picks the map's queue. A world message from a session with no map, before entry or after leaving, is dropped and the session carries on.
 
 **The gateway runs the login exchange itself:** the STS exchange and its SRP6 proof, reading the salt and verifier with an async read, which it can do because it owns no game state. The account owner only decides: banned or suspended, already online, issuing and checking the game token and the realm session key, and loading entitlements.
 
@@ -71,7 +83,7 @@ The owners are on [Owners design](Owners-design), and the account directory, the
 
 ### Open
 
-- Tagged routing arrives with the map side: a `TaggedMessage` (`0x038C`) carries a message under its opcode's tag (3, 11 or 19), checked against the opcode table's owner.
+- Nothing in the design.
 
 ### Rejected
 

@@ -6,7 +6,7 @@ How we establish exactly how to talk to the 16042 client, for every message it r
 
 ### In short
 
-We assume every message, opcode and field we inherited is wrong until the client says otherwise, and check every one of them before anything uses it, milestone one's first. Each declaration records how far it has been verified, and a test holds it there. A client message is handled only once its fields are verified, and a message is sent once its purpose is and every member the server sets is too. Until then a message carries a neutral name, and the results are published here as a [protocol reference](Messages) generated from the declarations.
+We assume every message, opcode and field we inherited is wrong until the client says otherwise, and check every one of them before anything uses it, milestone one's first. Each declaration records how far it has been verified, and a test holds it there. A client message is handled once its fields are verified, or once its purpose is and every member its handler reads is too, and a message is sent once its purpose is and every member the server sets is too. Until then a message carries a neutral name, and the results are published here as a [protocol reference](Messages) generated from the declarations.
 
 ### Why
 
@@ -54,7 +54,8 @@ An enum-typed field gets its enum back only once its set of values is confirmed,
 - **Every declared message is at `Fields` or above, or listed in a pinned `Unverified` set.** A listed message that reaches `Fields` fails as stale, so the list only ever shrinks. It starts as every declaration and ends empty.
 - **A message at `Purpose` or above has a name of its own and a `<summary>`.** Its neutral `Client`, `Server` or `Message` number gives way to a name for what it does. At `Fields` or above, every wire member of every layout it reaches has a summary, whatever the member's accessibility and whichever model project holds the layout, and a member still named `Unknown<n>` begins its summary with "The client gives this value no meaning." One sentence covers both directions: a value the client ignores when it reads, and one it writes with no meaning.
 - **The core holds the gate at run time.** A client message below `Fields` is dropped, never read, and sending one below `Fields` is an error in our own code ([Gateway](Gateway#the-gate)).
-- **Sending moves to a gate per member** (decided 2026-10-18, built with the map side). A message may be sent once it's at `Purpose` and every member the server sets to anything but its default is verified: its meaning documented from two independent readings. Every other member goes as its default, zero, false, or an empty string or list, and a union's chosen arm has to be one whose members the server sets are verified. Handling a client message still needs `Fields`.
+- **Sending moves to a gate per member** (decided 2026-10-18, built with step 3's second stage). A message may be sent once it's at `Purpose` and every member the server sets to anything but its default is verified: its meaning documented from two independent readings. Every other member goes as its default, zero, false, or an empty string or list, and a union's chosen arm has to be one whose members the server sets are verified.
+- **Handling moves the same way, row by row** (decided 2026-10-18). A client message at `Purpose` may be handled when its opcode table row is marked to read only verified members and every member its handler reads is verified. Any other client message still needs `Fields`.
 
 The build writes XML documentation for `Network`, `Network.Auth` and `Network.World`, and the test reads it. CS1591 is off for the wire declarations, because the test enforces documentation by rung instead, and a message nobody has checked shouldn't be made to describe itself.
 
@@ -132,7 +133,8 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 4. **Everything unverified gets a neutral name:** messages, nested structs and fields. Enum-typed fields become plain integers until their values are confirmed.
 5. **The codec's third stage paused** for the audit, and closed after its review at `c6b56e9`.
 6. **The results become a developer reference** on this wiki: [Messages](Messages).
-7. **Sending needs only the members a message sets** (2026-10-18). A message at `Purpose` may be sent with every member the server sets verified and the rest at their defaults; handling still needs `Fields`. The readings already prove the minimal forms well formed, such as the smallest `PlayerState` and the player's own `UnitCreate`, so world entry waits on the members it sends, not on every arm of `UnitCreate` reaching `Fields`.
+7. **Sending needs only the members a message sets** (2026-10-18). A message at `Purpose` may be sent with every member the server sets verified and the rest at their defaults. The readings already prove the minimal forms well formed, such as the smallest `PlayerState` and the player's own `UnitCreate`, so world entry waits on the members it sends, not on every arm of `UnitCreate` reaching `Fields`.
+8. **Handling needs only the members a handler reads** (2026-10-18). An opcode table row may be marked to read only verified members, and a client message on that row is handled at `Purpose` once every member its handler reads is verified. The first is the client's own movement, `ClientMovement` (`0x0637`), so the server keeps where a character stands before every field of the message is read. A message handled this way still goes on to `Fields` as soon as new readings allow it: the audit never stops at what the handler needs.
 
 ### Open
 
