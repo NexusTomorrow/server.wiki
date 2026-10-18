@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 7c25b27](https://img.shields.io/badge/bootstrap-7c25b27-6e7781)](https://github.com/NexusTomorrow/server/commit/7c25b27)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `029ceb6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `7c25b27` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -750,7 +750,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0637` | [ClientMovement](Messages-Movement#0x0637-clientmovement) | client to server | purpose | [Movement](Messages-Movement) |
 | `0x0638` | [UnitMovement](Messages-Movement#0x0638-unitmovement) | server to client | purpose | [Movement](Messages-Movement) |
 | `0x0639` | [MovementControlEnd](Messages-Movement#0x0639-movementcontrolend) | server to client | fields | [Movement](Messages-Movement) |
-| `0x063A` | [ZoneChange](Messages-PlayerPath#0x063a-zonechange) | client to server | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x063A` | [ZoneChange](Messages-Movement#0x063a-zonechange) | client to server | fields | [Movement](Messages-Movement) |
 | `0x063B` | [Client063B](Messages-Unsettled#0x063b-client063b) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x063D` | [LoginDenied](Messages-Pregame#0x063d-logindenied) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x063E` | [Message063E](Messages-Unsettled#0x063e-message063e) | both ways | unverified | [Unsettled](Messages-Unsettled) |
@@ -1162,10 +1162,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Map](Messages-Map) | 16 | 0 |
 | [Marketplace](Messages-Marketplace) | 32 | 0 |
 | [MatchingGame](Messages-MatchingGame) | 48 | 0 |
-| [Movement](Messages-Movement) | 10 | 3 |
+| [Movement](Messages-Movement) | 11 | 4 |
 | [Option](Messages-Option) | 7 | 0 |
 | [Pet](Messages-Pet) | 12 | 0 |
-| [PlayerPath](Messages-PlayerPath) | 62 | 2 |
+| [PlayerPath](Messages-PlayerPath) | 61 | 1 |
 | [Pregame](Messages-Pregame) | 43 | 41 |
 | [Progression](Messages-Progression) | 2 | 0 |
 | [PublicEvent](Messages-PublicEvent) | 27 | 0 |

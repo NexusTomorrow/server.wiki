@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39091424166)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 7c25b27](https://img.shields.io/badge/bootstrap-7c25b27-6e7781)](https://github.com/NexusTomorrow/server/commit/7c25b27) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39092007107)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core's first stage, the pregame server, is built; its systems are on [Host](Host), [Gateway](Gateway), [Owners](Owners), [Persistence](Persistence), [Command layer](Command-layer) and [Harness](Harness), the codec on [Codec design](Codec-design), and the rest of the design on [Server core design](Server-core-design).
 
@@ -112,7 +112,7 @@ One more sits under `Tools/`, since it serves the repository rather than a serve
 | **`NexusTomorrow.Server.Tests`** | Start-up refusals, listening and an orderly stop, the connection limit, settings checks that name a key never its value, `migrate`, the console and the watchdog service |
 | **`NexusTomorrow.Harness.Tests`** | The pregame scenarios, on the [harness](Harness) |
 
-733 tests in all, in 13 xUnit v3 test applications on Microsoft Testing Platform: 240 in the codec's, 132 in the gateway's, 88 in the owners', 64 in the generator's, 50 in the command layer's, 48 in the server's, 40 in persistence's, 28 in the transport's, 14 harness scenarios, 12 in the protocol reference's, and 17 in the other three. The facts check and the verification check, among the codec's tests, and the protocol reference's walk each cover every declared message. The database tests and the scenarios need PostgreSQL 18, as [Running the tests](Running-the-tests) says.
+734 tests in all, in 13 xUnit v3 test applications on Microsoft Testing Platform: 240 in the codec's, 132 in the gateway's, 88 in the owners', 64 in the generator's, 50 in the command layer's, 48 in the server's, 40 in persistence's, 28 in the transport's, 14 harness scenarios, 13 in the protocol reference's, and 17 in the other three. The facts check and the verification check, among the codec's tests, and the protocol reference's walk each cover every declared message. The database tests and the scenarios need PostgreSQL 18, as [Running the tests](Running-the-tests) says.
 
 ### The workflow
 
@@ -139,7 +139,7 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 ## Known edges
 
 - Every message, nested type and field carries a neutral name built from its opcode and position (`Client009A`, `Unknown0`) until it's checked against the client. Pregame, world entry and movement have been, and their messages carry the names the check gave them. The verification check pins the 1,068 messages not yet read to their fields as unverified.
-- Each world message sits in the folder of the client feature it serves, under `Message/Model/` in `Network.World`: 49 areas, with structs used across areas in `Shared/`. The 127 whose feature isn't settled yet wait in `Unsettled/`. Pregame's also use the `Network` and `Network.Auth` model folders.
+- Each world message sits in the folder of the client feature it serves, under `Message/Model/` in `Network.World`: 49 areas, with structs used across areas in `Shared/`. A message whose area isn't confirmed yet sits provisionally in the area of its old folder, or in `Unsettled/` when there's none, 127 of them. Pregame's also use the `Network` and `Network.Auth` model folders.
 - The facts check pins 43 disagreements with the client's full layouts, each with its reason. The message audit settles them as it checks each feature area.
 - `MapGenerator` and `ClientConnector` both work against a real client since the nullable work changed how they read their settings. `ClientConnector` sits in the client's folder and finds the client and its `config.json` there, whatever folder it's started from.
 - Permissions beyond the console's and the GM command definitions aren't here yet; roles and in-game commands come after the first stage.

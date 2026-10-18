@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 7c25b27](https://img.shields.io/badge/bootstrap-7c25b27-6e7781)](https://github.com/NexusTomorrow/server/commit/7c25b27)
 
 Every message in the Movement area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `029ceb6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `7c25b27` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -532,6 +532,21 @@ The movement of the unit the client moves, as commands in batches the client sta
 | `Unknown1[].Unknown1(29).Unknown0` | 1 | unsigned |
 
 The client sends it while it moves a unit: `MovementControl` starts it and `MovementControlEnd` stops it. The first one after the client takes a unit over carries only a time and a position whose flag is clear. After that the client sends from its movement timer, whose period is `MovementInterval`, and also at once at some moments, such as just before `0x00FB`. Each batch opens with a time: the client's clock when it gathered the batch, plus two periods of `MovementInterval`.
+
+### `0x063A` ZoneChange
+
+Tells the server the zone of the unit the client moves when it changes, and on some takeovers of the player's own unit repeats the last one it reported.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x063A` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `PreviousZoneId` | 15 | unsigned | The zone id the client reported last, in `WorldReady` or an earlier `ZoneChange`; 0 when it has reported none since `EnterWorld`. |
+| `ZoneId` | 15 | unsigned | The zone id of the unit the client moves when the client sends a change, the id `ZoneId` also carries. In the one the client sends at once on taking control it repeats `PreviousZoneId`, and so can be 0. |
+
+The client checks for a change each time its movement timer runs while it moves a unit; the timer's period is `MovementInterval`. It also sends one at once, with both values the same, when a `MovementControl` names the player's own unit while the unit the client moves, or last moved, carries the mark `Unknown3` describes, as on the client's first takeover of that unit and after a `MovementControlEnd`.
 
 ## Where the code lives
 
