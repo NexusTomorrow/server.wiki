@@ -20,15 +20,12 @@ NexusTomorrow is a server for the WildStar client, build 16042 (the game's final
 
 Grouped by area, each with its kind: guides give steps, references give facts to look up, explanations say why things are the way they are, and design pages say what we intend to build.
 
-### Running and working on it
+### Running it
 
 - [Running a server](Running-a-server) (guide) - set up the database, extract your tables, start the server and log in with your client.
 - [Running the tests](Running-the-tests) (guide) - the suite on your own machine, and in CI on GitHub's runners.
-- [Repository layout](Repository-layout) (reference) - the root files, every project and what it depends on, the tests and the workflow.
-- [Code standard](Code-standard) (explanation) - Microsoft's conventions held by the build, and the handful of choices that are ours.
-- [Branches and workflow](Branches-and-workflow) (explanation) - `main`, `bootstrap` and throwaway test branches, and why the tests run only when dispatched.
 
-### The server core
+### How the server works
 
 - [Server core design](Server-core-design) (design) - one process and one world, owners reached through the gateway's opcode table, declared messages, public hosting, and the client as ground truth.
 - [Roadmap](Roadmap) (design) - the six build steps, milestone one exactly, and where each step stands.
@@ -48,8 +45,11 @@ Grouped by area, each with its kind: guides give steps, references give facts to
 - [Codec](Codec) (explanation), with [Codec declarations](Codec-declarations), [Codec layout tree](Codec-layout-tree) and [Codec facts check](Codec-facts-check) (reference) - one declaration per message with explicit widths, a generated reader and writer, and the client-facts table that checks them. [Codec design](Codec-design) (design, superseded) keeps how it was built.
 - [Message audit design](Message-audit-design) (design) - every message checked against the client before the core uses it: verification rungs, neutral names, the full-layout check and the generated reference.
 
-### This wiki
+### Working on it
 
+- [Repository layout](Repository-layout) (reference) - the root files, every project and what it depends on, the tests and the workflow.
+- [Code standard](Code-standard) (explanation) - Microsoft's conventions held by the build, and the handful of choices that are ours.
+- [Branches and workflow](Branches-and-workflow) (explanation) - `main`, `bootstrap` and throwaway test branches, and why the tests run only when dispatched.
 - [Documentation standards](Documentation-standards) (index) - page kinds, the status ladder and the header badges. Read it before you write a page.
 - [Documentation standards house style](Documentation-standards-house-style) (index) - chapters, callouts, tables, diagrams, spelling and voice.
 
