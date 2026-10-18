@@ -42,6 +42,7 @@ Neither is rewritten once pushed: a ruleset on each refuses force pushes and del
 |---|---|---|
 | **`feature/`** | New behaviour, a stage or a system | `feature/stage-2b` |
 | **`fix/`** | A bug fix | `fix/handoff-fault` |
+| **`refactor/`** | Restructuring with no change in behaviour, reviewed for exactly that | `refactor/owner-base` |
 | **`audit/`** | Checking one feature area's messages against the client | `audit/chat` |
 | **`docs/`** | The repository's own docs: the README, CONTRIBUTING, the changelog | `docs/contributing-branches` |
 | **`chore/`** | Tooling, CI and dependencies | `chore/settings-generator` |
@@ -71,6 +72,7 @@ Neither is rewritten once pushed: a ruleset on each refuses force pushes and del
 
 - **The train's day.**
 - **A fix for a released server** would take the standard route, a `hotfix/` branch from the release's tag merged into both `main` and `dev`; it's added to the rules when a server first needs one.
+- **Content work** gets a `content/` prefix once the content pipeline exists, since authoring a zone's data in `Content/` is a lane of its own.
 
 ### Rejected
 
