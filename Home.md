@@ -3,7 +3,7 @@
 NexusTomorrow is a server for the WildStar client, build 16042 (the game's final patch), written in C# on .NET 10. It started from [NexusForever](https://github.com/NexusForever/NexusForever)'s `game_rework` branch and builds its own server core. Today a real client logs in through it and creates characters; entering the world comes next.
 
 > [!NOTE]
-> This wiki covers how the server is designed, how it's built, and how we work on it. The repository's [README](https://github.com/NexusTomorrow/server/blob/bootstrap/README.md) is the front door.
+> This wiki covers how the server is designed, how it's built, and how we work on it. The repository's [README](https://github.com/NexusTomorrow/server/blob/main/README.md) is the front door.
 
 ## Start here
 
@@ -14,7 +14,7 @@ NexusTomorrow is a server for the WildStar client, build 16042 (the game's final
 | See what's built and what comes next | [Roadmap](Roadmap) |
 | Build the code and run the tests | [Running the tests](Running-the-tests) |
 | Find your way around the code | [Repository layout](Repository-layout) |
-| Contribute | [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/bootstrap/CONTRIBUTING.md), then [Code standard](Code-standard) for the why |
+| Contribute | [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/main/CONTRIBUTING.md), then [Code standard](Code-standard) for the why |
 
 ## Every page
 

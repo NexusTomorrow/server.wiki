@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap e8da4aa](https://img.shields.io/badge/bootstrap-e8da4aa-6e7781)](https://github.com/NexusTomorrow/server/commit/e8da4aa) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39083384598)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39087772844)
 
 How the gateway works as built: the three client ports, the sign-on exchange, the login and world connections, the gate every message passes, and the limits on all of it. It covers the transport underneath too: frames, envelopes and the packet cipher. In-world routing comes with the map side; the design is on [Gateway design](Gateway-design), and the conversation the client holds is on [Client protocol](Client-protocol).
 
@@ -82,6 +82,7 @@ A ping is accepted in any state. Anything else, or anything out of order, ends t
 - **Login attempts** are limited per address per minute, IPv4 and its IPv6-mapped form counted as one. A refused attempt doesn't extend the wait.
 - **Disconnecting** sends what's already queued, then gives the connection `DisconnectGrace` before closing it by force, so a client that stops reading can't hold it open.
 - **No secret is ever logged:** not a password, salt, verifier, game token, session key, RC4 key or account name.
+- **At debug level the gateway logs the message flow:** each game message decoded, dropped, malformed or sent, by connection, opcode and type name, never its values, and each refused sign-on request by its method and address, in printable characters and cut at 80. It's off unless `Logging:LogLevel:NexusTomorrow.Gateway` is `Debug`, and costs nothing while off.
 
 ## Knobs
 

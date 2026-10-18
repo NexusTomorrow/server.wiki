@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap e8da4aa](https://img.shields.io/badge/bootstrap-e8da4aa-6e7781)](https://github.com/NexusTomorrow/server/commit/e8da4aa) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39083384598)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39087772844)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core's first stage, the pregame server, is built; its systems are on [Host](Host), [Gateway](Gateway), [Owners](Owners), [Persistence](Persistence), [Command layer](Command-layer) and [Harness](Harness), the codec on [Codec design](Codec-design), and the rest of the design on [Server core design](Server-core-design).
 
@@ -112,7 +112,7 @@ One more sits under `Tools/`, since it serves the repository rather than a serve
 | **`NexusTomorrow.Server.Tests`** | Start-up refusals, listening and an orderly stop, the connection limit, settings checks that name a key never its value, `migrate`, the console and the watchdog service |
 | **`NexusTomorrow.Harness.Tests`** | The pregame scenarios, on the [harness](Harness) |
 
-718 tests in all, in 13 xUnit v3 test applications on Microsoft Testing Platform: 240 in the codec's, 123 in the gateway's, 88 in the owners', 64 in the generator's, 50 in the command layer's, 48 in the server's, 40 in persistence's, 28 in the transport's, 14 harness scenarios, 10 in the protocol reference's, and 13 in the other three. The facts check and the verification check, among the codec's tests, and the protocol reference's walk each cover every declared message. The database tests and the scenarios need PostgreSQL 18, as [Running the tests](Running-the-tests) says.
+724 tests in all, in 13 xUnit v3 test applications on Microsoft Testing Platform: 240 in the codec's, 129 in the gateway's, 88 in the owners', 64 in the generator's, 50 in the command layer's, 48 in the server's, 40 in persistence's, 28 in the transport's, 14 harness scenarios, 10 in the protocol reference's, and 13 in the other three. The facts check and the verification check, among the codec's tests, and the protocol reference's walk each cover every declared message. The database tests and the scenarios need PostgreSQL 18, as [Running the tests](Running-the-tests) says.
 
 ### The workflow
 

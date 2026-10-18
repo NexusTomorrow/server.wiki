@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap e8da4aa](https://img.shields.io/badge/bootstrap-e8da4aa-6e7781)](https://github.com/NexusTomorrow/server/commit/e8da4aa)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
 
 How the repository's branches are laid out, how a change reaches `main`, and why the tests run only when someone asks for them. To run them yourself, see [Running the tests](Running-the-tests).
 
@@ -8,8 +8,8 @@ How the repository's branches are laid out, how a change reaches `main`, and why
 
 | Branch | What it holds | Moves when |
 |---|---|---|
-| **`main`** | The trunk. Today it's the seed from NexusForever plus the test workflow | We merge into it |
-| **`bootstrap`** | The work of the first build steps, on its way to `main` | Work lands on it |
+| **`main`** | The trunk: everything built so far, from the seed to the core's first stage | We merge `bootstrap` into it |
+| **`bootstrap`** | Where work lands first, each build step's merges, on their way to `main` | Work lands on it |
 | **`wip/<topic>`** | A throwaway copy of unfinished work, pushed so the test workflow can run on it | Deleted after the run |
 
 ```mermaid
