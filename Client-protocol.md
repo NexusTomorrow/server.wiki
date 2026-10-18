@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area: pregame's are on [Messages-Pregame](Messages-Pregame), and world entry's on [Messages-WorldEntry](Messages-WorldEntry), [Messages-Entity](Messages-Entity), [Messages-Movement](Messages-Movement) and [Messages-PlayerPath](Messages-PlayerPath).
 
@@ -65,7 +65,7 @@ The client drops any server message that arrives bare, except a `ServerHello` on
 
 On a world connection the client checks neither. It reads only the realm id, and only on the world connection the login opens, where it keeps that id as its current realm. The rest of the greeting's fields carry no meaning to the client.
 
-## Pregame, step by step
+## The conversation, step by step
 
 ### Signing on
 
@@ -191,6 +191,12 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 | **The order and the conditions on each step** | Established from the client. Pregame's are seen with the real client up to character creation; world entry's become the check at milestone one |
 | **Sign-on** | Our own server's, and a real client signs on through it; a text exchange, outside the audit |
 | **The conversation up to character select and creation** | Seen with the real client against our own server; entering the world waits for the map side |
+
+## Known edges
+
+- Only what the message audit has verified is here; world messages join as their areas are checked.
+- What each routing tag stands for isn't established yet.
+- World entry's order is established from the client, and seen with the real client once step 3's second stage runs.
 
 ## Where the code lives
 
