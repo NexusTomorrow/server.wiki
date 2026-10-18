@@ -1,13 +1,25 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6)
 
 Every message in the Loot area: its opcode, direction, how far it is verified, and its fields.
 
 This grouping comes from where the declarations sit today. It claims nothing about what these messages do, and it changes when the client's areas are settled.
 
 > [!NOTE]
-> Generated from the message declarations at main `3bdebd6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `029ceb6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
+
+### `0x00DD` Server00DD
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x00DD` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 4 | unsigned |
+| `Unknown1` | 64 | unsigned |
+| `Unknown2` | 64 | unsigned |
 
 ### `0x011C` Server011C
 
@@ -19,6 +31,31 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 32 | unsigned |
+
+### `0x0199` Server0199
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0199` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 14 | unsigned |
+| `Unknown1` | 16 | unsigned |
+
+### `0x04FE` Server04FE
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x04FE` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 32 | unsigned; counts `Unknown1`, `Unknown2` |
+| `Unknown1` | | array, counted by `Unknown0` |
+| `Unknown1[]` | 32 | unsigned |
+| `Unknown2` | | array, counted by `Unknown0` |
+| `Unknown2[]` | 32 | unsigned |
 
 ### `0x07F2` Server07F2
 
@@ -107,34 +144,6 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown3[].Unknown0.Unknown1` | 64 | unsigned |
 | `Unknown3[].Unknown1` | 32 | unsigned |
 
-### `0x08A5` Server08A5
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08A5` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | | the fields below |
-| `Unknown2.Unknown0` | 32 | unsigned |
-| `Unknown2.Unknown1` | 32 | unsigned |
-| `Unknown2.Unknown2` | 32 | unsigned |
-| `Unknown2.Unknown3` | 32 | unsigned |
-| `Unknown2.Unknown4` | 1 | unsigned |
-| `Unknown2.Unknown5` | 1 | unsigned |
-| `Unknown2.Unknown6` | 1 | unsigned |
-| `Unknown2.Unknown7` | 1 | unsigned |
-| `Unknown2.Unknown8` | 32 | unsigned |
-| `Unknown2.Unknown9` | 64 | unsigned |
-| `Unknown2.Unknown10` | 32 | unsigned |
-| `Unknown2.Unknown11` | 32 | unsigned |
-| `Unknown2.Unknown12 count` | 32 | unsigned |
-| `Unknown2.Unknown12` | | array, counted by `Unknown2.Unknown12 count` |
-| `Unknown2.Unknown12[].Unknown0` | 14 | unsigned |
-| `Unknown2.Unknown12[].Unknown1` | 64 | unsigned |
-
 ### `0x08A6` Server08A6
 
 | Opcode | Direction | Verified to |
@@ -151,6 +160,21 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown5` | 64 | unsigned |
 | `Unknown6` | 32 | unsigned |
 | `Unknown7` | 32 | unsigned |
+
+### `0x0967` Server0967
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0967` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | | the fields below |
+| `Unknown0.Unknown0` | 5 | unsigned |
+| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1` | 64 | unsigned |
+| `Unknown2` | 64 | unsigned |
+| `Unknown3` | 64 | unsigned |
 
 ## Client to server
 

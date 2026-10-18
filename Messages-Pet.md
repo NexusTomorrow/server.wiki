@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6)
 
 Every message in the Pet area: its opcode, direction, how far it is verified, and its fields.
 
 This grouping comes from where the declarations sit today. It claims nothing about what these messages do, and it changes when the client's areas are settled.
 
 > [!NOTE]
-> Generated from the message declarations at main `3bdebd6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `029ceb6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -21,21 +21,6 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown1` | 18 | unsigned |
 | `Unknown2` | 5 | unsigned |
 | `Unknown3` | 5 | unsigned |
-
-### `0x007E` Server007E
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x007E` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1 count` | 32 | unsigned |
-| `Unknown1` | | array, counted by `Unknown1 count` |
-| `Unknown1[].Unknown0` | 14 | unsigned |
-| `Unknown1[].Unknown1` | 64 | unsigned |
-| `Unknown2` | 32 | unsigned |
 
 ### `0x012E` Server012E
 
@@ -203,31 +188,6 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 
 ## Client to server
 
-### `0x0072` Client0072
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0072` | client to server | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned; counts `Unknown1`, `Unknown2` |
-| `Unknown1` | | array, counted by `Unknown0` |
-| `Unknown1[]` | 32 | unsigned |
-| `Unknown2` | | array, counted by `Unknown0` |
-| `Unknown2[]` | 8 | unsigned |
-
-### `0x0073` Client0073
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0073` | client to server | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-
 ### `0x068E` Client068E
 
 | Opcode | Direction | Verified to |
@@ -251,6 +211,16 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 16 | unsigned |
 | `Unknown3` | 14 | unsigned |
+
+### `0x082F` Client082F
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x082F` | client to server | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 18 | unsigned |
 
 ## Where the code lives
 

@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6)
 
 Every message in the Achievement area: its opcode, direction, how far it is verified, and its fields.
 
 This grouping comes from where the declarations sit today. It claims nothing about what these messages do, and it changes when the client's areas are settled.
 
 > [!NOTE]
-> Generated from the message declarations at main `3bdebd6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `029ceb6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -23,22 +23,6 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown0[].Unknown1` | 32 | unsigned |
 | `Unknown0[].Unknown2` | 32 | unsigned |
 | `Unknown0[].Unknown3` | 64 | unsigned |
-
-### `0x00AF` Server00AF
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00AF` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 1 | unsigned |
-| `Unknown1 count` | 32 | unsigned |
-| `Unknown1` | | array, counted by `Unknown1 count` |
-| `Unknown1[].Unknown0` | 15 | unsigned |
-| `Unknown1[].Unknown1` | 32 | unsigned |
-| `Unknown1[].Unknown2` | 32 | unsigned |
-| `Unknown1[].Unknown3` | 64 | unsigned |
 
 ### `0x075F` Server075F
 

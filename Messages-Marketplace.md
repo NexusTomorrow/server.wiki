@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6)
 
 Every message in the Marketplace area: its opcode, direction, how far it is verified, and its fields.
 
 This grouping comes from where the declarations sit today. It claims nothing about what these messages do, and it changes when the client's areas are settled.
 
 > [!NOTE]
-> Generated from the message declarations at main `3bdebd6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `029ceb6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -77,6 +77,30 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown5[].Unknown6` | 1 | unsigned |
 | `Unknown5[].Unknown7` | 64 | unsigned |
 | `Unknown5[].Unknown8` | 64 | unsigned |
+
+### `0x026A` Server026A
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x026A` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 32 | unsigned |
+| `Unknown1[0]` | 64 | unsigned |
+| `Unknown1[1]` | 64 | unsigned |
+| `Unknown1[2]` | 64 | unsigned |
+| `Unknown2` | 32 | unsigned |
+| `Unknown3[0]` | 64 | unsigned |
+| `Unknown3[1]` | 64 | unsigned |
+| `Unknown3[2]` | 64 | unsigned |
+| `Unknown4 count` | 32 | unsigned |
+| `Unknown4` | | array, counted by `Unknown4 count` |
+| `Unknown4[].Unknown0` | 64 | unsigned |
+| `Unknown4[].Unknown1` | 64 | unsigned |
+| `Unknown4[].Unknown2` | 1 | unsigned |
+| `Unknown4[].Unknown3` | 64 | unsigned |
+| `Unknown4[].Unknown4` | 64 | unsigned |
 
 ### `0x055F` Server055F
 
@@ -330,6 +354,26 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown0[].Unknown13` | 64 | unsigned |
 | `Unknown0[].Unknown14` | 32 | unsigned |
 
+### `0x0687` Server0687
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0687` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| (none) | 0 | |
+
+### `0x0688` Server0688
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0688` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| (none) | 0 | |
+
 ### `0x06DB` Server06DB
 
 | Opcode | Direction | Verified to |
@@ -379,6 +423,39 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown1.Unknown13` | 64 | unsigned |
 | `Unknown1.Unknown14` | 32 | unsigned |
 
+### `0x0978` Server0978
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0978` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0 count` | 32 | unsigned |
+| `Unknown0` | | array, counted by `Unknown0 count` |
+| `Unknown0[].Unknown0` | 32 | unsigned |
+| `Unknown0[].Unknown1` | 32 | unsigned |
+| `Unknown0[].Unknown2` | 1 | unsigned |
+| `Unknown0[].Unknown3` | 32 | unsigned |
+| `Unknown0[].Unknown4` | | the fields below |
+| `Unknown0[].Unknown4.Unknown0` | 14 | unsigned |
+| `Unknown0[].Unknown4.Unknown1` | 64 | unsigned |
+| `Unknown0[].Unknown5` | | the fields below |
+| `Unknown0[].Unknown5.Unknown0` | 14 | unsigned |
+| `Unknown0[].Unknown5.Unknown1` | 64 | unsigned |
+| `Unknown0[].Unknown6` | 64 | unsigned |
+| `Unknown0[].Unknown7` | 64 | unsigned |
+
+### `0x097B` Server097B
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x097B` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 6 | unsigned |
+
 ## Client to server
 
 ### `0x0093` Client0093
@@ -404,6 +481,29 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown0` | 18 | unsigned |
 | `Unknown1` | 64 | unsigned |
 
+### `0x0267` Client0267
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0267` | client to server | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | | the fields below |
+| `Unknown0.Unknown0` | 14 | unsigned |
+| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1` | 64 | unsigned |
+
+### `0x0269` Client0269
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0269` | client to server | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| (none) | 0 | |
+
 ### `0x03E6` Client03E6
 
 | Opcode | Direction | Verified to |
@@ -413,6 +513,16 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 18 | unsigned |
+
+### `0x03E7` Client03E7
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x03E7` | client to server | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| (none) | 0 | |
 
 ### `0x03EC` Client03EC
 

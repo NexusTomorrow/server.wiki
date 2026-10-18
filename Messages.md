@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at main `3bdebd6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `029ceb6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -13,45 +13,45 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0015` | [Server0015](Messages-Pregame#0x0015-server0015) | server to client | unverified | [Pregame](Messages-Pregame) |
 | `0x0036` | [CreationLevelLimit](Messages-Pregame#0x0036-creationlevellimit) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x003D` | [Message003D](Messages-Pregame#0x003d-message003d) | both ways | unverified | [Pregame](Messages-Pregame) |
-| `0x0061` | [WorldEntryComplete](Messages-Unsorted#0x0061-worldentrycomplete) | server to client | fields | [Unsorted](Messages-Unsorted) |
+| `0x0061` | [WorldEntryComplete](Messages-WorldEntry#0x0061-worldentrycomplete) | server to client | fields | [WorldEntry](Messages-WorldEntry) |
 | `0x0068` | [Server0068](Messages-Pet#0x0068-server0068) | server to client | unverified | [Pet](Messages-Pet) |
-| `0x0070` | [Server0070](Messages-Unsorted#0x0070-server0070) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0072` | [Client0072](Messages-Pet#0x0072-client0072) | client to server | unverified | [Pet](Messages-Pet) |
-| `0x0073` | [Client0073](Messages-Pet#0x0073-client0073) | client to server | unverified | [Pet](Messages-Pet) |
+| `0x0070` | [Server0070](Messages-Movement#0x0070-server0070) | server to client | unverified | [Movement](Messages-Movement) |
+| `0x0072` | [Client0072](Messages-Unsettled#0x0072-client0072) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0073` | [Client0073](Messages-Unsettled#0x0073-client0073) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0076` | [LoginEnvelope](Messages-Pregame#0x0076-loginenvelope) | server to client | fields | [Pregame](Messages-Pregame) |
-| `0x007E` | [Server007E](Messages-Pet#0x007e-server007e) | server to client | unverified | [Pet](Messages-Pet) |
-| `0x0091` | [Server0091](Messages-Unsorted#0x0091-server0091) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0092` | [Server0092](Messages-Unsorted#0x0092-server0092) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x007E` | [Server007E](Messages-Abilities#0x007e-server007e) | server to client | unverified | [Abilities](Messages-Abilities) |
+| `0x0091` | [Server0091](Messages-Cinematic#0x0091-server0091) | server to client | unverified | [Cinematic](Messages-Cinematic) |
+| `0x0092` | [Server0092](Messages-WorldEntry#0x0092-server0092) | server to client | unverified | [WorldEntry](Messages-WorldEntry) |
 | `0x0093` | [Client0093](Messages-Marketplace#0x0093-client0093) | client to server | unverified | [Marketplace](Messages-Marketplace) |
 | `0x0094` | [Client0094](Messages-Marketplace#0x0094-client0094) | client to server | unverified | [Marketplace](Messages-Marketplace) |
 | `0x0096` | [Client0096](Messages-Spell#0x0096-client0096) | client to server | unverified | [Spell](Messages-Spell) |
 | `0x0097` | [Client0097](Messages-Spell#0x0097-client0097) | client to server | unverified | [Spell](Messages-Spell) |
 | `0x0098` | [Client0098](Messages-Spell#0x0098-client0098) | client to server | unverified | [Spell](Messages-Spell) |
 | `0x0099` | [Client0099](Messages-PlayerPath#0x0099-client0099) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x009A` | [Client009A](Messages-Spell#0x009a-client009a) | client to server | unverified | [Spell](Messages-Spell) |
+| `0x009A` | [Client009A](Messages-PlayerPath#0x009a-client009a) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x009B` | [Client009B](Messages-Spell#0x009b-client009b) | client to server | unverified | [Spell](Messages-Spell) |
 | `0x009D` | [Client009D](Messages-Spell#0x009d-client009d) | client to server | unverified | [Spell](Messages-Spell) |
 | `0x00A9` | [Server00A9](Messages-Challenges#0x00a9-server00a9) | server to client | unverified | [Challenges](Messages-Challenges) |
 | `0x00AA` | [Server00AA](Messages-Challenges#0x00aa-server00aa) | server to client | unverified | [Challenges](Messages-Challenges) |
 | `0x00AD` | [EnterWorld](Messages-Pregame#0x00ad-enterworld) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x00AE` | [Server00AE](Messages-Achievement#0x00ae-server00ae) | server to client | unverified | [Achievement](Messages-Achievement) |
-| `0x00AF` | [Server00AF](Messages-Achievement#0x00af-server00af) | server to client | unverified | [Achievement](Messages-Achievement) |
-| `0x00B0` | [Server00B0](Messages-Challenges#0x00b0-server00b0) | server to client | unverified | [Challenges](Messages-Challenges) |
+| `0x00AF` | [Server00AF](Messages-Crafting#0x00af-server00af) | server to client | unverified | [Crafting](Messages-Crafting) |
+| `0x00B0` | [Server00B0](Messages-Spell#0x00b0-server00b0) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x00B1` | [Client00B1](Messages-Abilities#0x00b1-client00b1) | client to server | unverified | [Abilities](Messages-Abilities) |
 | `0x00B2` | [Server00B2](Messages-Abilities#0x00b2-server00b2) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x00B3` | [Client00B3](Messages-Spell#0x00b3-client00b3) | client to server | unverified | [Spell](Messages-Spell) |
 | `0x00B5` | [Client00B5](Messages-Loot#0x00b5-client00b5) | client to server | unverified | [Loot](Messages-Loot) |
-| `0x00B6` | [Client00B6](Messages-Challenges#0x00b6-client00b6) | client to server | unverified | [Challenges](Messages-Challenges) |
-| `0x00B7` | [Server00B7](Messages-Challenges#0x00b7-server00b7) | server to client | unverified | [Challenges](Messages-Challenges) |
+| `0x00B6` | [Client00B6](Messages-Unsettled#0x00b6-client00b6) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x00B7` | [Server00B7](Messages-Unsettled#0x00b7-server00b7) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x00B8` | [Client00B8](Messages-Friendship#0x00b8-client00b8) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x00B9` | [Client00B9](Messages-Challenges#0x00b9-client00b9) | client to server | unverified | [Challenges](Messages-Challenges) |
-| `0x00BA` | [Server00BA](Messages-Unsorted#0x00ba-server00ba) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x00BB` | [Client00BB](Messages-Unsorted#0x00bb-client00bb) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x00BC` | [Server00BC](Messages-Unsorted#0x00bc-server00bc) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x00BD` | [Server00BD](Messages-Unsorted#0x00bd-server00bd) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x00BE` | [Client00BE](Messages-Unsorted#0x00be-client00be) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x00BF` | [Client00BF](Messages-Unsorted#0x00bf-client00bf) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x00C0` | [Client00C0](Messages-Unsorted#0x00c0-client00c0) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x00B9` | [Client00B9](Messages-Unsettled#0x00b9-client00b9) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x00BA` | [Server00BA](Messages-Inventory#0x00ba-server00ba) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x00BB` | [Client00BB](Messages-Inventory#0x00bb-client00bb) | client to server | unverified | [Inventory](Messages-Inventory) |
+| `0x00BC` | [Server00BC](Messages-Inventory#0x00bc-server00bc) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x00BD` | [Server00BD](Messages-Inventory#0x00bd-server00bd) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x00BE` | [Client00BE](Messages-Inventory#0x00be-client00be) | client to server | unverified | [Inventory](Messages-Inventory) |
+| `0x00BF` | [Client00BF](Messages-WorldEntry#0x00bf-client00bf) | client to server | unverified | [WorldEntry](Messages-WorldEntry) |
+| `0x00C0` | [Client00C0](Messages-WorldEntry#0x00c0-client00c0) | client to server | unverified | [WorldEntry](Messages-WorldEntry) |
 | `0x00C1` | [Server00C1](Messages-Pvp#0x00c1-server00c1) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x00C2` | [Client00C2](Messages-Spell#0x00c2-client00c2) | client to server | unverified | [Spell](Messages-Spell) |
 | `0x00C3` | [Client00C3](Messages-Entity#0x00c3-client00c3) | client to server | unverified | [Entity](Messages-Entity) |
@@ -59,31 +59,31 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00C5` | [Client00C5](Messages-Challenges#0x00c5-client00c5) | client to server | unverified | [Challenges](Messages-Challenges) |
 | `0x00C6` | [Server00C6](Messages-Challenges#0x00c6-server00c6) | server to client | unverified | [Challenges](Messages-Challenges) |
 | `0x00C7` | [Message00C7](Messages-Challenges#0x00c7-message00c7) | server to client | unverified | [Challenges](Messages-Challenges) |
-| `0x00C8` | [Client00C8](Messages-Friendship#0x00c8-client00c8) | client to server | unverified | [Friendship](Messages-Friendship) |
+| `0x00C8` | [Client00C8](Messages-Unsettled#0x00c8-client00c8) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x00C9` | [Client00C9](Messages-Housing#0x00c9-client00c9) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x00CA` | [Server00CA](Messages-Friendship#0x00ca-server00ca) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x00CB` | [Server00CB](Messages-Friendship#0x00cb-server00cb) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x00CC` | [Server00CC](Messages-Friendship#0x00cc-server00cc) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x00CD` | [Server00CD](Messages-Friendship#0x00cd-server00cd) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x00CE` | [Server00CE](Messages-Friendship#0x00ce-server00ce) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x00D1` | [Server00D1](Messages-Friendship#0x00d1-server00d1) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x00CA` | [Server00CA](Messages-Unsettled#0x00ca-server00ca) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x00CB` | [Server00CB](Messages-Unsettled#0x00cb-server00cb) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x00CC` | [Server00CC](Messages-Unsettled#0x00cc-server00cc) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x00CD` | [Server00CD](Messages-Unsettled#0x00cd-server00cd) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x00CE` | [Server00CE](Messages-Unsettled#0x00ce-server00ce) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x00D1` | [Server00D1](Messages-Unsettled#0x00d1-server00d1) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x00D2` | [Client00D2](Messages-Instance#0x00d2-client00d2) | client to server | unverified | [Instance](Messages-Instance) |
 | `0x00D3` | [Server00D3](Messages-Instance#0x00d3-server00d3) | server to client | unverified | [Instance](Messages-Instance) |
 | `0x00D5` | [Client00D5](Messages-Option#0x00d5-client00d5) | client to server | unverified | [Option](Messages-Option) |
 | `0x00D6` | [Server00D6](Messages-PublicEvent#0x00d6-server00d6) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
-| `0x00D7` | [Client00D7](Messages-Friendship#0x00d7-client00d7) | client to server | unverified | [Friendship](Messages-Friendship) |
+| `0x00D7` | [Client00D7](Messages-Unsettled#0x00d7-client00d7) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x00D8` | [Server00D8](Messages-Costume#0x00d8-server00d8) | server to client | unverified | [Costume](Messages-Costume) |
 | `0x00D9` | [Server00D9](Messages-Costume#0x00d9-server00d9) | server to client | unverified | [Costume](Messages-Costume) |
-| `0x00DA` | [Client00DA](Messages-Friendship#0x00da-client00da) | client to server | unverified | [Friendship](Messages-Friendship) |
+| `0x00DA` | [Client00DA](Messages-Unsettled#0x00da-client00da) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x00DC` | [CharacterCreateResult](Messages-Pregame#0x00dc-charactercreateresult) | server to client | fields | [Pregame](Messages-Pregame) |
-| `0x00DD` | [Server00DD](Messages-Unsorted#0x00dd-server00dd) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x00DE` | [Dash](Messages-Unsorted#0x00de-dash) | client to server | purpose | [Unsorted](Messages-Unsorted) |
-| `0x00DF` | [Server00DF](Messages-Friendship#0x00df-server00df) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x00E0` | [Server00E0](Messages-Unsorted#0x00e0-server00e0) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x00E1` | [Server00E1](Messages-Unsorted#0x00e1-server00e1) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x00E2` | [Server00E2](Messages-Unsorted#0x00e2-server00e2) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x00DD` | [Server00DD](Messages-Loot#0x00dd-server00dd) | server to client | unverified | [Loot](Messages-Loot) |
+| `0x00DE` | [Dash](Messages-Movement#0x00de-dash) | client to server | purpose | [Movement](Messages-Movement) |
+| `0x00DF` | [Server00DF](Messages-Spell#0x00df-server00df) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x00E0` | [Server00E0](Messages-Map#0x00e0-server00e0) | server to client | unverified | [Map](Messages-Map) |
+| `0x00E1` | [Server00E1](Messages-Map#0x00e1-server00e1) | server to client | unverified | [Map](Messages-Map) |
+| `0x00E2` | [Server00E2](Messages-Map#0x00e2-server00e2) | server to client | unverified | [Map](Messages-Map) |
 | `0x00E3` | [Client00E3](Messages-Spell#0x00e3-client00e3) | client to server | unverified | [Spell](Messages-Spell) |
-| `0x00E4` | [Client00E4](Messages-Unsorted#0x00e4-client00e4) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x00E4` | [Client00E4](Messages-Spell#0x00e4-client00e4) | client to server | unverified | [Spell](Messages-Spell) |
 | `0x00E6` | [CharacterDeleteResult](Messages-Pregame#0x00e6-characterdeleteresult) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x00E7` | [CharacterDisabled](Messages-Pregame#0x00e7-characterdisabled) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x00E8` | [Client00E8](Messages-Pvp#0x00e8-client00e8) | client to server | unverified | [Pvp](Messages-Pvp) |
@@ -91,11 +91,11 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00EA` | [Client00EA](Messages-Pvp#0x00ea-client00ea) | client to server | unverified | [Pvp](Messages-Pvp) |
 | `0x00EB` | [Server00EB](Messages-Pvp#0x00eb-server00eb) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x00EC` | [Client00EC](Messages-Pvp#0x00ec-client00ec) | client to server | unverified | [Pvp](Messages-Pvp) |
-| `0x00ED` | [Client00ED](Messages-Friendship#0x00ed-client00ed) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x00EE` | [Server00EE](Messages-Friendship#0x00ee-server00ee) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x00ED` | [Client00ED](Messages-Unsettled#0x00ed-client00ed) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x00EE` | [Server00EE](Messages-Trade#0x00ee-server00ee) | server to client | unverified | [Trade](Messages-Trade) |
 | `0x00F0` | [Client00F0](Messages-PlayerPath#0x00f0-client00f0) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x00F1` | [WorldSettings](Messages-Unsorted#0x00f1-worldsettings) | server to client | fields | [Unsorted](Messages-Unsorted) |
-| `0x00F2` | [WorldReady](Messages-Unsorted#0x00f2-worldready) | client to server | fields | [Unsorted](Messages-Unsorted) |
+| `0x00F1` | [WorldSettings](Messages-WorldEntry#0x00f1-worldsettings) | server to client | fields | [WorldEntry](Messages-WorldEntry) |
+| `0x00F2` | [WorldReady](Messages-WorldEntry#0x00f2-worldready) | client to server | fields | [WorldEntry](Messages-WorldEntry) |
 | `0x00F3` | [Client00F3](Messages-PlayerPath#0x00f3-client00f3) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x00F4` | [Server00F4](Messages-PlayerPath#0x00f4-server00f4) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x00F5` | [Server00F5](Messages-PlayerPath#0x00f5-server00f5) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
@@ -104,13 +104,13 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00F8` | [Server00F8](Messages-PlayerPath#0x00f8-server00f8) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x00F9` | [Client00F9](Messages-PlayerPath#0x00f9-client00f9) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x00FA` | [Server00FA](Messages-PlayerPath#0x00fa-server00fa) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x00FB` | [Client00FB](Messages-Unsorted#0x00fb-client00fb) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x00FC` | [Client00FC](Messages-Friendship#0x00fc-client00fc) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x00FD` | [Client00FD](Messages-Friendship#0x00fd-client00fd) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x00FE` | [Server00FE](Messages-Unsorted#0x00fe-server00fe) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x00FF` | [Client00FF](Messages-Friendship#0x00ff-client00ff) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x0100` | [Server0100](Messages-Unsorted#0x0100-server0100) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0101` | [Server0101](Messages-Friendship#0x0101-server0101) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x00FB` | [Client00FB](Messages-Movement#0x00fb-client00fb) | client to server | unverified | [Movement](Messages-Movement) |
+| `0x00FC` | [Client00FC](Messages-Unsettled#0x00fc-client00fc) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x00FD` | [Client00FD](Messages-Unsettled#0x00fd-client00fd) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x00FE` | [Server00FE](Messages-WorldEntry#0x00fe-server00fe) | server to client | unverified | [WorldEntry](Messages-WorldEntry) |
+| `0x00FF` | [Client00FF](Messages-Unsettled#0x00ff-client00ff) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0100` | [Server0100](Messages-Spell#0x0100-server0100) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x0101` | [Server0101](Messages-Spell#0x0101-server0101) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0102` | [Server0102](Messages-GalacticArchive#0x0102-server0102) | server to client | unverified | [GalacticArchive](Messages-GalacticArchive) |
 | `0x0103` | [Client0103](Messages-GalacticArchive#0x0103-client0103) | client to server | unverified | [GalacticArchive](Messages-GalacticArchive) |
 | `0x0104` | [Server0104](Messages-GalacticArchive#0x0104-server0104) | server to client | unverified | [GalacticArchive](Messages-GalacticArchive) |
@@ -120,19 +120,19 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x010A` | [Message010A](Messages-Hazard#0x010a-message010a) | server to client | unverified | [Hazard](Messages-Hazard) |
 | `0x010B` | [Message010B](Messages-Hazard#0x010b-message010b) | server to client | unverified | [Hazard](Messages-Hazard) |
 | `0x010C` | [Client010C](Messages-Guild#0x010c-client010c) | client to server | unverified | [Guild](Messages-Guild) |
-| `0x010D` | [Server010D](Messages-Friendship#0x010d-server010d) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x010D` | [Server010D](Messages-Unsettled#0x010d-server010d) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x010E` | [Server010E](Messages-Housing#0x010e-server010e) | server to client | unverified | [Housing](Messages-Housing) |
-| `0x010F` | [Server010F](Messages-Friendship#0x010f-server010f) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x0110` | [Server0110](Messages-Friendship#0x0110-server0110) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x0111` | [Server0111](Messages-Unsorted#0x0111-server0111) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x010F` | [Server010F](Messages-Unsettled#0x010f-server010f) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0110` | [Server0110](Messages-Unsettled#0x0110-server0110) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0111` | [Server0111](Messages-Inventory#0x0111-server0111) | server to client | unverified | [Inventory](Messages-Inventory) |
 | `0x0112` | [Server0112](Messages-PublicEvent#0x0112-server0112) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x0113` | [Server0113](Messages-PublicEvent#0x0113-server0113) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x0114` | [Server0114](Messages-Pvp#0x0114-server0114) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x0116` | [DeletedCharacterList](Messages-Pregame#0x0116-deletedcharacterlist) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x0117` | [CharacterList](Messages-Pregame#0x0117-characterlist) | server to client | fields | [Pregame](Messages-Pregame) |
-| `0x011B` | [Client011B](Messages-Friendship#0x011b-client011b) | client to server | unverified | [Friendship](Messages-Friendship) |
+| `0x011B` | [Client011B](Messages-Unsettled#0x011b-client011b) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x011C` | [Server011C](Messages-Loot#0x011c-server011c) | server to client | unverified | [Loot](Messages-Loot) |
-| `0x011D` | [Client011D](Messages-Friendship#0x011d-client011d) | client to server | unverified | [Friendship](Messages-Friendship) |
+| `0x011D` | [Client011D](Messages-Unsettled#0x011d-client011d) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x011E` | [Client011E](Messages-Mail#0x011e-client011e) | client to server | unverified | [Mail](Messages-Mail) |
 | `0x0122` | [Client0122](Messages-Mail#0x0122-client0122) | client to server | unverified | [Mail](Messages-Mail) |
 | `0x0123` | [Client0123](Messages-Mail#0x0123-client0123) | client to server | unverified | [Mail](Messages-Mail) |
@@ -140,11 +140,11 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0125` | [Client0125](Messages-Mail#0x0125-client0125) | client to server | unverified | [Mail](Messages-Mail) |
 | `0x0126` | [Client0126](Messages-Mail#0x0126-client0126) | client to server | unverified | [Mail](Messages-Mail) |
 | `0x0127` | [Client0127](Messages-Mail#0x0127-client0127) | client to server | unverified | [Mail](Messages-Mail) |
-| `0x0129` | [Server0129](Messages-Unsorted#0x0129-server0129) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x012A` | [Client012A](Messages-Unsorted#0x012a-client012a) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0129` | [Server0129](Messages-GenericUnlock#0x0129-server0129) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
+| `0x012A` | [Client012A](Messages-Inventory#0x012a-client012a) | client to server | unverified | [Inventory](Messages-Inventory) |
 | `0x012B` | [Client012B](Messages-Option#0x012b-client012b) | client to server | unverified | [Option](Messages-Option) |
-| `0x012C` | [Server012C](Messages-Unsorted#0x012c-server012c) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x012D` | [Client012D](Messages-Friendship#0x012d-client012d) | client to server | unverified | [Friendship](Messages-Friendship) |
+| `0x012C` | [Server012C](Messages-Quest#0x012c-server012c) | server to client | unverified | [Quest](Messages-Quest) |
+| `0x012D` | [Client012D](Messages-Unsettled#0x012d-client012d) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x012E` | [Server012E](Messages-Pet#0x012e-server012e) | server to client | unverified | [Pet](Messages-Pet) |
 | `0x012F` | [Server012F](Messages-Pet#0x012f-server012f) | server to client | unverified | [Pet](Messages-Pet) |
 | `0x0130` | [Server0130](Messages-PublicEvent#0x0130-server0130) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
@@ -156,121 +156,121 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0136` | [Server0136](Messages-PublicEvent#0x0136-server0136) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x0137` | [Server0137](Messages-PublicEvent#0x0137-server0137) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x0138` | [Server0138](Messages-PublicEvent#0x0138-server0138) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
-| `0x0139` | [Server0139](Messages-Friendship#0x0139-server0139) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x0139` | [Server0139](Messages-Unsettled#0x0139-server0139) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x013A` | [Server013A](Messages-PublicEvent#0x013a-server013a) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x013B` | [Server013B](Messages-PublicEvent#0x013b-server013b) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
-| `0x013C` | [Server013C](Messages-Unsorted#0x013c-server013c) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x013C` | [Server013C](Messages-Pvp#0x013c-server013c) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x013D` | [Server013D](Messages-Pvp#0x013d-server013d) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x013E` | [Server013E](Messages-Pvp#0x013e-server013e) | server to client | unverified | [Pvp](Messages-Pvp) |
-| `0x0140` | [Server0140](Messages-Unsorted#0x0140-server0140) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0141` | [Client0141](Messages-Unsorted#0x0141-client0141) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0142` | [Client0142](Messages-Friendship#0x0142-client0142) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x0143` | [Server0143](Messages-Spell#0x0143-server0143) | server to client | unverified | [Spell](Messages-Spell) |
-| `0x0144` | [Client0144](Messages-Unsorted#0x0144-client0144) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0145` | [Server0145](Messages-Friendship#0x0145-server0145) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x0148` | [Server0148](Messages-Unsorted#0x0148-server0148) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0149` | [Client0149](Messages-Unsorted#0x0149-client0149) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0140` | [Server0140](Messages-Pvp#0x0140-server0140) | server to client | unverified | [Pvp](Messages-Pvp) |
+| `0x0141` | [Client0141](Messages-Movement#0x0141-client0141) | client to server | unverified | [Movement](Messages-Movement) |
+| `0x0142` | [Client0142](Messages-Unsettled#0x0142-client0142) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0143` | [Server0143](Messages-Mail#0x0143-server0143) | server to client | unverified | [Mail](Messages-Mail) |
+| `0x0144` | [Client0144](Messages-Costume#0x0144-client0144) | client to server | unverified | [Costume](Messages-Costume) |
+| `0x0145` | [Server0145](Messages-Costume#0x0145-server0145) | server to client | unverified | [Costume](Messages-Costume) |
+| `0x0148` | [Server0148](Messages-Inventory#0x0148-server0148) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x0149` | [Client0149](Messages-Inventory#0x0149-client0149) | client to server | unverified | [Inventory](Messages-Inventory) |
 | `0x014A` | [Server014A](Messages-Abilities#0x014a-server014a) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x014B` | [CharacterRenameResult](Messages-Pregame#0x014b-characterrenameresult) | server to client | fields | [Pregame](Messages-Pregame) |
-| `0x014C` | [Client014C](Messages-Friendship#0x014c-client014c) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x014D` | [Server014D](Messages-Friendship#0x014d-server014d) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x014E` | [Client014E](Messages-Unsorted#0x014e-client014e) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x014C` | [Client014C](Messages-Guild#0x014c-client014c) | client to server | unverified | [Guild](Messages-Guild) |
+| `0x014D` | [Server014D](Messages-Inventory#0x014d-server014d) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x014E` | [Client014E](Messages-Entity#0x014e-client014e) | client to server | unverified | [Entity](Messages-Entity) |
 | `0x014F` | [Client014F](Messages-Loot#0x014f-client014f) | client to server | unverified | [Loot](Messages-Loot) |
-| `0x0150` | [Client0150](Messages-Friendship#0x0150-client0150) | client to server | unverified | [Friendship](Messages-Friendship) |
+| `0x0150` | [Client0150](Messages-Unsettled#0x0150-client0150) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0151` | [Client0151](Messages-Abilities#0x0151-client0151) | client to server | unverified | [Abilities](Messages-Abilities) |
 | `0x0152` | [Server0152](Messages-Abilities#0x0152-server0152) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x0153` | [Client0153](Messages-Instance#0x0153-client0153) | client to server | unverified | [Instance](Messages-Instance) |
 | `0x0154` | [Server0154](Messages-Instance#0x0154-server0154) | server to client | unverified | [Instance](Messages-Instance) |
 | `0x0155` | [Server0155](Messages-Instance#0x0155-server0155) | server to client | unverified | [Instance](Messages-Instance) |
-| `0x0157` | [Server0157](Messages-Friendship#0x0157-server0157) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x0157` | [Server0157](Messages-Unsettled#0x0157-server0157) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0158` | [Server0158](Messages-Instance#0x0158-server0158) | server to client | unverified | [Instance](Messages-Instance) |
-| `0x015A` | [Client015A](Messages-Unsorted#0x015a-client015a) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x015B` | [Server015B](Messages-Unsorted#0x015b-server015b) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x015A` | [Client015A](Messages-Entity#0x015a-client015a) | client to server | unverified | [Entity](Messages-Entity) |
+| `0x015B` | [Server015B](Messages-Spell#0x015b-server015b) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x015C` | [Client015C](Messages-Entity#0x015c-client015c) | client to server | unverified | [Entity](Messages-Entity) |
 | `0x015D` | [Client015D](Messages-Loot#0x015d-client015d) | client to server | unverified | [Loot](Messages-Loot) |
-| `0x015E` | [Client015E](Messages-Friendship#0x015e-client015e) | client to server | unverified | [Friendship](Messages-Friendship) |
+| `0x015E` | [Client015E](Messages-Inventory#0x015e-client015e) | client to server | unverified | [Inventory](Messages-Inventory) |
 | `0x015F` | [Client015F](Messages-PlayerPath#0x015f-client015f) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0160` | [Server0160](Messages-Friendship#0x0160-server0160) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x0160` | [Server0160](Messages-Spell#0x0160-server0160) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0162` | [CharacterSelectFailed](Messages-Pregame#0x0162-characterselectfailed) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x0163` | [Client0163](Messages-Instance#0x0163-client0163) | client to server | unverified | [Instance](Messages-Instance) |
 | `0x0164` | [Server0164](Messages-Instance#0x0164-server0164) | server to client | unverified | [Instance](Messages-Instance) |
-| `0x0166` | [Client0166](Messages-Unsorted#0x0166-client0166) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0167` | [Client0167](Messages-Friendship#0x0167-client0167) | client to server | unverified | [Friendship](Messages-Friendship) |
+| `0x0166` | [Client0166](Messages-Inventory#0x0166-client0166) | client to server | unverified | [Inventory](Messages-Inventory) |
+| `0x0167` | [Client0167](Messages-Unsettled#0x0167-client0167) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0168` | [Client0168](Messages-Mail#0x0168-client0168) | client to server | unverified | [Mail](Messages-Mail) |
 | `0x0169` | [Server0169](Messages-Abilities#0x0169-server0169) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x016A` | [Client016A](Messages-Abilities#0x016a-client016a) | client to server | unverified | [Abilities](Messages-Abilities) |
-| `0x016B` | [Server016B](Messages-Friendship#0x016b-server016b) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x016C` | [Server016C](Messages-Abilities#0x016c-server016c) | server to client | unverified | [Abilities](Messages-Abilities) |
-| `0x016D` | [Server016D](Messages-Friendship#0x016d-server016d) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x016E` | [Server016E](Messages-Friendship#0x016e-server016e) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x016B` | [Server016B](Messages-Spell#0x016b-server016b) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x016C` | [Server016C](Messages-Spell#0x016c-server016c) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x016D` | [Server016D](Messages-Unsettled#0x016d-server016d) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x016E` | [Server016E](Messages-Unsettled#0x016e-server016e) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x016F` | [Client016F](Messages-Abilities#0x016f-client016f) | client to server | unverified | [Abilities](Messages-Abilities) |
 | `0x0170` | [Client0170](Messages-Pvp#0x0170-client0170) | client to server | unverified | [Pvp](Messages-Pvp) |
-| `0x0171` | [Server0171](Messages-Unsorted#0x0171-server0171) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0172` | [Server0172](Messages-Unsorted#0x0172-server0172) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0171` | [Server0171](Messages-Map#0x0171-server0171) | server to client | unverified | [Map](Messages-Map) |
+| `0x0172` | [Server0172](Messages-Map#0x0172-server0172) | server to client | unverified | [Map](Messages-Map) |
 | `0x0173` | [Client0173](Messages-Pvp#0x0173-client0173) | client to server | unverified | [Pvp](Messages-Pvp) |
 | `0x0174` | [Client0174](Messages-Abilities#0x0174-client0174) | client to server | unverified | [Abilities](Messages-Abilities) |
 | `0x0175` | [Server0175](Messages-Abilities#0x0175-server0175) | server to client | unverified | [Abilities](Messages-Abilities) |
-| `0x0176` | [Server0176](Messages-Unsorted#0x0176-server0176) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0177` | [Client0177](Messages-Unsorted#0x0177-client0177) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0178` | [Server0178](Messages-Unsorted#0x0178-server0178) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0179` | [Server0179](Messages-Unsorted#0x0179-server0179) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0176` | [Server0176](Messages-Quest#0x0176-server0176) | server to client | unverified | [Quest](Messages-Quest) |
+| `0x0177` | [Client0177](Messages-Spell#0x0177-client0177) | client to server | unverified | [Spell](Messages-Spell) |
+| `0x0178` | [Server0178](Messages-Reputation#0x0178-server0178) | server to client | unverified | [Reputation](Messages-Reputation) |
+| `0x0179` | [Server0179](Messages-Hazard#0x0179-server0179) | server to client | unverified | [Hazard](Messages-Hazard) |
 | `0x017A` | [Client017A](Messages-Abilities#0x017a-client017a) | client to server | unverified | [Abilities](Messages-Abilities) |
 | `0x017B` | [Server017B](Messages-Abilities#0x017b-server017b) | server to client | unverified | [Abilities](Messages-Abilities) |
-| `0x017C` | [Client017C](Messages-Friendship#0x017c-client017c) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x017D` | [Client017D](Messages-Unsorted#0x017d-client017d) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x017E` | [Client017E](Messages-Friendship#0x017e-client017e) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x017F` | [Server017F](Messages-Unsorted#0x017f-server017f) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x017C` | [Client017C](Messages-Unsettled#0x017c-client017c) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x017D` | [Client017D](Messages-Inventory#0x017d-client017d) | client to server | unverified | [Inventory](Messages-Inventory) |
+| `0x017E` | [Client017E](Messages-Unsettled#0x017e-client017e) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x017F` | [Server017F](Messages-Inventory#0x017f-server017f) | server to client | unverified | [Inventory](Messages-Inventory) |
 | `0x0180` | [Client0180](Messages-PlayerPath#0x0180-client0180) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0181` | [Server0181](Messages-Friendship#0x0181-server0181) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x0182` | [Client0182](Messages-Unsorted#0x0182-client0182) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0183` | [Server0183](Messages-Friendship#0x0183-server0183) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x0184` | [Client0184](Messages-Unsorted#0x0184-client0184) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0185` | [Client0185](Messages-Unsorted#0x0185-client0185) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0186` | [Server0186](Messages-Friendship#0x0186-server0186) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x0187` | [Server0187](Messages-Friendship#0x0187-server0187) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x0188` | [Server0188](Messages-Friendship#0x0188-server0188) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x0189` | [Server0189](Messages-Unsorted#0x0189-server0189) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x018A` | [Server018A](Messages-Unsorted#0x018a-server018a) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x018B` | [Server018B](Messages-Unsorted#0x018b-server018b) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x018C` | [Client018C](Messages-Unsorted#0x018c-client018c) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x018D` | [Client018D](Messages-Unsorted#0x018d-client018d) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x018E` | [Message018E](Messages-Unsorted#0x018e-message018e) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x018F` | [Client018F](Messages-Unsorted#0x018f-client018f) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0190` | [Client0190](Messages-Unsorted#0x0190-client0190) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0191` | [Client0191](Messages-Unsorted#0x0191-client0191) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0192` | [Client0192](Messages-Unsorted#0x0192-client0192) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0193` | [Server0193](Messages-Unsorted#0x0193-server0193) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0194` | [Client0194](Messages-Unsorted#0x0194-client0194) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0195` | [Server0195](Messages-Unsorted#0x0195-server0195) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0196` | [Server0196](Messages-Unsorted#0x0196-server0196) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0197` | [Client0197](Messages-Unsorted#0x0197-client0197) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0198` | [Message0198](Messages-Unsorted#0x0198-message0198) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0199` | [Server0199](Messages-Unsorted#0x0199-server0199) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x019A` | [Server019A](Messages-Friendship#0x019a-server019a) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x019B` | [PlayerUnit](Messages-Unsorted#0x019b-playerunit) | server to client | fields | [Unsorted](Messages-Unsorted) |
-| `0x019C` | [Server019C](Messages-Friendship#0x019c-server019c) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x0181` | [Server0181](Messages-Unsettled#0x0181-server0181) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0182` | [Client0182](Messages-Inventory#0x0182-client0182) | client to server | unverified | [Inventory](Messages-Inventory) |
+| `0x0183` | [Server0183](Messages-Unsettled#0x0183-server0183) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0184` | [Client0184](Messages-Inventory#0x0184-client0184) | client to server | unverified | [Inventory](Messages-Inventory) |
+| `0x0185` | [Client0185](Messages-Entity#0x0185-client0185) | client to server | unverified | [Entity](Messages-Entity) |
+| `0x0186` | [Server0186](Messages-Map#0x0186-server0186) | server to client | unverified | [Map](Messages-Map) |
+| `0x0187` | [Server0187](Messages-GalacticArchive#0x0187-server0187) | server to client | unverified | [GalacticArchive](Messages-GalacticArchive) |
+| `0x0188` | [Server0188](Messages-Unsettled#0x0188-server0188) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0189` | [Server0189](Messages-GenericUnlock#0x0189-server0189) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
+| `0x018A` | [Server018A](Messages-GenericUnlock#0x018a-server018a) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
+| `0x018B` | [Server018B](Messages-GenericUnlock#0x018b-server018b) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
+| `0x018C` | [Client018C](Messages-Trade#0x018c-client018c) | client to server | unverified | [Trade](Messages-Trade) |
+| `0x018D` | [Client018D](Messages-Trade#0x018d-client018d) | client to server | unverified | [Trade](Messages-Trade) |
+| `0x018E` | [Message018E](Messages-Trade#0x018e-message018e) | server to client | unverified | [Trade](Messages-Trade) |
+| `0x018F` | [Client018F](Messages-Trade#0x018f-client018f) | client to server | unverified | [Trade](Messages-Trade) |
+| `0x0190` | [Client0190](Messages-Trade#0x0190-client0190) | client to server | unverified | [Trade](Messages-Trade) |
+| `0x0191` | [Client0191](Messages-Trade#0x0191-client0191) | client to server | unverified | [Trade](Messages-Trade) |
+| `0x0192` | [Client0192](Messages-Trade#0x0192-client0192) | client to server | unverified | [Trade](Messages-Trade) |
+| `0x0193` | [Server0193](Messages-Trade#0x0193-server0193) | server to client | unverified | [Trade](Messages-Trade) |
+| `0x0194` | [Client0194](Messages-Trade#0x0194-client0194) | client to server | unverified | [Trade](Messages-Trade) |
+| `0x0195` | [Server0195](Messages-Trade#0x0195-server0195) | server to client | unverified | [Trade](Messages-Trade) |
+| `0x0196` | [Server0196](Messages-Trade#0x0196-server0196) | server to client | unverified | [Trade](Messages-Trade) |
+| `0x0197` | [Client0197](Messages-Trade#0x0197-client0197) | client to server | unverified | [Trade](Messages-Trade) |
+| `0x0198` | [Message0198](Messages-Trade#0x0198-message0198) | server to client | unverified | [Trade](Messages-Trade) |
+| `0x0199` | [Server0199](Messages-Loot#0x0199-server0199) | server to client | unverified | [Loot](Messages-Loot) |
+| `0x019A` | [Server019A](Messages-Unsettled#0x019a-server019a) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x019B` | [PlayerUnit](Messages-Entity#0x019b-playerunit) | server to client | fields | [Entity](Messages-Entity) |
+| `0x019C` | [Server019C](Messages-Abilities#0x019c-server019c) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x019D` | [Server019D](Messages-Abilities#0x019d-server019d) | server to client | unverified | [Abilities](Messages-Abilities) |
-| `0x019E` | [Server019E](Messages-Friendship#0x019e-server019e) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x019F` | [Server019F](Messages-Abilities#0x019f-server019f) | server to client | unverified | [Abilities](Messages-Abilities) |
+| `0x019E` | [Server019E](Messages-Inventory#0x019e-server019e) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x019F` | [Server019F](Messages-Spell#0x019f-server019f) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x01A0` | [Server01A0](Messages-Abilities#0x01a0-server01a0) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x01A1` | [Server01A1](Messages-Abilities#0x01a1-server01a1) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x01A2` | [Client01A2](Messages-Abilities#0x01a2-client01a2) | client to server | unverified | [Abilities](Messages-Abilities) |
 | `0x01A3` | [Server01A3](Messages-Abilities#0x01a3-server01a3) | server to client | unverified | [Abilities](Messages-Abilities) |
-| `0x01A4` | [Server01A4](Messages-Friendship#0x01a4-server01a4) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x01A4` | [Server01A4](Messages-Progression#0x01a4-server01a4) | server to client | unverified | [Progression](Messages-Progression) |
 | `0x01A5` | [Server01A5](Messages-Reputation#0x01a5-server01a5) | server to client | unverified | [Reputation](Messages-Reputation) |
-| `0x01A6` | [Server01A6](Messages-Friendship#0x01a6-server01a6) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x01A7` | [Server01A7](Messages-Friendship#0x01a7-server01a7) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x01A8` | [Server01A8](Messages-Friendship#0x01a8-server01a8) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x01A9` | [Server01A9](Messages-Friendship#0x01a9-server01a9) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x01A6` | [Server01A6](Messages-Entity#0x01a6-server01a6) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x01A7` | [Server01A7](Messages-Inventory#0x01a7-server01a7) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x01A8` | [Server01A8](Messages-Unsettled#0x01a8-server01a8) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x01A9` | [Server01A9](Messages-Unsettled#0x01a9-server01a9) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x01AA` | [Server01AA](Messages-PlayerPath#0x01aa-server01aa) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x01AB` | [Server01AB](Messages-Unsorted#0x01ab-server01ab) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x01AC` | [Server01AC](Messages-Unsorted#0x01ac-server01ac) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x01AB` | [Server01AB](Messages-Spell#0x01ab-server01ab) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x01AC` | [Server01AC](Messages-Progression#0x01ac-server01ac) | server to client | unverified | [Progression](Messages-Progression) |
 | `0x01AD` | [Client01AD](Messages-Loot#0x01ad-client01ad) | client to server | unverified | [Loot](Messages-Loot) |
 | `0x01AE` | [Server01AE](Messages-Pet#0x01ae-server01ae) | server to client | unverified | [Pet](Messages-Pet) |
-| `0x01AF` | [Client01AF](Messages-Unsorted#0x01af-client01af) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x01B0` | [Client01B0](Messages-Friendship#0x01b0-client01b0) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x01B2` | [Server01B2](Messages-Friendship#0x01b2-server01b2) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x01B3` | [Server01B3](Messages-Unsorted#0x01b3-server01b3) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x01AF` | [Client01AF](Messages-Movement#0x01af-client01af) | client to server | unverified | [Movement](Messages-Movement) |
+| `0x01B0` | [Client01B0](Messages-Unsettled#0x01b0-client01b0) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x01B2` | [Server01B2](Messages-Unsettled#0x01b2-server01b2) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x01B3` | [Server01B3](Messages-Spell#0x01b3-server01b3) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x01B4` | [Server01B4](Messages-Map#0x01b4-server01b4) | server to client | unverified | [Map](Messages-Map) |
 | `0x01B5` | [Server01B5](Messages-Chat#0x01b5-server01b5) | server to client | unverified | [Chat](Messages-Chat) |
 | `0x01B6` | [Message01B6](Messages-Chat#0x01b6-message01b6) | both ways | unverified | [Chat](Messages-Chat) |
@@ -299,7 +299,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x01D4` | [Client01D4](Messages-Chat#0x01d4-client01d4) | client to server | unverified | [Chat](Messages-Chat) |
 | `0x01D9` | [Server01D9](Messages-Chat#0x01d9-server01d9) | server to client | unverified | [Chat](Messages-Chat) |
 | `0x01DA` | [Server01DA](Messages-Chat#0x01da-server01da) | server to client | unverified | [Chat](Messages-Chat) |
-| `0x01EF` | [Server01EF](Messages-Friendship#0x01ef-server01ef) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x01EF` | [Server01EF](Messages-Unsettled#0x01ef-server01ef) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0210` | [Server0210](Messages-Cinematic#0x0210-server0210) | server to client | unverified | [Cinematic](Messages-Cinematic) |
 | `0x0211` | [Server0211](Messages-Cinematic#0x0211-server0211) | server to client | unverified | [Cinematic](Messages-Cinematic) |
 | `0x0212` | [Server0212](Messages-Cinematic#0x0212-server0212) | server to client | unverified | [Cinematic](Messages-Cinematic) |
@@ -335,25 +335,25 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0230` | [Server0230](Messages-Cinematic#0x0230-server0230) | server to client | unverified | [Cinematic](Messages-Cinematic) |
 | `0x0231` | [Server0231](Messages-Cinematic#0x0231-server0231) | server to client | unverified | [Cinematic](Messages-Cinematic) |
 | `0x0232` | [Server0232](Messages-Cinematic#0x0232-server0232) | server to client | unverified | [Cinematic](Messages-Cinematic) |
-| `0x0233` | [Client0233](Messages-Unsorted#0x0233-client0233) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0233` | [Client0233](Messages-AccountInventory#0x0233-client0233) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x0237` | [Server0237](Messages-Spell#0x0237-server0237) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x023B` | [Server023B](Messages-Pet#0x023b-server023b) | server to client | unverified | [Pet](Messages-Pet) |
-| `0x023C` | [Client023C](Messages-Unsorted#0x023c-client023c) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x023D` | [Client023D](Messages-Unsorted#0x023d-client023d) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x023E` | [Client023E](Messages-Unsorted#0x023e-client023e) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x023F` | [Client023F](Messages-Unsorted#0x023f-client023f) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0240` | [FrameTimeReport](Messages-Unsorted#0x0240-frametimereport) | client to server | purpose | [Unsorted](Messages-Unsorted) |
+| `0x023C` | [Client023C](Messages-Connection#0x023c-client023c) | client to server | unverified | [Connection](Messages-Connection) |
+| `0x023D` | [Client023D](Messages-Connection#0x023d-client023d) | client to server | unverified | [Connection](Messages-Connection) |
+| `0x023E` | [Client023E](Messages-Connection#0x023e-client023e) | client to server | unverified | [Connection](Messages-Connection) |
+| `0x023F` | [Client023F](Messages-Connection#0x023f-client023f) | client to server | unverified | [Connection](Messages-Connection) |
+| `0x0240` | [FrameTimeReport](Messages-Connection#0x0240-frametimereport) | client to server | purpose | [Connection](Messages-Connection) |
 | `0x0241` | [PregameKeepAlive](Messages-Pregame#0x0241-pregamekeepalive) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x0244` | [ClientEnvelope](Messages-Pregame#0x0244-clientenvelope) | client to server | fields | [Pregame](Messages-Pregame) |
-| `0x0247` | [Server0247](Messages-Unsorted#0x0247-server0247) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0247` | [Server0247](Messages-Spell#0x0247-server0247) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0248` | [Client0248](Messages-Option#0x0248-client0248) | client to server | unverified | [Option](Messages-Option) |
 | `0x0249` | [Client0249](Messages-Option#0x0249-client0249) | client to server | unverified | [Option](Messages-Option) |
 | `0x024A` | [Server024A](Messages-Marketplace#0x024a-server024a) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x024B` | [Server024B](Messages-Marketplace#0x024b-server024b) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x024C` | [Server024C](Messages-Marketplace#0x024c-server024c) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x024D` | [Server024D](Messages-Housing#0x024d-server024d) | server to client | unverified | [Housing](Messages-Housing) |
-| `0x0252` | [Server0252](Messages-Unsorted#0x0252-server0252) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0253` | [Client0253](Messages-Friendship#0x0253-client0253) | client to server | unverified | [Friendship](Messages-Friendship) |
+| `0x024D` | [Server024D](Messages-Guild#0x024d-server024d) | server to client | unverified | [Guild](Messages-Guild) |
+| `0x0252` | [Server0252](Messages-Contract#0x0252-server0252) | server to client | unverified | [Contract](Messages-Contract) |
+| `0x0253` | [Client0253](Messages-Unsettled#0x0253-client0253) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0255` | [Client0255](Messages-Costume#0x0255-client0255) | client to server | unverified | [Costume](Messages-Costume) |
 | `0x0256` | [Client0256](Messages-Costume#0x0256-client0256) | client to server | unverified | [Costume](Messages-Costume) |
 | `0x0257` | [Server0257](Messages-Costume#0x0257-server0257) | server to client | unverified | [Costume](Messages-Costume) |
@@ -362,58 +362,58 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x025A` | [Server025A](Messages-Costume#0x025a-server025a) | server to client | unverified | [Costume](Messages-Costume) |
 | `0x025B` | [CharacterCreate](Messages-Pregame#0x025b-charactercreate) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x025C` | [NestedMessage](Messages-Pregame#0x025c-nestedmessage) | client to server | fields | [Pregame](Messages-Pregame) |
-| `0x025E` | [PlayerState](Messages-Unsorted#0x025e-playerstate) | server to client | purpose | [Unsorted](Messages-Unsorted) |
+| `0x025E` | [PlayerState](Messages-WorldEntry#0x025e-playerstate) | server to client | purpose | [WorldEntry](Messages-WorldEntry) |
 | `0x025F` | [Server025F](Messages-Spell#0x025f-server025f) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0260` | [Server0260](Messages-Spell#0x0260-server0260) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0261` | [Server0261](Messages-Spell#0x0261-server0261) | server to client | unverified | [Spell](Messages-Spell) |
-| `0x0262` | [UnitCreate](Messages-Unsorted#0x0262-unitcreate) | server to client | purpose | [Unsorted](Messages-Unsorted) |
+| `0x0262` | [UnitCreate](Messages-Entity#0x0262-unitcreate) | server to client | purpose | [Entity](Messages-Entity) |
 | `0x0263` | [Server0263](Messages-Spell#0x0263-server0263) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0264` | [Server0264](Messages-Spell#0x0264-server0264) | server to client | unverified | [Spell](Messages-Spell) |
-| `0x0265` | [Client0265](Messages-Unsorted#0x0265-client0265) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0267` | [Client0267](Messages-Unsorted#0x0267-client0267) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0269` | [Client0269](Messages-Unsorted#0x0269-client0269) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x026A` | [Server026A](Messages-AccountInventory#0x026a-server026a) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
-| `0x026B` | [Client026B](Messages-Unsorted#0x026b-client026b) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0265` | [Client0265](Messages-AccountInventory#0x0265-client0265) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
+| `0x0267` | [Client0267](Messages-Marketplace#0x0267-client0267) | client to server | unverified | [Marketplace](Messages-Marketplace) |
+| `0x0269` | [Client0269](Messages-Marketplace#0x0269-client0269) | client to server | unverified | [Marketplace](Messages-Marketplace) |
+| `0x026A` | [Server026A](Messages-Marketplace#0x026a-server026a) | server to client | unverified | [Marketplace](Messages-Marketplace) |
+| `0x026B` | [Client026B](Messages-AccountInventory#0x026b-client026b) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x033D` | [SubscriptionState](Messages-Pregame#0x033d-subscriptionstate) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x033E` | [Server033E](Messages-Support#0x033e-server033e) | server to client | unverified | [Support](Messages-Support) |
 | `0x033F` | [Client033F](Messages-Support#0x033f-client033f) | client to server | unverified | [Support](Messages-Support) |
-| `0x0347` | [Server0347](Messages-Friendship#0x0347-server0347) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x0348` | [Server0348](Messages-Friendship#0x0348-server0348) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x0349` | [Server0349](Messages-Friendship#0x0349-server0349) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x034A` | [Server034A](Messages-Friendship#0x034a-server034a) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x034B` | [Server034B](Messages-Friendship#0x034b-server034b) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x034C` | [Server034C](Messages-Friendship#0x034c-server034c) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x034D` | [Server034D](Messages-Friendship#0x034d-server034d) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x034E` | [Server034E](Messages-Friendship#0x034e-server034e) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x034F` | [Server034F](Messages-Friendship#0x034f-server034f) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x0350` | [Server0350](Messages-Friendship#0x0350-server0350) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x0351` | [Server0351](Messages-Friendship#0x0351-server0351) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x0347` | [Server0347](Messages-Unsettled#0x0347-server0347) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0348` | [Server0348](Messages-Unsettled#0x0348-server0348) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0349` | [Server0349](Messages-Unsettled#0x0349-server0349) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x034A` | [Server034A](Messages-Unsettled#0x034a-server034a) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x034B` | [Server034B](Messages-Unsettled#0x034b-server034b) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x034C` | [Server034C](Messages-Unsettled#0x034c-server034c) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x034D` | [Server034D](Messages-Unsettled#0x034d-server034d) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x034E` | [Server034E](Messages-Unsettled#0x034e-server034e) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x034F` | [Server034F](Messages-Unsettled#0x034f-server034f) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0350` | [Server0350](Messages-Unsettled#0x0350-server0350) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0351` | [Server0351](Messages-Unsettled#0x0351-server0351) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0352` | [CharacterDelete](Messages-Pregame#0x0352-characterdelete) | client to server | fields | [Pregame](Messages-Pregame) |
-| `0x0355` | [Server0355](Messages-Unsorted#0x0355-server0355) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0356` | [Client0356](Messages-Unsorted#0x0356-client0356) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0357` | [Server0357](Messages-Unsorted#0x0357-server0357) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0358` | [Server0358](Messages-Unsorted#0x0358-server0358) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0359` | [Server0359](Messages-Unsorted#0x0359-server0359) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x035A` | [Client035A](Messages-Unsorted#0x035a-client035a) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x035B` | [Client035B](Messages-Unsorted#0x035b-client035b) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x035C` | [Server035C](Messages-Unsorted#0x035c-server035c) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x035D` | [Client035D](Messages-Unsorted#0x035d-client035d) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x035E` | [Client035E](Messages-Unsorted#0x035e-client035e) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x035F` | [Server035F](Messages-Unsorted#0x035f-server035f) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0360` | [Client0360](Messages-Unsorted#0x0360-client0360) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0361` | [Server0361](Messages-Unsorted#0x0361-server0361) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0362` | [Server0362](Messages-Unsorted#0x0362-server0362) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0363` | [Server0363](Messages-Unsorted#0x0363-server0363) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0364` | [Client0364](Messages-Unsorted#0x0364-client0364) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0365` | [Client0365](Messages-Unsorted#0x0365-client0365) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0355` | [Server0355](Messages-Entity#0x0355-server0355) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x0356` | [Client0356](Messages-Story#0x0356-client0356) | client to server | unverified | [Story](Messages-Story) |
+| `0x0357` | [Server0357](Messages-Story#0x0357-server0357) | server to client | unverified | [Story](Messages-Story) |
+| `0x0358` | [Server0358](Messages-Story#0x0358-server0358) | server to client | unverified | [Story](Messages-Story) |
+| `0x0359` | [Server0359](Messages-Quest#0x0359-server0359) | server to client | unverified | [Quest](Messages-Quest) |
+| `0x035A` | [Client035A](Messages-Quest#0x035a-client035a) | client to server | unverified | [Quest](Messages-Quest) |
+| `0x035B` | [Client035B](Messages-Contract#0x035b-client035b) | client to server | unverified | [Contract](Messages-Contract) |
+| `0x035C` | [Server035C](Messages-Contract#0x035c-server035c) | server to client | unverified | [Contract](Messages-Contract) |
+| `0x035D` | [Client035D](Messages-Contract#0x035d-client035d) | client to server | unverified | [Contract](Messages-Contract) |
+| `0x035E` | [Client035E](Messages-Quest#0x035e-client035e) | client to server | unverified | [Quest](Messages-Quest) |
+| `0x035F` | [Server035F](Messages-Quest#0x035f-server035f) | server to client | unverified | [Quest](Messages-Quest) |
+| `0x0360` | [Client0360](Messages-Story#0x0360-client0360) | client to server | unverified | [Story](Messages-Story) |
+| `0x0361` | [Server0361](Messages-Contract#0x0361-server0361) | server to client | unverified | [Contract](Messages-Contract) |
+| `0x0362` | [Server0362](Messages-Quest#0x0362-server0362) | server to client | unverified | [Quest](Messages-Quest) |
+| `0x0363` | [Server0363](Messages-Quest#0x0363-server0363) | server to client | unverified | [Quest](Messages-Quest) |
+| `0x0364` | [Client0364](Messages-Quest#0x0364-client0364) | client to server | unverified | [Quest](Messages-Quest) |
+| `0x0365` | [Client0365](Messages-Quest#0x0365-client0365) | client to server | unverified | [Quest](Messages-Quest) |
 | `0x0366` | [Server0366](Messages-Info#0x0366-server0366) | server to client | unverified | [Info](Messages-Info) |
 | `0x036A` | [Kicked](Messages-Pregame#0x036a-kicked) | server to client | fields | [Pregame](Messages-Pregame) |
-| `0x036F` | [Server036F](Messages-Friendship#0x036f-server036f) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x037E` | [Client037E](Messages-Unsorted#0x037e-client037e) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x037F` | [Server037F](Messages-Unsorted#0x037f-server037f) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x036F` | [Server036F](Messages-PublicEvent#0x036f-server036f) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
+| `0x037E` | [Client037E](Messages-PlayerPath#0x037e-client037e) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x037F` | [Server037F](Messages-Entity#0x037f-server037f) | server to client | unverified | [Entity](Messages-Entity) |
 | `0x038B` | [Client038B](Messages-Costume#0x038b-client038b) | client to server | unverified | [Costume](Messages-Costume) |
-| `0x038C` | [TaggedMessage](Messages-Unsorted#0x038c-taggedmessage) | client to server | fields | [Unsorted](Messages-Unsorted) |
-| `0x038F` | [Message038F](Messages-Friendship#0x038f-message038f) | both ways | unverified | [Friendship](Messages-Friendship) |
+| `0x038C` | [TaggedMessage](Messages-Connection#0x038c-taggedmessage) | client to server | fields | [Connection](Messages-Connection) |
+| `0x038F` | [Message038F](Messages-Unsettled#0x038f-message038f) | both ways | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0397` | [Client0397](Messages-Friendship#0x0397-client0397) | client to server | unverified | [Friendship](Messages-Friendship) |
 | `0x0398` | [Client0398](Messages-Friendship#0x0398-client0398) | client to server | unverified | [Friendship](Messages-Friendship) |
 | `0x0399` | [Server0399](Messages-Friendship#0x0399-server0399) | server to client | unverified | [Friendship](Messages-Friendship) |
@@ -472,69 +472,69 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x03E0` | [Client03E0](Messages-Utility#0x03e0-client03e0) | client to server | unverified | [Utility](Messages-Utility) |
 | `0x03E1` | [RealmAnnouncement](Messages-Pregame#0x03e1-realmannouncement) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x03E6` | [Client03E6](Messages-Marketplace#0x03e6-client03e6) | client to server | unverified | [Marketplace](Messages-Marketplace) |
-| `0x03E7` | [Client03E7](Messages-Unsorted#0x03e7-client03e7) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x03E8` | [Client03E8](Messages-Utility#0x03e8-client03e8) | client to server | unverified | [Utility](Messages-Utility) |
+| `0x03E7` | [Client03E7](Messages-Marketplace#0x03e7-client03e7) | client to server | unverified | [Marketplace](Messages-Marketplace) |
+| `0x03E8` | [Client03E8](Messages-Unsettled#0x03e8-client03e8) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x03EC` | [Client03EC](Messages-Marketplace#0x03ec-client03ec) | client to server | unverified | [Marketplace](Messages-Marketplace) |
 | `0x03ED` | [Client03ED](Messages-Marketplace#0x03ed-client03ed) | client to server | unverified | [Marketplace](Messages-Marketplace) |
 | `0x03EE` | [TransferDestinationsRequest](Messages-Pregame#0x03ee-transferdestinationsrequest) | client to server | fields | [Pregame](Messages-Pregame) |
-| `0x03EF` | [Server03EF](Messages-Utility#0x03ef-server03ef) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x03F0` | [Client03F0](Messages-Utility#0x03f0-client03f0) | client to server | unverified | [Utility](Messages-Utility) |
-| `0x03F1` | [Client03F1](Messages-Unsorted#0x03f1-client03f1) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x03F2` | [Client03F2](Messages-Unsorted#0x03f2-client03f2) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x03EF` | [Server03EF](Messages-Unsettled#0x03ef-server03ef) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x03F0` | [Client03F0](Messages-Unsettled#0x03f0-client03f0) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x03F1` | [Client03F1](Messages-AccountInventory#0x03f1-client03f1) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
+| `0x03F2` | [Client03F2](Messages-AccountInventory#0x03f2-client03f2) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x0400` | [Client0400](Messages-GenericUnlock#0x0400-client0400) | client to server | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x0405` | [Server0405](Messages-Unsorted#0x0405-server0405) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0406` | [Client0406](Messages-Unsorted#0x0406-client0406) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0408` | [Client0408](Messages-Unsorted#0x0408-client0408) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0410` | [Server0410](Messages-Unsorted#0x0410-server0410) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0411` | [Client0411](Messages-Utility#0x0411-client0411) | client to server | unverified | [Utility](Messages-Utility) |
-| `0x0412` | [Client0412](Messages-Utility#0x0412-client0412) | client to server | unverified | [Utility](Messages-Utility) |
-| `0x0414` | [Server0414](Messages-Utility#0x0414-server0414) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x0416` | [Client0416](Messages-Unsorted#0x0416-client0416) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x041A` | [Client041A](Messages-Unsorted#0x041a-client041a) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x041D` | [Server041D](Messages-Unsorted#0x041d-server041d) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x041F` | [Server041F](Messages-Unsorted#0x041f-server041f) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0422` | [Client0422](Messages-Unsorted#0x0422-client0422) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0424` | [Server0424](Messages-Unsorted#0x0424-server0424) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0427` | [Server0427](Messages-Unsorted#0x0427-server0427) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0428` | [Client0428](Messages-Unsorted#0x0428-client0428) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x042A` | [Server042A](Messages-Utility#0x042a-server042a) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x042B` | [Client042B](Messages-Unsorted#0x042b-client042b) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x042D` | [Server042D](Messages-Unsorted#0x042d-server042d) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x042E` | [Client042E](Messages-Unsorted#0x042e-client042e) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x042F` | [Server042F](Messages-Unsorted#0x042f-server042f) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0431` | [Server0431](Messages-Utility#0x0431-server0431) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x0432` | [Client0432](Messages-Unsorted#0x0432-client0432) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0436` | [Server0436](Messages-Utility#0x0436-server0436) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x0437` | [Server0437](Messages-Unsorted#0x0437-server0437) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0438` | [Server0438](Messages-Utility#0x0438-server0438) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x0439` | [Client0439](Messages-Utility#0x0439-client0439) | client to server | unverified | [Utility](Messages-Utility) |
-| `0x043A` | [Server043A](Messages-Utility#0x043a-server043a) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x043B` | [Client043B](Messages-Utility#0x043b-client043b) | client to server | unverified | [Utility](Messages-Utility) |
-| `0x043E` | [Client043E](Messages-Utility#0x043e-client043e) | client to server | unverified | [Utility](Messages-Utility) |
-| `0x0441` | [Server0441](Messages-Utility#0x0441-server0441) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x0443` | [Server0443](Messages-Unsorted#0x0443-server0443) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0446` | [Client0446](Messages-Unsorted#0x0446-client0446) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0447` | [Server0447](Messages-Unsorted#0x0447-server0447) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x044A` | [Client044A](Messages-Unsorted#0x044a-client044a) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x044C` | [Server044C](Messages-Unsorted#0x044c-server044c) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x044F` | [Server044F](Messages-Unsorted#0x044f-server044f) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0450` | [Server0450](Messages-Unsorted#0x0450-server0450) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0453` | [Client0453](Messages-Unsorted#0x0453-client0453) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0456` | [Server0456](Messages-Unsorted#0x0456-server0456) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0459` | [Client0459](Messages-Utility#0x0459-client0459) | client to server | unverified | [Utility](Messages-Utility) |
-| `0x045A` | [Server045A](Messages-Utility#0x045a-server045a) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x045B` | [Server045B](Messages-Unsorted#0x045b-server045b) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x045C` | [Client045C](Messages-Utility#0x045c-client045c) | client to server | unverified | [Utility](Messages-Utility) |
-| `0x045E` | [Client045E](Messages-Unsorted#0x045e-client045e) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x045F` | [Client045F](Messages-Unsorted#0x045f-client045f) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0460` | [Client0460](Messages-Utility#0x0460-client0460) | client to server | unverified | [Utility](Messages-Utility) |
-| `0x0461` | [Server0461](Messages-Utility#0x0461-server0461) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x0462` | [Server0462](Messages-Unsorted#0x0462-server0462) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0463` | [Client0463](Messages-Utility#0x0463-client0463) | client to server | unverified | [Utility](Messages-Utility) |
-| `0x0466` | [Server0466](Messages-Unsorted#0x0466-server0466) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0467` | [Server0467](Messages-Unsorted#0x0467-server0467) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0468` | [Server0468](Messages-Utility#0x0468-server0468) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x0469` | [Server0469](Messages-Unsorted#0x0469-server0469) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0405` | [Server0405](Messages-Group#0x0405-server0405) | server to client | unverified | [Group](Messages-Group) |
+| `0x0406` | [Client0406](Messages-Group#0x0406-client0406) | client to server | unverified | [Group](Messages-Group) |
+| `0x0408` | [Client0408](Messages-Group#0x0408-client0408) | client to server | unverified | [Group](Messages-Group) |
+| `0x0410` | [Server0410](Messages-Group#0x0410-server0410) | server to client | unverified | [Group](Messages-Group) |
+| `0x0411` | [Client0411](Messages-Group#0x0411-client0411) | client to server | unverified | [Group](Messages-Group) |
+| `0x0412` | [Client0412](Messages-Group#0x0412-client0412) | client to server | unverified | [Group](Messages-Group) |
+| `0x0414` | [Server0414](Messages-Group#0x0414-server0414) | server to client | unverified | [Group](Messages-Group) |
+| `0x0416` | [Client0416](Messages-Group#0x0416-client0416) | client to server | unverified | [Group](Messages-Group) |
+| `0x041A` | [Client041A](Messages-Group#0x041a-client041a) | client to server | unverified | [Group](Messages-Group) |
+| `0x041D` | [Server041D](Messages-Group#0x041d-server041d) | server to client | unverified | [Group](Messages-Group) |
+| `0x041F` | [Server041F](Messages-Group#0x041f-server041f) | server to client | unverified | [Group](Messages-Group) |
+| `0x0422` | [Client0422](Messages-Group#0x0422-client0422) | client to server | unverified | [Group](Messages-Group) |
+| `0x0424` | [Server0424](Messages-Group#0x0424-server0424) | server to client | unverified | [Group](Messages-Group) |
+| `0x0427` | [Server0427](Messages-Group#0x0427-server0427) | server to client | unverified | [Group](Messages-Group) |
+| `0x0428` | [Client0428](Messages-Group#0x0428-client0428) | client to server | unverified | [Group](Messages-Group) |
+| `0x042A` | [Server042A](Messages-Group#0x042a-server042a) | server to client | unverified | [Group](Messages-Group) |
+| `0x042B` | [Client042B](Messages-Group#0x042b-client042b) | client to server | unverified | [Group](Messages-Group) |
+| `0x042D` | [Server042D](Messages-Group#0x042d-server042d) | server to client | unverified | [Group](Messages-Group) |
+| `0x042E` | [Client042E](Messages-Group#0x042e-client042e) | client to server | unverified | [Group](Messages-Group) |
+| `0x042F` | [Server042F](Messages-Group#0x042f-server042f) | server to client | unverified | [Group](Messages-Group) |
+| `0x0431` | [Server0431](Messages-Friendship#0x0431-server0431) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x0432` | [Client0432](Messages-Entity#0x0432-client0432) | client to server | unverified | [Entity](Messages-Entity) |
+| `0x0436` | [Server0436](Messages-MatchingGame#0x0436-server0436) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0437` | [Server0437](Messages-Group#0x0437-server0437) | server to client | unverified | [Group](Messages-Group) |
+| `0x0438` | [Server0438](Messages-Group#0x0438-server0438) | server to client | unverified | [Group](Messages-Group) |
+| `0x0439` | [Client0439](Messages-Group#0x0439-client0439) | client to server | unverified | [Group](Messages-Group) |
+| `0x043A` | [Server043A](Messages-Group#0x043a-server043a) | server to client | unverified | [Group](Messages-Group) |
+| `0x043B` | [Client043B](Messages-Group#0x043b-client043b) | client to server | unverified | [Group](Messages-Group) |
+| `0x043E` | [Client043E](Messages-Group#0x043e-client043e) | client to server | unverified | [Group](Messages-Group) |
+| `0x0441` | [Server0441](Messages-Group#0x0441-server0441) | server to client | unverified | [Group](Messages-Group) |
+| `0x0443` | [Server0443](Messages-Group#0x0443-server0443) | server to client | unverified | [Group](Messages-Group) |
+| `0x0446` | [Client0446](Messages-Group#0x0446-client0446) | client to server | unverified | [Group](Messages-Group) |
+| `0x0447` | [Server0447](Messages-Group#0x0447-server0447) | server to client | unverified | [Group](Messages-Group) |
+| `0x044A` | [Client044A](Messages-Group#0x044a-client044a) | client to server | unverified | [Group](Messages-Group) |
+| `0x044C` | [Server044C](Messages-Group#0x044c-server044c) | server to client | unverified | [Group](Messages-Group) |
+| `0x044F` | [Server044F](Messages-Group#0x044f-server044f) | server to client | unverified | [Group](Messages-Group) |
+| `0x0450` | [Server0450](Messages-Group#0x0450-server0450) | server to client | unverified | [Group](Messages-Group) |
+| `0x0453` | [Client0453](Messages-Group#0x0453-client0453) | client to server | unverified | [Group](Messages-Group) |
+| `0x0456` | [Server0456](Messages-Group#0x0456-server0456) | server to client | unverified | [Group](Messages-Group) |
+| `0x0459` | [Client0459](Messages-Unsettled#0x0459-client0459) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x045A` | [Server045A](Messages-Unsettled#0x045a-server045a) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x045B` | [Server045B](Messages-Group#0x045b-server045b) | server to client | unverified | [Group](Messages-Group) |
+| `0x045C` | [Client045C](Messages-Unsettled#0x045c-client045c) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x045E` | [Client045E](Messages-Quest#0x045e-client045e) | client to server | unverified | [Quest](Messages-Quest) |
+| `0x045F` | [Client045F](Messages-Quest#0x045f-client045f) | client to server | unverified | [Quest](Messages-Quest) |
+| `0x0460` | [Client0460](Messages-Unsettled#0x0460-client0460) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0461` | [Server0461](Messages-Unsettled#0x0461-server0461) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0462` | [Server0462](Messages-Group#0x0462-server0462) | server to client | unverified | [Group](Messages-Group) |
+| `0x0463` | [Client0463](Messages-Unsettled#0x0463-client0463) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0466` | [Server0466](Messages-Group#0x0466-server0466) | server to client | unverified | [Group](Messages-Group) |
+| `0x0467` | [Server0467](Messages-Group#0x0467-server0467) | server to client | unverified | [Group](Messages-Group) |
+| `0x0468` | [Server0468](Messages-Unsettled#0x0468-server0468) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0469` | [Server0469](Messages-Map#0x0469-server0469) | server to client | unverified | [Map](Messages-Map) |
 | `0x046F` | [Server046F](Messages-Guild#0x046f-server046f) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x0470` | [Server0470](Messages-Guild#0x0470-server0470) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x0471` | [Client0471](Messages-Guild#0x0471-client0471) | client to server | unverified | [Guild](Messages-Guild) |
@@ -557,7 +557,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0493` | [Server0493](Messages-Guild#0x0493-server0493) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x0495` | [Server0495](Messages-Guild#0x0495-server0495) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x0497` | [Server0497](Messages-Guild#0x0497-server0497) | server to client | unverified | [Guild](Messages-Guild) |
-| `0x049F` | [Server049F](Messages-Guild#0x049f-server049f) | server to client | unverified | [Guild](Messages-Guild) |
+| `0x049F` | [Server049F](Messages-Group#0x049f-server049f) | server to client | unverified | [Group](Messages-Group) |
 | `0x04A0` | [Server04A0](Messages-Guild#0x04a0-server04a0) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x04A1` | [Server04A1](Messages-Guild#0x04a1-server04a1) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x04A2` | [Server04A2](Messages-Guild#0x04a2-server04a2) | server to client | unverified | [Guild](Messages-Guild) |
@@ -581,7 +581,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x04CA` | [Server04CA](Messages-Guild#0x04ca-server04ca) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x04CF` | [Client04CF](Messages-Guild#0x04cf-client04cf) | client to server | unverified | [Guild](Messages-Guild) |
 | `0x04D0` | [Server04D0](Messages-Guild#0x04d0-server04d0) | server to client | unverified | [Guild](Messages-Guild) |
-| `0x04D4` | [Server04D4](Messages-Guild#0x04d4-server04d4) | server to client | unverified | [Guild](Messages-Guild) |
+| `0x04D4` | [Server04D4](Messages-Entity#0x04d4-server04d4) | server to client | unverified | [Entity](Messages-Entity) |
 | `0x04DA` | [Server04DA](Messages-Info#0x04da-server04da) | server to client | unverified | [Info](Messages-Info) |
 | `0x04DB` | [Client04DB](Messages-Spell#0x04db-client04db) | client to server | unverified | [Spell](Messages-Spell) |
 | `0x04DD` | [Server04DD](Messages-Housing#0x04dd-server04dd) | server to client | unverified | [Housing](Messages-Housing) |
@@ -592,11 +592,11 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x04E7` | [Client04E7](Messages-Housing#0x04e7-client04e7) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x04EA` | [Client04EA](Messages-Housing#0x04ea-client04ea) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x04EC` | [Client04EC](Messages-Housing#0x04ec-client04ec) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x04ED` | [Client04ED](Messages-Utility#0x04ed-client04ed) | client to server | unverified | [Utility](Messages-Utility) |
+| `0x04ED` | [Client04ED](Messages-Unsettled#0x04ed-client04ed) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x04F5` | [Client04F5](Messages-Housing#0x04f5-client04f5) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x04FE` | [Server04FE](Messages-Housing#0x04fe-server04fe) | server to client | unverified | [Housing](Messages-Housing) |
+| `0x04FE` | [Server04FE](Messages-Loot#0x04fe-server04fe) | server to client | unverified | [Loot](Messages-Loot) |
 | `0x0501` | [Server0501](Messages-Housing#0x0501-server0501) | server to client | unverified | [Housing](Messages-Housing) |
-| `0x0504` | [Client0504](Messages-Utility#0x0504-client0504) | client to server | unverified | [Utility](Messages-Utility) |
+| `0x0504` | [Client0504](Messages-Unsettled#0x0504-client0504) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0506` | [Server0506](Messages-Housing#0x0506-server0506) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x0507` | [Server0507](Messages-Housing#0x0507-server0507) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x0508` | [Server0508](Messages-Housing#0x0508-server0508) | server to client | unverified | [Housing](Messages-Housing) |
@@ -605,16 +605,16 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x050D` | [Client050D](Messages-Housing#0x050d-client050d) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x050E` | [Client050E](Messages-Housing#0x050e-client050e) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x0510` | [Client0510](Messages-Housing#0x0510-client0510) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x0512` | [Client0512](Messages-Utility#0x0512-client0512) | client to server | unverified | [Utility](Messages-Utility) |
+| `0x0512` | [Client0512](Messages-Housing#0x0512-client0512) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x0513` | [Client0513](Messages-Housing#0x0513-client0513) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x0514` | [Server0514](Messages-Housing#0x0514-server0514) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x0515` | [Client0515](Messages-Housing#0x0515-client0515) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x0516` | [Server0516](Messages-Utility#0x0516-server0516) | server to client | unverified | [Utility](Messages-Utility) |
+| `0x0516` | [Server0516](Messages-Unsettled#0x0516-server0516) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0518` | [Client0518](Messages-Housing#0x0518-client0518) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x0519` | [Server0519](Messages-Housing#0x0519-server0519) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x051F` | [Server051F](Messages-Housing#0x051f-server051f) | server to client | unverified | [Housing](Messages-Housing) |
-| `0x0522` | [Client0522](Messages-Utility#0x0522-client0522) | client to server | unverified | [Utility](Messages-Utility) |
-| `0x0523` | [Client0523](Messages-Utility#0x0523-client0523) | client to server | unverified | [Utility](Messages-Utility) |
+| `0x0522` | [Client0522](Messages-Unsettled#0x0522-client0522) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0523` | [Client0523](Messages-Unsettled#0x0523-client0523) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0525` | [Client0525](Messages-Housing#0x0525-client0525) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x0526` | [Server0526](Messages-Housing#0x0526-server0526) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x0527` | [Server0527](Messages-Housing#0x0527-server0527) | server to client | unverified | [Housing](Messages-Housing) |
@@ -641,11 +641,11 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x054C` | [Server054C](Messages-ICComm#0x054c-server054c) | server to client | unverified | [ICComm](Messages-ICComm) |
 | `0x054D` | [Server054D](Messages-ICComm#0x054d-server054d) | server to client | unverified | [ICComm](Messages-ICComm) |
 | `0x054E` | [Server054E](Messages-ICComm#0x054e-server054e) | server to client | unverified | [ICComm](Messages-ICComm) |
-| `0x0550` | [Message0550](Messages-Utility#0x0550-message0550) | both ways | unverified | [Utility](Messages-Utility) |
+| `0x0550` | [Message0550](Messages-Unsettled#0x0550-message0550) | both ways | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0551` | [Server0551](Messages-Spell#0x0551-server0551) | server to client | unverified | [Spell](Messages-Spell) |
-| `0x0552` | [Client0552](Messages-Utility#0x0552-client0552) | client to server | unverified | [Utility](Messages-Utility) |
-| `0x0553` | [Server0553](Messages-Utility#0x0553-server0553) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x0554` | [Server0554](Messages-Utility#0x0554-server0554) | server to client | unverified | [Utility](Messages-Utility) |
+| `0x0552` | [Client0552](Messages-Entity#0x0552-client0552) | client to server | unverified | [Entity](Messages-Entity) |
+| `0x0553` | [Server0553](Messages-Entity#0x0553-server0553) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x0554` | [Server0554](Messages-Unsettled#0x0554-server0554) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0555` | [Server0555](Messages-Instance#0x0555-server0555) | server to client | unverified | [Instance](Messages-Instance) |
 | `0x055E` | [Client055E](Messages-Marketplace#0x055e-client055e) | client to server | unverified | [Marketplace](Messages-Marketplace) |
 | `0x055F` | [Server055F](Messages-Marketplace#0x055f-server055f) | server to client | unverified | [Marketplace](Messages-Marketplace) |
@@ -655,23 +655,23 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0563` | [Server0563](Messages-Marketplace#0x0563-server0563) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x0564` | [Server0564](Messages-Marketplace#0x0564-server0564) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x0565` | [Server0565](Messages-Marketplace#0x0565-server0565) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x0566` | [Server0566](Messages-Mail#0x0566-server0566) | server to client | unverified | [Mail](Messages-Mail) |
-| `0x0567` | [Server0567](Messages-Utility#0x0567-server0567) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x0568` | [Server0568](Messages-Unsorted#0x0568-server0568) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0569` | [Server0569](Messages-Unsorted#0x0569-server0569) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x056A` | [Server056A](Messages-Unsorted#0x056a-server056a) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x056B` | [Server056B](Messages-Utility#0x056b-server056b) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x056C` | [Server056C](Messages-Utility#0x056c-server056c) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x056D` | [Server056D](Messages-Utility#0x056d-server056d) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x056E` | [Client056E](Messages-Utility#0x056e-client056e) | client to server | unverified | [Utility](Messages-Utility) |
+| `0x0566` | [Server0566](Messages-Inventory#0x0566-server0566) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x0567` | [Server0567](Messages-Abilities#0x0567-server0567) | server to client | unverified | [Abilities](Messages-Abilities) |
+| `0x0568` | [Server0568](Messages-Entity#0x0568-server0568) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x0569` | [Server0569](Messages-Entity#0x0569-server0569) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x056A` | [Server056A](Messages-Inventory#0x056a-server056a) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x056B` | [Server056B](Messages-Inventory#0x056b-server056b) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x056C` | [Server056C](Messages-Inventory#0x056c-server056c) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x056D` | [Server056D](Messages-Inventory#0x056d-server056d) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x056E` | [Client056E](Messages-Unsettled#0x056e-client056e) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x056F` | [Message056F](Messages-Option#0x056f-message056f) | both ways | unverified | [Option](Messages-Option) |
 | `0x0570` | [Client0570](Messages-Option#0x0570-client0570) | client to server | unverified | [Option](Messages-Option) |
 | `0x0571` | [Client0571](Messages-Option#0x0571-client0571) | client to server | unverified | [Option](Messages-Option) |
 | `0x0579` | [Server0579](Messages-Leaderboard#0x0579-server0579) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
 | `0x057A` | [Server057A](Messages-Leaderboard#0x057a-server057a) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x057B` | [Client057B](Messages-Leaderboard#0x057b-client057b) | client to server | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x057B` | [Client057B](Messages-Unsettled#0x057b-client057b) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x057C` | [Client057C](Messages-Instance#0x057c-client057c) | client to server | unverified | [Instance](Messages-Instance) |
-| `0x058C` | [Server058C](Messages-Leaderboard#0x058c-server058c) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x058C` | [Server058C](Messages-Unsettled#0x058c-server058c) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x058F` | [WorldHello](Messages-Pregame#0x058f-worldhello) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x0591` | [LoginAccepted](Messages-Pregame#0x0591-loginaccepted) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x0592` | [LoginRequest](Messages-Pregame#0x0592-loginrequest) | client to server | fields | [Pregame](Messages-Pregame) |
@@ -681,82 +681,82 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0599` | [Server0599](Messages-Info#0x0599-server0599) | server to client | unverified | [Info](Messages-Info) |
 | `0x059C` | [Client059C](Messages-Info#0x059c-client059c) | client to server | unverified | [Info](Messages-Info) |
 | `0x059D` | [Server059D](Messages-Info#0x059d-server059d) | server to client | unverified | [Info](Messages-Info) |
-| `0x059F` | [Client059F](Messages-Leaderboard#0x059f-client059f) | client to server | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x05A0` | [Server05A0](Messages-Leaderboard#0x05a0-server05a0) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x05A1` | [Server05A1](Messages-Leaderboard#0x05a1-server05a1) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x059F` | [Client059F](Messages-Unsettled#0x059f-client059f) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x05A0` | [Server05A0](Messages-Unsettled#0x05a0-server05a0) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x05A1` | [Server05A1](Messages-Unsettled#0x05a1-server05a1) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x05A2` | [Server05A2](Messages-Mail#0x05a2-server05a2) | server to client | unverified | [Mail](Messages-Mail) |
 | `0x05A3` | [Message05A3](Messages-Mail#0x05a3-message05a3) | server to client | unverified | [Mail](Messages-Mail) |
 | `0x05A7` | [Server05A7](Messages-Mail#0x05a7-server05a7) | server to client | unverified | [Mail](Messages-Mail) |
 | `0x05A8` | [Server05A8](Messages-Mail#0x05a8-server05a8) | server to client | unverified | [Mail](Messages-Mail) |
-| `0x05B0` | [Server05B0](Messages-Unsorted#0x05b0-server05b0) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05B2` | [Client05B2](Messages-Unsorted#0x05b2-client05b2) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05B4` | [Client05B4](Messages-Unsorted#0x05b4-client05b4) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05B5` | [Client05B5](Messages-Unsorted#0x05b5-client05b5) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05B6` | [Client05B6](Messages-Unsorted#0x05b6-client05b6) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05B8` | [Server05B8](Messages-Unsorted#0x05b8-server05b8) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05BC` | [Server05BC](Messages-Unsorted#0x05bc-server05bc) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05BE` | [Server05BE](Messages-Unsorted#0x05be-server05be) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05BF` | [Server05BF](Messages-Unsorted#0x05bf-server05bf) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05C0` | [Server05C0](Messages-Unsorted#0x05c0-server05c0) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05C4` | [Server05C4](Messages-Unsorted#0x05c4-server05c4) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05C6` | [Server05C6](Messages-Unsorted#0x05c6-server05c6) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05C8` | [Client05C8](Messages-Unsorted#0x05c8-client05c8) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05CA` | [Server05CA](Messages-Unsorted#0x05ca-server05ca) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05CC` | [Server05CC](Messages-Unsorted#0x05cc-server05cc) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05CF` | [Server05CF](Messages-Leaderboard#0x05cf-server05cf) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x05D1` | [Client05D1](Messages-Unsorted#0x05d1-client05d1) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05D3` | [Client05D3](Messages-Unsorted#0x05d3-client05d3) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05D5` | [Client05D5](Messages-Unsorted#0x05d5-client05d5) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05D9` | [Server05D9](Messages-Unsorted#0x05d9-server05d9) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05DA` | [Client05DA](Messages-Unsorted#0x05da-client05da) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05DC` | [Server05DC](Messages-Unsorted#0x05dc-server05dc) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05DF` | [Server05DF](Messages-Unsorted#0x05df-server05df) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05E1` | [Server05E1](Messages-Unsorted#0x05e1-server05e1) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05E3` | [Server05E3](Messages-Unsorted#0x05e3-server05e3) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05E5` | [Server05E5](Messages-Unsorted#0x05e5-server05e5) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05E6` | [Server05E6](Messages-Unsorted#0x05e6-server05e6) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05E7` | [Server05E7](Messages-Unsorted#0x05e7-server05e7) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05E8` | [Server05E8](Messages-Unsorted#0x05e8-server05e8) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05E9` | [Server05E9](Messages-Unsorted#0x05e9-server05e9) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05EA` | [Server05EA](Messages-Unsorted#0x05ea-server05ea) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05ED` | [Server05ED](Messages-Unsorted#0x05ed-server05ed) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05EE` | [Server05EE](Messages-Unsorted#0x05ee-server05ee) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05EF` | [Client05EF](Messages-Unsorted#0x05ef-client05ef) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05F1` | [Server05F1](Messages-Unsorted#0x05f1-server05f1) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05F2` | [Server05F2](Messages-Unsorted#0x05f2-server05f2) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05F3` | [Client05F3](Messages-Unsorted#0x05f3-client05f3) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05F8` | [Client05F8](Messages-Unsorted#0x05f8-client05f8) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x05F9` | [Client05F9](Messages-Unsorted#0x05f9-client05f9) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0600` | [Server0600](Messages-Unsorted#0x0600-server0600) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0602` | [Client0602](Messages-Unsorted#0x0602-client0602) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0604` | [Server0604](Messages-Unsorted#0x0604-server0604) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0606` | [Client0606](Messages-Unsorted#0x0606-client0606) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x060A` | [Server060A](Messages-Unsorted#0x060a-server060a) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x060D` | [Server060D](Messages-Unsorted#0x060d-server060d) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0612` | [Server0612](Messages-Unsorted#0x0612-server0612) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0614` | [Server0614](Messages-Unsorted#0x0614-server0614) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0616` | [Server0616](Messages-Unsorted#0x0616-server0616) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0617` | [Client0617](Messages-Unsorted#0x0617-client0617) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x061A` | [Server061A](Messages-Unsorted#0x061a-server061a) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x061F` | [Server061F](Messages-Unsorted#0x061f-server061f) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0621` | [Server0621](Messages-Unsorted#0x0621-server0621) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0623` | [Server0623](Messages-Unsorted#0x0623-server0623) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0624` | [Client0624](Messages-Unsorted#0x0624-client0624) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0628` | [Server0628](Messages-Unsorted#0x0628-server0628) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x062A` | [Message062A](Messages-Leaderboard#0x062a-message062a) | both ways | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x0634` | [Message0634](Messages-Leaderboard#0x0634-message0634) | both ways | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x0635` | [MovementControlReceipt](Messages-Unsorted#0x0635-movementcontrolreceipt) | client to server | fields | [Unsorted](Messages-Unsorted) |
-| `0x0636` | [MovementControl](Messages-Unsorted#0x0636-movementcontrol) | server to client | fields | [Unsorted](Messages-Unsorted) |
-| `0x0637` | [ClientMovement](Messages-Unsorted#0x0637-clientmovement) | client to server | purpose | [Unsorted](Messages-Unsorted) |
-| `0x0638` | [UnitMovement](Messages-Unsorted#0x0638-unitmovement) | server to client | purpose | [Unsorted](Messages-Unsorted) |
-| `0x0639` | [MovementControlEnd](Messages-Unsorted#0x0639-movementcontrolend) | server to client | fields | [Unsorted](Messages-Unsorted) |
-| `0x063A` | [ZoneChange](Messages-Unsorted#0x063a-zonechange) | client to server | fields | [Unsorted](Messages-Unsorted) |
-| `0x063B` | [Client063B](Messages-Leaderboard#0x063b-client063b) | client to server | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x05B0` | [Server05B0](Messages-MatchingGame#0x05b0-server05b0) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05B2` | [Client05B2](Messages-MatchingGame#0x05b2-client05b2) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05B4` | [Client05B4](Messages-MatchingGame#0x05b4-client05b4) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05B5` | [Client05B5](Messages-MatchingGame#0x05b5-client05b5) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05B6` | [Client05B6](Messages-MatchingGame#0x05b6-client05b6) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05B8` | [Server05B8](Messages-MatchingGame#0x05b8-server05b8) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05BC` | [Server05BC](Messages-MatchingGame#0x05bc-server05bc) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05BE` | [Server05BE](Messages-MatchingGame#0x05be-server05be) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05BF` | [Server05BF](Messages-MatchingGame#0x05bf-server05bf) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05C0` | [Server05C0](Messages-MatchingGame#0x05c0-server05c0) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05C4` | [Server05C4](Messages-MatchingGame#0x05c4-server05c4) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05C6` | [Server05C6](Messages-MatchingGame#0x05c6-server05c6) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05C8` | [Client05C8](Messages-MatchingGame#0x05c8-client05c8) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05CA` | [Server05CA](Messages-MatchingGame#0x05ca-server05ca) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05CC` | [Server05CC](Messages-MatchingGame#0x05cc-server05cc) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05CF` | [Server05CF](Messages-Unsettled#0x05cf-server05cf) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x05D1` | [Client05D1](Messages-MatchingGame#0x05d1-client05d1) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05D3` | [Client05D3](Messages-MatchingGame#0x05d3-client05d3) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05D5` | [Client05D5](Messages-MatchingGame#0x05d5-client05d5) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05D9` | [Server05D9](Messages-MatchingGame#0x05d9-server05d9) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05DA` | [Client05DA](Messages-MatchingGame#0x05da-client05da) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05DC` | [Server05DC](Messages-MatchingGame#0x05dc-server05dc) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05DF` | [Server05DF](Messages-MatchingGame#0x05df-server05df) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05E1` | [Server05E1](Messages-MatchingGame#0x05e1-server05e1) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05E3` | [Server05E3](Messages-MatchingGame#0x05e3-server05e3) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05E5` | [Server05E5](Messages-Pvp#0x05e5-server05e5) | server to client | unverified | [Pvp](Messages-Pvp) |
+| `0x05E6` | [Server05E6](Messages-MatchingGame#0x05e6-server05e6) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05E7` | [Server05E7](Messages-MatchingGame#0x05e7-server05e7) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05E8` | [Server05E8](Messages-Pvp#0x05e8-server05e8) | server to client | unverified | [Pvp](Messages-Pvp) |
+| `0x05E9` | [Server05E9](Messages-Pvp#0x05e9-server05e9) | server to client | unverified | [Pvp](Messages-Pvp) |
+| `0x05EA` | [Server05EA](Messages-Pvp#0x05ea-server05ea) | server to client | unverified | [Pvp](Messages-Pvp) |
+| `0x05ED` | [Server05ED](Messages-Pvp#0x05ed-server05ed) | server to client | unverified | [Pvp](Messages-Pvp) |
+| `0x05EE` | [Server05EE](Messages-Pvp#0x05ee-server05ee) | server to client | unverified | [Pvp](Messages-Pvp) |
+| `0x05EF` | [Client05EF](Messages-MatchingGame#0x05ef-client05ef) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05F1` | [Server05F1](Messages-MatchingGame#0x05f1-server05f1) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05F2` | [Server05F2](Messages-MatchingGame#0x05f2-server05f2) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05F3` | [Client05F3](Messages-MatchingGame#0x05f3-client05f3) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05F8` | [Client05F8](Messages-MatchingGame#0x05f8-client05f8) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05F9` | [Client05F9](Messages-MatchingGame#0x05f9-client05f9) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0600` | [Server0600](Messages-Group#0x0600-server0600) | server to client | unverified | [Group](Messages-Group) |
+| `0x0602` | [Client0602](Messages-MatchingGame#0x0602-client0602) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0604` | [Server0604](Messages-MatchingGame#0x0604-server0604) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0606` | [Client0606](Messages-MatchingGame#0x0606-client0606) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x060A` | [Server060A](Messages-MatchingGame#0x060a-server060a) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x060D` | [Server060D](Messages-MatchingGame#0x060d-server060d) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0612` | [Server0612](Messages-MatchingGame#0x0612-server0612) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0614` | [Server0614](Messages-MatchingGame#0x0614-server0614) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0616` | [Server0616](Messages-MatchingGame#0x0616-server0616) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0617` | [Client0617](Messages-MatchingGame#0x0617-client0617) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x061A` | [Server061A](Messages-MatchingGame#0x061a-server061a) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x061F` | [Server061F](Messages-MatchingGame#0x061f-server061f) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0621` | [Server0621](Messages-MatchingGame#0x0621-server0621) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0623` | [Server0623](Messages-MatchingGame#0x0623-server0623) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0624` | [Client0624](Messages-MatchingGame#0x0624-client0624) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0628` | [Server0628](Messages-MatchingGame#0x0628-server0628) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x062A` | [Message062A](Messages-Unsettled#0x062a-message062a) | both ways | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0634` | [Message0634](Messages-WorldEntry#0x0634-message0634) | both ways | unverified | [WorldEntry](Messages-WorldEntry) |
+| `0x0635` | [MovementControlReceipt](Messages-Movement#0x0635-movementcontrolreceipt) | client to server | fields | [Movement](Messages-Movement) |
+| `0x0636` | [MovementControl](Messages-Movement#0x0636-movementcontrol) | server to client | fields | [Movement](Messages-Movement) |
+| `0x0637` | [ClientMovement](Messages-Movement#0x0637-clientmovement) | client to server | purpose | [Movement](Messages-Movement) |
+| `0x0638` | [UnitMovement](Messages-Movement#0x0638-unitmovement) | server to client | purpose | [Movement](Messages-Movement) |
+| `0x0639` | [MovementControlEnd](Messages-Movement#0x0639-movementcontrolend) | server to client | fields | [Movement](Messages-Movement) |
+| `0x063A` | [ZoneChange](Messages-PlayerPath#0x063a-zonechange) | client to server | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x063B` | [Client063B](Messages-Unsettled#0x063b-client063b) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x063D` | [LoginDenied](Messages-Pregame#0x063d-logindenied) | server to client | fields | [Pregame](Messages-Pregame) |
-| `0x063E` | [Message063E](Messages-Leaderboard#0x063e-message063e) | both ways | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x063F` | [Server063F](Messages-Leaderboard#0x063f-server063f) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x063E` | [Message063E](Messages-Unsettled#0x063e-message063e) | both ways | unverified | [Unsettled](Messages-Unsettled) |
+| `0x063F` | [Server063F](Messages-Unsettled#0x063f-server063f) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0640` | [Server0640](Messages-Marketplace#0x0640-server0640) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x0642` | [Server0642](Messages-Info#0x0642-server0642) | server to client | unverified | [Info](Messages-Info) |
+| `0x0642` | [Server0642](Messages-Crafting#0x0642-server0642) | server to client | unverified | [Crafting](Messages-Crafting) |
 | `0x064C` | [Server064C](Messages-Marketplace#0x064c-server064c) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x064D` | [Server064D](Messages-Marketplace#0x064d-server064d) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x0667` | [Server0667](Messages-PlayerPath#0x0667-server0667) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
@@ -784,10 +784,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x067F` | [Server067F](Messages-PlayerPath#0x067f-server067f) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x0680` | [Server0680](Messages-PlayerPath#0x0680-server0680) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x0681` | [Server0681](Messages-PlayerPath#0x0681-server0681) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0687` | [Server0687](Messages-Leaderboard#0x0687-server0687) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x0688` | [Server0688](Messages-Unsorted#0x0688-server0688) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0689` | [Server0689](Messages-Unsorted#0x0689-server0689) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x068A` | [Client068A](Messages-Leaderboard#0x068a-client068a) | client to server | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x0687` | [Server0687](Messages-Marketplace#0x0687-server0687) | server to client | unverified | [Marketplace](Messages-Marketplace) |
+| `0x0688` | [Server0688](Messages-Marketplace#0x0688-server0688) | server to client | unverified | [Marketplace](Messages-Marketplace) |
+| `0x0689` | [Server0689](Messages-WorldEntry#0x0689-server0689) | server to client | unverified | [WorldEntry](Messages-WorldEntry) |
+| `0x068A` | [Client068A](Messages-Unsettled#0x068a-client068a) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x068B` | [Server068B](Messages-Pet#0x068b-server068b) | server to client | unverified | [Pet](Messages-Pet) |
 | `0x068C` | [Client068C](Messages-PlayerPath#0x068c-client068c) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x068D` | [Server068D](Messages-Pet#0x068d-server068d) | server to client | unverified | [Pet](Messages-Pet) |
@@ -815,29 +815,29 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x06DB` | [Server06DB](Messages-Marketplace#0x06db-server06db) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x06DC` | [Client06DC](Messages-Marketplace#0x06dc-client06dc) | client to server | unverified | [Marketplace](Messages-Marketplace) |
 | `0x06DD` | [Server06DD](Messages-Marketplace#0x06dd-server06dd) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x06DE` | [Server06DE](Messages-Leaderboard#0x06de-server06de) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x06DF` | [Server06DF](Messages-Leaderboard#0x06df-server06df) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x06E7` | [Client06E7](Messages-Leaderboard#0x06e7-client06e7) | client to server | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x06DE` | [Server06DE](Messages-Unsettled#0x06de-server06de) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x06DF` | [Server06DF](Messages-Abilities#0x06df-server06df) | server to client | unverified | [Abilities](Messages-Abilities) |
+| `0x06E7` | [Client06E7](Messages-Unsettled#0x06e7-client06e7) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x06E8` | [PtrCopyCurrentCharacter](Messages-Pregame#0x06e8-ptrcopycurrentcharacter) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x06EA` | [PtrCopyQueued](Messages-Pregame#0x06ea-ptrcopyqueued) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x06EE` | [Client06EE](Messages-PublicEvent#0x06ee-client06ee) | client to server | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x06F1` | [Server06F1](Messages-PublicEvent#0x06f1-server06f1) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x06F5` | [Server06F5](Messages-PublicEvent#0x06f5-server06f5) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x06F6` | [Server06F6](Messages-PublicEvent#0x06f6-server06f6) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
-| `0x06F7` | [Server06F7](Messages-Leaderboard#0x06f7-server06f7) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x06F7` | [Server06F7](Messages-Unsettled#0x06f7-server06f7) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x06F9` | [Server06F9](Messages-PublicEvent#0x06f9-server06f9) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x06FA` | [Client06FA](Messages-PublicEvent#0x06fa-client06fa) | client to server | unverified | [PublicEvent](Messages-PublicEvent) |
-| `0x06FB` | [Server06FB](Messages-Leaderboard#0x06fb-server06fb) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x06FB` | [Server06FB](Messages-Unsettled#0x06fb-server06fb) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x06FD` | [Server06FD](Messages-PublicEvent#0x06fd-server06fd) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x06FE` | [Server06FE](Messages-PublicEvent#0x06fe-server06fe) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x06FF` | [Server06FF](Messages-PublicEvent#0x06ff-server06ff) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x0700` | [Server0700](Messages-PublicEvent#0x0700-server0700) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
-| `0x0701` | [Client0701](Messages-Leaderboard#0x0701-client0701) | client to server | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x0701` | [Client0701](Messages-Unsettled#0x0701-client0701) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0715` | [LoginQueueFinished](Messages-Pregame#0x0715-loginqueuefinished) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x0717` | [LoginQueueStatus](Messages-Pregame#0x0717-loginqueuestatus) | server to client | fields | [Pregame](Messages-Pregame) |
-| `0x0718` | [Server0718](Messages-Leaderboard#0x0718-server0718) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x0718` | [Server0718](Messages-Unsettled#0x0718-server0718) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0719` | [Client0719](Messages-Instance#0x0719-client0719) | client to server | unverified | [Instance](Messages-Instance) |
-| `0x071A` | [Server071A](Messages-Instance#0x071a-server071a) | server to client | unverified | [Instance](Messages-Instance) |
+| `0x071A` | [Server071A](Messages-Group#0x071a-server071a) | server to client | unverified | [Group](Messages-Group) |
 | `0x071B` | [Client071B](Messages-Utility#0x071b-client071b) | client to server | unverified | [Utility](Messages-Utility) |
 | `0x071C` | [Message071C](Messages-Utility#0x071c-message071c) | server to client | unverified | [Utility](Messages-Utility) |
 | `0x071D` | [Client071D](Messages-Cinematic#0x071d-client071d) | client to server | unverified | [Cinematic](Messages-Cinematic) |
@@ -845,25 +845,25 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x071F` | [Client071F](Messages-Cinematic#0x071f-client071f) | client to server | unverified | [Cinematic](Messages-Cinematic) |
 | `0x0720` | [Client0720](Messages-Cinematic#0x0720-client0720) | client to server | unverified | [Cinematic](Messages-Cinematic) |
 | `0x0721` | [Client0721](Messages-Cinematic#0x0721-client0721) | client to server | unverified | [Cinematic](Messages-Cinematic) |
-| `0x0723` | [Server0723](Messages-Story#0x0723-server0723) | server to client | unverified | [Story](Messages-Story) |
+| `0x0723` | [Server0723](Messages-Spell#0x0723-server0723) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0724` | [Server0724](Messages-Story#0x0724-server0724) | server to client | unverified | [Story](Messages-Story) |
 | `0x0737` | [Server0737](Messages-Map#0x0737-server0737) | server to client | unverified | [Map](Messages-Map) |
-| `0x0738` | [Server0738](Messages-Story#0x0738-server0738) | server to client | unverified | [Story](Messages-Story) |
+| `0x0738` | [Server0738](Messages-Spell#0x0738-server0738) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x073A` | [Server073A](Messages-Story#0x073a-server073a) | server to client | unverified | [Story](Messages-Story) |
-| `0x074A` | [Server074A](Messages-Story#0x074a-server074a) | server to client | unverified | [Story](Messages-Story) |
-| `0x0753` | [Server0753](Messages-Story#0x0753-server0753) | server to client | unverified | [Story](Messages-Story) |
+| `0x074A` | [Server074A](Messages-Unsettled#0x074a-server074a) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0753` | [Server0753](Messages-Entity#0x0753-server0753) | server to client | unverified | [Entity](Messages-Entity) |
 | `0x0754` | [Client0754](Messages-Map#0x0754-client0754) | client to server | unverified | [Map](Messages-Map) |
-| `0x0755` | [Server0755](Messages-Unsorted#0x0755-server0755) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0755` | [Server0755](Messages-Story#0x0755-server0755) | server to client | unverified | [Story](Messages-Story) |
 | `0x0757` | [Server0757](Messages-Story#0x0757-server0757) | server to client | unverified | [Story](Messages-Story) |
 | `0x0758` | [Server0758](Messages-Map#0x0758-server0758) | server to client | unverified | [Map](Messages-Map) |
-| `0x0759` | [Server0759](Messages-Story#0x0759-server0759) | server to client | unverified | [Story](Messages-Story) |
+| `0x0759` | [Server0759](Messages-Map#0x0759-server0759) | server to client | unverified | [Map](Messages-Map) |
 | `0x075A` | [Server075A](Messages-Story#0x075a-server075a) | server to client | unverified | [Story](Messages-Story) |
 | `0x075B` | [Server075B](Messages-Story#0x075b-server075b) | server to client | unverified | [Story](Messages-Story) |
-| `0x075C` | [Server075C](Messages-Story#0x075c-server075c) | server to client | unverified | [Story](Messages-Story) |
+| `0x075C` | [Server075C](Messages-Entity#0x075c-server075c) | server to client | unverified | [Entity](Messages-Entity) |
 | `0x075F` | [Server075F](Messages-Achievement#0x075f-server075f) | server to client | unverified | [Achievement](Messages-Achievement) |
-| `0x0760` | [Message0760](Messages-Leaderboard#0x0760-message0760) | both ways | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x0760` | [Message0760](Messages-Unsettled#0x0760-message0760) | both ways | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0761` | [RealmList](Messages-Pregame#0x0761-realmlist) | both ways | fields | [Pregame](Messages-Pregame) |
-| `0x0762` | [Message0762](Messages-Leaderboard#0x0762-message0762) | both ways | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x0762` | [Message0762](Messages-Unsettled#0x0762-message0762) | both ways | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0763` | [RealmNotices](Messages-Pregame#0x0763-realmnotices) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x0765` | [RealmTransferResult](Messages-Pregame#0x0765-realmtransferresult) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x0767` | [Server0767](Messages-Guild#0x0767-server0767) | server to client | unverified | [Guild](Messages-Guild) |
@@ -875,8 +875,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x076D` | [Server076D](Messages-Guild#0x076d-server076d) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x076E` | [Client076E](Messages-Guild#0x076e-client076e) | client to server | unverified | [Guild](Messages-Guild) |
 | `0x076F` | [Client076F](Messages-Guild#0x076f-client076f) | client to server | unverified | [Guild](Messages-Guild) |
-| `0x0770` | [Client0770](Messages-Unsorted#0x0770-client0770) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0775` | [Server0775](Messages-Unsorted#0x0775-server0775) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0770` | [Client0770](Messages-AccountInventory#0x0770-client0770) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
+| `0x0775` | [Server0775](Messages-Unsettled#0x0775-server0775) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x077D` | [Server077D](Messages-Spell#0x077d-server077d) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x077E` | [Server077E](Messages-Spell#0x077e-server077e) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x077F` | [Server077F](Messages-Pet#0x077f-server077f) | server to client | unverified | [Pet](Messages-Pet) |
@@ -884,20 +884,20 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0785` | [Server0785](Messages-Spell#0x0785-server0785) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0786` | [CharacterRename](Messages-Pregame#0x0786-characterrename) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x0788` | [Client0788](Messages-Housing#0x0788-client0788) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x078C` | [Server078C](Messages-Leaderboard#0x078c-server078c) | server to client | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x078E` | [Client078E](Messages-Unsorted#0x078e-client078e) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x078F` | [Client078F](Messages-Unsorted#0x078f-client078f) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x078C` | [Server078C](Messages-Unsettled#0x078c-server078c) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x078E` | [Client078E](Messages-GenericUnlock#0x078e-client078e) | client to server | unverified | [GenericUnlock](Messages-GenericUnlock) |
+| `0x078F` | [Client078F](Messages-AccountInventory#0x078f-client078f) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x0793` | [Client0793](Messages-Fortune#0x0793-client0793) | client to server | unverified | [Fortune](Messages-Fortune) |
-| `0x0795` | [Client0795](Messages-Leaderboard#0x0795-client0795) | client to server | unverified | [Leaderboard](Messages-Leaderboard) |
+| `0x0795` | [Client0795](Messages-Unsettled#0x0795-client0795) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0799` | [Client0799](Messages-Leaderboard#0x0799-client0799) | client to server | unverified | [Leaderboard](Messages-Leaderboard) |
 | `0x079A` | [Client079A](Messages-Leaderboard#0x079a-client079a) | client to server | unverified | [Leaderboard](Messages-Leaderboard) |
-| `0x079E` | [Client079E](Messages-Unsorted#0x079e-client079e) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x079E` | [Client079E](Messages-AccountInventory#0x079e-client079e) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x07A1` | [RealmRedirect](Messages-Pregame#0x07a1-realmredirect) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x07A4` | [RealmListRequest](Messages-Pregame#0x07a4-realmlistrequest) | client to server | fields | [Pregame](Messages-Pregame) |
-| `0x07A5` | [Client07A5](Messages-Unsorted#0x07a5-client07a5) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x07A5` | [Client07A5](Messages-Quest#0x07a5-client07a5) | client to server | unverified | [Quest](Messages-Quest) |
 | `0x07B4` | [Client07B4](Messages-Instance#0x07b4-client07b4) | client to server | unverified | [Instance](Messages-Instance) |
-| `0x07B6` | [Client07B6](Messages-GenericUnlock#0x07b6-client07b6) | client to server | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x07C6` | [Client07C6](Messages-Unsorted#0x07c6-client07c6) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x07B6` | [Client07B6](Messages-Unsettled#0x07b6-client07b6) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x07C6` | [Client07C6](Messages-AccountInventory#0x07c6-client07c6) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x07C7` | [Server07C7](Messages-Reward#0x07c7-server07c7) | server to client | unverified | [Reward](Messages-Reward) |
 | `0x07C8` | [Server07C8](Messages-Reward#0x07c8-server07c8) | server to client | unverified | [Reward](Messages-Reward) |
 | `0x07C9` | [Server07C9](Messages-Reward#0x07c9-server07c9) | server to client | unverified | [Reward](Messages-Reward) |
@@ -910,15 +910,15 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x07D0` | [Server07D0](Messages-Reward#0x07d0-server07d0) | server to client | unverified | [Reward](Messages-Reward) |
 | `0x07D3` | [Server07D3](Messages-Reward#0x07d3-server07d3) | server to client | unverified | [Reward](Messages-Reward) |
 | `0x07D5` | [Server07D5](Messages-Reward#0x07d5-server07d5) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x07DB` | [Server07DB](Messages-Reward#0x07db-server07db) | server to client | unverified | [Reward](Messages-Reward) |
+| `0x07DB` | [Server07DB](Messages-Unsettled#0x07db-server07db) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x07DC` | [Client07DC](Messages-Marketplace#0x07dc-client07dc) | client to server | unverified | [Marketplace](Messages-Marketplace) |
 | `0x07DD` | [CharacterSelect](Messages-Pregame#0x07dd-characterselect) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x07DF` | [RealmChoice](Messages-Pregame#0x07df-realmchoice) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x07E0` | [CharacterListRequest](Messages-Pregame#0x07e0-characterlistrequest) | client to server | fields | [Pregame](Messages-Pregame) |
-| `0x07E3` | [Message07E3](Messages-Reward#0x07e3-message07e3) | both ways | unverified | [Reward](Messages-Reward) |
-| `0x07E4` | [Server07E4](Messages-Map#0x07e4-server07e4) | server to client | unverified | [Map](Messages-Map) |
+| `0x07E3` | [Message07E3](Messages-Unsettled#0x07e3-message07e3) | both ways | unverified | [Unsettled](Messages-Unsettled) |
+| `0x07E4` | [Server07E4](Messages-Cinematic#0x07e4-server07e4) | server to client | unverified | [Cinematic](Messages-Cinematic) |
 | `0x07E5` | [Server07E5](Messages-Map#0x07e5-server07e5) | server to client | unverified | [Map](Messages-Map) |
-| `0x07EA` | [Client07EA](Messages-Unsorted#0x07ea-client07ea) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x07EA` | [Client07EA](Messages-Entity#0x07ea-client07ea) | client to server | unverified | [Entity](Messages-Entity) |
 | `0x07ED` | [Client07ED](Messages-Pet#0x07ed-client07ed) | client to server | unverified | [Pet](Messages-Pet) |
 | `0x07F2` | [Server07F2](Messages-Loot#0x07f2-server07f2) | server to client | unverified | [Loot](Messages-Loot) |
 | `0x07F4` | [Server07F4](Messages-Spell#0x07f4-server07f4) | server to client | unverified | [Spell](Messages-Spell) |
@@ -926,8 +926,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x07F6` | [Server07F6](Messages-Spell#0x07f6-server07f6) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x07F7` | [Server07F7](Messages-Spell#0x07f7-server07f7) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x07F8` | [Server07F8](Messages-Spell#0x07f8-server07f8) | server to client | unverified | [Spell](Messages-Spell) |
-| `0x07F9` | [Server07F9](Messages-Spell#0x07f9-server07f9) | server to client | unverified | [Spell](Messages-Spell) |
-| `0x07FA` | [Server07FA](Messages-Spell#0x07fa-server07fa) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x07F9` | [Server07F9](Messages-Crafting#0x07f9-server07f9) | server to client | unverified | [Crafting](Messages-Crafting) |
+| `0x07FA` | [Server07FA](Messages-Crafting#0x07fa-server07fa) | server to client | unverified | [Crafting](Messages-Crafting) |
 | `0x07FB` | [Server07FB](Messages-Spell#0x07fb-server07fb) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x07FC` | [Server07FC](Messages-Spell#0x07fc-server07fc) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x07FD` | [Server07FD](Messages-Spell#0x07fd-server07fd) | server to client | unverified | [Spell](Messages-Spell) |
@@ -949,29 +949,29 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0817` | [Server0817](Messages-Spell#0x0817-server0817) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0818` | [Server0818](Messages-Spell#0x0818-server0818) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0819` | [Server0819](Messages-Spell#0x0819-server0819) | server to client | unverified | [Spell](Messages-Spell) |
-| `0x081A` | [Message081A](Messages-Reward#0x081a-message081a) | both ways | unverified | [Reward](Messages-Reward) |
-| `0x081B` | [Message081B](Messages-Reward#0x081b-message081b) | both ways | unverified | [Reward](Messages-Reward) |
-| `0x081C` | [Message081C](Messages-Reward#0x081c-message081c) | both ways | unverified | [Reward](Messages-Reward) |
-| `0x081D` | [Message081D](Messages-Reward#0x081d-message081d) | both ways | unverified | [Reward](Messages-Reward) |
+| `0x081A` | [Message081A](Messages-Unsettled#0x081a-message081a) | both ways | unverified | [Unsettled](Messages-Unsettled) |
+| `0x081B` | [Message081B](Messages-Unsettled#0x081b-message081b) | both ways | unverified | [Unsettled](Messages-Unsettled) |
+| `0x081C` | [Message081C](Messages-Unsettled#0x081c-message081c) | both ways | unverified | [Unsettled](Messages-Unsettled) |
+| `0x081D` | [Message081D](Messages-Unsettled#0x081d-message081d) | both ways | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0823` | [Client0823](Messages-Achievement#0x0823-client0823) | client to server | unverified | [Achievement](Messages-Achievement) |
-| `0x0825` | [Client0825](Messages-Reward#0x0825-client0825) | client to server | unverified | [Reward](Messages-Reward) |
-| `0x0828` | [Client0828](Messages-Reward#0x0828-client0828) | client to server | unverified | [Reward](Messages-Reward) |
-| `0x082A` | [Client082A](Messages-Unsorted#0x082a-client082a) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x082C` | [Client082C](Messages-Reward#0x082c-client082c) | client to server | unverified | [Reward](Messages-Reward) |
-| `0x082D` | [Client082D](Messages-Unsorted#0x082d-client082d) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x082E` | [Client082E](Messages-Reward#0x082e-client082e) | client to server | unverified | [Reward](Messages-Reward) |
-| `0x082F` | [Client082F](Messages-Unsorted#0x082f-client082f) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0825` | [Client0825](Messages-Unsettled#0x0825-client0825) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0828` | [Client0828](Messages-Store#0x0828-client0828) | client to server | unverified | [Store](Messages-Store) |
+| `0x082A` | [Client082A](Messages-Store#0x082a-client082a) | client to server | unverified | [Store](Messages-Store) |
+| `0x082C` | [Client082C](Messages-Unsettled#0x082c-client082c) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x082D` | [Client082D](Messages-Store#0x082d-client082d) | client to server | unverified | [Store](Messages-Store) |
+| `0x082E` | [Client082E](Messages-Unsettled#0x082e-client082e) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x082F` | [Client082F](Messages-Pet#0x082f-client082f) | client to server | unverified | [Pet](Messages-Pet) |
 | `0x0830` | [Client0830](Messages-Support#0x0830-client0830) | client to server | unverified | [Support](Messages-Support) |
 | `0x0831` | [Client0831](Messages-Support#0x0831-client0831) | client to server | unverified | [Support](Messages-Support) |
 | `0x0832` | [Server0832](Messages-Spell#0x0832-server0832) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0833` | [Client0833](Messages-Support#0x0833-client0833) | client to server | unverified | [Support](Messages-Support) |
-| `0x0839` | [Client0839](Messages-Unsorted#0x0839-client0839) | client to server | unverified | [Unsorted](Messages-Unsorted) |
-| `0x083A` | [Server083A](Messages-Reward#0x083a-server083a) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x083C` | [Server083C](Messages-Unsorted#0x083c-server083c) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0839` | [Client0839](Messages-AccountInventory#0x0839-client0839) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
+| `0x083A` | [Server083A](Messages-Unsettled#0x083a-server083a) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x083C` | [Server083C](Messages-Crafting#0x083c-server083c) | server to client | unverified | [Crafting](Messages-Crafting) |
 | `0x0845` | [Server0845](Messages-Info#0x0845-server0845) | server to client | unverified | [Info](Messages-Info) |
-| `0x0846` | [Server0846](Messages-Reward#0x0846-server0846) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x0848` | [Server0848](Messages-PublicEvent#0x0848-server0848) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
-| `0x0849` | [Server0849](Messages-PublicEvent#0x0849-server0849) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
+| `0x0846` | [Server0846](Messages-Unsettled#0x0846-server0846) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0848` | [Server0848](Messages-Map#0x0848-server0848) | server to client | unverified | [Map](Messages-Map) |
+| `0x0849` | [Server0849](Messages-Map#0x0849-server0849) | server to client | unverified | [Map](Messages-Map) |
 | `0x084A` | [Client084A](Messages-Crafting#0x084a-client084a) | client to server | unverified | [Crafting](Messages-Crafting) |
 | `0x084B` | [Server084B](Messages-Crafting#0x084b-server084b) | server to client | unverified | [Crafting](Messages-Crafting) |
 | `0x084C` | [Server084C](Messages-Crafting#0x084c-server084c) | server to client | unverified | [Crafting](Messages-Crafting) |
@@ -997,95 +997,95 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0860` | [Server0860](Messages-Crafting#0x0860-server0860) | server to client | unverified | [Crafting](Messages-Crafting) |
 | `0x0861` | [Server0861](Messages-Crafting#0x0861-server0861) | server to client | unverified | [Crafting](Messages-Crafting) |
 | `0x0862` | [TransferDestinationList](Messages-Pregame#0x0862-transferdestinationlist) | both ways | fields | [Pregame](Messages-Pregame) |
-| `0x0865` | [Client0865](Messages-Reward#0x0865-client0865) | client to server | unverified | [Reward](Messages-Reward) |
-| `0x086F` | [Server086F](Messages-Unsorted#0x086f-server086f) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0876` | [Server0876](Messages-Unsorted#0x0876-server0876) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0879` | [Server0879](Messages-Reward#0x0879-server0879) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x087F` | [Server087F](Messages-Entity#0x087f-server087f) | server to client | unverified | [Entity](Messages-Entity) |
-| `0x0880` | [Server0880](Messages-Entity#0x0880-server0880) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x0865` | [Client0865](Messages-Unsettled#0x0865-client0865) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x086F` | [Server086F](Messages-Entity#0x086f-server086f) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x0876` | [Server0876](Messages-Spell#0x0876-server0876) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x0879` | [Server0879](Messages-Unsettled#0x0879-server0879) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x087F` | [Server087F](Messages-Spell#0x087f-server087f) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x0880` | [Server0880](Messages-Spell#0x0880-server0880) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0881` | [Server0881](Messages-Entity#0x0881-server0881) | server to client | unverified | [Entity](Messages-Entity) |
 | `0x0885` | [Server0885](Messages-Reputation#0x0885-server0885) | server to client | unverified | [Reputation](Messages-Reputation) |
-| `0x0889` | [Server0889](Messages-Reward#0x0889-server0889) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x088A` | [Server088A](Messages-Reward#0x088a-server088a) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x088C` | [Server088C](Messages-Unsorted#0x088c-server088c) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0892` | [Server0892](Messages-Reward#0x0892-server0892) | server to client | unverified | [Reward](Messages-Reward) |
+| `0x0889` | [Server0889](Messages-Unsettled#0x0889-server0889) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x088A` | [Server088A](Messages-Unsettled#0x088a-server088a) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x088C` | [Server088C](Messages-Group#0x088c-server088c) | server to client | unverified | [Group](Messages-Group) |
+| `0x0892` | [Server0892](Messages-Unsettled#0x0892-server0892) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0893` | [Server0893](Messages-Pvp#0x0893-server0893) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x0894` | [Server0894](Messages-Pvp#0x0894-server0894) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x0895` | [Server0895](Messages-Pvp#0x0895-server0895) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x0896` | [Server0896](Messages-Pvp#0x0896-server0896) | server to client | unverified | [Pvp](Messages-Pvp) |
-| `0x0897` | [Server0897](Messages-Reward#0x0897-server0897) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x089A` | [Server089A](Messages-Unsorted#0x089a-server089a) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x089B` | [Server089B](Messages-Unsorted#0x089b-server089b) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0897` | [Server0897](Messages-Spell#0x0897-server0897) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x089A` | [Server089A](Messages-Inventory#0x089a-server089a) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x089B` | [Server089B](Messages-Entity#0x089b-server089b) | server to client | unverified | [Entity](Messages-Entity) |
 | `0x089F` | [Server089F](Messages-Loot#0x089f-server089f) | server to client | unverified | [Loot](Messages-Loot) |
-| `0x08A0` | [Server08A0](Messages-Reward#0x08a0-server08a0) | server to client | unverified | [Reward](Messages-Reward) |
+| `0x08A0` | [Server08A0](Messages-Unsettled#0x08a0-server08a0) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x08A1` | [Server08A1](Messages-Loot#0x08a1-server08a1) | server to client | unverified | [Loot](Messages-Loot) |
 | `0x08A2` | [Server08A2](Messages-Loot#0x08a2-server08a2) | server to client | unverified | [Loot](Messages-Loot) |
 | `0x08A3` | [Server08A3](Messages-Loot#0x08a3-server08a3) | server to client | unverified | [Loot](Messages-Loot) |
-| `0x08A4` | [Server08A4](Messages-Reward#0x08a4-server08a4) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x08A5` | [Server08A5](Messages-Loot#0x08a5-server08a5) | server to client | unverified | [Loot](Messages-Loot) |
+| `0x08A4` | [Server08A4](Messages-Unsettled#0x08a4-server08a4) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x08A5` | [Server08A5](Messages-Entity#0x08a5-server08a5) | server to client | unverified | [Entity](Messages-Entity) |
 | `0x08A6` | [Server08A6](Messages-Loot#0x08a6-server08a6) | server to client | unverified | [Loot](Messages-Loot) |
-| `0x08A8` | [Server08A8](Messages-Reward#0x08a8-server08a8) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x08AC` | [Server08AC](Messages-Reward#0x08ac-server08ac) | server to client | unverified | [Reward](Messages-Reward) |
+| `0x08A8` | [Server08A8](Messages-Entity#0x08a8-server08a8) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x08AC` | [Server08AC](Messages-Unsettled#0x08ac-server08ac) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x08B2` | [Server08B2](Messages-PlayerPath#0x08b2-server08b2) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x08B3` | [Server08B3](Messages-PlayerPath#0x08b3-server08b3) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x08B4` | [Server08B4](Messages-PlayerPath#0x08b4-server08b4) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x08B5` | [Server08B5](Messages-PlayerPath#0x08b5-server08b5) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x08B6` | [Server08B6](Messages-PlayerPath#0x08b6-server08b6) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x08B7` | [Server08B7](Messages-PlayerPath#0x08b7-server08b7) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x08B8` | [Server08B8](Messages-Unsorted#0x08b8-server08b8) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x08B8` | [Server08B8](Messages-Entity#0x08b8-server08b8) | server to client | unverified | [Entity](Messages-Entity) |
 | `0x08BB` | [Server08BB](Messages-PublicEvent#0x08bb-server08bb) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x08BC` | [Server08BC](Messages-PublicEvent#0x08bc-server08bc) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x08BD` | [Server08BD](Messages-Pvp#0x08bd-server08bd) | server to client | unverified | [Pvp](Messages-Pvp) |
-| `0x08C7` | [Server08C7](Messages-Unsorted#0x08c7-server08c7) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x08CC` | [Server08CC](Messages-Reward#0x08cc-server08cc) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x08CF` | [Server08CF](Messages-Unsorted#0x08cf-server08cf) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x08D3` | [Server08D3](Messages-Reward#0x08d3-server08d3) | server to client | unverified | [Reward](Messages-Reward) |
+| `0x08C7` | [Server08C7](Messages-Entity#0x08c7-server08c7) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x08CC` | [Server08CC](Messages-Entity#0x08cc-server08cc) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x08CF` | [Server08CF](Messages-Entity#0x08cf-server08cf) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x08D3` | [Server08D3](Messages-Unsettled#0x08d3-server08d3) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x08D7` | [Server08D7](Messages-Reputation#0x08d7-server08d7) | server to client | unverified | [Reputation](Messages-Reputation) |
-| `0x08F4` | [Server08F4](Messages-Reward#0x08f4-server08f4) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x08F5` | [Server08F5](Messages-Reward#0x08f5-server08f5) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x08F6` | [Server08F6](Messages-Reward#0x08f6-server08f6) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x0902` | [Server0902](Messages-Reward#0x0902-server0902) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x0905` | [Server0905](Messages-Unsorted#0x0905-server0905) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0908` | [Server0908](Messages-Unsorted#0x0908-server0908) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0909` | [Server0909](Messages-Unsorted#0x0909-server0909) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x090A` | [Server090A](Messages-Unsorted#0x090a-server090a) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x090B` | [Server090B](Messages-Unsorted#0x090b-server090b) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x08F4` | [Server08F4](Messages-Spell#0x08f4-server08f4) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x08F5` | [Server08F5](Messages-Unsettled#0x08f5-server08f5) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x08F6` | [Server08F6](Messages-Unsettled#0x08f6-server08f6) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0902` | [Server0902](Messages-Unsettled#0x0902-server0902) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0905` | [Server0905](Messages-Entity#0x0905-server0905) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x0908` | [Server0908](Messages-Entity#0x0908-server0908) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x0909` | [Server0909](Messages-Spell#0x0909-server0909) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x090A` | [Server090A](Messages-Entity#0x090a-server090a) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x090B` | [Server090B](Messages-Inventory#0x090b-server090b) | server to client | unverified | [Inventory](Messages-Inventory) |
 | `0x090F` | [Client090F](Messages-Costume#0x090f-client090f) | client to server | unverified | [Costume](Messages-Costume) |
-| `0x0914` | [Server0914](Messages-Abilities#0x0914-server0914) | server to client | unverified | [Abilities](Messages-Abilities) |
-| `0x0918` | [Server0918](Messages-Unsorted#0x0918-server0918) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0919` | [Server0919](Messages-Unsorted#0x0919-server0919) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0914` | [Server0914](Messages-Spell#0x0914-server0914) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x0918` | [Server0918](Messages-AccountInventory#0x0918-server0918) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
+| `0x0919` | [Server0919](Messages-Spell#0x0919-server0919) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x091B` | [Server091B](Messages-Spell#0x091b-server091b) | server to client | unverified | [Spell](Messages-Spell) |
-| `0x0928` | [Message0928](Messages-Reward#0x0928-message0928) | both ways | unverified | [Reward](Messages-Reward) |
+| `0x0928` | [Message0928](Messages-Unsettled#0x0928-message0928) | both ways | unverified | [Unsettled](Messages-Unsettled) |
 | `0x092C` | [Server092C](Messages-Reward#0x092c-server092c) | server to client | unverified | [Reward](Messages-Reward) |
-| `0x092F` | [Server092F](Messages-Unsorted#0x092f-server092f) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0931` | [Server0931](Messages-Unsorted#0x0931-server0931) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0932` | [Server0932](Messages-GenericUnlock#0x0932-server0932) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x0933` | [Server0933](Messages-Unsorted#0x0933-server0933) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0934` | [Server0934](Messages-Unsorted#0x0934-server0934) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0935` | [Server0935](Messages-Unsorted#0x0935-server0935) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0936` | [Server0936](Messages-Unsorted#0x0936-server0936) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0937` | [Server0937](Messages-Unsorted#0x0937-server0937) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0938` | [Server0938](Messages-Unsorted#0x0938-server0938) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0939` | [Server0939](Messages-GenericUnlock#0x0939-server0939) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x093A` | [Server093A](Messages-Unsorted#0x093a-server093a) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x093B` | [Server093B](Messages-Unsorted#0x093b-server093b) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x093C` | [Server093C](Messages-Unsorted#0x093c-server093c) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x093D` | [Server093D](Messages-GenericUnlock#0x093d-server093d) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x093E` | [Server093E](Messages-GenericUnlock#0x093e-server093e) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x093F` | [Server093F](Messages-GenericUnlock#0x093f-server093f) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x0940` | [Server0940](Messages-GenericUnlock#0x0940-server0940) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x0942` | [Client0942](Messages-GenericUnlock#0x0942-client0942) | client to server | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x0943` | [Client0943](Messages-Unsorted#0x0943-client0943) | client to server | unverified | [Unsorted](Messages-Unsorted) |
+| `0x092F` | [Server092F](Messages-Spell#0x092f-server092f) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x0931` | [Server0931](Messages-Entity#0x0931-server0931) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x0932` | [Server0932](Messages-Unsettled#0x0932-server0932) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0933` | [Server0933](Messages-Inventory#0x0933-server0933) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x0934` | [Server0934](Messages-Entity#0x0934-server0934) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x0935` | [Server0935](Messages-Entity#0x0935-server0935) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x0936` | [Server0936](Messages-Group#0x0936-server0936) | server to client | unverified | [Group](Messages-Group) |
+| `0x0937` | [Server0937](Messages-Spell#0x0937-server0937) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x0938` | [Server0938](Messages-Entity#0x0938-server0938) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x0939` | [Server0939](Messages-Entity#0x0939-server0939) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x093A` | [Server093A](Messages-Entity#0x093a-server093a) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x093B` | [Server093B](Messages-Entity#0x093b-server093b) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x093C` | [Server093C](Messages-Entity#0x093c-server093c) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x093D` | [Server093D](Messages-Entity#0x093d-server093d) | server to client | unverified | [Entity](Messages-Entity) |
+| `0x093E` | [Server093E](Messages-Unsettled#0x093e-server093e) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x093F` | [Server093F](Messages-Spell#0x093f-server093f) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x0940` | [Server0940](Messages-Spell#0x0940-server0940) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x0942` | [Client0942](Messages-Unsettled#0x0942-client0942) | client to server | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0943` | [Client0943](Messages-Inventory#0x0943-client0943) | client to server | unverified | [Inventory](Messages-Inventory) |
 | `0x094F` | [Client094F](Messages-Spell#0x094f-client094f) | client to server | unverified | [Spell](Messages-Spell) |
 | `0x0951` | [Server0951](Messages-Guild#0x0951-server0951) | server to client | unverified | [Guild](Messages-Guild) |
-| `0x0954` | [Server0954](Messages-MatchingGame#0x0954-server0954) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0954` | [Server0954](Messages-Guild#0x0954-server0954) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x0956` | [Client0956](Messages-Guild#0x0956-client0956) | client to server | unverified | [Guild](Messages-Guild) |
 | `0x0958` | [Server0958](Messages-Housing#0x0958-server0958) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x0959` | [Client0959](Messages-Who#0x0959-client0959) | client to server | unverified | [Who](Messages-Who) |
 | `0x095A` | [Server095A](Messages-Who#0x095a-server095a) | server to client | unverified | [Who](Messages-Who) |
 | `0x0965` | [Server0965](Messages-Map#0x0965-server0965) | server to client | unverified | [Map](Messages-Map) |
 | `0x0966` | [Server0966](Messages-AccountInventory#0x0966-server0966) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
-| `0x0967` | [Server0967](Messages-AccountInventory#0x0967-server0967) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
+| `0x0967` | [Server0967](Messages-Loot#0x0967-server0967) | server to client | unverified | [Loot](Messages-Loot) |
 | `0x0968` | [Server0968](Messages-AccountInventory#0x0968-server0968) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x0969` | [Server0969](Messages-AccountInventory#0x0969-server0969) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x096A` | [Server096A](Messages-AccountInventory#0x096a-server096a) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
@@ -1102,76 +1102,86 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0975` | [Server0975](Messages-AccountInventory#0x0975-server0975) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x0976` | [Server0976](Messages-AccountInventory#0x0976-server0976) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x0977` | [Server0977](Messages-AccountInventory#0x0977-server0977) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
-| `0x0978` | [Server0978](Messages-AccountInventory#0x0978-server0978) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
+| `0x0978` | [Server0978](Messages-Marketplace#0x0978-server0978) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x0979` | [Server0979](Messages-AccountInventory#0x0979-server0979) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
-| `0x097A` | [Server097A](Messages-GenericUnlock#0x097a-server097a) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x097B` | [Server097B](Messages-AccountInventory#0x097b-server097b) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
+| `0x097A` | [Server097A](Messages-Unsettled#0x097a-server097a) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x097B` | [Server097B](Messages-Marketplace#0x097b-server097b) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x097C` | [Server097C](Messages-AccountInventory#0x097c-server097c) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x097D` | [Server097D](Messages-AccountInventory#0x097d-server097d) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x097E` | [Server097E](Messages-AccountInventory#0x097e-server097e) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x097F` | [Server097F](Messages-AccountInventory#0x097f-server097f) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
-| `0x0980` | [Server0980](Messages-GenericUnlock#0x0980-server0980) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
+| `0x0980` | [Server0980](Messages-Inventory#0x0980-server0980) | server to client | unverified | [Inventory](Messages-Inventory) |
 | `0x0981` | [Server0981](Messages-GenericUnlock#0x0981-server0981) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
 | `0x0982` | [Server0982](Messages-GenericUnlock#0x0982-server0982) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
 | `0x0983` | [Server0983](Messages-GenericUnlock#0x0983-server0983) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
 | `0x0984` | [Server0984](Messages-GenericUnlock#0x0984-server0984) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x0985` | [Server0985](Messages-GenericUnlock#0x0985-server0985) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x0986` | [Server0986](Messages-Unsorted#0x0986-server0986) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0987` | [Server0987](Messages-Unsorted#0x0987-server0987) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0988` | [Server0988](Messages-Unsorted#0x0988-server0988) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0989` | [Server0989](Messages-Unsorted#0x0989-server0989) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x098A` | [Server098A](Messages-Unsorted#0x098a-server098a) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x098B` | [Server098B](Messages-Unsorted#0x098b-server098b) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x098C` | [Server098C](Messages-Unsorted#0x098c-server098c) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x098D` | [Server098D](Messages-Unsorted#0x098d-server098d) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x098E` | [Server098E](Messages-Unsorted#0x098e-server098e) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x098F` | [Server098F](Messages-Unsorted#0x098f-server098f) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0990` | [Server0990](Messages-Unsorted#0x0990-server0990) | server to client | unverified | [Unsorted](Messages-Unsorted) |
-| `0x0991` | [Server0991](Messages-Unsorted#0x0991-server0991) | server to client | unverified | [Unsorted](Messages-Unsorted) |
+| `0x0985` | [Server0985](Messages-Spell#0x0985-server0985) | server to client | unverified | [Spell](Messages-Spell) |
+| `0x0986` | [Server0986](Messages-Unsettled#0x0986-server0986) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0987` | [Server0987](Messages-Store#0x0987-server0987) | server to client | unverified | [Store](Messages-Store) |
+| `0x0988` | [Server0988](Messages-Store#0x0988-server0988) | server to client | unverified | [Store](Messages-Store) |
+| `0x0989` | [Server0989](Messages-Store#0x0989-server0989) | server to client | unverified | [Store](Messages-Store) |
+| `0x098A` | [Server098A](Messages-Store#0x098a-server098a) | server to client | unverified | [Store](Messages-Store) |
+| `0x098B` | [Server098B](Messages-Store#0x098b-server098b) | server to client | unverified | [Store](Messages-Store) |
+| `0x098C` | [Server098C](Messages-Store#0x098c-server098c) | server to client | unverified | [Store](Messages-Store) |
+| `0x098D` | [Server098D](Messages-Store#0x098d-server098d) | server to client | unverified | [Store](Messages-Store) |
+| `0x098E` | [Server098E](Messages-Store#0x098e-server098e) | server to client | unverified | [Store](Messages-Store) |
+| `0x098F` | [Server098F](Messages-Unsettled#0x098f-server098f) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x0990` | [Server0990](Messages-Store#0x0990-server0990) | server to client | unverified | [Store](Messages-Store) |
+| `0x0991` | [Server0991](Messages-Store#0x0991-server0991) | server to client | unverified | [Store](Messages-Store) |
 
 ## Areas
 
 | Area | Messages | At fields or above |
 |---|---|---|
-| [Abilities](Messages-Abilities) | 20 | 0 |
-| [AccountInventory](Messages-AccountInventory) | 25 | 0 |
-| [Achievement](Messages-Achievement) | 4 | 0 |
-| [Challenges](Messages-Challenges) | 9 | 0 |
+| [Abilities](Messages-Abilities) | 21 | 0 |
+| [AccountInventory](Messages-AccountInventory) | 32 | 0 |
+| [Achievement](Messages-Achievement) | 3 | 0 |
+| [Challenges](Messages-Challenges) | 5 | 0 |
 | [Chat](Messages-Chat) | 27 | 0 |
-| [Cinematic](Messages-Cinematic) | 40 | 0 |
-| [Costume](Messages-Costume) | 10 | 0 |
-| [Crafting](Messages-Crafting) | 24 | 0 |
-| [Entity](Messages-Entity) | 6 | 0 |
+| [Cinematic](Messages-Cinematic) | 42 | 0 |
+| [Connection](Messages-Connection) | 6 | 1 |
+| [Contract](Messages-Contract) | 5 | 0 |
+| [Costume](Messages-Costume) | 12 | 0 |
+| [Crafting](Messages-Crafting) | 29 | 0 |
+| [Entity](Messages-Entity) | 41 | 1 |
 | [Fortune](Messages-Fortune) | 8 | 0 |
-| [Friendship](Messages-Friendship) | 114 | 0 |
-| [GalacticArchive](Messages-GalacticArchive) | 4 | 0 |
-| [GenericUnlock](Messages-GenericUnlock) | 16 | 0 |
-| [Guild](Messages-Guild) | 59 | 0 |
-| [Hazard](Messages-Hazard) | 3 | 0 |
-| [Housing](Messages-Housing) | 47 | 0 |
+| [Friendship](Messages-Friendship) | 48 | 0 |
+| [GalacticArchive](Messages-GalacticArchive) | 5 | 0 |
+| [GenericUnlock](Messages-GenericUnlock) | 10 | 0 |
+| [Group](Messages-Group) | 45 | 0 |
+| [Guild](Messages-Guild) | 60 | 0 |
+| [Hazard](Messages-Hazard) | 4 | 0 |
+| [Housing](Messages-Housing) | 46 | 0 |
 | [ICComm](Messages-ICComm) | 9 | 0 |
-| [Info](Messages-Info) | 10 | 0 |
-| [Instance](Messages-Instance) | 13 | 0 |
-| [Leaderboard](Messages-Leaderboard) | 28 | 0 |
-| [Loot](Messages-Loot) | 12 | 0 |
+| [Info](Messages-Info) | 9 | 0 |
+| [Instance](Messages-Instance) | 12 | 0 |
+| [Inventory](Messages-Inventory) | 28 | 0 |
+| [Leaderboard](Messages-Leaderboard) | 4 | 0 |
+| [Loot](Messages-Loot) | 15 | 0 |
 | [Mail](Messages-Mail) | 13 | 0 |
-| [Map](Messages-Map) | 7 | 0 |
-| [Marketplace](Messages-Marketplace) | 24 | 0 |
-| [MatchingGame](Messages-MatchingGame) | 1 | 0 |
+| [Map](Messages-Map) | 16 | 0 |
+| [Marketplace](Messages-Marketplace) | 32 | 0 |
+| [MatchingGame](Messages-MatchingGame) | 48 | 0 |
+| [Movement](Messages-Movement) | 10 | 3 |
 | [Option](Messages-Option) | 7 | 0 |
-| [Pet](Messages-Pet) | 14 | 0 |
-| [PlayerPath](Messages-PlayerPath) | 59 | 1 |
+| [Pet](Messages-Pet) | 12 | 0 |
+| [PlayerPath](Messages-PlayerPath) | 62 | 2 |
 | [Pregame](Messages-Pregame) | 43 | 41 |
-| [PublicEvent](Messages-PublicEvent) | 28 | 0 |
-| [Pvp](Messages-Pvp) | 16 | 0 |
-| [Reputation](Messages-Reputation) | 3 | 0 |
-| [Reward](Messages-Reward) | 42 | 0 |
-| [Spell](Messages-Spell) | 53 | 0 |
-| [Story](Messages-Story) | 11 | 0 |
+| [Progression](Messages-Progression) | 2 | 0 |
+| [PublicEvent](Messages-PublicEvent) | 27 | 0 |
+| [Pvp](Messages-Pvp) | 24 | 0 |
+| [Quest](Messages-Quest) | 13 | 0 |
+| [Reputation](Messages-Reputation) | 4 | 0 |
+| [Reward](Messages-Reward) | 13 | 0 |
+| [Spell](Messages-Spell) | 78 | 0 |
+| [Store](Messages-Store) | 13 | 0 |
+| [Story](Messages-Story) | 10 | 0 |
 | [Support](Messages-Support) | 8 | 0 |
-| [Unsorted](Messages-Unsorted) | 258 | 9 |
-| [Utility](Messages-Utility) | 42 | 0 |
+| [Trade](Messages-Trade) | 14 | 0 |
+| [Unsettled](Messages-Unsettled) | 127 | 0 |
+| [Utility](Messages-Utility) | 5 | 0 |
 | [Who](Messages-Who) | 2 | 0 |
+| [WorldEntry](Messages-WorldEntry) | 10 | 3 |
 
 ## Where the code lives
 

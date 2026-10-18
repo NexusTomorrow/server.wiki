@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6)
 
 Every message in the Housing area: its opcode, direction, how far it is verified, and its fields.
 
 This grouping comes from where the declarations sit today. It claims nothing about what these messages do, and it changes when the client's areas are settled.
 
 > [!NOTE]
-> Generated from the message declarations at main `3bdebd6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `029ceb6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -20,19 +20,6 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown0` | 64 | unsigned |
 | `Unknown1` | 64 | unsigned |
 | `Unknown2` | 32 | unsigned |
-
-### `0x024D` Server024D
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x024D` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
-| `Unknown1` | 7 | unsigned |
 
 ### `0x04DD` Server04DD
 
@@ -157,20 +144,6 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown1[].Unknown9` | 32 | unsigned |
 | `Unknown1[].Unknown10` | 32 | float |
 | `Unknown1[].Unknown11` | 32 | float |
-
-### `0x04FE` Server04FE
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04FE` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned; counts `Unknown1`, `Unknown2` |
-| `Unknown1` | | array, counted by `Unknown0` |
-| `Unknown1[]` | 32 | unsigned |
-| `Unknown2` | | array, counted by `Unknown0` |
-| `Unknown2[]` | 32 | unsigned |
 
 ### `0x0501` Server0501
 
@@ -763,6 +736,18 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown6[4].Unknown2` | 32 | unsigned |
 | `Unknown6[4].Unknown3` | 32 | unsigned |
 | `Unknown6[4].Unknown4` | 32 | unsigned |
+
+### `0x0512` Client0512
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0512` | client to server | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 14 | unsigned |
+| `Unknown1` | 64 | unsigned |
+| `Unknown2` | varies | wide string |
 
 ### `0x0513` Client0513
 

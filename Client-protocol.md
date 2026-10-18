@@ -1,6 +1,6 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 8b753e2](https://img.shields.io/badge/bootstrap-8b753e2-6e7781)](https://github.com/NexusTomorrow/server/commit/8b753e2) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39089128777)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39091424166)
 
-How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area; pregame's are all on [Messages-Pregame](Messages-Pregame).
+How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area: pregame's are on [Messages-Pregame](Messages-Pregame), and world entry's on [Messages-WorldEntry](Messages-WorldEntry), [Messages-Entity](Messages-Entity), [Messages-Movement](Messages-Movement) and [Messages-PlayerPath](Messages-PlayerPath).
 
 ## The shape
 
@@ -197,7 +197,8 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 | The greeting and the client's envelopes | `Source/NexusTomorrow.Network/Message/Model/` |
 | The login server's messages | `Source/NexusTomorrow.Network.Auth/Message/Model/` |
 | Character select, realm select and `EnterWorld` | `Source/NexusTomorrow.Network.World/Message/Model/Pregame/` |
-| The rest of world entry, one file per message until the client's areas are settled | `Source/NexusTomorrow.Network.World/Message/Model/` |
+| The rest of world entry | `Source/NexusTomorrow.Network.World/Message/Model/WorldEntry/`, `Source/NexusTomorrow.Network.World/Message/Model/Entity/`, `Source/NexusTomorrow.Network.World/Message/Model/Movement/`, `Source/NexusTomorrow.Network.World/Message/Model/PlayerPath/` |
+| The tagged wrapper | `Source/NexusTomorrow.Network.World/Message/Model/Connection/` |
 | The sign-on exchange | `Source/NexusTomorrow.Network.Sts/`, `Source/NexusTomorrow.Gateway/Sts/` |
 | SRP6 and RC4 | `Source/NexusTomorrow.Cryptography/` |
 | Frames, envelopes and the packet cipher | `Source/NexusTomorrow.Transport/` |

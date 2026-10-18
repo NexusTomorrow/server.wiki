@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6)
 
 Every message in the PublicEvent area: its opcode, direction, how far it is verified, and its fields.
 
 This grouping comes from where the declarations sit today. It claims nothing about what these messages do, and it changes when the client's areas are settled.
 
 > [!NOTE]
-> Generated from the message declarations at main `3bdebd6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `029ceb6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -324,6 +324,17 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
 
+### `0x036F` Server036F
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x036F` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 32 | unsigned |
+| `Unknown1` | 1 | unsigned |
+
 ### `0x06F1` Server06F1
 
 | Opcode | Direction | Verified to |
@@ -421,30 +432,6 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 1 | unsigned |
-
-### `0x0848` Server0848
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0848` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-
-### `0x0849` Server0849
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0849` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1.X` | 32 | float |
-| `Unknown1.Y` | 32 | float |
-| `Unknown1.Z` | 32 | float |
-| `Unknown2` | 15 | unsigned |
 
 ### `0x08BB` Server08BB
 

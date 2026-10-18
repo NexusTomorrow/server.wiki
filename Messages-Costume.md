@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6)
 
 Every message in the Costume area: its opcode, direction, how far it is verified, and its fields.
 
 This grouping comes from where the declarations sit today. It claims nothing about what these messages do, and it changes when the client's areas are settled.
 
 > [!NOTE]
-> Generated from the message declarations at main `3bdebd6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `029ceb6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -64,6 +64,16 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown0[].Unknown4[5]` | 32 | unsigned |
 | `Unknown0[].Unknown4[6]` | 32 | unsigned |
 
+### `0x0145` Server0145
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0145` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 3 | unsigned |
+
 ### `0x0257` Server0257
 
 | Opcode | Direction | Verified to |
@@ -113,6 +123,26 @@ This grouping comes from where the declarations sit today. It claims nothing abo
 | `Unknown0[]` | 32 | unsigned |
 
 ## Client to server
+
+### `0x0144` Client0144
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0144` | client to server | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 5 | unsigned |
+| `Unknown1` | 2 | unsigned |
+| `Unknown2` | 32 | unsigned; counts `Unknown3`, `Unknown4` |
+| `Unknown3` | | array, counted by `Unknown2` |
+| `Unknown3[]` | 32 | unsigned |
+| `Unknown4` | | array, counted by `Unknown2` |
+| `Unknown4[]` | 32 | unsigned |
+| `Unknown5` | 32 | unsigned; counts `Unknown6` |
+| `Unknown6` | | array, counted by `Unknown5` |
+| `Unknown6[]` | 32 | float |
+| `Unknown7` | 1 | unsigned |
 
 ### `0x0255` Client0255
 

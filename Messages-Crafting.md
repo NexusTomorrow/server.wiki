@@ -1,13 +1,76 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6)
 
 Every message in the Crafting area: its opcode, direction, how far it is verified, and its fields.
 
 This grouping comes from where the declarations sit today. It claims nothing about what these messages do, and it changes when the client's areas are settled.
 
 > [!NOTE]
-> Generated from the message declarations at main `3bdebd6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `029ceb6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
+
+### `0x00AF` Server00AF
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x00AF` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 1 | unsigned |
+| `Unknown1 count` | 32 | unsigned |
+| `Unknown1` | | array, counted by `Unknown1 count` |
+| `Unknown1[].Unknown0` | 15 | unsigned |
+| `Unknown1[].Unknown1` | 32 | unsigned |
+| `Unknown1[].Unknown2` | 32 | unsigned |
+| `Unknown1[].Unknown3` | 64 | unsigned |
+
+### `0x0642` Server0642
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0642` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 17 | unsigned |
+| `Unknown1` | 9 | unsigned |
+| `Unknown2` | 21 | unsigned |
+
+### `0x07F9` Server07F9
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x07F9` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 32 | unsigned |
+| `Unknown1` | 9 | unsigned |
+| `Unknown2` | 32 | unsigned |
+| `Unknown3` | 1 | unsigned |
+
+### `0x07FA` Server07FA
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x07FA` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 32 | unsigned |
+| `Unknown1` | 9 | unsigned |
+| `Unknown2` | 32 | unsigned |
+
+### `0x083C` Server083C
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x083C` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| (none) | 0 | |
 
 ### `0x084B` Server084B
 

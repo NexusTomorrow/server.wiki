@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6)
 
 Every message in the PlayerPath area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at main `3bdebd6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `029ceb6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -598,6 +598,19 @@ Dropped until `PlayerUnit` has named the player. It replaces the client's path s
 | `Unknown1` | 2 | unsigned |
 | `Unknown2` | 14 | unsigned |
 
+### `0x009A` Client009A
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x009A` | client to server | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 32 | unsigned |
+| `Unknown1` | 16 | unsigned |
+| `Unknown2` | 32 | unsigned |
+| `Unknown3` | 1 | unsigned |
+
 ### `0x00F0` Client00F0
 
 | Opcode | Direction | Verified to |
@@ -649,6 +662,35 @@ Dropped until `PlayerUnit` has named the player. It replaces the client's path s
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 1 | unsigned |
+
+### `0x037E` Client037E
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x037E` | client to server | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 14 | unsigned |
+| `Unknown1` | 32 | unsigned |
+| `Unknown2` | 32 | unsigned |
+| `Unknown3` | 1 | unsigned |
+| `Unknown4` | 1 | unsigned |
+
+### `0x063A` ZoneChange
+
+Tells the server the zone of the unit the client moves when it changes, and on some takeovers of the player's own unit repeats the last one it reported.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x063A` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `PreviousZoneId` | 15 | unsigned | The zone id the client reported last, in `WorldReady` or an earlier `ZoneChange`; 0 when it has reported none since `EnterWorld`. |
+| `ZoneId` | 15 | unsigned | The zone id of the unit the client moves when the client sends a change, the id `ZoneId` also carries. In the one the client sends at once on taking control it repeats `PreviousZoneId`, and so can be 0. |
+
+The client checks for a change each time its movement timer runs while it moves a unit; the timer's period is `MovementInterval`. It also sends one at once, with both values the same, when a `MovementControl` names the player's own unit while the unit the client moves, or last moved, carries the mark `Unknown3` describes, as on the client's first takeover of that unit and after a `MovementControlEnd`.
 
 ### `0x066A` Client066A
 
