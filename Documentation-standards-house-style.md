@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-15](https://img.shields.io/badge/verified-2026--10--15-6e7781)
+![index, committed](https://img.shields.io/badge/index-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
 
 How words and markup look on this wiki. Which kind of page to write, and how to mark how far it can be trusted, is on [Documentation standards](Documentation-standards).
 

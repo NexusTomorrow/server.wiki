@@ -1,6 +1,6 @@
-![design, discussion](https://img.shields.io/badge/design-discussion-d4a72c) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![design, committed](https://img.shields.io/badge/design-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
 
-How the server will read and write every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap). The shape is agreed in the [server core design](Server-core-design); the details on this page are still being settled, and the page moves to `published` when the plan for the step is agreed. Framing and transport belong to the core skeleton, not here.
+How the server reads and writes every client message: one declaration per message, a source generator that writes its reader and writer, and a public table of the client's own layout facts that every declaration is checked against. It's build step 2 on the [Roadmap](Roadmap), done on `main`, and this page describes the codec as built. Every declared message's layout is in the generated [message reference](Messages), and how each one is checked against the client is on [Message audit design](Message-audit-design). Framing and transport belong to the core skeleton, not here.
 
 ## The idea
 
@@ -18,7 +18,7 @@ The message models we started from were written by hand, a `Read` method and a `
 
 A field's width is a fact about the wire. Writing it down once, where the compiler can see it, removes the whole class of bug.
 
-## How it will work
+## How it works
 
 ### A declaration
 

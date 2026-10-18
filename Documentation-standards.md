@@ -1,4 +1,4 @@
-![index, committed](https://img.shields.io/badge/index-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781)
+![index, committed](https://img.shields.io/badge/index-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
 
 The contract for writing on this wiki, so nobody has to second-guess how a page should be written, formatted or placed. Every page answers two questions before its first sentence: what **kind** of page it is, and how much you should **trust** it. How the words and markup look is on [Documentation standards house style](Documentation-standards-house-style).
 
@@ -66,7 +66,7 @@ A design page is a proposal, a decision, or a record of one. It's the only kind 
 
 ### Index
 
-[Home](Home) and this page. An index holds pointers and the rules for reading them, and no content that could go stale on its own.
+[Home](Home), this page and its [house style](Documentation-standards-house-style). An index holds pointers and the rules for reading and writing the pages, and no content that could go stale on its own.
 
 A **tombstone** is a special index page: a renamed page reduced to one sentence pointing at its replacement. Tombstones are never deleted, because outside links still point at them, and never listed on Home.
 
@@ -110,7 +110,7 @@ Guides, reference, explanation and index pages are only ever `committed` or `sup
 Every page opens with one row of badges, then a blank line, then the opening paragraph:
 
 ```markdown
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127)
 ```
 
 | Badge | Required on | Content |
