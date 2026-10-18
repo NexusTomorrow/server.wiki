@@ -81,6 +81,8 @@ Every account change a map asks for, and every account grant a map receives, goe
 
 **Saves are staggered and only when something changed.** A character's first save falls at a random point within one save interval of its arrival, and each next one an interval after the last, so a map full of arrivals never saves in step. A save is queued only while the character changed since its last one, and once more on every hand back.
 
+**Logging out follows the client's own steps.** The client sends the same request however the player chose to leave. The map answers it with a countdown, zero for now, waits for the client's confirmation, hands the character back, and sends `WorldLogout` to return the client to character select on the same connection ([Client protocol](Client-protocol#leaving)).
+
 **The hand back runs in one order:** the map removes the character, cancels its timer, queues its save, posts the return to the realm, and only then lets the session go. The save is queued before the return, so a load the realm queues after the return, on the same key, reads it.
 
 **A stopping map hands everyone back.** Its last tick drains what's queued, hands every character back, an arrival still queued included, and disconnects them. On shutdown every map stops while the scheduler still ticks, then the realm and account owners stop, and the server waits for every save.

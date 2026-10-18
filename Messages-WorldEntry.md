@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap efc697d](https://img.shields.io/badge/bootstrap-efc697d-6e7781)](https://github.com/NexusTomorrow/server/commit/efc697d)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba)
 
 Every message in the WorldEntry area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `efc697d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `c3409ba` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -21,16 +21,18 @@ Tells the client it has finished entering the world.
 
 The client completes its world-entry checklist, which the loading screen waits on, and tells its interface the player has entered the world. No other message completes it, so the client needs this one to leave the loading screen. It reads the player's unit without checking it, so it comes after `PlayerUnit`; and it uses the zone id `WorldReady` carries, which the client works out just before sending that, so it follows `WorldReady`.
 
-### `0x0092` Server0092
+### `0x0092` LogoutCountdown
+
+Starts the countdown before a logout completes, or cancels the pending request.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0092` | server to client | unverified |
+| `0x0092` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 1 | unsigned |
+| `Duration` | 32 | unsigned |
+| `Cancel` | 1 | unsigned |
 | `Unknown2` | | the fields below |
 | `Unknown2.Unknown0` | 32 | unsigned |
 | `Unknown2.Unknown1` | 32 | unsigned |
@@ -725,25 +727,33 @@ Taken only after `PlayerUnit`; before it the client refuses it and keeps none of
 
 ## Client to server
 
-### `0x00BF` Client00BF
+### `0x00BF` LogoutRequest
+
+Asks to leave the world, or cancels a request still waiting.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00BF` | client to server | unverified |
+| `0x00BF` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Begin` | 1 | unsigned | True asks to leave the world; false cancels a request still counting down. |
 
-### `0x00C0` Client00C0
+The request is the same however the player chose to leave. The client sends `LogoutConfirm` when the countdown from `LogoutCountdown` ends.
+
+### `0x00C0` LogoutConfirm
+
+Confirms the player is leaving the world.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00C0` | client to server | unverified |
+| `0x00C0` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
+
+The client sends it once while a request is pending: when the countdown from `LogoutCountdown` ends, or at once when the player confirms.
 
 ### `0x00F2` WorldReady
 

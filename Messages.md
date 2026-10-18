@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap efc697d](https://img.shields.io/badge/bootstrap-efc697d-6e7781)](https://github.com/NexusTomorrow/server/commit/efc697d)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `efc697d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `c3409ba` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -21,7 +21,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0076` | [LoginEnvelope](Messages-Pregame#0x0076-loginenvelope) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x007E` | [Server007E](Messages-Abilities#0x007e-server007e) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x0091` | [Server0091](Messages-Cinematic#0x0091-server0091) | server to client | unverified | [Cinematic](Messages-Cinematic) |
-| `0x0092` | [Server0092](Messages-WorldEntry#0x0092-server0092) | server to client | unverified | [WorldEntry](Messages-WorldEntry) |
+| `0x0092` | [LogoutCountdown](Messages-WorldEntry#0x0092-logoutcountdown) | server to client | purpose | [WorldEntry](Messages-WorldEntry) |
 | `0x0093` | [Client0093](Messages-Marketplace#0x0093-client0093) | client to server | unverified | [Marketplace](Messages-Marketplace) |
 | `0x0094` | [Client0094](Messages-Marketplace#0x0094-client0094) | client to server | unverified | [Marketplace](Messages-Marketplace) |
 | `0x0096` | [Client0096](Messages-Spell#0x0096-client0096) | client to server | unverified | [Spell](Messages-Spell) |
@@ -50,8 +50,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00BC` | [Server00BC](Messages-Inventory#0x00bc-server00bc) | server to client | unverified | [Inventory](Messages-Inventory) |
 | `0x00BD` | [Server00BD](Messages-Inventory#0x00bd-server00bd) | server to client | unverified | [Inventory](Messages-Inventory) |
 | `0x00BE` | [Client00BE](Messages-Inventory#0x00be-client00be) | client to server | unverified | [Inventory](Messages-Inventory) |
-| `0x00BF` | [Client00BF](Messages-WorldEntry#0x00bf-client00bf) | client to server | unverified | [WorldEntry](Messages-WorldEntry) |
-| `0x00C0` | [Client00C0](Messages-WorldEntry#0x00c0-client00c0) | client to server | unverified | [WorldEntry](Messages-WorldEntry) |
+| `0x00BF` | [LogoutRequest](Messages-WorldEntry#0x00bf-logoutrequest) | client to server | fields | [WorldEntry](Messages-WorldEntry) |
+| `0x00C0` | [LogoutConfirm](Messages-WorldEntry#0x00c0-logoutconfirm) | client to server | fields | [WorldEntry](Messages-WorldEntry) |
 | `0x00C1` | [Server00C1](Messages-Pvp#0x00c1-server00c1) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x00C2` | [Client00C2](Messages-Spell#0x00c2-client00c2) | client to server | unverified | [Spell](Messages-Spell) |
 | `0x00C3` | [Client00C3](Messages-Entity#0x00c3-client00c3) | client to server | unverified | [Entity](Messages-Entity) |
@@ -1181,7 +1181,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Unsettled](Messages-Unsettled) | 127 | 0 |
 | [Utility](Messages-Utility) | 5 | 0 |
 | [Who](Messages-Who) | 2 | 0 |
-| [WorldEntry](Messages-WorldEntry) | 10 | 3 |
+| [WorldEntry](Messages-WorldEntry) | 10 | 5 |
 
 ## Where the code lives
 

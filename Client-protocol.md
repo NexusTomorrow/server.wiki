@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 7c25b27](https://img.shields.io/badge/bootstrap-7c25b27-6e7781)](https://github.com/NexusTomorrow/server/commit/7c25b27) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39092007107)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area: pregame's are on [Messages-Pregame](Messages-Pregame), and world entry's on [Messages-WorldEntry](Messages-WorldEntry), [Messages-Entity](Messages-Entity), [Messages-Movement](Messages-Movement) and [Messages-PlayerPath](Messages-PlayerPath).
 
@@ -164,10 +164,12 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 
 ### Leaving
 
+**Logging out.** The client asks to leave the world with `LogoutRequest` (`0x00BF`), the same request however the player chose to leave, and can cancel it with another while it's still counting down. The server's `LogoutCountdown` (`0x0092`) starts the countdown, or cancels the pending request. While a request is pending, the client sends `LogoutConfirm` (`0x00C0`) once: when the countdown ends, or at once when the player confirms.
+
 | Message | Opcode | Taken on | The client |
 |---|---|---|---|
 | **`Kicked`** | `0x036A` | Character select, realm select and in the world | Drops its connections and shows the reason |
-| **`WorldLogout`** | `0x0594` | In the world only; the pregame screens drop it | Ends the session |
+| **`WorldLogout`** | `0x0594` | In the world only; the pregame screens drop it | Ends the session: back to character select on the same connection, or a disconnect message, as the message says |
 
 ## Vocabulary
 
@@ -184,8 +186,8 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 
 | Part | Basis |
 |---|---|
-| **Every message named here but `UnitCreate`, `PlayerState`, `ClientMovement` and `UnitMovement`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
-| **`UnitCreate` (`0x0262`), `PlayerState` (`0x025E`), `ClientMovement` (`0x0637`) and `UnitMovement` (`0x0638`)** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields. The server may send the three it sends once every member it sets is verified, and handle the client's `ClientMovement` once its fields are |
+| **Every message named here but `UnitCreate`, `PlayerState`, `ClientMovement`, `UnitMovement` and `LogoutCountdown`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
+| **`UnitCreate` (`0x0262`), `PlayerState` (`0x025E`), `ClientMovement` (`0x0637`), `UnitMovement` (`0x0638`) and `LogoutCountdown` (`0x0092`)** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields. The server may send the four it sends once every member it sets is verified, and handle the client's `ClientMovement` once every member its handler reads is |
 | **The order and the conditions on each step** | Established from the client. Pregame's are seen with the real client up to character creation; world entry's become the check at milestone one |
 | **Sign-on** | Our own server's, and a real client signs on through it; a text exchange, outside the audit |
 | **The conversation up to character select and creation** | Seen with the real client against our own server; entering the world waits for the map side |
