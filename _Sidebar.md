@@ -17,7 +17,7 @@
 - [Owners](Owners) · [base](Owners-base) · [account](Owners-account) · [realm](Owners-realm) · [design](Owners-design)
 - [Map scheduler design](Map-scheduler-design)
 - [Timer wheel design](Timer-wheel-design)
-- [Persistence](Persistence) · [design](Persistence-design)
+- [Persistence](Persistence) · [schemas](Persistence-schemas) · [write-behind](Persistence-write-behind) · [design](Persistence-design)
 - [Command layer](Command-layer) · [design](Command-layer-design) · [commands](Command-layer-commands)
 - [Harness](Harness) · [design](Harness-design)
 
