@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 8b753e2](https://img.shields.io/badge/bootstrap-8b753e2-6e7781)](https://github.com/NexusTomorrow/server/commit/8b753e2)
 
 How to run the server on your own machine and log in with your own client. Today it takes the client from the login screen to character select and character creation; entering the world comes with the next stage.
 
@@ -54,7 +54,7 @@ The server is one process. Your client signs on, logs in and reaches character s
    ```
 
    Quote a password that has spaces. `help` lists the commands.
-7. **Start your client with `ClientConnector`,** pointed at `127.0.0.1`, and log in with that account. Put `ClientConnector` in your client's `Client64` folder and start it from there: on its first run it asks for the host and language and saves them beside itself, and after that it starts the client straight away.
+7. **Start your client with `ClientConnector`,** pointed at `127.0.0.1`, and log in with that account. Copy `ClientConnector` into your client's `Client64` folder, beside the client; you can start it from there or from a shortcut. On its first run it asks for the host and language and saves them beside itself, and after that it starts the client straight away.
 
 ## Settings
 
@@ -86,8 +86,7 @@ Each system's full list is on its own page: [Gateway](Gateway#knobs), [Owners](O
 | **Creation offers no options** | Set `Content:ClientDataPath` to the folder holding `tbl`, and restart |
 | **The original launcher opens instead of the game** | Start the client with `ClientConnector`: the client only connects to a server when its command line begins with `/auth` |
 | **Logins are refused** | The database is unreachable; `server status` at the console says so |
-| **The client keeps reconnecting to sign-on after logging in** | Expected for now: it sends a sign-on request the server doesn't handle yet, which doesn't stop the login |
-| **`ClientConnector` fails on its first run** | Put it in your client's `Client64` folder and start it from there |
+| **`ClientConnector` says it can't find the client** | Copy it into your client's `Client64` folder, beside the client |
 | **You want to see what the client and server exchange** | Set `Logging__LogLevel__NexusTomorrow.Gateway` to `Debug` and restart: every message in and out is logged by opcode and name, never its values |
 
 ## Quick reference

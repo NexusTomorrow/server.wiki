@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39087772844)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 8b753e2](https://img.shields.io/badge/bootstrap-8b753e2-6e7781)](https://github.com/NexusTomorrow/server/commit/8b753e2) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39089128777)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area; pregame's are all on [Messages-Pregame](Messages-Pregame).
 
@@ -71,7 +71,7 @@ On a world connection the client checks neither. It reads only the realm id, and
 
 **Before any of the messages below, the client signs on over a separate text exchange.** It proves the account's password with SRP6 without ever sending it. Both sides then switch the exchange to RC4 under the key that proof produced, and the client receives a game token for the login.
 
-The exchange moves through fixed states, and the server accepts each request only in its own; [Gateway](Gateway#sign-on) has them. After logging in, the client sends one more sign-on request the server doesn't handle yet, which ends that connection and has the client reconnect to sign-on; it doesn't stop the login.
+The exchange moves through fixed states, and the server accepts each request only in its own; [Gateway](Gateway#sign-on) has them. After logging in, the client also asks for its account's verified addresses; the server answers with an empty list, which the client takes as ready.
 
 > [!NOTE]
 > Sign-on isn't part of the message audit: it's a text protocol, not the bit-packed messages the audit covers. Our own server runs it, and a real 16042 client signs on, logs in and reaches character select through it, which proves the proof, the key and the cipher match the client's.

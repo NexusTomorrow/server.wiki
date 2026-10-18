@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39087772844)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 8b753e2](https://img.shields.io/badge/bootstrap-8b753e2-6e7781)](https://github.com/NexusTomorrow/server/commit/8b753e2) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39089128777)
 
 How the gateway works as built: the three client ports, the sign-on exchange, the login and world connections, the gate every message passes, and the limits on all of it. It covers the transport underneath too: frames, envelopes and the packet cipher. In-world routing comes with the map side; the design is on [Gateway design](Gateway-design), and the conversation the client holds is on [Client protocol](Client-protocol).
 
@@ -61,7 +61,7 @@ Sign-on is a text exchange, a request at a time, on its own connection. It moves
 | **New** | Connect | Connected |
 | **Connected** | Login start, answered with a salt and the server's public value | Login started |
 | **Login started** | Key data, the client's proof | Authenticated on a good proof; back to Connected on a wrong one, so the client may retry |
-| **Authenticated** | Login finish, the account list, and a game token request | Stays |
+| **Authenticated** | Login finish, the account list, a game token request, and the client's request for its account's verified addresses, answered with an empty list, which the client takes as ready | Stays |
 
 A ping is accepted in any state. Anything else, or anything out of order, ends the connection without an answer.
 
@@ -112,7 +112,6 @@ Sign-on's header and body caps and the writer's batch of 64 are fixed in code.
 
 ## Known edges
 
-- **After login the client sends a sign-on request the server doesn't know yet,** so the connection ends and the client keeps reconnecting to sign-on. It doesn't stop the login.
 - Sign-on answers every refusal with one error, until the client's other codes are verified.
 - The opcode table holds pregame rows only; in-world routing comes with the map side.
 - A logged-in connection has no idle limit yet.

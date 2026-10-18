@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39087772844)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 8b753e2](https://img.shields.io/badge/bootstrap-8b753e2-6e7781)](https://github.com/NexusTomorrow/server/commit/8b753e2) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39089128777)
 
 The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
 
@@ -62,7 +62,7 @@ Done on `main`:
 - nullable reference types on in nine of the eleven projects, with `Network.Auth` and `Network.World` left for step 2, which has since turned them on;
 - the code standard adopted and enforced in the build, with the tree normalized, formatted and renamed to it.
 
-Both run-time checks the nullable work left owed are done, on a machine with a client: `MapGenerator` extracted all 384 tables for step 3's first stage, and `ClientConnector` wrote its `config.json` from the first-run prompts and started the client. `ClientConnector` has to be run from the client's `Client64` folder for now: from anywhere else it writes its settings where it doesn't read them.
+Both run-time checks the nullable work left owed are done, on a machine with a client: `MapGenerator` extracted all 384 tables for step 3's first stage, and `ClientConnector` wrote its `config.json` from the first-run prompts and started the client. `ClientConnector` sits in the client's own folder, and finds the client and its settings there however it's started.
 
 ### Step 2
 
@@ -101,10 +101,10 @@ The codec is built in three stages, and the first two are on `main`, each review
 
 | Claim | Basis |
 |---|---|
-| **Steps 1 and 2, and step 3's first stage, build and their tests pass** | The CI run in the header badge: 724 of 724, step 1's seven among them |
+| **Steps 1 and 2, and step 3's first stage, build and their tests pass** | The CI run in the header badge: 731 of 731, step 1's seven among them |
 | **The SRP6 key fix** | A test that fails on the old derivation and passes on the new one |
 | **`MapGenerator` still works** | Run against a real client for step 3's first stage: all 384 tables extracted |
-| **`ClientConnector` still works** | Run against a real client: it asked for the host and language, wrote `config.json` and started the client. Only from the client's `Client64` folder, as above |
+| **`ClientConnector` still works** | Run against a real client: it asked for the host and language, wrote `config.json` and started the client |
 | **The pregame server works with the real client** | The client logged in and created a character on our server; a mixed-case email logs in too; a wrong password is still to be tried with it |
 | **Milestone one's message list** | Established from the client; the in-game pass that opens every window once is still to do |
 
