@@ -1,6 +1,9 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
 
 The design for the gateway: the part of the server that holds every client connection, from sign-on to the world, turns what arrives into checked messages for the owners, and writes each session's replies. Step 3's first stage builds it for the pregame connections, and in-world routing follows with the map side; [Roadmap](Roadmap) says how far that has got. The messages themselves are on [Client protocol](Client-protocol) and in the [message reference](Messages).
+
+> [!NOTE]
+> **Step 3's first stage of this design is built.** [Gateway](Gateway) describes what's built; this page stays the direction for the rest.
 
 ## The idea
 

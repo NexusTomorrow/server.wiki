@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 48bb36d](https://img.shields.io/badge/bootstrap-48bb36d-6e7781)](https://github.com/NexusTomorrow/server/commit/48bb36d) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39061867784)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap e8da4aa](https://img.shields.io/badge/bootstrap-e8da4aa-6e7781)](https://github.com/NexusTomorrow/server/commit/e8da4aa) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39083384598)
 
 The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
 
@@ -24,7 +24,7 @@ The order follows what each step needs to be tested at all.
 |---|---|---|---|
 | **1. Repository** | The seeded repository, cut to the leaves that carry over, renamed, with nullable reference types on, tests and CI | Builds green with the leaves alone | Done on `bootstrap`, two checks owed |
 | **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Done on `bootstrap`: stage 3 closed after its review at `c6b56e9`. All 1,119 of the client's messages declared, 1,087 agree with the client's full layouts, 43 disagreements pinned. The message audit carries on alongside step 3: pregame has 41 of its 42 messages verified to their fields, world entry six and movement three |
-| **3. Core skeleton** | Owners and their message queues, the map scheduler, the timer wheel, the gateway and transport, the write-behind queue, the command layer and CLI, the test harness | Harness scenarios for routing, the owner protocols, saves and the allocation gate pass | Stage 1, the pregame slice, is being built on a branch of its own: our own server taking the real client from the login screen to character select and creation, with no part of the old server running. It joins `bootstrap` when it's done and reviewed. Its systems' designs are on [Host](Host-design), [Gateway](Gateway-design), [Owners](Owners-design), [Persistence](Persistence-design), [Command layer](Command-layer-design) and [Harness](Harness-design) design. Stage 2, the map side, follows once world entry is verified |
+| **3. Core skeleton** | Owners and their message queues, the map scheduler, the timer wheel, the gateway and transport, the write-behind queue, the command layer and CLI, the test harness | Harness scenarios for routing, the owner protocols, saves and the allocation gate pass | Stage 1, the pregame slice, is done on `bootstrap` at `e8da4aa`: the real client logs in through our own server and creates a character, on PostgreSQL 18, with no part of the old server running. Its systems are on [Host](Host), [Gateway](Gateway), [Owners](Owners), [Persistence](Persistence), [Command layer](Command-layer) and [Harness](Harness), and [Running a server](Running-a-server) has how to run it. Stage 2, the map side, is next |
 | **4. Milestone one** | Pregame on the lifted login front door; character list, create and select; world entry; movement relay; seeing others; `/say` | The milestone scenarios pass, and an in-game pass shows no add-on errors | Planned |
 | **5. Console** | The web admin console and the player portal | Every command is refused without its permission and audited; the origin and second-factor rules hold | Planned |
 | **6. Systems** | The content pipeline and the world database conversion first; then events and the read model, quests and achievements, economy and social; the combat track with the geometry bake later | Each system's tests and in-game check | Planned |
@@ -62,7 +62,7 @@ Done on `bootstrap`:
 - nullable reference types on in nine of the eleven projects, with `Network.Auth` and `Network.World` left for step 2, which has since turned them on;
 - the code standard adopted and enforced in the build, with the tree normalized, formatted and renamed to it.
 
-Two run-time checks are owed before `bootstrap` merges into `main`, both on a machine with a client: `MapGenerator` extracting tables from a real client, and `ClientConnector` writing its `config.json` from the first-run prompts and starting the client. Both changed shape in the nullable work, and only a real run proves the reflection-bound settings they now read.
+One run-time check is owed before `bootstrap` merges into `main`, on a machine with a client: `ClientConnector` writing its `config.json` from the first-run prompts and starting the client. It changed shape in the nullable work, and only a real run proves the reflection-bound settings it now reads. The other, `MapGenerator` extracting tables from a real client, is done: it extracted all 384 for step 3's first stage.
 
 ### Step 2
 
@@ -103,7 +103,9 @@ The codec is built in three stages, and the first two are on `bootstrap`, each r
 |---|---|
 | **Steps 1 and 2 so far build and their tests pass** | The CI run in the header badge: 318 of 318, step 1's seven among them |
 | **The SRP6 key fix** | A test that fails on the old derivation and passes on the new one |
-| **`MapGenerator` and `ClientConnector` still work** | Not run since the nullable work. Owed, as above |
+| **`MapGenerator` still works** | Run against a real client for step 3's first stage: all 384 tables extracted |
+| **`ClientConnector` still works** | Not run since the nullable work. Owed, as above |
+| **The pregame server works with the real client** | The client logged in and created a character on our server; a wrong password and a mixed-case email are still to be tried with it |
 | **Milestone one's message list** | Established from the client; the in-game pass that opens every window once is still to do |
 
 ## Open questions

@@ -1,6 +1,6 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 48bb36d](https://img.shields.io/badge/bootstrap-48bb36d-6e7781)](https://github.com/NexusTomorrow/server/commit/48bb36d) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39061867784)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap e8da4aa](https://img.shields.io/badge/bootstrap-e8da4aa-6e7781)](https://github.com/NexusTomorrow/server/commit/e8da4aa) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39083384598)
 
-What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core itself isn't built yet; its design is on [Server core design](Server-core-design), and the codec, its first piece, is on [Codec design](Codec-design).
+What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core's first stage, the pregame server, is built; its systems are on [Host](Host), [Gateway](Gateway), [Owners](Owners), [Persistence](Persistence), [Command layer](Command-layer) and [Harness](Harness), the codec on [Codec design](Codec-design), and the rest of the design on [Server core design](Server-core-design).
 
 ## The root
 
@@ -13,6 +13,7 @@ What's in the repository today: the files at its root, every project and what it
 | **`Directory.Build.targets`** | The hot-path switch: a project that sets `<HotPath>true</HotPath>` gets the banned-API list and the hot-path rules as errors |
 | **`Directory.Packages.props`** | Every package version, pinned exactly (central package management) |
 | **`nuget.config`** | nuget.org as the only package source, mapped for every package |
+| **`.config/dotnet-tools.json`** | The `dotnet-ef` tool, pinned, for writing migrations |
 | **`.editorconfig`** | Formatting, style and naming rules, and every suppression with its reason |
 | **`.gitattributes`** | `* text=auto eol=crlf`: text stored with LF, checked out with CRLF on every system |
 | **`.git-blame-ignore-revs`** | Mechanical commits `git blame` skips: the line-ending normalization, the formatting pass, the renames to the code standard, and the wire models' neutral rename |
@@ -23,7 +24,7 @@ What's in the repository today: the files at its root, every project and what it
 | Folder | Holds |
 |---|---|
 | **`Source/`** | Every project a server is built from, and the solution `Source/NexusTomorrow.slnx` |
-| **`Tests/`** | One test project per project under test |
+| **`Tests/`** | One test project per project under test, and two that support them, `NexusTomorrow.Testing` and `NexusTomorrow.Harness` |
 | **`Tools/`** | Tools for the repository itself: the protocol reference generator |
 | **`Build/HotPath/`** | The hot-path ban list (`BannedSymbols.txt`) and the rules it raises to errors (`HotPath.globalconfig`) |
 | **`.github/workflows/`** | The `Tests` workflow |
@@ -37,7 +38,7 @@ Every library targets `net10.0`, except the generator, which targets `netstandar
 | Project | Holds | References | Nullable |
 |---|---|---|---|
 | **`NexusTomorrow.Shared`** | Factories, configuration binding, the update timer, shared extensions | | On |
-| **`NexusTomorrow.Cryptography`** | SRP6 login maths, the packet cipher, password and random helpers | | On |
+| **`NexusTomorrow.Cryptography`** | SRP6 for the server and for headless clients, RC4, password and random helpers | | On |
 | **`NexusTomorrow.IO`** | Readers for the client's area files; reader and writer for the server's map format, `.nfmap` | | On |
 | **`NexusTomorrow.Game.Static`** | The game's enums and flags, one folder per system | | On |
 | **`NexusTomorrow.GameTable`** | Typed loading of the client's game tables (`.tbl`) and text tables | `Game.Static`, `Shared` | On |
@@ -47,8 +48,19 @@ Every library targets `net10.0`, except the generator, which targets `netstandar
 | **`NexusTomorrow.Network.Sts`** | Message models for the STS login protocol, in XML | | On |
 | **`NexusTomorrow.Network.Auth`** | Message declarations for the auth server; the generated reader and writer are their only code | `Game.Static`, `Network`; the generator | On |
 | **`NexusTomorrow.Network.World`** | Message declarations for the world server; the generated reader and writer are their only code | `Game.Static`, `Network`; the generator | On |
+| **`NexusTomorrow.Transport`** | Frames, envelopes, the transport ping's opcodes and the packet cipher. Hot path | `Network.Codec` | On |
+| **`NexusTomorrow.Gateway`** | The three client listeners and their connections, sign-on, login and world; the message catalog, the opcode table and the decoder; rate and connection limits | `Transport`, `Network`, `Network.Auth`, `Network.World`, `Network.Sts`, `Cryptography`, `Owners`, `Persistence`; ASP.NET Core | On |
+| **`NexusTomorrow.Owners`** | The owner base and its watchdog, and the account and realm owners | `GameTable`, `Network.Codec`, `Network`, `Network.Auth`, `Network.World`, `Persistence` | On |
+| **`NexusTomorrow.Persistence`** | The `account`, `realm` and `ops` schemas and their migrations, the write-behind queue, character id blocks and the account directory | | On |
+| **`NexusTomorrow.Commands`** | The command dispatcher, permissions, the audit, and the account and server commands | `Cryptography`, `Owners`, `Persistence` | On |
 
-Every project builds with the analysers on, nullable reference types on and every warning as an error, and none opts out of any of them. `Network`, `Network.Auth` and `Network.World` run the generator, which writes each model's reader, writer and size, and one `WireMessages` registry per assembly with a factory per direction keyed by opcode. Nothing else in the tree reads or writes a message. The three also write their XML documentation, which the verification check reads.
+Every project builds with the analysers on, nullable reference types on and every warning as an error, and none opts out of any of them. `Network`, `Network.Auth` and `Network.World` run the generator, which writes each model's reader, writer and size, and one `WireMessages` registry per assembly with a factory per direction keyed by opcode. Nothing else in the tree reads or writes a message: the gateway reads and writes through those registries. The three also write their XML documentation, which the verification check reads.
+
+### The server
+
+| Project | Does | References |
+|---|---|---|
+| **`NexusTomorrow.Server`** | The one process: composition, settings checks, start-up and shutdown, the `migrate` verb and the console. [Running a server](Running-a-server) has how to run it | `Gateway`, `Owners`, `Persistence`, `Commands`; ASP.NET Core |
 
 ### Tools
 
@@ -69,7 +81,9 @@ One more sits under `Tools/`, since it serves the repository rather than a serve
 
 | Package | Used by |
 |---|---|
-| **`Microsoft.Extensions.*`** (configuration, dependency injection, logging, options) | `Shared`, `Network`, `GameTable`, `MapGenerator`, the tests |
+| **`Microsoft.Extensions.*`** (configuration, dependency injection, logging, options) | `Shared`, `Network`, `GameTable`, `MapGenerator`, `Owners`, `Persistence`, `Commands`, the tests |
+| **`Microsoft.EntityFrameworkCore`** (with `.Relational` and `.Design`), **`Npgsql.EntityFrameworkCore.PostgreSQL`**, **`EFCore.NamingConventions`** | `Persistence`, and the test support library for its test databases |
+| **`Microsoft.Extensions.TimeProvider.Testing`** | The harness and the tests that move a fake clock |
 | **`Microsoft.CodeAnalysis.CSharp`**, **`Microsoft.CodeAnalysis.Analyzers`** | The generator and its tests |
 | **`Microsoft.CodeAnalysis.BannedApiAnalyzers`** | Every hot-path project, added by `Directory.Build.targets` |
 | **`NLog`** | `Shared` |
@@ -86,12 +100,19 @@ One more sits under `Tools/`, since it serves the repository rather than a serve
 |---|---|
 | **`NexusTomorrow.Network.Codec.Tests`** | The bit reader and writer against hand-derived bytes; strings and packed floats; generated code on test messages of every member shape; the facts check over every message `Network`, `Network.Auth` and `Network.World` declare, with each disagreement pinned; the verification check, which holds every declared message to its rung and the documentation it requires, with every message below `Fields` pinned; and the split gate, which fails a message at `Fields` that splits a value the client reads whole |
 | **`NexusTomorrow.Network.Codec.Generator.Tests`** | Every diagnostic, and the source the generator emits |
-| **`NexusTomorrow.Cryptography.Tests`** | The SRP6 session key is always 64 bytes |
+| **`NexusTomorrow.Cryptography.Tests`** | The SRP6 session key is always 64 bytes; the client and server sides agree on the key and both proofs, and refuse a wrong password or a wrong server proof; RC4 against its published vector, in one go or in pieces |
 | **`NexusTomorrow.GameTable.Tests`** | A missing or empty `GameTablePath` fails options validation, and a bound one passes |
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set |
 | **`NexusTomorrow.ProtocolReference.Tests`** | The pages on test messages against hand-written pages; an unverified message shown as layout only; the index in opcode order; areas taken from the model folders; pages written as UTF-8 without a byte order mark, with LF line ends; a regenerated set removing the message pages it no longer has and nothing else; and the walk, which turns every declared message into its page rows and requires them to reproduce its generated layout tree |
+| **`NexusTomorrow.Transport.Tests`** | The packet cipher against known values, and its zero allocation; frames read whole, a byte at a time and two at once, and their length limits; envelopes and pings written and read |
+| **`NexusTomorrow.Gateway.Tests`** | The catalog, the gate and the rate gate; login and connection limits; sign-on's reader, writer and state machine, unknown accounts, and nothing secret ever logged; the login and world connections, key switching, the outbound queue and disconnect grace |
+| **`NexusTomorrow.Owners.Tests`** | The owner base and the watchdog; the account owner's tokens, session keys, suspensions and second logins; the realm owner's character-select rules, names and creation options |
+| **`NexusTomorrow.Persistence.Tests`** | Migrations on an empty database; emails and live names unique in any case; the write-behind queue's order, retries and refusals; account and character work; id blocks; the account directory |
+| **`NexusTomorrow.Commands.Tests`** | The dispatcher's checks, outcomes and audit, with secrets kept out; the line splitter; the account and server commands |
+| **`NexusTomorrow.Server.Tests`** | Start-up refusals, listening and an orderly stop, the connection limit, settings checks that name a key never its value, `migrate`, the console and the watchdog service |
+| **`NexusTomorrow.Harness.Tests`** | The pregame scenarios, on the [harness](Harness) |
 
-318 tests in all, in six xUnit v3 test applications on Microsoft Testing Platform: 237 in the codec's, 64 in the generator's, 10 in the protocol reference's, and 7 in the other three. The facts check and the verification check, among the codec's tests, and the protocol reference's walk each cover every declared message.
+718 tests in all, in 13 xUnit v3 test applications on Microsoft Testing Platform: 240 in the codec's, 123 in the gateway's, 88 in the owners', 64 in the generator's, 50 in the command layer's, 48 in the server's, 40 in persistence's, 28 in the transport's, 14 harness scenarios, 10 in the protocol reference's, and 13 in the other three. The facts check and the verification check, among the codec's tests, and the protocol reference's walk each cover every declared message. The database tests and the scenarios need PostgreSQL 18, as [Running the tests](Running-the-tests) says.
 
 ### The workflow
 
@@ -109,7 +130,8 @@ One more sits under `Tools/`, since it serves the repository rather than a serve
 | **Set up .NET** | Installs the SDK `global.json` asks for: the latest 10.0.4xx patch |
 | **Restore, build** | Against `Source/NexusTomorrow.slnx`, in Debug |
 | **Format** | `dotnet format Source/NexusTomorrow.slnx --verify-no-changes`, after the build, because it loads the codec's generator from the build output |
-| **Test** | Every test application, with a `.trx` report |
+| **PostgreSQL** | A `postgres:18` service beside the job; a role that can create databases is made with a random password, and logins switch to passwords only |
+| **Test** | Every test application, with a `.trx` report; the database tests and scenarios run against the service and fail rather than skip |
 | **Upload results** | The `test-results` artifact, uploaded even when tests fail |
 
 Every action is pinned to a full commit. [Running the tests](Running-the-tests) shows how to dispatch it.
@@ -118,9 +140,9 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 
 - Every message, nested type and field carries a neutral name built from its opcode and position (`Client009A`, `Unknown0`) until it's checked against the client. Pregame, world entry and movement have been, and their messages carry the names the check gave them. Pregame's sit in `Message/Model/Pregame/` and the `Network` and `Network.Auth` model folders; world entry's and movement's sit in the world model root and its `PlayerPath/` folder until the client's areas are settled. The verification check pins the 1,068 messages not yet read to their fields as unverified. The ones the old code never had sit in the world model folders by opcode range, a grouping that claims nothing.
 - The facts check pins 43 disagreements with the client's full layouts, each with its reason. The message audit settles them as it checks each feature area.
-- There's no message framing yet. The old code's framing was deleted with its packet layer, unused; framing comes back with the core skeleton's transport, built on the codec.
-- `MapGenerator` and `ClientConnector` haven't been run against a real client since the nullable work changed how they read their settings.
-- The old server's login front door, permissions and GM command definitions aren't here yet. They were part of the trunk that was deleted, and come back lifted from the old code when the core is ready for them.
+- `ClientConnector` hasn't been run against a real client since the nullable work changed how it reads its settings. `MapGenerator` has: it extracted all 384 tables for the first stage's check with a real client.
+- Permissions beyond the console's and the GM command definitions aren't here yet; roles and in-game commands come after the first stage.
+- Selecting a character can't enter the world until the map side is built.
 
 ## Where the code lives
 
@@ -132,6 +154,9 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 | The generator | `Source/NexusTomorrow.Network.Codec.Generator/` |
 | The client facts table | `Source/NexusTomorrow.Network.Codec/Facts/wire-facts-16042.jsonl` |
 | The protocol reference generator | `Tools/NexusTomorrow.ProtocolReference/` |
+| The server and its default settings | `Source/NexusTomorrow.Server/` |
+| Test support | `Tests/NexusTomorrow.Testing/`, `Tests/NexusTomorrow.Harness/` |
+| The `dotnet-ef` tool pin | `.config/dotnet-tools.json` |
 | The hot-path switch and list | `Directory.Build.targets`, `Build/HotPath/` |
 | Tests | `Tests/NexusTomorrow.*.Tests/` |
 | Package versions | `Directory.Packages.props` |

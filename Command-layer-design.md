@@ -1,6 +1,9 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
 
 The design for the command layer: every admin action as a typed command, the permission it needs, the owner that runs it and the audit record it leaves, for every front end from the local console to the web. Step 3's first stage builds the layer, the local console and the account commands; the web console, the player portal and in-game commands follow, and the web side's own design stays on [Server core design](Server-core-design#admin-console-and-player-portal). [Roadmap](Roadmap) says how far the build has got.
+
+> [!NOTE]
+> **Step 3's first stage of this design is built.** [Command layer](Command-layer) describes what's built; this page stays the direction for the rest.
 
 ## The idea
 
@@ -30,17 +33,7 @@ A permission checked only in a front end is a permission anyone who gets past th
 
 ### The first commands
 
-The first stage's front end is the local console, which the host runs as an actor holding every permission ([Host design](Host-design)). Roles arrive with in-game commands.
-
-| Command | Permission | Does |
-|---|---|---|
-| **`account create`** | `account.create` | Creates an account that can log in, from an email and a password |
-| **`account suspend`** | `account.suspend` | Suspends an account for a number of hours or `forever`, with a reason, and ends its world session |
-| **`account unsuspend`** | `account.unsuspend` | Lifts a suspension |
-| **`server status`** | `server.status` | Reports the accounts online, each owner's queue, the write-behind backlog and whether the database is reachable |
-| **`help`** | none | Lists the commands the actor holds, with their usage |
-
-A line that doesn't parse or names no command is refused without an audit record; everything past that point is audited.
+The first stage's front end is the local console, which the host runs as an actor holding every permission. Roles arrive with in-game commands. The first commands are built: [Command layer](Command-layer#the-first-commands) lists them, with what's audited.
 
 ### Open
 

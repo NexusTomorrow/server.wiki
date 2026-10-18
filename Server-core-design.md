@@ -1,6 +1,6 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
 
-The design for the server core we're building: how one process splits the game between owners, how every message is declared, how state reaches the database, how the core is hosted, and how we check all of it against the client. It's agreed and mostly not built yet; [Roadmap](Roadmap) says in what order it gets built and how far along that is. Creature AI, the volume of combat rules and the volume of content are out of scope here: this page fixes their shape, not their contents.
+The design for the server core we're building: how one process splits the game between owners, how every message is declared, how state reaches the database, how the core is hosted, and how we check all of it against the client. Step 3's first stage, the pregame server, is built and the rest is agreed; [Roadmap](Roadmap) says in what order it gets built and how far along that is. Creature AI, the volume of combat rules and the volume of content are out of scope here: this page fixes their shape, not their contents.
 
 ## The idea
 
@@ -10,7 +10,7 @@ One process holds three kinds of owner (the account, the realm, and one per map 
 
 ### Why a new core
 
-NexusTomorrow started from NexusForever's `game_rework` branch. We kept the leaves that carry over cleanly (the game table layer, the enums, cryptography, file IO, the map tools) and we're rewriting the trunk: process topology, threading, entity lifecycle, persistence, the codec and verification. The login front door, permissions and GM command definitions lived in the trunk, so they come back later, lifted from the old code when the core is ready for them.
+NexusTomorrow started from NexusForever's `game_rework` branch. We kept the leaves that carry over cleanly (the game table layer, the enums, cryptography, file IO, the map tools) and we're rewriting the trunk: process topology, threading, entity lifecycle, persistence, the codec and verification. The login front door lived in the trunk too, and the core's first stage has rebuilt it around the old sign-on message models; permissions and GM command definitions come back later, lifted from the old code when the core is ready for them.
 
 **The trunk gets rewritten either way.** The player core, maps, the send path and persistence are mostly plumbing that this design replaces, whichever route we took.
 
@@ -91,29 +91,29 @@ The core is built as these systems. Each one's design is on this page until the 
 
 | System | Does | Described on |
 |---|---|---|
-| **Host** | Composition root, configuration, start-up and orderly shutdown | [Host design](Host-design) |
-| **Gateway** | Client connections: framing, decryption, the opcode table, login, and each session's writer | [Gateway design](Gateway-design) |
+| **Host** | Composition root, configuration, start-up and orderly shutdown | [Host](Host), [Host design](Host-design) |
+| **Gateway** | Client connections: framing, decryption, the opcode table, login, and each session's writer | [Gateway](Gateway), [Gateway design](Gateway-design) |
 | **Codec** | Reads and writes every message from one declaration | [Codec design](Codec-design), [Message audit design](Message-audit-design) |
-| **Owners** | The account, realm and map owners and their message queues | [Owners design](Owners-design) |
+| **Owners** | The account, realm and map owners and their message queues | [Owners](Owners), [Owners design](Owners-design) |
 | **Map scheduler** | Runs maps to their deadlines on the pool and dedicated threads | [Ownership and the tick](#ownership-and-the-tick) |
 | **Timer wheel** | Millisecond timers, waits and cooldowns per owner | [Ownership and the tick](#ownership-and-the-tick) |
 | **Event stream** | Typed game events per owner, dispatched from a queue | [Events and read models](#events-and-read-models) |
 | **Read model** | What a map needs from the realm or account, pushed as refreshes | [Events and read models](#events-and-read-models) |
 | **Entities** | World entities, units, players and creatures, and player components | [Entities, replication and the codec](#entities-replication-and-the-codec) |
 | **Replication** | Dirty sets, AOI, serializing once, the flush | [Entities, replication and the codec](#entities-replication-and-the-codec) |
-| **Persistence** | Change sets, the write-behind queue, id blocks, one context per schema | [Persistence design](Persistence-design) |
+| **Persistence** | Change sets, the write-behind queue, id blocks, one context per schema | [Persistence](Persistence), [Persistence design](Persistence-design) |
 | **Rules** | The cast evaluator, the effect engine and the shared formula curves | [Authority and combat](#authority-and-combat) |
 | **Content** | Tables, content files, the importer and validator, trigger volumes | [Content and encounters](#content-and-encounters) |
 | **Encounters** | C# scripts bound by data id, the signal router, waits | [Content and encounters](#content-and-encounters) |
-| **Command layer** | Typed admin commands, permission checks and the audit | [Command layer design](Command-layer-design) |
+| **Command layer** | Typed admin commands, permission checks and the audit | [Command layer](Command-layer), [Command layer design](Command-layer-design) |
 | **Web host** | The admin console and the player portal | [Admin console and player portal](#admin-console-and-player-portal) |
-| **CLI** | The local command front end | [Command layer design](Command-layer-design), [Host design](Host-design) |
-| **Harness** | The server in-process with headless clients, and its controls | [Harness design](Harness-design) |
+| **CLI** | The local command front end | [Command layer](Command-layer#front-ends), [Host](Host) |
+| **Harness** | The server in-process with headless clients, and its controls | [Harness](Harness), [Harness design](Harness-design) |
 | **Tools** | Bring-up, the content importer and validator, later the geometry bake | [Repository and releases](#repository-and-releases) |
 
 ## Decisions
 
-The systems step 3 builds first, the host, the gateway, the owners, persistence, the command layer and the harness, have design pages of their own, linked from [the systems](#the-systems). What's below is the rest of the core, and the decisions that span systems.
+The systems step 3 builds first, the host, the gateway, the owners, persistence, the command layer and the harness, have pages of their own, what's built and its design, linked from [the systems](#the-systems). What's below is the rest of the core, and the decisions that span systems.
 
 ### Ownership and the tick
 

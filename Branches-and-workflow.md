@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 48bb36d](https://img.shields.io/badge/bootstrap-48bb36d-6e7781)](https://github.com/NexusTomorrow/server/commit/48bb36d)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap e8da4aa](https://img.shields.io/badge/bootstrap-e8da4aa-6e7781)](https://github.com/NexusTomorrow/server/commit/e8da4aa)
 
 How the repository's branches are laid out, how a change reaches `main`, and why the tests run only when someone asks for them. To run them yourself, see [Running the tests](Running-the-tests).
 
@@ -61,7 +61,7 @@ Security problems are reported through GitHub's private vulnerability reporting,
 
 ### Releases
 
-When there's a server to run, a pushed tag will build a GitHub Release: a framework-dependent publish, one database migration bundle per schema, and checksums, versioned by date. A server deploys only tagged releases, which keeps the source it runs public. The [server core design](Server-core-design) has the detail.
+Releases aren't set up yet. Once they are, a pushed tag will build a GitHub Release: a framework-dependent publish, one database migration bundle per schema, and checksums, versioned by date. A server deploys only tagged releases, which keeps the source it runs public. The [server core design](Server-core-design) has the detail.
 
 ## Where the code lives
 

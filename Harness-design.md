@@ -1,6 +1,9 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
 
 The design for the test harness: the real server run in-process with headless clients that speak the client's protocol, and the scenarios that drive it. Step 3's first stage builds it with the pregame scenarios; the tick controls and the allocation gate come with the map side. Which tests run where, and what never leaves your machine, stay on [Server core design](Server-core-design#verification). [Roadmap](Roadmap) says how far the build has got.
+
+> [!NOTE]
+> **Step 3's first stage of this design is built.** [Harness](Harness) describes what's built; this page stays the direction for the rest.
 
 ## The idea
 

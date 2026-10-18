@@ -1,6 +1,9 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
 
 The design for the owners: the account owner, the realm owner and one owner per map instance, each holding its side of the game on one thread and reached only through its message queue. Step 3's first stage builds the owner base, the account owner and the realm owner; the map owners come with the map side, and how maps are scheduled and timed stays on [Server core design](Server-core-design#ownership-and-the-tick). [Roadmap](Roadmap) says how far the build has got.
+
+> [!NOTE]
+> **Step 3's first stage of this design is built.** [Owners](Owners) describes what's built; this page stays the direction for the rest.
 
 ## The idea
 

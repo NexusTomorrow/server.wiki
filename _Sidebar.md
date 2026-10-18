@@ -1,34 +1,32 @@
 **[Home](Home)**
 
-**Guides**
+**Running and working on it**
 
+- [Running a server](Running-a-server)
 - [Running the tests](Running-the-tests)
-
-**Explanation**
-
+- [Repository layout](Repository-layout)
 - [Code standard](Code-standard)
 - [Branches and workflow](Branches-and-workflow)
-- [Client protocol](Client-protocol)
 
-**Reference**
-
-- [Repository layout](Repository-layout)
-- [Messages](Messages)
-
-**Design**
+**The server core**
 
 - [Server core design](Server-core-design)
 - [Roadmap](Roadmap)
+- [Host](Host) · [design](Host-design)
+- [Gateway](Gateway) · [design](Gateway-design)
+- [Owners](Owners) · [design](Owners-design)
+- [Persistence](Persistence) · [design](Persistence-design)
+- [Command layer](Command-layer) · [design](Command-layer-design)
+- [Harness](Harness) · [design](Harness-design)
+
+**The protocol**
+
+- [Client protocol](Client-protocol)
+- [Messages](Messages)
 - [Codec design](Codec-design)
 - [Message audit design](Message-audit-design)
-- [Host design](Host-design)
-- [Gateway design](Gateway-design)
-- [Owners design](Owners-design)
-- [Persistence design](Persistence-design)
-- [Command layer design](Command-layer-design)
-- [Harness design](Harness-design)
 
-**About this wiki**
+**This wiki**
 
 - [Documentation standards](Documentation-standards)
 - [House style](Documentation-standards-house-style)

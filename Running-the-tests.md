@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 48bb36d](https://img.shields.io/badge/bootstrap-48bb36d-6e7781)](https://github.com/NexusTomorrow/server/commit/48bb36d)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap e8da4aa](https://img.shields.io/badge/bootstrap-e8da4aa-6e7781)](https://github.com/NexusTomorrow/server/commit/e8da4aa)
 
 Running the test suite on your own machine, and running it in CI on GitHub's runners if you have write access to the repository. Why CI runs only when dispatched is on [Branches and workflow](Branches-and-workflow).
 
@@ -11,11 +11,12 @@ Every test project's results, either in your terminal or as a `.trx` file from a
 ### What you need
 
 - The .NET 10 SDK from the 10.0.4xx band. `global.json` pins `10.0.400` and takes the latest patch in that band.
+- For the database tests: PostgreSQL 18, and `NEXUSTOMORROW_TEST_PG` set to a connection string for a role that can create databases. Each test makes its own database and drops it afterwards. Without the variable those tests skip; set `NEXUSTOMORROW_TEST_PG_REQUIRED=1` to make them fail instead, as CI does.
 - For CI runs: write access to [`NexusTomorrow/server`](https://github.com/NexusTomorrow/server) and the [GitHub CLI](https://cli.github.com/), signed in.
 
 ### How it works
 
-The tests use xUnit v3 on Microsoft Testing Platform, which `global.json` names as the test runner. That's why `dotnet test` takes the solution through `--solution`, and why options for the test framework itself go after a `--`. Each project under `Tests/` builds to its own test application.
+The tests use xUnit v3 on Microsoft Testing Platform, which `global.json` names as the test runner. That's why `dotnet test` takes the solution through `--solution`, and why options for the test framework itself go after a `--`. Each project under `Tests/` builds to its own test application, except the two that support the rest, `NexusTomorrow.Testing` and `NexusTomorrow.Harness`. In CI, a PostgreSQL 18 service runs beside the tests, so the database tests and the [harness](Harness) scenarios always run there.
 
 ## Run them locally
 
@@ -121,6 +122,11 @@ There are no test results to download, so read the log: `gh run view <run id> --
 | **Method words** | A `.cs` or `.md` file says how a fact about the client was found. The log lists each line | State the fact as a fact, and leave out how it was found |
 | **Build** | A compiler or analyser finding. Every warning is an error, style rules included, and a hot-path project also refuses its banned APIs | Fix it, or suppress the rule for that code with its reason, as `CONTRIBUTING.md` describes |
 | **Format** | `dotnet format` would change something | Build, run `dotnet format Source/NexusTomorrow.slnx`, and commit the result |
+| **Prepare PostgreSQL** | The test database's role or its password couldn't be set up | Dispatch the run again; if it fails the same way, read the step's log |
+
+### The database tests skip locally
+
+`NEXUSTOMORROW_TEST_PG` isn't set, or doesn't reach a PostgreSQL 18 server. Set it to a connection string for a role that can create databases, and set `NEXUSTOMORROW_TEST_PG_REQUIRED=1` if you'd rather they fail than skip.
 
 ### My pull request shows no checks
 
@@ -143,5 +149,6 @@ The workflow doesn't run on pull requests. A maintainer dispatches it on your br
 | Piece | Path |
 |---|---|
 | The SDK band and the test runner | `global.json` |
-| The CI workflow and its checks | `.github/workflows/test.yml` |
+| The CI workflow, its checks and its PostgreSQL service | `.github/workflows/test.yml` |
+| The test databases | `Tests/NexusTomorrow.Testing/PostgresTestDatabase.cs` |
 | Suppressing a rule with its reason | `CONTRIBUTING.md` |

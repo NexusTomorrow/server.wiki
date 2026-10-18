@@ -1,14 +1,15 @@
-![index, committed](https://img.shields.io/badge/index-committed-2ea44f) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781)
+![index, committed](https://img.shields.io/badge/index-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
 
-NexusTomorrow is a server for the WildStar client, build 16042 (the game's final patch), written in C# on .NET 10. It started from [NexusForever](https://github.com/NexusForever/NexusForever)'s `game_rework` branch and is building its own server core, so it doesn't run a game server yet.
+NexusTomorrow is a server for the WildStar client, build 16042 (the game's final patch), written in C# on .NET 10. It started from [NexusForever](https://github.com/NexusForever/NexusForever)'s `game_rework` branch and builds its own server core. Today a real client logs in through it and creates characters; entering the world comes next.
 
 > [!NOTE]
-> This wiki covers how the server is designed, how it's being built, and how we work on it. The repository's [README](https://github.com/NexusTomorrow/server/blob/bootstrap/README.md) is the front door.
+> This wiki covers how the server is designed, how it's built, and how we work on it. The repository's [README](https://github.com/NexusTomorrow/server/blob/bootstrap/README.md) is the front door.
 
 ## Start here
 
 | If you want to | Read |
 |---|---|
+| Run a server of your own and log in with your client | [Running a server](Running-a-server) |
 | Understand what we're building and why | [Server core design](Server-core-design) |
 | See what's built and what comes next | [Roadmap](Roadmap) |
 | Build the code and run the tests | [Running the tests](Running-the-tests) |
@@ -17,48 +18,40 @@ NexusTomorrow is a server for the WildStar client, build 16042 (the game's final
 
 ## Every page
 
-### Guides
+Grouped by area, each with its kind: guides give steps, references give facts to look up, explanations say why things are the way they are, and design pages say what we intend to build.
 
-Steps to a goal.
+### Running and working on it
 
-- [Running the tests](Running-the-tests) - the suite on your own machine, and in CI on GitHub's runners.
+- [Running a server](Running-a-server) (guide) - set up the database, extract your tables, start the server and log in with your client.
+- [Running the tests](Running-the-tests) (guide) - the suite on your own machine, and in CI on GitHub's runners.
+- [Repository layout](Repository-layout) (reference) - the root files, every project and what it depends on, the tests and the workflow.
+- [Code standard](Code-standard) (explanation) - Microsoft's conventions held by the build, and the handful of choices that are ours.
+- [Branches and workflow](Branches-and-workflow) (explanation) - `main`, `bootstrap` and throwaway test branches, and why the tests run only when dispatched.
 
-### Explanation
+### The server core
 
-Why things are the way they are.
+- [Server core design](Server-core-design) (design) - one process and one world, owners reached through the gateway's opcode table, declared messages, public hosting, and the client as ground truth.
+- [Roadmap](Roadmap) (design) - the six build steps, milestone one exactly, and where each step stands.
+- [Host](Host) (explanation) and [Host design](Host-design) (design) - the one process: its composition, the settings it checks at start, `migrate`, and the order it starts and stops in.
+- [Gateway](Gateway) (explanation) and [Gateway design](Gateway-design) (design) - the client ports and every connection: sign-on, the gate every message passes, the opcode table, keys and limits.
+- [Owners](Owners) (explanation) and [Owners design](Owners-design) (design) - one thread per owner over its message queue: the account and realm owners, the watchdog, and the protocols between owners.
+- [Persistence](Persistence) (explanation) and [Persistence design](Persistence-design) (design) - one PostgreSQL 18 database with a schema per owner, character id blocks, and the write-behind queue that keeps every key's work in order.
+- [Command layer](Command-layer) (explanation) and [Command layer design](Command-layer-design) (design) - typed admin commands, checked on the server and audited, and the first account commands.
+- [Harness](Harness) (explanation) and [Harness design](Harness-design) (design) - the real server in-process with headless clients, and the pregame scenarios.
 
-- [Code standard](Code-standard) - Microsoft's conventions held by the build, and the handful of choices that are ours.
-- [Branches and workflow](Branches-and-workflow) - `main`, `bootstrap` and throwaway test branches, and why the tests run only when dispatched.
-- [Client protocol](Client-protocol) - how the client talks to a server: its connections, the envelopes and keys, and the conversation from login to the end of the loading screen, as far as it's verified.
+### The protocol
 
-### Reference
-
-Facts to look up.
-
-- [Repository layout](Repository-layout) - the root files, every project and what it depends on, the tests and the workflow.
-- [Messages](Messages) - every client message by opcode, with its direction, how far it's verified, and a page per area giving each one's fields. Generated from the declarations.
-
-### Design
-
-What we intend to build.
-
-- [Server core design](Server-core-design) - one process and one world, owners reached through the gateway's opcode table, declared messages, public hosting, and the client as ground truth.
-- [Roadmap](Roadmap) - the six build steps, milestone one exactly, and where each step stands.
-- [Codec design](Codec-design) - one declaration per message with explicit widths, a generated reader and writer, and the client-facts table that checks them.
-- [Message audit design](Message-audit-design) - every message checked against the client before the core uses it, milestone one's first: verification rungs, neutral names, the full-layout check and the generated protocol reference.
-- [Host design](Host-design) - the one process: its composition, the settings it checks at start, and the order it starts and stops in.
-- [Gateway design](Gateway-design) - the client ports and every connection: sign-on, the verification gate, the opcode table, keys and hostile input.
-- [Owners design](Owners-design) - one thread per owner over its message queue: the account and realm owners, the protocols between owners, failure and the watchdog.
-- [Persistence design](Persistence-design) - one PostgreSQL 18 database with a schema per owner, id blocks, and the write-behind queue that keeps every key's work in order.
-- [Command layer design](Command-layer-design) - typed admin commands for every front end, checked on the server and audited, and the first account commands.
-- [Harness design](Harness-design) - the real server in-process with headless clients, its controls, and the pregame scenarios.
-
-## About
+- [Client protocol](Client-protocol) (explanation) - how the client talks to a server: its connections, the envelopes and keys, and the conversation from login to the end of the loading screen, as far as it's verified.
+- [Messages](Messages) (reference) - every client message by opcode, with its direction, how far it's verified, and a page per area giving each one's fields. Generated from the declarations.
+- [Codec design](Codec-design) (design) - one declaration per message with explicit widths, a generated reader and writer, and the client-facts table that checks them.
+- [Message audit design](Message-audit-design) (design) - every message checked against the client before the core uses it: verification rungs, neutral names, the full-layout check and the generated reference.
 
 ### This wiki
 
-- [Documentation standards](Documentation-standards) - page kinds, the status ladder and the header badges. Read it before you write a page.
-- [Documentation standards house style](Documentation-standards-house-style) - chapters, callouts, tables, diagrams, spelling and voice.
+- [Documentation standards](Documentation-standards) (index) - page kinds, the status ladder and the header badges. Read it before you write a page.
+- [Documentation standards house style](Documentation-standards-house-style) (index) - chapters, callouts, tables, diagrams, spelling and voice.
+
+## About
 
 ### What you bring
 

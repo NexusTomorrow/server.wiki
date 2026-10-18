@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-17](https://img.shields.io/badge/verified-2026--10--17-6e7781) [![bootstrap 48bb36d](https://img.shields.io/badge/bootstrap-48bb36d-6e7781)](https://github.com/NexusTomorrow/server/commit/48bb36d) [![run 2026-10-16](https://img.shields.io/badge/run-2026--10--16-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39061867784)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap e8da4aa](https://img.shields.io/badge/bootstrap-e8da4aa-6e7781)](https://github.com/NexusTomorrow/server/commit/e8da4aa) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39083384598)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area; pregame's are all on [Messages-Pregame](Messages-Pregame).
 
@@ -71,8 +71,10 @@ On a world connection the client checks neither. It reads only the realm id, and
 
 **Before any of the messages below, the client signs on over a separate text exchange.** It proves the account's password with SRP6 without ever sending it. Both sides then switch the exchange to RC4 under the key that proof produced, and the client receives a game token for the login.
 
+The exchange moves through fixed states, and the server accepts each request only in its own; [Gateway](Gateway#sign-on) has them. After logging in, the client sends one more sign-on request the server doesn't handle yet, which ends that connection and has the client reconnect to sign-on; it doesn't stop the login.
+
 > [!NOTE]
-> Sign-on isn't part of the message audit yet: it's a text protocol, not the bit-packed messages the audit covers. What's here is carried over from the old code, which a real client signs on against. Our one fix to it so far makes the proof's key always 64 bytes, where the old code produced 63 on about one login in 256.
+> Sign-on isn't part of the message audit: it's a text protocol, not the bit-packed messages the audit covers. Our own server runs it, and a real 16042 client signs on, logs in and reaches character select through it, which proves the proof, the key and the cipher match the client's.
 
 ### Logging in
 
@@ -184,8 +186,9 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 |---|---|
 | **Every message named here but `UnitCreate`, `PlayerState`, `ClientMovement` and `UnitMovement`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
 | **`UnitCreate` (`0x0262`), `PlayerState` (`0x025E`), `ClientMovement` (`0x0637`) and `UnitMovement` (`0x0638`)** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields |
-| **The order and the conditions on each step** | Established from the client, not yet seen in a game. They become the check at milestone one |
-| **Sign-on** | Carried over from the old code, which a real client signs on against; not yet part of the audit |
+| **The order and the conditions on each step** | Established from the client. Pregame's are seen with the real client up to character creation; world entry's become the check at milestone one |
+| **Sign-on** | Our own server's, and a real client signs on through it; a text exchange, outside the audit |
+| **The conversation up to character select and creation** | Seen with the real client against our own server; entering the world waits for the map side |
 
 ## Where the code lives
 
@@ -195,6 +198,7 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 | The login server's messages | `Source/NexusTomorrow.Network.Auth/Message/Model/` |
 | Character select, realm select and `EnterWorld` | `Source/NexusTomorrow.Network.World/Message/Model/Pregame/` |
 | The rest of world entry, one file per message until the client's areas are settled | `Source/NexusTomorrow.Network.World/Message/Model/` |
-| The sign-on exchange | `Source/NexusTomorrow.Network.Sts/` |
-| SRP6 and the packet cipher | `Source/NexusTomorrow.Cryptography/` |
+| The sign-on exchange | `Source/NexusTomorrow.Network.Sts/`, `Source/NexusTomorrow.Gateway/Sts/` |
+| SRP6 and RC4 | `Source/NexusTomorrow.Cryptography/` |
+| Frames, envelopes and the packet cipher | `Source/NexusTomorrow.Transport/` |
 | The check that holds each message to its rung | `Tests/NexusTomorrow.Network.Codec.Tests/Verification/` |

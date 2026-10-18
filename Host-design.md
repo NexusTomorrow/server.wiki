@@ -1,6 +1,9 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-16](https://img.shields.io/badge/verified-2026--10--16-6e7781)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
 
 The design for the host: the one process that builds the server from its configuration, checks that configuration and the database before it listens, and starts and stops everything in order. Step 3's first stage builds it, and [Roadmap](Roadmap) says how far that has got. Where the process runs and what a public deployment adds are on [Server core design](Server-core-design#hosting).
+
+> [!NOTE]
+> **Step 3's first stage of this design is built.** [Host](Host) describes what's built; this page stays the direction for the rest.
 
 ## The idea
 
