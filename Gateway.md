@@ -50,7 +50,7 @@ Every client message passes the same checks, in order:
 
 A dropped message is counted by opcode and reason, and logged at debug level.
 
-**The opcode table** has one row per client message the first stage admits: login's `LoginRequest` and the world's `WorldHello`, which end the connection past one a second, and character select's six requests, which are dropped past their rate. Every row names the owner the message goes to. A message that travels tagged has no row yet, so it's dropped: that waits for in-world routing.
+**The opcode table** has one row per client message the first stage admits. Each row names the owner the message goes to, its priority and its rate, and whether a message past that rate is dropped or ends the connection. [Gateway opcode table](Gateway-opcode-table) lists every row. A message that travels tagged has no row yet, so it's dropped: that waits for in-world routing.
 
 ### Sign-on
 

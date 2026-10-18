@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 8b753e2](https://img.shields.io/badge/bootstrap-8b753e2-6e7781)](https://github.com/NexusTomorrow/server/commit/8b753e2)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap efc697d](https://img.shields.io/badge/bootstrap-efc697d-6e7781)](https://github.com/NexusTomorrow/server/commit/efc697d) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39092971388)
 
 How to run the server on your own machine and log in with your own client. Today it takes the client from the login screen to character select and character creation; entering the world comes with the next stage.
 
@@ -53,7 +53,7 @@ The server is one process. Your client signs on, logs in and reaches character s
    account create <email> <password>
    ```
 
-   Quote a password that has spaces. `help` lists the commands.
+   Quote a password that has spaces. `help` lists the commands, and [Command layer commands](Command-layer-commands) has every one.
 7. **Start your client with `ClientConnector`,** pointed at `127.0.0.1`, and log in with that account. Copy `ClientConnector` into your client's `Client64` folder, beside the client; you can start it from there or from a shortcut. On its first run it asks for the host and language and saves them beside itself, and after that it starts the client straight away.
 
 ## Settings
@@ -98,6 +98,8 @@ Each system's full list is on its own page: [Gateway](Gateway#knobs), [Owners](O
 | `account create <email> <password>` | Creates an account, at the console |
 | `server status` | Accounts online, owner queues, the save backlog, the database |
 | `help` | Lists the commands |
+
+Every console command, with its permission, is on [Command layer commands](Command-layer-commands).
 
 ## Where the code lives
 

@@ -33,10 +33,10 @@ Grouped by area, each with its kind: guides give steps, references give facts to
 - [Server core design](Server-core-design) (design) - one process and one world, owners reached through the gateway's opcode table, declared messages, public hosting, and the client as ground truth.
 - [Roadmap](Roadmap) (design) - the six build steps, milestone one exactly, and where each step stands.
 - [Host](Host) (explanation) and [Host design](Host-design) (design) - the one process: its composition, the settings it checks at start, `migrate`, and the order it starts and stops in.
-- [Gateway](Gateway) (explanation) and [Gateway design](Gateway-design) (design) - the client ports and every connection: sign-on, the gate every message passes, the opcode table, keys and limits.
+- [Gateway](Gateway) (explanation), [Gateway design](Gateway-design) (design) and [Gateway opcode table](Gateway-opcode-table) (reference) - the client ports and every connection: sign-on, the gate every message passes, the opcode table and each of its rows, keys and limits.
 - [Owners](Owners) (explanation) and [Owners design](Owners-design) (design) - one thread per owner over its message queue: the account and realm owners, the watchdog, and the protocols between owners.
 - [Persistence](Persistence) (explanation) and [Persistence design](Persistence-design) (design) - one PostgreSQL 18 database with a schema per owner, character id blocks, and the write-behind queue that keeps every key's work in order.
-- [Command layer](Command-layer) (explanation) and [Command layer design](Command-layer-design) (design) - typed admin commands, checked on the server and audited, and the first account commands.
+- [Command layer](Command-layer) (explanation), [Command layer design](Command-layer-design) (design) and [Command layer commands](Command-layer-commands) (reference) - typed admin commands, checked on the server and audited, and every command with its permission.
 - [Harness](Harness) (explanation) and [Harness design](Harness-design) (design) - the real server in-process with headless clients, and the pregame scenarios.
 
 ### The protocol

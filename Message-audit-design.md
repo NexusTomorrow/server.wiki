@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 7c25b27](https://img.shields.io/badge/bootstrap-7c25b27-6e7781)](https://github.com/NexusTomorrow/server/commit/7c25b27) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39092007107)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap efc697d](https://img.shields.io/badge/bootstrap-efc697d-6e7781)](https://github.com/NexusTomorrow/server/commit/efc697d) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39092971388)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It runs alongside the core skeleton on the [Roadmap](Roadmap), milestone one's messages first, and builds on the declarations and facts check described on [Codec design](Codec-design). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -111,7 +111,7 @@ A tool in the repository, `Tools/NexusTomorrow.ProtocolReference`, loads the bui
 - **[`Messages`](Messages):** an index of every message by opcode.
 - **`Messages-<area>`:** one reference page per feature area, with a section per message giving its opcode, direction, rung and purpose, a table of its fields with width, encoding and meaning, union arms and array elements nested under their holders, and the conversation in prose where it's known.
 
-A message below `Purpose` shows its opcode, direction and layout only, marked unverified, and an area with no message at `Purpose` says its name is only a grouping. The pages are generated, so they follow [Documentation standards](Documentation-standards#generated-reference) exactly and are never edited by hand. The tool is in at `58cb3ba`, and its pages are generated again at each commit that moves a declaration they show.
+A message below `Purpose` shows its opcode, direction and layout only, marked unverified, and an area with no message at `Purpose` says its name is only a grouping. The same tool writes two pages from the server's own registries, [Gateway opcode table](Gateway-opcode-table) and [Command layer commands](Command-layer-commands), and each opcode table row links to its message's section. The pages are generated, so they follow [Documentation standards](Documentation-standards#generated-reference) exactly and are never edited by hand. The tool is in at `58cb3ba`, and its pages are generated again at each commit that moves a declaration they show.
 
 ### The order of the work
 

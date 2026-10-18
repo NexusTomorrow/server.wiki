@@ -13,10 +13,10 @@
 - [Server core design](Server-core-design)
 - [Roadmap](Roadmap)
 - [Host](Host) · [design](Host-design)
-- [Gateway](Gateway) · [design](Gateway-design)
+- [Gateway](Gateway) · [design](Gateway-design) · [opcode table](Gateway-opcode-table)
 - [Owners](Owners) · [design](Owners-design)
 - [Persistence](Persistence) · [design](Persistence-design)
-- [Command layer](Command-layer) · [design](Command-layer-design)
+- [Command layer](Command-layer) · [design](Command-layer-design) · [commands](Command-layer-commands)
 - [Harness](Harness) · [design](Harness-design)
 
 **The protocol**

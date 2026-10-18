@@ -33,7 +33,7 @@ A permission checked only in a front end is a permission anyone who gets past th
 
 ### The first commands
 
-The first stage's front end is the local console, which the host runs as an actor holding every permission. Roles arrive with in-game commands. The first commands are built: [Command layer](Command-layer#the-first-commands) lists them, with what's audited.
+The first stage's front end is the local console, which the host runs as an actor holding every permission. Roles arrive with in-game commands. The first commands are built: [Command layer commands](Command-layer-commands) lists them, and [Command layer](Command-layer#the-audit) says what's audited.
 
 ### Open
 

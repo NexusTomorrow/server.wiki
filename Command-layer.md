@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39087772844)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap efc697d](https://img.shields.io/badge/bootstrap-efc697d-6e7781)](https://github.com/NexusTomorrow/server/commit/efc697d) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39092971388)
 
 How the command layer works as built: one dispatcher behind every front end, the checks it runs, what it audits, and the first commands. The local console is the only front end so far; the web console, the player portal and in-game commands are on [Command layer design](Command-layer-design).
 
@@ -36,18 +36,9 @@ Every command that resolves leaves one audit row, denials included: the time, th
 
 ## The first commands
 
-> [!NOTE]
-> This list is kept by hand until the commands get a generated reference page. `help` at the console is the live list.
+[Command layer commands](Command-layer-commands) lists every command: its usage, the permission it needs, whether it's console-only and what it does. It's generated from the server's command list, `BuiltinCommands`, which the server registers its commands from too, so the page can't drift from what the server runs. `help` at the console lists the ones the actor typing it may run. `help`, a refused argument count and the page all show the same usage line.
 
-| Command | Permission | Console only | Does |
-|---|---|---|---|
-| **`account create <email> <password>`** | `account.create` | No | Creates an account that can log in: a random salt and an SRP6 verifier from the email in lower case. A password is 1 to 128 characters |
-| **`account suspend <email> <hours or forever> [reason]`** | `account.suspend` | Yes | Suspends an account, kicking its session if it's online. A reason is at most 200 characters |
-| **`account unsuspend <email>`** | `account.unsuspend` | Yes | Lifts the account's suspensions |
-| **`server status`** | `server.status` | No | The accounts online, each owner's queue, the write-behind backlog, and whether the database is reachable |
-| **`help`** | none | No | The commands the actor may run |
-
-An email is at most 254 characters and has to look like an address. Each command's answer waits for the owner, and for its commit where it writes.
+**The arguments have fixed limits:** an email is at most 254 characters and has to look like an address, a password is 1 to 128 characters, and a suspension's reason is at most 200. `account suspend` takes a number of hours or `forever`, and kicks the account's session if it's online. `account create` stores a random salt and an SRP6 verifier from the email in lower case. Each command's answer waits for the owner, and for its commit where it writes.
 
 ## Front ends
 
@@ -74,7 +65,7 @@ The field limits above are fixed in code.
 | Piece | Path |
 |---|---|
 | The dispatcher, definitions, actors and the line splitter | `Source/NexusTomorrow.Commands/` |
-| The account and server commands | `Source/NexusTomorrow.Commands/Builtin/` |
+| The account and server commands, and the list the server registers (`BuiltinCommands.cs`) | `Source/NexusTomorrow.Commands/Builtin/` |
 | The console front end | `Source/NexusTomorrow.Server/ConsoleFrontEnd.cs` |
 | The audit row | `Source/NexusTomorrow.Persistence/Ops/` |
 | Tests | `Tests/NexusTomorrow.Commands.Tests/` |
