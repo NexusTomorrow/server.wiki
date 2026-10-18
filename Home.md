@@ -49,7 +49,7 @@ Grouped by area, each with its kind: guides give steps, references give facts to
 
 - [Repository layout](Repository-layout) (reference) - the root files, every project and what it depends on, the tests and the workflow.
 - [Code standard](Code-standard) (explanation) - Microsoft's conventions held by the build, and the handful of choices that are ours.
-- [Branches and workflow](Branches-and-workflow) (explanation) - `main`, `bootstrap` and throwaway test branches, and why the tests run only when dispatched.
+- [Branches and workflow](Branches-and-workflow) (explanation), with [Branches and workflow design](Branches-and-workflow-design) (design) - `main`, `bootstrap` and throwaway test branches, why the tests run only when dispatched, and the agreed move to `dev` with a weekly step to `main`.
 - [Documentation standards](Documentation-standards) (index) - page kinds, the status ladder and the header badges. Read it before you write a page.
 - [Documentation standards house style](Documentation-standards-house-style) (index) - chapters, callouts, tables, diagrams, spelling and voice.
 
