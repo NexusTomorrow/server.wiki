@@ -78,7 +78,6 @@ Which map types start on a dedicated thread, and how many overruns promote a poo
 | Idea | What killed it |
 |---|---|
 | **A thread per map** | Every house is an instance, so thousands of mostly idle threads would each wake for their own tick, and once they outnumber the cores they're preempted mid-tick |
-| **Replaying missed ticks** | A tick that ran long would be followed by a burst of ticks with nothing new to do, and the burst would delay every other map in the pool |
 
 ## Verification status
 
