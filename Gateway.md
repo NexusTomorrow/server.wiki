@@ -115,6 +115,7 @@ Sign-on's header and body caps and the writer's batch of 64 are fixed in code.
 - Sign-on answers every refusal with one error, until the client's other codes are verified.
 - The opcode table holds pregame rows only; in-world routing comes with the map side.
 - A logged-in connection has no idle limit yet.
+- Sending still needs `Fields`; the per-member rule for sending ([Message audit design](Message-audit-design#the-test-that-holds-it)) is built with the map side.
 
 ## Where the code lives
 

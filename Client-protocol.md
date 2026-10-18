@@ -185,7 +185,7 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 | Part | Basis |
 |---|---|
 | **Every message named here but `UnitCreate`, `PlayerState`, `ClientMovement` and `UnitMovement`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
-| **`UnitCreate` (`0x0262`), `PlayerState` (`0x025E`), `ClientMovement` (`0x0637`) and `UnitMovement` (`0x0638`)** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields |
+| **`UnitCreate` (`0x0262`), `PlayerState` (`0x025E`), `ClientMovement` (`0x0637`) and `UnitMovement` (`0x0638`)** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields. The server may send the three it sends once every member it sets is verified, and handle the client's `ClientMovement` once its fields are |
 | **The order and the conditions on each step** | Established from the client. Pregame's are seen with the real client up to character creation; world entry's become the check at milestone one |
 | **Sign-on** | Our own server's, and a real client signs on through it; a text exchange, outside the audit |
 | **The conversation up to character select and creation** | Seen with the real client against our own server; entering the world waits for the map side |
