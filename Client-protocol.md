@@ -164,7 +164,7 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 
 ### Leaving
 
-**Logging out.** The client asks to leave the world with `LogoutRequest` (`0x00BF`), the same request however the player chose to leave, and can cancel it with another while it's still counting down. The server's `LogoutCountdown` (`0x0092`) starts the countdown, or cancels the pending request. While a request is pending, the client sends `LogoutConfirm` (`0x00C0`) once: when the countdown ends, or at once when the player confirms.
+**Logging out.** The client asks to leave the world with `LogoutRequest` (`0x00BF`), the same request however the player chose to leave: whether it was logging out or exiting the game, the client keeps to itself. It can cancel the request with another while it's still counting down. The server's `LogoutCountdown` (`0x0092`) starts the countdown, or cancels the pending request. While a request is pending, the client sends `LogoutConfirm` (`0x00C0`) once: when the countdown ends, or at once when the player confirms.
 
 | Message | Opcode | Taken on | The client |
 |---|---|---|---|
