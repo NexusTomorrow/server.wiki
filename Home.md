@@ -32,14 +32,14 @@ Grouped by area, each with its kind: guides give steps, references give facts to
 
 - [Server core design](Server-core-design) (design) - one process and one world, owners reached through the gateway's opcode table, declared messages, public hosting, and the client as ground truth.
 - [Roadmap](Roadmap) (design) - the six build steps, milestone one exactly, and where each step stands.
-- [Host](Host) (explanation) and [Host design](Host-design) (design) - the one process: its composition, the settings it checks at start, `migrate`, and the order it starts and stops in.
+- [Host](Host) (explanation), with [Host lifecycle](Host-lifecycle) (reference), and [Host design](Host-design) (design) - the one process: its composition, the settings it checks at start, `migrate`, and the order it starts and stops in.
 - [Gateway](Gateway) (explanation), with [Gateway connections](Gateway-connections), [Gateway sign-on](Gateway-sign-on), [Gateway gate](Gateway-gate), [Gateway limits](Gateway-limits) and [Gateway opcode table](Gateway-opcode-table) (reference), and [Gateway design](Gateway-design) (design) - the client ports and every connection: sign-on, the gate every message passes, the opcode table and each of its rows, keys and limits.
 - [Owners](Owners) (explanation), with [Owners base](Owners-base), [Owners account](Owners-account) and [Owners realm](Owners-realm) (reference), and [Owners design](Owners-design) (design) - one thread per owner over its message queue: the account, realm and map owners, the watchdog, and the protocols between owners.
 - [Map scheduler design](Map-scheduler-design) (design) - every map ticked to its own deadline on a shared pool or a thread of its own, missed ticks skipped, the tick and the update interval.
 - [Timer wheel design](Timer-wheel-design) (design) - every rule in milliseconds: each owner's timers, waits and cooldowns, fired in order without allocating.
 - [Persistence](Persistence) (explanation), with [Persistence schemas](Persistence-schemas) and [Persistence write-behind](Persistence-write-behind) (reference), and [Persistence design](Persistence-design) (design) - one PostgreSQL 18 database with a schema per owner, character id blocks, and the write-behind queue that keeps every key's work in order.
-- [Command layer](Command-layer) (explanation), [Command layer design](Command-layer-design) (design) and [Command layer commands](Command-layer-commands) (reference) - typed admin commands, checked on the server and audited, and every command with its permission.
-- [Harness](Harness) (explanation) and [Harness design](Harness-design) (design) - the real server in-process with headless clients, and the pregame scenarios.
+- [Command layer](Command-layer) (explanation), with [Command layer dispatcher](Command-layer-dispatcher) and [Command layer commands](Command-layer-commands) (reference), and [Command layer design](Command-layer-design) (design) - typed admin commands, checked on the server and audited, and every command with its permission.
+- [Harness](Harness) (explanation), with [Harness server](Harness-server) and [Harness scenarios](Harness-scenarios) (reference), and [Harness design](Harness-design) (design) - the real server in-process with headless clients, and the pregame scenarios.
 
 ### The protocol
 

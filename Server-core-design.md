@@ -103,7 +103,7 @@ The core is built as these systems. Each one's design is on this page until the 
 | **Encounters** | C# scripts bound by data id, the signal router, waits | [Content and encounters](#content-and-encounters) |
 | **Command layer** | Typed admin commands, permission checks and the audit | [Command layer](Command-layer), [Command layer design](Command-layer-design) |
 | **Web host** | The admin console and the player portal | [Admin console and player portal](#admin-console-and-player-portal) |
-| **CLI** | The local command front end | [Command layer](Command-layer#front-ends), [Host](Host) |
+| **CLI** | The local command front end | [Command layer dispatcher](Command-layer-dispatcher#front-ends), [Host](Host) |
 | **Harness** | The server in-process with headless clients, and its controls | [Harness](Harness), [Harness design](Harness-design) |
 | **Tools** | Bring-up, the content importer and validator, later the geometry bake | [Repository and releases](#repository-and-releases) |
 

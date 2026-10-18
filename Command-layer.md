@@ -1,10 +1,10 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap efc697d](https://img.shields.io/badge/bootstrap-efc697d-6e7781)](https://github.com/NexusTomorrow/server/commit/efc697d) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39092971388)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
 
-How the command layer works as built: one dispatcher behind every front end, the checks it runs, what it audits, and the first commands. The local console is the only front end so far; the web console, the player portal and in-game commands are on [Command layer design](Command-layer-design).
+How the command layer works as built, and why: one dispatcher behind every front end, checking, running and auditing every admin action. The facts to look up are on [Command layer dispatcher](Command-layer-dispatcher) and the generated [Command layer commands](Command-layer-commands); the web console, the player portal and in-game commands are on [Command layer design](Command-layer-design).
 
-## The shape
+## How it fits together
 
-An admin action is a command: a definition naming its parameters, its permission, whether it's console-only, and what it runs. A front end hands the dispatcher one line of text and the actor who typed it, and gets one reply back.
+### The shape
 
 ```mermaid
 flowchart TD
@@ -14,37 +14,19 @@ flowchart TD
     D -->|"one audit row"| WB["Write-behind queue"]
 ```
 
-**The dispatcher runs its checks in this order,** and stops at the first that fails:
+**An admin action is a command:** a definition naming its parameters, its permission, whether it's console-only, and what it runs. The server registers its commands from one list, and the commands page is generated from the same list, so the two can't disagree.
 
-1. The line splits into words, double quotes holding a phrase together. An empty line, or one with an open quote, is refused.
-2. `help` lists the commands the actor may run, with their usage.
-3. The command is found by its two-word name, then its one-word name.
-4. The actor has to hold the command's permission.
-5. A console-only command is refused from in game.
-6. A line with control characters or broken text is refused.
-7. The number of arguments has to fit; the reply shows the usage when it doesn't.
-8. Each argument passes its parameter's own check.
-9. The command runs. One that throws is logged and answered as failed.
+**One dispatcher behind every front end.** A front end hands it one line of text and the actor who typed it, and gets one reply back. The dispatcher checks the permission on the server, runs the command, and writes one audit row, whichever front end the line came from ([Command layer dispatcher](Command-layer-dispatcher)).
 
-**A command ends one of four ways:** done, refused (understood and declined), denied (for want of a permission, or console-only), or failed. The permission check comes before the argument checks, so an actor without the permission learns only that it's denied.
+**A command changes state only through its owner.** It posts to the owner that holds what it changes and waits for the reply, and for the commit where it writes, so a command never writes state an owner holds.
 
-### The audit
+### Why it's built this way
 
-Every command that resolves leaves one audit row, denials included: the time, the actor, the front end, the action, its target, the other arguments, the address and the outcome. Rows go through the write-behind queue into the `ops` schema, one after another in order, and each value is cut to its column's width so a row can't fail to save. An empty line, a line that doesn't parse, an unknown command and `help` leave none.
+A permission checked only in a front end is a permission anyone who gets past that front end can skip. One dispatcher behind every front end means one place to check, one place to audit, and the same command doing the same thing from the console, the web or in game. The [harness](Harness) drives the server through these same commands, which is why the layer came first.
 
-**A secret stays out of the audit, the reply and the log.** A value is recorded only when its parameter isn't secret and the value passes that parameter's check, so a password typed into the email slot isn't recorded either. A usage line shows parameter names, never values.
-
-## The first commands
-
-[Command layer commands](Command-layer-commands) lists every command: its usage, the permission it needs, whether it's console-only and what it does. It's generated from the server's command list, `BuiltinCommands`, which the server registers its commands from too, so the page can't drift from what the server runs. `help` at the console lists the ones the actor typing it may run. `help`, a refused argument count and the page all show the same usage line.
-
-**The arguments have fixed limits:** an email is at most 254 characters and has to look like an address, a password is 1 to 128 characters, and a suspension's reason is at most 200. `account suspend` takes a number of hours or `forever`, and kicks the account's session if it's online. `account create` stores a random salt and an SRP6 verifier from the email in lower case. Each command's answer waits for the owner, and for its commit where it writes.
-
-## Front ends
-
-**The local console** reads each line from the server's standard input and dispatches it as the actor `console`, which holds every permission. It runs when `Cli:Enabled` is on, the default, and input isn't redirected. [Host](Host) has where it starts.
-
-In game and the web are front ends the dispatcher already knows by name, with no code behind them yet.
+| Idea | What killed it |
+|---|---|
+| **Permission checks only in the console's interface** | Any account that gets in could grant itself any role. Every command checks its permission on the server |
 
 ## Knobs
 
@@ -52,13 +34,9 @@ In game and the web are front ends the dispatcher already knows by name, with no
 |---|---|---|
 | **`Cli:Enabled`** | on | Whether the server reads commands from its console |
 
-The field limits above are fixed in code.
-
 ## Known edges
 
-- Console-only commands are refused only from in game; decide how the web front end is treated before it's built.
-- `help` lists console-only commands to an in-game actor who holds their permission.
-- Roles and in-game GM commands arrive after the first stage, so the console actor's every-permission is the only grant.
+- The local console is the only front end so far, and its actor holds every permission; roles arrive with in-game commands.
 
 ## Where the code lives
 
