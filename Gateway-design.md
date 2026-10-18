@@ -22,7 +22,6 @@ flowchart TD
     C["Client"] -->|"STS, 6600"| STS["Sign-on connection"]
     C -->|"login, 23115"| LC["Login connection"]
     C -->|"world, 24000"| WC["World connection"]
-    STS -->|"read salt and verifier"| AD["Account directory"]
     STS -->|"issue a game token"| AO["Account owner"]
     LC -->|"redeem the game token"| AO
     WC -->|"redeem the session key"| AO
@@ -30,7 +29,7 @@ flowchart TD
     WC -->|"tagged world messages"| MO["The session's map"]
 ```
 
-The owners are on [Owners design](Owners-design), and the account directory, the one read the gateway makes itself, is on [Persistence design](Persistence-design).
+The owners are on [Owners design](Owners-design). Sign-on also reads the account's salt and verifier from the account directory, the one read the gateway makes itself, which is on [Persistence design](Persistence-design).
 
 ## Decisions
 

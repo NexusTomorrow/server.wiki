@@ -77,11 +77,11 @@ Every account change a map asks for, and every account grant a map receives, goe
 
 **A map ticks in a fixed order:** drain the message queue, run due timers, update active entities, drain the event queue, flush replication on the update interval, and hand dirty state to the write-behind queue. The second stage builds the drain, the timers and the saves; entity updates, events and the flush come with other players and creatures. Every tick records its duration and allocations, and a steady-state tick allocates nothing.
 
-**What a map keeps of a character:** its world, zone, position and facing. The zone comes from the client's own reports (`WorldReady` and `ZoneChange`), and a report of zone 0 keeps the zone the character stood in: on taking control the client repeats the zone it last reported, which is 0 when it hasn't reported one yet. Position and facing come from the client's movement, applied once the client holds control.
+**What a map keeps of a character:** its world, zone, position and facing. The zone comes from the client's own reports (`0x00F2` `WorldReady` and `0x063A` `ZoneChange`), and a report of zone 0 keeps the zone the character stood in: on taking control the client repeats the zone it last reported, which is 0 when it hasn't reported one yet. Position and facing come from the client's movement, applied once the client holds control.
 
 **Saves are staggered and only when something changed.** A character's first save falls at a random point within one save interval of its arrival, and each next one an interval after the last, so a map full of arrivals never saves in step. A save is queued only while the character changed since its last one, and once more on every hand back.
 
-**Logging out follows the client's own steps.** The client sends the same request however the player chose to leave. The map answers it with a countdown, zero for now, waits for the client's confirmation, hands the character back, and sends `WorldLogout` to return the client to character select on the same connection ([Client protocol](Client-protocol#leaving)).
+**Logging out follows the client's own steps.** The client sends the same request however the player chose to leave. The map answers it with a countdown, zero for now, waits for the client's confirmation, hands the character back, and sends `0x0594` `WorldLogout` to return the client to character select on the same connection ([Client protocol](Client-protocol#leaving)).
 
 **The hand back runs in one order:** the map removes the character, cancels its timer, queues its save, posts the return to the realm, and only then lets the session go. The save is queued before the return, so a load the realm queues after the return, on the same key, reads it.
 

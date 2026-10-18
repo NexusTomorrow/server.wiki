@@ -6,7 +6,7 @@ The design for the map scheduler: how every map in the process gets its ticks, o
 
 ### In short
 
-A map is ticked, never threaded. A pool of threads takes whichever map's deadline is earliest and has come, runs one tick to completion, and puts the map back with its next deadline. A map placed on a dedicated thread runs alone on it. A map never ticks on two threads at once, and a deadline missed while a tick ran is skipped, not replayed.
+A map is ticked, never threaded: a pool of threads takes whichever map's deadline is earliest and has come, runs one tick to completion, and puts the map back with its next deadline. A map placed on a dedicated thread runs alone on it. No map ticks on two threads at once, and a deadline missed while a tick ran is skipped, not replayed.
 
 ### Why
 
