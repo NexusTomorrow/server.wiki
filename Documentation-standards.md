@@ -227,6 +227,8 @@ When the code lands, the truth moves off the design page and onto Reference and 
 > [!WARNING]
 > A shipped design is never left at `published`. That's how a wiki starts lying about what the server does.
 
+**A design built in stages ships stage by stage.** As each stage lands, its decisions, and the alternatives rejected for them, move off the design page onto the system's explanation and reference pages: moved, not copied. The design page keeps only what isn't built, so it stays `published` truthfully, and its opening paragraph names the page that describes what's built. Once nothing on it is still to build, it's `superseded` by the system's pages.
+
 ### Superseding and renaming
 
 1. Add a banner to the old page and set its status to `superseded`.
