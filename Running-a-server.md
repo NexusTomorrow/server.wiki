@@ -54,7 +54,7 @@ The server is one process. Your client signs on, logs in and reaches character s
    ```
 
    Quote a password that has spaces. `help` lists the commands.
-7. **Start your client with `ClientConnector`,** pointed at `127.0.0.1`, and log in with that account.
+7. **Start your client with `ClientConnector`,** pointed at `127.0.0.1`, and log in with that account. Put `ClientConnector` in your client's `Client64` folder and start it from there: on its first run it asks for the host and language and saves them beside itself, and after that it starts the client straight away.
 
 ## Settings
 
@@ -87,6 +87,7 @@ Each system's full list is on its own page: [Gateway](Gateway#knobs), [Owners](O
 | **The original launcher opens instead of the game** | Start the client with `ClientConnector`: the client only connects to a server when its command line begins with `/auth` |
 | **Logins are refused** | The database is unreachable; `server status` at the console says so |
 | **The client keeps reconnecting to sign-on after logging in** | Expected for now: it sends a sign-on request the server doesn't handle yet, which doesn't stop the login |
+| **`ClientConnector` fails on its first run** | Put it in your client's `Client64` folder and start it from there |
 | **You want to see what the client and server exchange** | Set `Logging__LogLevel__NexusTomorrow.Gateway` to `Debug` and restart: every message in and out is logged by opcode and name, never its values |
 
 ## Quick reference

@@ -22,7 +22,7 @@ The order follows what each step needs to be tested at all.
 
 | Step | Delivers | Done when | Status |
 |---|---|---|---|
-| **1. Repository** | The seeded repository, cut to the leaves that carry over, renamed, with nullable reference types on, tests and CI | Builds green with the leaves alone | Done on `main`, one check owed |
+| **1. Repository** | The seeded repository, cut to the leaves that carry over, renamed, with nullable reference types on, tests and CI | Builds green with the leaves alone | Done on `main` |
 | **2. Codec** | The declaration format, the source generator, a converter from the old message models, the client-facts table and its check | Every message declared; the facts check passes after fixing what it reports | Done on `main`: stage 3 closed after its review at `c6b56e9`. All 1,119 of the client's messages declared, 1,087 agree with the client's full layouts, 43 disagreements pinned. The message audit carries on alongside step 3: pregame has 41 of its 42 messages verified to their fields, world entry six and movement three |
 | **3. Core skeleton** | Owners and their message queues, the map scheduler, the timer wheel, the gateway and transport, the write-behind queue, the command layer and CLI, the test harness | Harness scenarios for routing, the owner protocols, saves and the allocation gate pass | Stage 1, the pregame slice, is done on `main` at `e8da4aa`: the real client logs in through our own server and creates a character, on PostgreSQL 18, with no part of the old server running. Its systems are on [Host](Host), [Gateway](Gateway), [Owners](Owners), [Persistence](Persistence), [Command layer](Command-layer) and [Harness](Harness), and [Running a server](Running-a-server) has how to run it. Stage 2, the map side, is next |
 | **4. Milestone one** | Pregame on the lifted login front door; character list, create and select; world entry; movement relay; seeing others; `/say` | The milestone scenarios pass, and an in-game pass shows no add-on errors | Planned |
@@ -62,7 +62,7 @@ Done on `main`:
 - nullable reference types on in nine of the eleven projects, with `Network.Auth` and `Network.World` left for step 2, which has since turned them on;
 - the code standard adopted and enforced in the build, with the tree normalized, formatted and renamed to it.
 
-One run-time check is still owed, on a machine with a client: `ClientConnector` writing its `config.json` from the first-run prompts and starting the client. It changed shape in the nullable work, and only a real run proves the reflection-bound settings it now reads. The other, `MapGenerator` extracting tables from a real client, is done: it extracted all 384 for step 3's first stage.
+Both run-time checks the nullable work left owed are done, on a machine with a client: `MapGenerator` extracted all 384 tables for step 3's first stage, and `ClientConnector` wrote its `config.json` from the first-run prompts and started the client. `ClientConnector` has to be run from the client's `Client64` folder for now: from anywhere else it writes its settings where it doesn't read them.
 
 ### Step 2
 
@@ -104,8 +104,8 @@ The codec is built in three stages, and the first two are on `main`, each review
 | **Steps 1 and 2, and step 3's first stage, build and their tests pass** | The CI run in the header badge: 724 of 724, step 1's seven among them |
 | **The SRP6 key fix** | A test that fails on the old derivation and passes on the new one |
 | **`MapGenerator` still works** | Run against a real client for step 3's first stage: all 384 tables extracted |
-| **`ClientConnector` still works** | Not run since the nullable work. Owed, as above |
-| **The pregame server works with the real client** | The client logged in and created a character on our server; a wrong password and a mixed-case email are still to be tried with it |
+| **`ClientConnector` still works** | Run against a real client: it asked for the host and language, wrote `config.json` and started the client. Only from the client's `Client64` folder, as above |
+| **The pregame server works with the real client** | The client logged in and created a character on our server; a mixed-case email logs in too; a wrong password is still to be tried with it |
 | **Milestone one's message list** | Established from the client; the in-game pass that opens every window once is still to do |
 
 ## Open questions

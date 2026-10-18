@@ -140,7 +140,7 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 
 - Every message, nested type and field carries a neutral name built from its opcode and position (`Client009A`, `Unknown0`) until it's checked against the client. Pregame, world entry and movement have been, and their messages carry the names the check gave them. Pregame's sit in `Message/Model/Pregame/` and the `Network` and `Network.Auth` model folders; world entry's and movement's sit in the world model root and its `PlayerPath/` folder until the client's areas are settled. The verification check pins the 1,068 messages not yet read to their fields as unverified. The ones the old code never had sit in the world model folders by opcode range, a grouping that claims nothing.
 - The facts check pins 43 disagreements with the client's full layouts, each with its reason. The message audit settles them as it checks each feature area.
-- `ClientConnector` hasn't been run against a real client since the nullable work changed how it reads its settings. `MapGenerator` has: it extracted all 384 tables for the first stage's check with a real client.
+- `MapGenerator` and `ClientConnector` both work against a real client since the nullable work changed how they read their settings. `ClientConnector` has to be run from the client's `Client64` folder: from anywhere else it writes `config.json` to the current folder but reads it from its own, so its first run fails.
 - Permissions beyond the console's and the GM command definitions aren't here yet; roles and in-game commands come after the first stage.
 - Selecting a character can't enter the world until the map side is built.
 
