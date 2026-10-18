@@ -71,7 +71,7 @@ On a world connection the client checks neither. It reads only the realm id, and
 
 **Before any of the messages below, the client signs on over a separate text exchange.** It proves the account's password with SRP6 without ever sending it. Both sides then switch the exchange to RC4 under the key that proof produced, and the client receives a game token for the login.
 
-The exchange moves through fixed states, and the server accepts each request only in its own; [Gateway](Gateway#sign-on) has them. After logging in, the client also asks for its account's verified addresses; the server answers with an empty list, which the client takes as ready.
+The exchange moves through fixed states, and the server accepts each request only in its own; [Gateway sign-on](Gateway-sign-on) has them. After logging in, the client also asks for its account's verified addresses; the server answers with an empty list, which the client takes as ready.
 
 > [!NOTE]
 > Sign-on isn't part of the message audit: it's a text protocol, not the bit-packed messages the audit covers. Our own server runs it, and a real 16042 client signs on, logs in and reaches character select through it, which proves the proof, the key and the cipher match the client's.

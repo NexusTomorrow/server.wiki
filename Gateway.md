@@ -1,88 +1,37 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 029ceb6](https://img.shields.io/badge/bootstrap-029ceb6-6e7781)](https://github.com/NexusTomorrow/server/commit/029ceb6) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39091424166)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
 
-How the gateway works as built: the three client ports, the sign-on exchange, the login and world connections, the gate every message passes, and the limits on all of it. It covers the transport underneath too: frames, envelopes and the packet cipher. In-world routing comes with the map side; the design is on [Gateway design](Gateway-design), and the conversation the client holds is on [Client protocol](Client-protocol).
+How the gateway works as built, and why: the three client ports, what each connection does with the client, the gate every message passes, and the limits at the door. The facts to look up are on [Gateway connections](Gateway-connections), [Gateway sign-on](Gateway-sign-on), [Gateway gate](Gateway-gate), [Gateway limits](Gateway-limits) and the generated [Gateway opcode table](Gateway-opcode-table). What's still to build is on [Gateway design](Gateway-design), and the conversation the client holds is on [Client protocol](Client-protocol).
 
-## The shape
+## How it fits together
+
+### The shape
 
 ```mermaid
 flowchart TD
     C["Client"] -->|"STS, 6600"| STS["Sign-on connection"]
     C -->|"login, 23115"| LC["Login connection"]
     C -->|"world, 24000"| WC["World connection"]
-    STS -->|"read salt and verifier"| AD["Account directory"]
     STS -->|"issue a game token"| AO["Account owner"]
     LC -->|"redeem the game token"| AO
     WC -->|"redeem the session key"| AO
-    WC -->|"list, create, delete, rename, select"| RO["Realm owner"]
+    WC -->|"character select"| RO["Realm owner"]
 ```
 
-Each port has a Kestrel connection handler. A handler takes a slot from the per-address connection limit, refusing past it, and hands the connection to its class.
+**Three ports, one gateway.** Sign-on (STS), login and the world each listen on a port of their own, through a Kestrel connection handler that takes a slot from the per-address connection limit and hands the connection to its class.
 
-### A game connection
+**The three connections pass the client along.** Sign-on proves the password and ends in a game token from the account owner. The login connection redeems that token and hands the client the world's address and a session key. The world connection redeems the session key, then carries character select to the realm owner. [Gateway sign-on](Gateway-sign-on) and [Gateway connections](Gateway-connections) have each step.
 
-The login and world connections share one base: a read loop and a single writer.
+**The gateway runs the login exchange itself.** It's the one part of the server that reads the database on a client's behalf, for the account's salt and verifier from the account directory ([Persistence](Persistence)), and it can because it owns no game state. The account owner only decides: who may play, and the game tokens and session keys it issues and redeems.
 
-**In:**
+**Every game connection has one shape:** a read loop that frames each message, answers the transport ping, checks the message and hands it on, and a single writer per session that drains its outbound queue in order under the session's current key. Keys switch exactly where the client switches them, so a message that arrives in the same read as the one that changed the key is decoded under the new one.
 
-1. The read loop takes one frame at a time: a 32-bit length that counts itself, a 16-bit opcode, then the body. A frame shorter than its own header or longer than `MaxClientFrameBytes` ends the connection, judged before the body arrives.
-2. A transport ping, opcode 0 with a one-byte body, is answered with opcode 1 carrying the same byte.
-3. Every other frame goes through the gate below, then the rate limit, then the connection's handler. The next frame isn't decoded until the handler returns.
+**Nothing reaches an owner unchecked.** Every client message passes [the gate](Gateway-gate): a verified declaration, a row in the opcode table, and that row's rate limit. The row, not the message, names the owner it goes to.
 
-**Out:**
+### Why it's built this way
 
-1. An owner or the connection sends a message; one below `Fields` can't be sent at all.
-2. It joins the session's bounded outbound queue without waiting. A full queue ends the connection.
-3. The one writer drains the queue in order, wraps each message in its envelope under the session's current key, and flushes every 64 messages and when the queue empties.
+The client holds one socket per session and tags most of its messages with where their first check runs, so one place has to hold the sockets and decide where every message goes. Keeping that place free of game state lets it do the slow part of a login, reading the account's credentials, without holding up an owner.
 
-**Keys switch between messages.** A key change takes effect on the receive side at once, and on the send side exactly between the messages queued before and after it. Both connections start under the key the build fixes. The world connection switches to the session key as soon as it reads `WorldHello`, so the client's next message, even in the same read, is decoded under the new key.
-
-### The gate
-
-Every client message passes the same checks, in order:
-
-| Check | If it fails |
-|---|---|
-| The frame is a client envelope, its length is its own, and anything nested in it is one already-encoded message | The connection ends |
-| The opcode has a row in the opcode table | Dropped and counted; the session carries on |
-| The opcode isn't switched off in `DisabledOpcodes` | Dropped and counted |
-| The message is declared and verified to `Fields` or beyond | Dropped and counted, never read |
-| The body reads cleanly, with less than a byte left over | The connection ends |
-
-A dropped message is counted by opcode and reason, and logged at debug level.
-
-**The opcode table** has one row per client message the first stage admits. Each row names the owner the message goes to, its priority and its rate, and whether a message past that rate is dropped or ends the connection. [Gateway opcode table](Gateway-opcode-table) lists every row. A message that travels tagged has no row yet, so it's dropped: that waits for in-world routing.
-
-### Sign-on
-
-Sign-on is a text exchange, a request at a time, on its own connection. It moves through four states, and each request is accepted only in its own:
-
-| State | Accepts | Then |
-|---|---|---|
-| **New** | Connect | Connected |
-| **Connected** | Login start, answered with a salt and the server's public value | Login started |
-| **Login started** | Key data, the client's proof | Authenticated on a good proof; back to Connected on a wrong one, so the client may retry |
-| **Authenticated** | Login finish, the account list, a game token request, and the client's request for its account's verified addresses, answered with an empty list, which the client takes as ready | Stays |
-
-A ping is accepted in any state. Anything else, or anything out of order, ends the connection without an answer.
-
-- **The proof** is SRP6 over SHA-256, with the account name in lower case as its identity, and the client's proof compared in fixed time. After the proof, both directions turn to RC4 under the proof's key. The client's bytes are decrypted from the end of its key data request, including any already read behind it.
-- **An unknown account** gets a salt and verifier derived from `UnknownAccountSecret`, stable per name. Its exchange runs exactly like a real one and fails at the proof, so nothing tells an attacker which accounts exist. Looking an account up costs the same work either way.
-- **Every refusal** carries the one error the client is known to take for a failed login, and some end the connection after it: a database that's unreachable, too many attempts from one address, or key values out of range.
-- **The game token** comes from the account owner once the client asks for it, and the time limit for logging in lifts then.
-
-### Login and world
-
-**The login connection** greets the client with a bare `ServerHello`, takes one `LoginRequest`, and redeems its game token with the account owner. On a grant it sends `LoginAccepted` and `RealmHandoff`: the world's address and port, an echo value, the realm's details and the session key. A wrong build, a database that's unreachable or too many attempts get `LoginDenied` with the general result, and a second `LoginRequest` ends the connection.
-
-**The world connection** greets inside the world envelope, takes `WorldHello` before anything else, switches to the session key and redeems it. After that it takes character select's requests and hands them to the realm owner. Closing it takes the account offline.
-
-### Limits
-
-- **Before a login completes,** every connection has `PreAuthTimeout` to get there. After a grant there's no idle limit yet.
-- **Login attempts** are limited per address per minute, IPv4 and its IPv6-mapped form counted as one. A refused attempt doesn't extend the wait.
-- **Disconnecting** sends what's already queued, then gives the connection `DisconnectGrace` before closing it by force, so a client that stops reading can't hold it open.
-- **No secret is ever logged:** not a password, salt, verifier, game token, session key, RC4 key or account name.
-- **At debug level the gateway logs the message flow:** each game message decoded, dropped, malformed or sent, by connection, opcode and type name, never its values, and each refused sign-on request by its method and address, in printable characters and cut at 80. It's off unless `Logging:LogLevel:NexusTomorrow.Gateway` is `Debug`, and costs nothing while off.
+The ports face whoever can reach them, so the limits belong at the door. Every port caps the frame size and the connections per address, and times out a connection that hasn't logged in ([Gateway limits](Gateway-limits)). The frame is the one allocation a client controls: the codec's reader bounds every count and string by the bits left in the body, so capping the frame bounds them all. An unknown account's sign-on runs exactly like a real one and fails at the proof, so nothing tells an attacker which accounts exist, and no secret is ever logged.
 
 ## Knobs
 
@@ -107,15 +56,18 @@ Sign-on's header and body caps and the writer's batch of 64 are fixed in code.
 |---|---|
 | **Frame** | One message on the wire: length, opcode, body |
 | **Envelope** | The encrypted wrapper a message travels in after the first greeting |
+| **Game token** | What sign-on issues and the login connection redeems |
+| **Session key** | The key the login connection hands the client for the world connection, redeemed there once |
 | **Gate** | The checks every client message passes before it reaches a handler |
 | **Opcode table** | The list of client messages the gateway admits, each with its owner and rate |
 
 ## Known edges
 
 - Sign-on answers every refusal with one error, until the client's other codes are verified.
-- The opcode table holds pregame rows only; in-world routing comes with the map side.
-- A logged-in connection has no idle limit yet.
-- Sending still needs `Fields`; the per-member rule for sending ([Message audit design](Message-audit-design#the-test-that-holds-it)) is built with the map side.
+- The opcode table holds pregame rows only; in-world routing comes with step 3's second stage.
+- A logged-in connection has no idle limit yet, and there's no overall message rate per session.
+- Switching an opcode off takes a restart.
+- Sending and handling still need `Fields`; the per-member rules ([Message audit design](Message-audit-design#the-test-that-holds-it)) come with step 3's second stage.
 
 ## Where the code lives
 
