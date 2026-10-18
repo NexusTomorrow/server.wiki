@@ -33,7 +33,7 @@ Kestrel stops accepting connections and closes the open ones. Then the realm own
 
 ### Beside it
 
-- **The watchdog** checks the owners once a second on the host's clock ([Owners](Owners#the-watchdog)).
+- **The watchdog** checks the owners once a second on the host's clock ([Owners](Owners-base#the-watchdog)).
 - **The console** reads commands from standard input when `Cli:Enabled` is on and input isn't redirected ([Command layer](Command-layer#front-ends)).
 - **Time** comes from one injected clock, which the harness replaces with a fake one.
 

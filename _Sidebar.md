@@ -14,7 +14,7 @@
 - [Roadmap](Roadmap)
 - [Host](Host) · [design](Host-design)
 - [Gateway](Gateway) · [connections](Gateway-connections) · [sign-on](Gateway-sign-on) · [gate](Gateway-gate) · [limits](Gateway-limits) · [opcode table](Gateway-opcode-table) · [design](Gateway-design)
-- [Owners](Owners) · [design](Owners-design)
+- [Owners](Owners) · [base](Owners-base) · [account](Owners-account) · [realm](Owners-realm) · [design](Owners-design)
 - [Map scheduler design](Map-scheduler-design)
 - [Timer wheel design](Timer-wheel-design)
 - [Persistence](Persistence) · [design](Persistence-design)
