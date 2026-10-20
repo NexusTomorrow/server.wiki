@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-20](https://img.shields.io/badge/verified-2026--10--20-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
 
 Running the test suite on your own machine, and running it in CI on GitHub's runners if you have write access to the repository. Why CI runs only when dispatched is on [Branches and workflow](Branches-and-workflow).
 
@@ -30,11 +30,13 @@ dotnet test --solution Source/NexusTomorrow.slnx
 
 ### One test class
 
-Pass a filter through to the test applications:
+Pass a filter through to the test applications, with `--ignore-exit-code 8` beside it:
 
 ```powershell
-dotnet test --solution Source/NexusTomorrow.slnx -- --filter-class "*Srp6*"
+dotnet test --solution Source/NexusTomorrow.slnx -- --filter-class "*Srp6*" --ignore-exit-code 8
 ```
+
+Every test application gets the filter, and one with no test that matches it exits with code 8, which fails the whole run. `--ignore-exit-code 8` lets those applications pass. Check the summary's `total` to see that the tests you meant to run ran, because a filter that matches nothing passes too.
 
 > [!TIP]
 > Filter to the class you're working on while you iterate, then run the whole suite once before you commit.
@@ -63,10 +65,10 @@ CI also checks formatting and commit messages. To catch both before you push:
 1. Dispatch the workflow on the branch, with any filter as `args`:
 
    ```powershell
-   gh workflow run Tests --repo NexusTomorrow/server --ref bootstrap -f args="--filter-class *Srp6*"
+   gh workflow run Tests --repo NexusTomorrow/server --ref bootstrap -f args="--filter-class *Srp6* --ignore-exit-code 8"
    ```
 
-   Leave `args` out to run everything.
+   Leave `args` out to run everything. A filter needs `--ignore-exit-code 8` here too, for the reason under [One test class](#one-test-class).
 2. Find the run it started:
 
    ```powershell
@@ -124,6 +126,10 @@ There are no test results to download, so read the log: `gh run view <run id> --
 | **Format** | `dotnet format` would change something | Build, run `dotnet format Source/NexusTomorrow.slnx`, and commit the result |
 | **Prepare PostgreSQL** | The test database's role or its password couldn't be set up | Dispatch the run again; if it fails the same way, read the step's log |
 
+### A filtered run fails, though its tests passed
+
+The log shows `Zero tests ran` for each test application the filter left empty. Each of those exits with code 8, and `dotnet test` fails the run on it. Add `--ignore-exit-code 8` after the filter, on your machine or in the dispatch's `args`, as [One test class](#one-test-class) shows.
+
 ### The database tests skip locally
 
 `NEXUSTOMORROW_TEST_PG` isn't set, or doesn't reach a PostgreSQL 18 server. Set it to a connection string for a role that can create databases, and set `NEXUSTOMORROW_TEST_PG_REQUIRED=1` if you'd rather they fail than skip.
@@ -138,7 +144,7 @@ The workflow doesn't run on pull requests. A maintainer dispatches it on your br
 |---|---|
 | **Format before committing** | `dotnet build Source/NexusTomorrow.slnx`, then `dotnet format Source/NexusTomorrow.slnx` |
 | **Run everything locally** | `dotnet test --solution Source/NexusTomorrow.slnx` |
-| **Run one class locally** | `dotnet test --solution Source/NexusTomorrow.slnx -- --filter-class "*Name*"` |
+| **Run one class locally** | `dotnet test --solution Source/NexusTomorrow.slnx -- --filter-class "*Name*" --ignore-exit-code 8` |
 | **Dispatch CI** | `gh workflow run Tests --repo NexusTomorrow/server --ref <branch>` |
 | **Watch a run** | `gh run watch <run id> --repo NexusTomorrow/server` |
 | **Get the results** | `gh run download <run id> --repo NexusTomorrow/server --name test-results` |
