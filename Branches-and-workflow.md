@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-21](https://img.shields.io/badge/verified-2026--10--21-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
 
 How the repository's branches are laid out today, how a change reaches `main`, and why the tests run only when someone asks for them. To run them yourself, see [Running the tests](Running-the-tests). A new branch workflow is agreed, `dev` in place of `bootstrap` with a weekly step to `main`: [Branches and workflow design](Branches-and-workflow-design) has it, and this page takes it on once the switch is made.
 
@@ -8,7 +8,7 @@ How the repository's branches are laid out today, how a change reaches `main`, a
 
 | Branch | What it holds | Moves when |
 |---|---|---|
-| **`main`** | The trunk: everything built so far, from the seed to the core's first stage | We merge `bootstrap` into it |
+| **`main`** | The trunk: what we've merged from `bootstrap` so far. Between merges `bootstrap` is ahead of it | We merge `bootstrap` into it |
 | **`bootstrap`** | Where work lands first, each build step's merges, on their way to `main` | Work lands on it |
 | **`wip/<topic>`** | A throwaway copy of unfinished work, pushed so the test workflow can run on it | Deleted after the run |
 

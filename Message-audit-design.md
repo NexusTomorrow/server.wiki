@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39104724887)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-21](https://img.shields.io/badge/verified-2026--10--21-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39104724887)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It runs alongside the core skeleton on the [Roadmap](Roadmap), milestone one's messages first, and builds on the declarations and facts check described on [Codec](Codec). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -161,7 +161,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 | **Names, field meanings, integer or float, value sets** | Not checked yet. The old code's guesses are out of the code since the rename at `86b7f28`. R2 and R3 |
 | **Every message is held to its rung** | `RegistryVerificationTests` in the CI run in the header badge: 1,119 declared, 53 read to fields, 1,066 pinned as unverified |
 | **The reference shows each message's full layout as declared** | The protocol reference's walk, in the CI run in the header badge: all 1,119 declared messages walked into page rows, none differing from its generated layout tree |
-| **The purposes of the 57 named messages, and the field meanings of the 51 at `Fields`** | Two independent readings of the client agreeing on every stated fact, and a review of the area. Their order in the game's own flow is R4, still to be seen in game |
+| **The purposes of the 60 named messages, and the field meanings of the 53 at `Fields`** | Two independent readings of the client agreeing on every stated fact, and a review of the area. Their order in the game's own flow is R4, still to be seen in game |
 | **Order and preconditions** for milestone one's world entry and its other three flows | Established from the client; not yet seen in game, which happens once a server speaks them |
 | **The old code's errors** listed under Why | Each found against the client; the opcode errors and swapped pairs are already corrected |
 

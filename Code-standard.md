@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-21](https://img.shields.io/badge/verified-2026--10--21-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/main/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -80,7 +80,7 @@ A rule that genuinely doesn't fit some code is switched off for that code, in `.
 
 ### A switch per project
 
-Code that runs on every tick or for every message is held to more than the general rules, because at 40 ticks a second on every busy map, an allocation or a blocking call isn't a style problem. A project opts in with `<HotPath>true</HotPath>`. `Directory.Build.targets` then adds the banned-API analyser with the list in `Build/HotPath/BannedSymbols.txt`, and raises the performance rules to errors through `Build/HotPath/HotPath.globalconfig`. The codec is the first project to set it; the map tick, replication, the session writer and the timer wheel join it when the core is built.
+Code that runs on every tick or for every message is held to more than the general rules, because at 40 ticks a second on every busy map, an allocation or a blocking call isn't a style problem. A project opts in with `<HotPath>true</HotPath>`. `Directory.Build.targets` then adds the banned-API analyser with the list in `Build/HotPath/BannedSymbols.txt`, and raises the performance rules to errors through `Build/HotPath/HotPath.globalconfig`. The codec and the transport set it; the map tick, replication, the session writer and the timer wheel join them when the core is built.
 
 | Banned | Why |
 |---|---|
