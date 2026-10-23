@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1cb344f](https://img.shields.io/badge/dev-1cb344f-6e7781)](https://github.com/NexusTomorrow/server/commit/1cb344f)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c08ca81](https://img.shields.io/badge/dev-c08ca81-6e7781)](https://github.com/NexusTomorrow/server/commit/c08ca81)
 
 Every message in the Chat area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `1cb344f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c08ca81` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -239,7 +239,7 @@ Delivers a chat line on a channel.
 | `Links[].Payload(10)` | | when `Links[].Type` is 10 |
 | `Links[].Payload(10).MapZoneId` | 14 | unsigned |
 | `Links[].Payload(10).X` | 32 | float |
-| `Links[].Payload(10).Y` | 32 | float |
+| `Links[].Payload(10).Z` | 32 | float |
 | `Links[].Payload(11)` | | when `Links[].Type` is 11 |
 | `Links[].Payload(11).LootId` | 32 | unsigned |
 | `CrossFaction` | 1 | unsigned |
@@ -420,7 +420,7 @@ Sends a chat line on a channel: the request a channel's Send call and the chat i
 | `Links[].Payload(10)` | | when `Links[].Type` is 10 |
 | `Links[].Payload(10).MapZoneId` | 14 | unsigned |
 | `Links[].Payload(10).X` | 32 | float |
-| `Links[].Payload(10).Y` | 32 | float |
+| `Links[].Payload(10).Z` | 32 | float |
 | `Links[].Payload(11)` | | when `Links[].Type` is 11 |
 | `Links[].Payload(11).LootId` | 32 | unsigned |
 | `ChatId` | 16 | unsigned |
@@ -563,7 +563,7 @@ Whispers a chat line to a player or, by the account whisper channel, to an accou
 | `Links[].Payload(10)` | | when `Links[].Type` is 10 |
 | `Links[].Payload(10).MapZoneId` | 14 | unsigned |
 | `Links[].Payload(10).X` | 32 | float |
-| `Links[].Payload(10).Y` | 32 | float |
+| `Links[].Payload(10).Z` | 32 | float |
 | `Links[].Payload(11)` | | when `Links[].Type` is 11 |
 | `Links[].Payload(11).LootId` | 32 | unsigned |
 | `ChatId` | 16 | unsigned |
@@ -640,7 +640,7 @@ A chat link, which the client registers as a message of its own; nothing sends i
 | `Link.Payload(10)` | | when `Link.Type` is 10 |
 | `Link.Payload(10).MapZoneId` | 14 | unsigned |
 | `Link.Payload(10).X` | 32 | float |
-| `Link.Payload(10).Y` | 32 | float |
+| `Link.Payload(10).Z` | 32 | float |
 | `Link.Payload(11)` | | when `Link.Type` is 11 |
 | `Link.Payload(11).LootId` | 32 | unsigned |
 
@@ -700,7 +700,7 @@ The text block of a chat line the client receives, which it registers as a messa
 | `Links[].Payload(10)` | | when `Links[].Type` is 10 |
 | `Links[].Payload(10).MapZoneId` | 14 | unsigned |
 | `Links[].Payload(10).X` | 32 | float |
-| `Links[].Payload(10).Y` | 32 | float |
+| `Links[].Payload(10).Z` | 32 | float |
 | `Links[].Payload(11)` | | when `Links[].Type` is 11 |
 | `Links[].Payload(11).LootId` | 32 | unsigned |
 | `CrossFaction` | 1 | unsigned |
@@ -762,7 +762,7 @@ The text block of a chat line the client sends, which it registers as a message 
 | `Links[].Payload(10)` | | when `Links[].Type` is 10 |
 | `Links[].Payload(10).MapZoneId` | 14 | unsigned |
 | `Links[].Payload(10).X` | 32 | float |
-| `Links[].Payload(10).Y` | 32 | float |
+| `Links[].Payload(10).Z` | 32 | float |
 | `Links[].Payload(11)` | | when `Links[].Type` is 11 |
 | `Links[].Payload(11).LootId` | 32 | unsigned |
 | `ChatId` | 16 | unsigned |
