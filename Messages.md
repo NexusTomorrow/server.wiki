@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev d7c89d1](https://img.shields.io/badge/dev-d7c89d1-6e7781)](https://github.com/NexusTomorrow/server/commit/d7c89d1)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0d35ebc](https://img.shields.io/badge/dev-0d35ebc-6e7781)](https://github.com/NexusTomorrow/server/commit/0d35ebc)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `d7c89d1` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `0d35ebc` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -483,21 +483,21 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x03F2` | [Client03F2](Messages-AccountInventory#0x03f2-client03f2) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x0400` | [Client0400](Messages-GenericUnlock#0x0400-client0400) | client to server | unverified | [GenericUnlock](Messages-GenericUnlock) |
 | `0x0405` | [GroupAdd](Messages-Group#0x0405-groupadd) | server to client | purpose | [Group](Messages-Group) |
-| `0x0406` | [GroupSetFlags](Messages-Group#0x0406-groupsetflags) | client to server | purpose | [Group](Messages-Group) |
+| `0x0406` | [GroupSetFlags](Messages-Group#0x0406-groupsetflags) | client to server | fields | [Group](Messages-Group) |
 | `0x0408` | [GroupSetMemberFlags](Messages-Group#0x0408-groupsetmemberflags) | client to server | fields | [Group](Messages-Group) |
-| `0x0410` | [GroupFlagsChanged](Messages-Group#0x0410-groupflagschanged) | server to client | purpose | [Group](Messages-Group) |
-| `0x0411` | [Client0411](Messages-Group#0x0411-client0411) | client to server | unverified | [Group](Messages-Group) |
-| `0x0412` | [Client0412](Messages-Group#0x0412-client0412) | client to server | unverified | [Group](Messages-Group) |
-| `0x0414` | [Server0414](Messages-Group#0x0414-server0414) | server to client | unverified | [Group](Messages-Group) |
+| `0x0410` | [GroupFlagsChanged](Messages-Group#0x0410-groupflagschanged) | server to client | fields | [Group](Messages-Group) |
+| `0x0411` | [GroupGoToInstance](Messages-Group#0x0411-groupgotoinstance) | client to server | fields | [Group](Messages-Group) |
+| `0x0412` | [GroupSetInstanceDifficulty](Messages-Group#0x0412-groupsetinstancedifficulty) | client to server | fields | [Group](Messages-Group) |
+| `0x0414` | [GroupInstanceDifficultyChanged](Messages-Group#0x0414-groupinstancedifficultychanged) | server to client | fields | [Group](Messages-Group) |
 | `0x0416` | [GroupInvite](Messages-Group#0x0416-groupinvite) | client to server | fields | [Group](Messages-Group) |
 | `0x041A` | [GroupInviteAnswer](Messages-Group#0x041a-groupinviteanswer) | client to server | purpose | [Group](Messages-Group) |
-| `0x041D` | [Server041D](Messages-Group#0x041d-server041d) | server to client | unverified | [Group](Messages-Group) |
-| `0x041F` | [Server041F](Messages-Group#0x041f-server041f) | server to client | unverified | [Group](Messages-Group) |
+| `0x041D` | [GroupInviteOutcome](Messages-Group#0x041d-groupinviteoutcome) | server to client | fields | [Group](Messages-Group) |
+| `0x041F` | [GroupInvited](Messages-Group#0x041f-groupinvited) | server to client | purpose | [Group](Messages-Group) |
 | `0x0422` | [GroupJoin](Messages-Group#0x0422-groupjoin) | client to server | fields | [Group](Messages-Group) |
-| `0x0424` | [Server0424](Messages-Group#0x0424-server0424) | server to client | unverified | [Group](Messages-Group) |
+| `0x0424` | [GroupJoinRequest](Messages-Group#0x0424-groupjoinrequest) | server to client | purpose | [Group](Messages-Group) |
 | `0x0427` | [Server0427](Messages-Group#0x0427-server0427) | server to client | unverified | [Group](Messages-Group) |
-| `0x0428` | [Client0428](Messages-Group#0x0428-client0428) | client to server | unverified | [Group](Messages-Group) |
-| `0x042A` | [Server042A](Messages-Group#0x042a-server042a) | server to client | unverified | [Group](Messages-Group) |
+| `0x0428` | [GroupKick](Messages-Group#0x0428-groupkick) | client to server | fields | [Group](Messages-Group) |
+| `0x042A` | [GroupLeaderPhaseChanged](Messages-Group#0x042a-groupleaderphasechanged) | server to client | purpose | [Group](Messages-Group) |
 | `0x042B` | [GroupLeave](Messages-Group#0x042b-groupleave) | client to server | fields | [Group](Messages-Group) |
 | `0x042D` | [GroupLeft](Messages-Group#0x042d-groupleft) | server to client | fields | [Group](Messages-Group) |
 | `0x042E` | [GroupSetLootRules](Messages-Group#0x042e-groupsetlootrules) | client to server | fields | [Group](Messages-Group) |
@@ -507,23 +507,23 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0436` | [Server0436](Messages-MatchingGame#0x0436-server0436) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
 | `0x0437` | [GroupMemberFlagsChanged](Messages-Group#0x0437-groupmemberflagschanged) | server to client | fields | [Group](Messages-Group) |
 | `0x0438` | [GroupMemberOrderChanged](Messages-Group#0x0438-groupmemberorderchanged) | server to client | fields | [Group](Messages-Group) |
-| `0x0439` | [Client0439](Messages-Group#0x0439-client0439) | client to server | unverified | [Group](Messages-Group) |
-| `0x043A` | [Server043A](Messages-Group#0x043a-server043a) | server to client | unverified | [Group](Messages-Group) |
-| `0x043B` | [Client043B](Messages-Group#0x043b-client043b) | client to server | unverified | [Group](Messages-Group) |
-| `0x043E` | [Client043E](Messages-Group#0x043e-client043e) | client to server | unverified | [Group](Messages-Group) |
-| `0x0441` | [Server0441](Messages-Group#0x0441-server0441) | server to client | unverified | [Group](Messages-Group) |
-| `0x0443` | [Server0443](Messages-Group#0x0443-server0443) | server to client | unverified | [Group](Messages-Group) |
-| `0x0446` | [Client0446](Messages-Group#0x0446-client0446) | client to server | unverified | [Group](Messages-Group) |
+| `0x0439` | [GroupCloseMentoringRangeWarning](Messages-Group#0x0439-groupclosementoringrangewarning) | client to server | fields | [Group](Messages-Group) |
+| `0x043A` | [GroupMentoringRangeWarning](Messages-Group#0x043a-groupmentoringrangewarning) | server to client | fields | [Group](Messages-Group) |
+| `0x043B` | [GroupCancelMentoring](Messages-Group#0x043b-groupcancelmentoring) | client to server | fields | [Group](Messages-Group) |
+| `0x043E` | [GroupAcceptMentoring](Messages-Group#0x043e-groupacceptmentoring) | client to server | fields | [Group](Messages-Group) |
+| `0x0441` | [GroupMentoringChanged](Messages-Group#0x0441-groupmentoringchanged) | server to client | fields | [Group](Messages-Group) |
+| `0x0443` | [GroupOperationResult](Messages-Group#0x0443-groupoperationresult) | server to client | fields | [Group](Messages-Group) |
+| `0x0446` | [GroupPromote](Messages-Group#0x0446-grouppromote) | client to server | fields | [Group](Messages-Group) |
 | `0x0447` | [GroupMemberPromoted](Messages-Group#0x0447-groupmemberpromoted) | server to client | fields | [Group](Messages-Group) |
 | `0x044A` | [GroupStartReadyCheck](Messages-Group#0x044a-groupstartreadycheck) | client to server | fields | [Group](Messages-Group) |
 | `0x044C` | [GroupReadyCheck](Messages-Group#0x044c-groupreadycheck) | server to client | fields | [Group](Messages-Group) |
-| `0x044F` | [Server044F](Messages-Group#0x044f-server044f) | server to client | unverified | [Group](Messages-Group) |
+| `0x044F` | [GroupReferral](Messages-Group#0x044f-groupreferral) | server to client | purpose | [Group](Messages-Group) |
 | `0x0450` | [GroupRemove](Messages-Group#0x0450-groupremove) | server to client | fields | [Group](Messages-Group) |
-| `0x0453` | [GroupRequestAnswer](Messages-Group#0x0453-grouprequestanswer) | client to server | purpose | [Group](Messages-Group) |
+| `0x0453` | [GroupRequestAnswer](Messages-Group#0x0453-grouprequestanswer) | client to server | fields | [Group](Messages-Group) |
 | `0x0456` | [GroupRequestResult](Messages-Group#0x0456-grouprequestresult) | server to client | fields | [Group](Messages-Group) |
 | `0x0459` | [Client0459](Messages-Unsettled#0x0459-client0459) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x045A` | [Server045A](Messages-Unsettled#0x045a-server045a) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x045B` | [Server045B](Messages-Group#0x045b-server045b) | server to client | unverified | [Group](Messages-Group) |
+| `0x045B` | [GroupUnitMarked](Messages-Group#0x045b-groupunitmarked) | server to client | fields | [Group](Messages-Group) |
 | `0x045C` | [Client045C](Messages-Unsettled#0x045c-client045c) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x045E` | [AcceptSharedQuest](Messages-Quest#0x045e-acceptsharedquest) | client to server | fields | [Quest](Messages-Quest) |
 | `0x045F` | [QuestShare](Messages-Quest#0x045f-questshare) | client to server | fields | [Quest](Messages-Quest) |
@@ -531,8 +531,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0461` | [Server0461](Messages-Unsettled#0x0461-server0461) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0462` | [GroupMaxSizeChanged](Messages-Group#0x0462-groupmaxsizechanged) | server to client | fields | [Group](Messages-Group) |
 | `0x0463` | [Client0463](Messages-Unsettled#0x0463-client0463) | client to server | unverified | [Unsettled](Messages-Unsettled) |
-| `0x0466` | [Server0466](Messages-Group#0x0466-server0466) | server to client | unverified | [Group](Messages-Group) |
-| `0x0467` | [Server0467](Messages-Group#0x0467-server0467) | server to client | unverified | [Group](Messages-Group) |
+| `0x0466` | [GroupMemberStats](Messages-Group#0x0466-groupmemberstats) | server to client | purpose | [Group](Messages-Group) |
+| `0x0467` | [GroupMemberLocation](Messages-Group#0x0467-groupmemberlocation) | server to client | purpose | [Group](Messages-Group) |
 | `0x0468` | [Server0468](Messages-Unsettled#0x0468-server0468) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0469` | [Server0469](Messages-Map#0x0469-server0469) | server to client | unverified | [Map](Messages-Map) |
 | `0x046F` | [Server046F](Messages-Guild#0x046f-server046f) | server to client | unverified | [Guild](Messages-Guild) |
@@ -837,7 +837,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0717` | [LoginQueueStatus](Messages-Pregame#0x0717-loginqueuestatus) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x0718` | [Server0718](Messages-Unsettled#0x0718-server0718) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0719` | [Client0719](Messages-Instance#0x0719-client0719) | client to server | unverified | [Instance](Messages-Instance) |
-| `0x071A` | [Server071A](Messages-Group#0x071a-server071a) | server to client | unverified | [Group](Messages-Group) |
+| `0x071A` | [RaidLockouts](Messages-Group#0x071a-raidlockouts) | server to client | fields | [Group](Messages-Group) |
 | `0x071B` | [Client071B](Messages-Utility#0x071b-client071b) | client to server | unverified | [Utility](Messages-Utility) |
 | `0x071C` | [Message071C](Messages-Utility#0x071c-message071c) | server to client | unverified | [Utility](Messages-Utility) |
 | `0x071D` | [Client071D](Messages-Cinematic#0x071d-client071d) | client to server | unverified | [Cinematic](Messages-Cinematic) |
@@ -1063,7 +1063,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0933` | [Server0933](Messages-Inventory#0x0933-server0933) | server to client | unverified | [Inventory](Messages-Inventory) |
 | `0x0934` | [Server0934](Messages-Entity#0x0934-server0934) | server to client | unverified | [Entity](Messages-Entity) |
 | `0x0935` | [Server0935](Messages-Entity#0x0935-server0935) | server to client | unverified | [Entity](Messages-Entity) |
-| `0x0936` | [Server0936](Messages-Group#0x0936-server0936) | server to client | unverified | [Group](Messages-Group) |
+| `0x0936` | [UnitGroupChanged](Messages-Group#0x0936-unitgroupchanged) | server to client | fields | [Group](Messages-Group) |
 | `0x0937` | [Server0937](Messages-Spell#0x0937-server0937) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0938` | [Server0938](Messages-Entity#0x0938-server0938) | server to client | unverified | [Entity](Messages-Entity) |
 | `0x0939` | [Server0939](Messages-Entity#0x0939-server0939) | server to client | unverified | [Entity](Messages-Entity) |
@@ -1148,7 +1148,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Friendship](Messages-Friendship) | 48 | 0 |
 | [GalacticArchive](Messages-GalacticArchive) | 5 | 0 |
 | [GenericUnlock](Messages-GenericUnlock) | 10 | 0 |
-| [Group](Messages-Group) | 45 | 15 |
+| [Group](Messages-Group) | 45 | 33 |
 | [Guild](Messages-Guild) | 60 | 5 |
 | [Hazard](Messages-Hazard) | 4 | 0 |
 | [Housing](Messages-Housing) | 46 | 10 |

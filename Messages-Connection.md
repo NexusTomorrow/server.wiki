@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev d7c89d1](https://img.shields.io/badge/dev-d7c89d1-6e7781)](https://github.com/NexusTomorrow/server/commit/d7c89d1)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0d35ebc](https://img.shields.io/badge/dev-0d35ebc-6e7781)](https://github.com/NexusTomorrow/server/commit/0d35ebc)
 
 Every message in the Connection area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `d7c89d1` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `0d35ebc` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Client to server
 
