@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 7c40919](https://img.shields.io/badge/dev-7c40919-6e7781)](https://github.com/NexusTomorrow/server/commit/7c40919)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 6485f50](https://img.shields.io/badge/dev-6485f50-6e7781)](https://github.com/NexusTomorrow/server/commit/6485f50)
 
 Every message in the Guild area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `7c40919` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `6485f50` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -21,45 +21,43 @@ Adds an item to a guild bank tab.
 | `GuildId.RealmId` | 14 | unsigned |
 | `GuildId.Id` | 64 | unsigned |
 | `Item` | | the fields below |
-| `Item.Unknown0` | | the fields below |
-| `Item.Unknown0.Unknown0` | 64 | unsigned |
-| `Item.Unknown0.Unknown1` | 64 | unsigned |
-| `Item.Unknown0.Unknown2` | 18 | unsigned |
-| `Item.Unknown0.Unknown3` | | the fields below |
-| `Item.Unknown0.Unknown3.Location` | 9 | unsigned |
-| `Item.Unknown0.Unknown3.Slot` | 32 | unsigned |
-| `Item.Unknown0.Unknown4` | 32 | unsigned |
-| `Item.Unknown0.Unknown5` | 32 | unsigned |
-| `Item.Unknown0.Unknown6` | 64 | unsigned |
-| `Item.Unknown0.Unknown7` | 32 | unsigned |
-| `Item.Unknown0.Unknown8` | 64 | unsigned |
-| `Item.Unknown0.Unknown9` | 32 | float |
-| `Item.Unknown0.Unknown10` | 32 | unsigned |
-| `Item.Unknown0.Unknown11` | 8 | unsigned |
-| `Item.Unknown0.Unknown12` | 32 | unsigned |
-| `Item.Unknown0.Unknown13` | 32 | unsigned |
-| `Item.Unknown0.Unknown14` | 32 | unsigned |
-| `Item.Unknown0.Unknown15[0]` | | the fields below |
-| `Item.Unknown0.Unknown15[0].Unknown0` | 3 | unsigned |
-| `Item.Unknown0.Unknown15[0].Unknown1` | 32 | unsigned |
-| `Item.Unknown0.Unknown15[0].Unknown2` | 32 | unsigned |
-| `Item.Unknown0.Unknown15[1]` | | the fields below |
-| `Item.Unknown0.Unknown15[1].Unknown0` | 3 | unsigned |
-| `Item.Unknown0.Unknown15[1].Unknown1` | 32 | unsigned |
-| `Item.Unknown0.Unknown15[1].Unknown2` | 32 | unsigned |
-| `Item.Unknown0.Unknown16` | 18 | unsigned |
-| `Item.Unknown0.Unknown17 count` | 3 | unsigned |
-| `Item.Unknown0.Unknown17` | | array, counted by `Item.Unknown0.Unknown17 count` |
-| `Item.Unknown0.Unknown17[]` | 32 | unsigned |
-| `Item.Unknown0.Unknown18 count` | 4 | unsigned |
-| `Item.Unknown0.Unknown18` | | array, counted by `Item.Unknown0.Unknown18 count` |
-| `Item.Unknown0.Unknown18[]` | 32 | unsigned |
-| `Item.Unknown0.Unknown19 count` | 6 | unsigned |
-| `Item.Unknown0.Unknown19` | | array, counted by `Item.Unknown0.Unknown19 count` |
-| `Item.Unknown0.Unknown19[].Unknown0` | 14 | unsigned |
-| `Item.Unknown0.Unknown19[].Unknown1` | 64 | unsigned |
-| `Item.Unknown0.Unknown20` | 32 | unsigned |
-| `Item.Unknown1` | 6 | unsigned |
+| `Item.Unknown0` | 64 | unsigned |
+| `Item.Unknown1` | 64 | unsigned |
+| `Item.Unknown2` | 18 | unsigned |
+| `Item.Unknown3` | | the fields below |
+| `Item.Unknown3.Location` | 9 | unsigned |
+| `Item.Unknown3.Slot` | 32 | unsigned |
+| `Item.Unknown4` | 32 | unsigned |
+| `Item.Unknown5` | 32 | unsigned |
+| `Item.Unknown6` | 64 | unsigned |
+| `Item.Unknown7` | 32 | unsigned |
+| `Item.Unknown8` | 64 | unsigned |
+| `Item.Unknown9` | 32 | float |
+| `Item.Unknown10` | 32 | unsigned |
+| `Item.Unknown11` | 8 | unsigned |
+| `Item.Unknown12` | 32 | unsigned |
+| `Item.Unknown13` | 32 | unsigned |
+| `Item.Unknown14` | 32 | unsigned |
+| `Item.Unknown15[0]` | | the fields below |
+| `Item.Unknown15[0].Unknown0` | 3 | unsigned |
+| `Item.Unknown15[0].Unknown1` | 32 | unsigned |
+| `Item.Unknown15[0].Unknown2` | 32 | unsigned |
+| `Item.Unknown15[1]` | | the fields below |
+| `Item.Unknown15[1].Unknown0` | 3 | unsigned |
+| `Item.Unknown15[1].Unknown1` | 32 | unsigned |
+| `Item.Unknown15[1].Unknown2` | 32 | unsigned |
+| `Item.Unknown16` | 18 | unsigned |
+| `Item.Unknown17 count` | 3 | unsigned |
+| `Item.Unknown17` | | array, counted by `Item.Unknown17 count` |
+| `Item.Unknown17[]` | 32 | unsigned |
+| `Item.Unknown18 count` | 4 | unsigned |
+| `Item.Unknown18` | | array, counted by `Item.Unknown18 count` |
+| `Item.Unknown18[]` | 32 | unsigned |
+| `Item.Unknown19 count` | 6 | unsigned |
+| `Item.Unknown19` | | array, counted by `Item.Unknown19 count` |
+| `Item.Unknown19[].Unknown0` | 14 | unsigned |
+| `Item.Unknown19[].Unknown1` | 64 | unsigned |
+| `Item.Unknown20` | 32 | unsigned |
 
 The client puts the item in its tab's slot and raises GuildBankItem.
 
@@ -155,45 +153,43 @@ Fills a guild bank tab with its items.
 | `Location` | 9 | unsigned |
 | `Items count` | 32 | unsigned |
 | `Items` | | array, counted by `Items count` |
-| `Items[].Unknown0` | | the fields below |
-| `Items[].Unknown0.Unknown0` | 64 | unsigned |
-| `Items[].Unknown0.Unknown1` | 64 | unsigned |
-| `Items[].Unknown0.Unknown2` | 18 | unsigned |
-| `Items[].Unknown0.Unknown3` | | the fields below |
-| `Items[].Unknown0.Unknown3.Location` | 9 | unsigned |
-| `Items[].Unknown0.Unknown3.Slot` | 32 | unsigned |
-| `Items[].Unknown0.Unknown4` | 32 | unsigned |
-| `Items[].Unknown0.Unknown5` | 32 | unsigned |
-| `Items[].Unknown0.Unknown6` | 64 | unsigned |
-| `Items[].Unknown0.Unknown7` | 32 | unsigned |
-| `Items[].Unknown0.Unknown8` | 64 | unsigned |
-| `Items[].Unknown0.Unknown9` | 32 | float |
-| `Items[].Unknown0.Unknown10` | 32 | unsigned |
-| `Items[].Unknown0.Unknown11` | 8 | unsigned |
-| `Items[].Unknown0.Unknown12` | 32 | unsigned |
-| `Items[].Unknown0.Unknown13` | 32 | unsigned |
-| `Items[].Unknown0.Unknown14` | 32 | unsigned |
-| `Items[].Unknown0.Unknown15[0]` | | the fields below |
-| `Items[].Unknown0.Unknown15[0].Unknown0` | 3 | unsigned |
-| `Items[].Unknown0.Unknown15[0].Unknown1` | 32 | unsigned |
-| `Items[].Unknown0.Unknown15[0].Unknown2` | 32 | unsigned |
-| `Items[].Unknown0.Unknown15[1]` | | the fields below |
-| `Items[].Unknown0.Unknown15[1].Unknown0` | 3 | unsigned |
-| `Items[].Unknown0.Unknown15[1].Unknown1` | 32 | unsigned |
-| `Items[].Unknown0.Unknown15[1].Unknown2` | 32 | unsigned |
-| `Items[].Unknown0.Unknown16` | 18 | unsigned |
-| `Items[].Unknown0.Unknown17 count` | 3 | unsigned |
-| `Items[].Unknown0.Unknown17` | | array, counted by `Items[].Unknown0.Unknown17 count` |
-| `Items[].Unknown0.Unknown17[]` | 32 | unsigned |
-| `Items[].Unknown0.Unknown18 count` | 4 | unsigned |
-| `Items[].Unknown0.Unknown18` | | array, counted by `Items[].Unknown0.Unknown18 count` |
-| `Items[].Unknown0.Unknown18[]` | 32 | unsigned |
-| `Items[].Unknown0.Unknown19 count` | 6 | unsigned |
-| `Items[].Unknown0.Unknown19` | | array, counted by `Items[].Unknown0.Unknown19 count` |
-| `Items[].Unknown0.Unknown19[].Unknown0` | 14 | unsigned |
-| `Items[].Unknown0.Unknown19[].Unknown1` | 64 | unsigned |
-| `Items[].Unknown0.Unknown20` | 32 | unsigned |
-| `Items[].Unknown1` | 6 | unsigned |
+| `Items[].Unknown0` | 64 | unsigned |
+| `Items[].Unknown1` | 64 | unsigned |
+| `Items[].Unknown2` | 18 | unsigned |
+| `Items[].Unknown3` | | the fields below |
+| `Items[].Unknown3.Location` | 9 | unsigned |
+| `Items[].Unknown3.Slot` | 32 | unsigned |
+| `Items[].Unknown4` | 32 | unsigned |
+| `Items[].Unknown5` | 32 | unsigned |
+| `Items[].Unknown6` | 64 | unsigned |
+| `Items[].Unknown7` | 32 | unsigned |
+| `Items[].Unknown8` | 64 | unsigned |
+| `Items[].Unknown9` | 32 | float |
+| `Items[].Unknown10` | 32 | unsigned |
+| `Items[].Unknown11` | 8 | unsigned |
+| `Items[].Unknown12` | 32 | unsigned |
+| `Items[].Unknown13` | 32 | unsigned |
+| `Items[].Unknown14` | 32 | unsigned |
+| `Items[].Unknown15[0]` | | the fields below |
+| `Items[].Unknown15[0].Unknown0` | 3 | unsigned |
+| `Items[].Unknown15[0].Unknown1` | 32 | unsigned |
+| `Items[].Unknown15[0].Unknown2` | 32 | unsigned |
+| `Items[].Unknown15[1]` | | the fields below |
+| `Items[].Unknown15[1].Unknown0` | 3 | unsigned |
+| `Items[].Unknown15[1].Unknown1` | 32 | unsigned |
+| `Items[].Unknown15[1].Unknown2` | 32 | unsigned |
+| `Items[].Unknown16` | 18 | unsigned |
+| `Items[].Unknown17 count` | 3 | unsigned |
+| `Items[].Unknown17` | | array, counted by `Items[].Unknown17 count` |
+| `Items[].Unknown17[]` | 32 | unsigned |
+| `Items[].Unknown18 count` | 4 | unsigned |
+| `Items[].Unknown18` | | array, counted by `Items[].Unknown18 count` |
+| `Items[].Unknown18[]` | 32 | unsigned |
+| `Items[].Unknown19 count` | 6 | unsigned |
+| `Items[].Unknown19` | | array, counted by `Items[].Unknown19 count` |
+| `Items[].Unknown19[].Unknown0` | 14 | unsigned |
+| `Items[].Unknown19[].Unknown1` | 64 | unsigned |
+| `Items[].Unknown20` | 32 | unsigned |
 
 The client marks the tab loaded and raises GuildBankTab with the tab's 1-based index.
 
