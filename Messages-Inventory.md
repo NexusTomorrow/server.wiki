@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0d35ebc](https://img.shields.io/badge/dev-0d35ebc-6e7781)](https://github.com/NexusTomorrow/server/commit/0d35ebc)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev fb871d2](https://img.shields.io/badge/dev-fb871d2-6e7781)](https://github.com/NexusTomorrow/server/commit/fb871d2)
 
 Every message in the Inventory area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `0d35ebc` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `fb871d2` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -476,29 +476,38 @@ Moves an item into the supply satchel: the request the script call Item:MoveToSu
 | `ItemId` | 64 | unsigned | The item, by id. |
 | `Count` | 32 | unsigned | How many to move: the script call's second argument, or the whole stack without one. |
 
-### `0x0149` Client0149
+### `0x0149` ItemDelete
+
+Deletes an item: the request the client sends when the player confirms deleting one.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0149` | client to server | unverified |
+| `0x0149` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Location` | 9 | unsigned |
-| `Unknown0.Slot` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Location` | | the fields below | Where the item is. |
+| `Location.Location` | 9 | unsigned | Which inventory holds the item, the public interface's EInventoryLocation: 0 the equipped items, 1 the bags. 300, with a slot of 0xFFFFFFFF, means no location. |
+| `Location.Slot` | 32 | unsigned | The slot in that inventory. |
 
-### `0x015E` Client015E
+The client sends it only for a location that holds an item, never for an item its Item2 row marks undeletable, and not for an equipped item the row forbids deleting while equipped.
+
+### `0x015E` ItemSalvage
+
+Salvages an item: the request the client sends when the player confirms salvaging one.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x015E` | client to server | unverified |
+| `0x015E` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 9 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Location` | | the fields below | Where the item is. |
+| `Location.Location` | 9 | unsigned | Which inventory holds the item, the public interface's EInventoryLocation: 0 the equipped items, 1 the bags. 300, with a slot of 0xFFFFFFFF, means no location. |
+| `Location.Slot` | 32 | unsigned | The slot in that inventory. |
+| `ItemId` | 64 | unsigned | The item, by id. |
+
+The client sends it only for an item it judges salvageable.
 
 ### `0x0166` SellItemToVendor
 
@@ -550,18 +559,21 @@ Moves an item from one location to another: the request the script call GameLib.
 
 The client refuses a destination at location 300 or more, at slot 0xFFFFFFFF, or among the equipped items (location 0) above slot 30.
 
-### `0x0184` Client0184
+### `0x0184` ItemMoveFromSupplySatchel
+
+Moves items out of the supply satchel: the request the script call Item:TakeFromSupplySatchel sends, among others.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0184` | client to server | unverified |
+| `0x0184` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 14 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 9 | unsigned |
-| `Unknown3` | 32 | unsigned |
+| `Count` | 32 | unsigned |
+| `Destination` | | the fields below |
+| `Destination.Location` | 9 | unsigned |
+| `Destination.Slot` | 32 | unsigned |
 
 ### `0x0943` Client0943
 
