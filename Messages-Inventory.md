@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 55fc73f](https://img.shields.io/badge/dev-55fc73f-6e7781)](https://github.com/NexusTomorrow/server/commit/55fc73f)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev e2591ae](https://img.shields.io/badge/dev-e2591ae-6e7781)](https://github.com/NexusTomorrow/server/commit/e2591ae)
 
 Every message in the Inventory area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `55fc73f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `e2591ae` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -428,7 +428,7 @@ Buys back an item sold to the vendor: the request the global script call Buyback
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
-| `BuybackItemId` | 32 | unsigned | The script call's idItem, documented as the unique id of the item being bought back. |
+| `BuybackItemId` | 32 | unsigned | The item to buy back, by its unique id: the script call's idItem. |
 
 The client sends it only while the player interacts with a vendor.
 
@@ -442,7 +442,7 @@ Buys an item from the vendor: the request the global script call BuyItemFromVend
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
-| `ItemId` | 32 | unsigned | The script call's idUnique, documented as the item's unique id number. |
+| `ItemId` | 32 | unsigned | The item to buy, by its unique id: the script call's idUnique. |
 | `Quantity` | 32 | unsigned | How many to buy: the script call's nQuantity. |
 
 The client sends it only while the player interacts with a vendor.
