@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40031401017)
 
 Sign-on: the text exchange on its own connection that proves the password and ends in a game token. What the client sends in it is on [Client protocol](Client-protocol#signing-on), and how it fits the gateway on [Gateway](Gateway).
 

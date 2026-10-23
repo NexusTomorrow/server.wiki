@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40031401017)
 
 How the gateway works as built, and why: the three client ports, what each connection does with the client, the gate every message passes, and the limits at the door. The facts to look up are on [Gateway connections](Gateway-connections), [Gateway sign-on](Gateway-sign-on), [Gateway gate](Gateway-gate), [Gateway limits](Gateway-limits) and the generated [Gateway opcode table](Gateway-opcode-table). What's still to build is on [Gateway design](Gateway-design), and the conversation the client holds is on [Client protocol](Client-protocol).
 
@@ -26,7 +26,7 @@ flowchart TD
 
 **Every game connection has one shape:** a read loop that frames each message, answers the transport ping, checks the message and hands it on, and a single writer per session that drains its outbound queue in order under the session's current key. A message is serialized when it's sent, so the writer only wraps and writes. Keys switch exactly where the client switches them.
 
-**Nothing reaches an owner unchecked.** Every client message passes [the gate](Gateway-gate): a row in the opcode table, the row's tag, its largest body and rate, and a declaration verified far enough. The row, not the message or its tag, names the owner it goes to. Every message the server sends passes the send gate too, so the server never sends a meaning nobody has verified.
+**Nothing reaches an owner unchecked.** Every client message passes [the gate](Gateway-gate): a row in the opcode table, the row's tag, its largest body and rate, and a declaration verified far enough. The row, not the message or its tag, names the owner it goes to. Every message the server sends passes the send gate too, so the server never sends a meaning nobody has verified. The one exception is a Debug build's developer tools, which can send below the gate on purpose; a Release build has none of them, which CI checks.
 
 ### Why it's built this way
 

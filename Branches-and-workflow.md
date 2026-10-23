@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0a9d0de](https://img.shields.io/badge/dev-0a9d0de-6e7781)](https://github.com/NexusTomorrow/server/commit/0a9d0de)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6)
 
 How the repository's branches are laid out, how a change reaches `dev` and then `main`, and why the tests run only when someone asks for them. To run them yourself, see [Running the tests](Running-the-tests).
 
@@ -49,7 +49,7 @@ Every Tuesday, `main` fast-forwards to the newest `dev` commit that clears the b
 
 ### Releases
 
-A release is a tag on `main`, cut at each milestone, versioned by date (`2026.10.25`). A server deploys only tagged releases, which keeps the source it runs public. Release builds aren't set up yet; the [server core design](Server-core-design) has what one will hold.
+A release is a tag on `main`, cut at each milestone, versioned by date (`2026.10.25`). A server deploys only tagged releases, which keeps the source it runs public. Packaged releases aren't set up yet; the [server core design](Server-core-design) has what one will hold.
 
 ### History
 
@@ -81,7 +81,7 @@ Repository-wide mechanical commits are listed in `.git-blame-ignore-revs`: today
 
 ### Tests run when dispatched
 
-The `Tests` workflow has one trigger: someone with write access dispatches it. Pushes and pull requests don't run it. Once dispatched, it checks the commit messages and scans for em dashes and method words before it builds, so a run fails fast on the cheap checks, then confirms the formatting after the build, runs the tests, and fails a run in which no test executed.
+The `Tests` workflow has one trigger: someone with write access dispatches it. Pushes and pull requests don't run it. Once dispatched, it checks the commit messages and scans for em dashes and method words before it builds, so a run fails fast on the cheap checks, then confirms the formatting after the build, runs the tests, and fails a run in which no test executed. Last, it builds in Release and checks that build carries none of the Debug-only developer tools.
 
 That's deliberate, for a public repository. A workflow that runs on pull requests runs code from anyone's fork on our runners, and dispatching keeps that decision with a person. On top of that:
 

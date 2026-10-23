@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0a9d0de](https://img.shields.io/badge/dev-0a9d0de-6e7781)](https://github.com/NexusTomorrow/server/commit/0a9d0de) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40030879739)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40031401017)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core's first stage, the pregame server, is built; its systems are on [Host](Host), [Gateway](Gateway), [Owners](Owners), [Persistence](Persistence), [Command layer](Command-layer) and [Harness](Harness), the codec on [Codec](Codec), and the rest of the design on [Server core design](Server-core-design).
 
@@ -25,7 +25,7 @@ What's in the repository today: the files at its root, every project and what it
 |---|---|
 | **`Source/`** | Every project a server is built from, and the solution `Source/NexusTomorrow.slnx` |
 | **`Tests/`** | One test project per project under test, and two that support them, `NexusTomorrow.Testing` and `NexusTomorrow.Harness` |
-| **`Tools/`** | Tools for the repository itself: the protocol reference generator |
+| **`Tools/`** | Tools for the repository and its developers: the protocol reference generator, and the Debug-only developer tools |
 | **`Build/HotPath/`** | The hot-path ban list (`BannedSymbols.txt`) and the rules it raises to errors (`HotPath.globalconfig`) |
 | **`.github/workflows/`** | The `Tests` workflow |
 
@@ -62,7 +62,7 @@ Every project builds with the analysers on, nullable reference types on and ever
 
 | Project | Does | References |
 |---|---|---|
-| **`NexusTomorrow.Server`** | The one process: composition, settings checks, start-up and shutdown, the `migrate` verb and the console. [Running a server](Running-a-server) has how to run it | `Gateway`, `Maps`, `Owners`, `Persistence`, `Commands`, `Settings`; ASP.NET Core |
+| **`NexusTomorrow.Server`** | The one process: composition, settings checks, start-up and shutdown, the `migrate` verb and the console. [Running a server](Running-a-server) has how to run it | `Gateway`, `Maps`, `Owners`, `Persistence`, `Commands`, `Settings`; `Tools` in Debug builds only; ASP.NET Core |
 
 ### Tools
 
@@ -73,11 +73,12 @@ Every project builds with the analysers on, nullable reference types on and ever
 
 How to run them is in the repository's `README.md`. Their output is built from your client and never goes in the repository.
 
-One more sits under `Tools/`, since it serves the repository rather than a server:
+Two more sit under `Tools/`, since they serve the repository and its developers rather than a server:
 
 | Project | Does | References |
 |---|---|---|
 | **`NexusTomorrow.ProtocolReference`** | Generates this wiki's reference pages: the [message reference](Messages), an index by opcode and a page per area, from the declarations' generated registries and their XML documentation; the [opcode table](Gateway-opcode-table) from the gateway's; the [commands](Command-layer-commands) from the server's command list; the [host settings](Host-settings) from the settings' own rules; and the [codec diagnostics](Codec-diagnostics) from the generator's descriptors. It reads no client files | `Network`, `Network.Auth`, `Network.World`, `Gateway`, `Commands`, `Settings`, `Maps`, `Server`, `Network.Codec.Generator` |
+| **`NexusTomorrow.Tools`** | A test endpoint for developers, compiled only in Debug builds. It's off unless `Tools:Oracle:Enabled` is set, listens on loopback behind a token written at each start, and answers one JSON request per line: it sends any declared server message, or a raw body, to a logged-in account's world session below the send gate, records that session's messages both ways while leaving out any message with a secret member, and lists a server message's members in wire order. A Release build contains none of it. Its settings sit under `Tools:Oracle`, not on [Host settings](Host-settings), which lists what a Release build reads | `Gateway`, `Owners`, `Network`, `Network.Auth`, `Network.World` |
 
 ### Packages
 
@@ -107,15 +108,16 @@ One more sits under `Tools/`, since it serves the repository rather than a serve
 | **`NexusTomorrow.ClientConnector.Tests`** | Reading the configuration throws, naming the key, when the host name or language is missing or empty, and returns both when they're set; the configuration is saved to and read from the given folder, never the current one; the 64-bit client is preferred when both are there |
 | **`NexusTomorrow.ProtocolReference.Tests`** | The pages on test messages against hand-written pages; an unverified message shown as layout only; the index in opcode order; areas taken from the model folders, a world message outside an area refused; pages written as UTF-8 without a byte order mark, with LF line ends; a message page the set no longer has turned into a tombstone, an existing tombstone left byte for byte whatever its line ends, and a retired name that comes back written as a real page; the opcode table page, each row linked to its message and stopped by a row no client message declares, with every priority and action named, each row's tag, largest body and admitted rung shown, and a note under the table only when a row needs it; the commands page in name order with secrets marked and `help` listed once; the host settings page against a hand-written one, its sections in order with their pointer lines, and each setting's default, limits and secret marker as its rules give them; the codec diagnostics page in id order, with every declared diagnostic on it; and the walk, which turns every declared message into its page rows and requires them to reproduce its generated layout tree |
 | **`NexusTomorrow.Transport.Tests`** | The packet cipher against known values, and its zero allocation; frames read whole, a byte at a time and two at once, and their length limits; envelopes and pings written and read; a frame written from a serialized body matching one written from its message |
-| **`NexusTomorrow.Gateway.Tests`** | The catalog, the gate and the rate gate; the send gate, member by member; login and connection limits; sign-on's reader, writer and state machine, unknown accounts, and nothing secret ever logged; the login and world connections, key switching, the outbound queue and disconnect grace; tagged and nested messages under their rows' tags, a row's body limit, and admission before the body is read; world messages routed to the session's map; what the server takes from the client's movement |
-| **`NexusTomorrow.Owners.Tests`** | The owner base and the watchdog; the account owner's tokens, session keys, suspensions and second logins; the realm owner's character-select rules, names and creation options, and its hand-off of a selected character to its world's map and back |
+| **`NexusTomorrow.Gateway.Tests`** | The catalog, the gate and the rate gate; the send gate, member by member; login and connection limits; sign-on's reader, writer and state machine, unknown accounts, and nothing secret ever logged; the login and world connections, key switching, the outbound queue and disconnect grace; tagged and nested messages under their rows' tags, a row's body limit, and admission before the body is read; world messages routed to the session's map; what the server takes from the client's movement; in a Debug build, the developer tools' unchecked send and session tap; in a Release build, no trace of them |
+| **`NexusTomorrow.Owners.Tests`** | The owner base and the watchdog; the account owner's tokens, session keys, suspensions and second logins, and finding an online session by its account's email; the realm owner's character-select rules, names and creation options, and its hand-off of a selected character to its world's map and back |
 | **`NexusTomorrow.Maps.Tests`** | The map owner's arrival, hand-back, queues, saves and stop; world entry in the client's order, movement, zones and logging out; the map directory and the world catalog; the map scheduler, its deadline queue and waits; the timer wheel; and a steady-state tick that allocates nothing |
 | **`NexusTomorrow.Persistence.Tests`** | Migrations on an empty database; emails and live names unique in any case; the write-behind queue's order, retries and refusals; account and character work, and a character's load and location save; id blocks; the account directory |
 | **`NexusTomorrow.Commands.Tests`** | The dispatcher's checks, outcomes and audit, with secrets kept out; the line splitter; usage lines, which mark a secret only when asked; the account and server commands, and the list the server registers |
-| **`NexusTomorrow.Server.Tests`** | Start-up refusals, listening and an orderly stop, the connection limit, settings checks that name a key never its value, a failed setting stopping the server before it binds a port and a running server holding its ports, `migrate`, the console and the watchdog service |
+| **`NexusTomorrow.Server.Tests`** | Start-up refusals, listening and an orderly stop, the connection limit, settings checks that name a key never its value, a failed setting stopping the server before it binds a port and a running server holding its ports, `migrate`, the console and the watchdog service; a Release server not referencing the developer tools |
 | **`NexusTomorrow.Harness.Tests`** | The pregame and world scenarios, on the [harness](Harness), and its stepped map scheduler |
+| **`NexusTomorrow.Tools.Tests`** | The developer endpoint: off means listening nowhere and writing no token, a wrong token closing the connection, its settings refused off loopback; its verbs, a built message reading back the same, a refusal naming its reason, a recorded message with a secret member kept without its bytes |
 
-994 tests in all, in 14 xUnit v3 test applications on Microsoft Testing Platform: 258 in the codec's, 177 in the gateway's, 104 in the owners', 82 in the maps', 81 in the server's, 66 in the generator's, 53 in the command layer's, 53 in the protocol reference's, 47 in persistence's, 29 in the transport's, 25 harness scenarios, and 19 in the other three. The facts check and the verification check, among the codec's tests, and the protocol reference's walk each cover every declared message. The database tests and the scenarios need PostgreSQL 18, as [Running the tests](Running-the-tests) says.
+1,035 tests in all, in 15 xUnit v3 test applications on Microsoft Testing Platform: 258 in the codec's, 182 in the gateway's, 107 in the owners', 82 in the maps', 81 in the server's, 66 in the generator's, 53 in the command layer's, 53 in the protocol reference's, 47 in persistence's, 33 in the developer tools', 29 in the transport's, 25 harness scenarios, and 19 in the other three. The Release build's checks run apart from these, against a Release build. The facts check and the verification check, among the codec's tests, and the protocol reference's walk each cover every declared message. The database tests and the scenarios need PostgreSQL 18, as [Running the tests](Running-the-tests) says.
 
 ### The workflow
 
@@ -136,6 +138,8 @@ One more sits under `Tools/`, since it serves the repository rather than a serve
 | **PostgreSQL** | A `postgres:18` service beside the job; a role that can create databases is made with a random password, and logins switch to passwords only |
 | **Test** | Every test application, with a `.trx` report; the database tests and scenarios run against the service and fail rather than skip. A filter in `args` brings `--ignore-exit-code 8`, so a test application it leaves empty doesn't fail the run |
 | **Executed tests** | Counts the tests the `.trx` reports executed, and fails the run when there are none |
+| **Release build** | Builds the solution in Release |
+| **Release carries no debug tools** | Runs the release-build checks against that build, and fails unless they ran: a Release build holds none of the developer tools and no send that skips the send gate |
 | **Upload results** | The `test-results` artifact, uploaded even when tests fail |
 
 Every action is pinned to a full commit. [Running the tests](Running-the-tests) shows how to dispatch it.

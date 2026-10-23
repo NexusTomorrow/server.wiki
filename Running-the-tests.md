@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e77816e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e77816e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6)
 
 Running the test suite on your own machine, and running it in CI on GitHub's runners if you have write access to the repository. Why CI runs only when dispatched is on [Branches and workflow](Branches-and-workflow).
 
@@ -43,7 +43,7 @@ Every test application gets the filter, and one with no test that matches it exi
 
 ### The checks CI runs besides the tests
 
-CI also checks formatting, commit messages, em dashes and wording. To catch them before you push:
+CI also checks formatting, commit messages, em dashes and wording, and that a Release build carries none of the Debug-only developer tools. To catch them before you push:
 
 1. Build, then format the tree, and commit what it changes. The formatter needs the build first, because it loads the codec's source generator from the build output; without it, every generated member looks missing:
 
@@ -59,6 +59,13 @@ CI also checks formatting, commit messages, em dashes and wording. To catch them
    ```
 
 3. Check that no `.cs` or `.md` file you changed holds an em dash, or a word that says how a client fact was found rather than stating it. The `Em dashes` and `Method words` steps in `.github/workflows/test.yml` hold the exact checks.
+
+4. If you changed the developer tools or anything they hook into, build in Release and run its checks:
+
+   ```powershell
+   dotnet build Source/NexusTomorrow.slnx --configuration Release
+   dotnet test --solution Source/NexusTomorrow.slnx --configuration Release --no-build -- --filter-class "*ReleaseBuildTests*" --ignore-exit-code 8
+   ```
 
 ## Run them in CI
 

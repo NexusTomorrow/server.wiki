@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0a9d0de](https://img.shields.io/badge/dev-0a9d0de-6e7781)](https://github.com/NexusTomorrow/server/commit/0a9d0de) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40030879739)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40031401017)
 
 The declaration language: the attributes a message is declared in, how they combine, how the irregular shapes are declared, and what the source generator writes or refuses. How the pieces hook together is on [Codec](Codec).
 
@@ -39,6 +39,7 @@ public sealed partial class Client0094
 | **`[NotOnWire]`** | Any member | Left out of the layout |
 | **`[Verified(rung)]`** | A message | Nothing on the wire: how far the message has been checked against the client |
 | **`[VerifiedMember]`** | A member | Nothing on the wire: its meaning is established twice and written in its summary, so the server may set it |
+| **`[WireSecret]`** | A member | Nothing on the wire: the member carries a secret, such as a session key, so a tool that records messages leaves out the body of any message that has one |
 
 ### How they combine
 

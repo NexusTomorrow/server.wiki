@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40031401017)
 
 The account owner: who may play and who is playing. It holds game tokens, session keys, the sessions in the world, and the suspensions changed while the server runs. How it fits the server is on [Owners](Owners).
 
@@ -11,6 +11,8 @@ The account owner never reads the database itself: sign-on hands it an account's
 3. The world connection redeems the session key. The echo and the account name have to match, and a suspension stored since the key was issued still applies.
 
 **A second login replaces the first.** The earlier session is kicked and disconnected, and the new one takes its place. A session that closes takes the account offline only if it's still the current one.
+
+**An online session can be looked up by its account's email,** compared without regard to case: the owner answers with the account's current world session, or nothing when it's offline. Only an operator or a developer tool asks this, never a client message, so its cost, which grows with the accounts online, never rides on client traffic.
 
 ## Admin changes
 

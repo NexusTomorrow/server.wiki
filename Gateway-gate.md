@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0a9d0de](https://img.shields.io/badge/dev-0a9d0de-6e7781)](https://github.com/NexusTomorrow/server/commit/0a9d0de) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40030879739)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40031401017)
 
 The checks every client message passes before it reaches a handler, the rate limit among them, and the gate on every message the server sends. The opcode table the gate reads is generated on [Gateway opcode table](Gateway-opcode-table), and how the gate fits the gateway is on [Gateway](Gateway).
 
@@ -42,7 +42,7 @@ A row may be marked to read only verified members. A message under it is admitte
 
 ## Going out
 
-**Every message the server sends passes the send gate** before it's serialized. A message at `Fields` or beyond passes. One at `Purpose` passes only when every member it sets to anything but its default is marked verified, and the rest stay at their defaults; a marked union passes when its chosen arm's set members are verified, and may choose only its first arm while its selector isn't marked; an unmarked union has to hold its first arm at its defaults. Anything else is refused, and a refused send is an error in our own code: it throws, naming the member that isn't verified.
+**Every message the server sends passes the send gate** before it's serialized. A message at `Fields` or beyond passes. One at `Purpose` passes only when every member it sets to anything but its default is marked verified, and the rest stay at their defaults; a marked union passes when its chosen arm's set members are verified, and may choose only its first arm while its selector isn't marked; an unmarked union has to hold its first arm at its defaults. Anything else is refused, and a refused send is an error in our own code: it throws, naming the member that isn't verified. A Debug build's developer tools can send below the gate for testing; a Release build carries none of them, and CI checks that no send there skips the gate.
 
 How a member is marked is on [Codec declarations](Codec-declarations#verified-members).
 
