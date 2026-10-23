@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213) [![run 2026-10-22](https://img.shields.io/badge/run-2026--10--22-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39704303553)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev d7c89d1](https://img.shields.io/badge/dev-d7c89d1-6e7781)](https://github.com/NexusTomorrow/server/commit/d7c89d1) [![run 2026-10-22](https://img.shields.io/badge/run-2026--10--22-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39704303553)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core's first stage, the pregame server, is built; its systems are on [Host](Host), [Gateway](Gateway), [Owners](Owners), [Persistence](Persistence), [Command layer](Command-layer) and [Harness](Harness), the codec on [Codec](Codec), and the rest of the design on [Server core design](Server-core-design).
 
@@ -131,7 +131,8 @@ One more sits under `Tools/`, since it serves the repository rather than a serve
 | **Restore, build** | Against `Source/NexusTomorrow.slnx`, in Debug |
 | **Format** | `dotnet format Source/NexusTomorrow.slnx --verify-no-changes`, after the build, because it loads the codec's generator from the build output |
 | **PostgreSQL** | A `postgres:18` service beside the job; a role that can create databases is made with a random password, and logins switch to passwords only |
-| **Test** | Every test application, with a `.trx` report; the database tests and scenarios run against the service and fail rather than skip |
+| **Test** | Every test application, with a `.trx` report; the database tests and scenarios run against the service and fail rather than skip. A filter in `args` brings `--ignore-exit-code 8`, so a test application it leaves empty doesn't fail the run |
+| **Executed tests** | Counts the tests the `.trx` reports executed, and fails the run when there are none |
 | **Upload results** | The `test-results` artifact, uploaded even when tests fail |
 
 Every action is pinned to a full commit. [Running the tests](Running-the-tests) shows how to dispatch it.

@@ -83,7 +83,7 @@ Diátaxis's compass, applied to a paragraph or to a whole page:
 | **At work**: applying a skill | Guide | Reference |
 | **At study**: acquiring a skill | (tutorial, not used) | Explanation |
 
-Then one more question, which sits outside the compass: **is it built?** Built means committed to the repository, on `bootstrap` or `main`. If not, it's a Design page wherever the compass points.
+Then one more question, which sits outside the compass: **is it built?** Built means committed to the repository, on `dev` or `main`. If not, it's a Design page wherever the compass points.
 
 If a draft resists the compass, it's almost always two pages. Split it. A built system ends up as a fixed set of pages, described under [A system's pages](#a-systems-pages).
 
@@ -110,7 +110,7 @@ Guides, reference, explanation and index pages are only ever `committed` or `sup
 Every page opens with one row of badges, then a blank line, then the opening paragraph:
 
 ```markdown
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 94b4127](https://img.shields.io/badge/bootstrap-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![dev 94b4127](https://img.shields.io/badge/dev-94b4127-6e7781)](https://github.com/NexusTomorrow/server/commit/94b4127)
 ```
 
 | Badge | Required on | Content |
@@ -242,7 +242,7 @@ When a change touches something a page describes, re-badge that page in the same
 A page is due for a check when any path in its "Where the code lives" table changed since the commit its ref badge names:
 
 ```powershell
-git diff --name-only <badge commit>..origin/bootstrap -- <paths from the table>
+git diff --name-only <badge commit>..origin/dev -- <paths from the table>
 ```
 
 Empty output means the code it describes hasn't moved, so a re-verify touches only the pages that print something.
@@ -260,7 +260,7 @@ The same format as the repository's own history: an imperative headline with no 
 ```text
 Add a page on the server core design
 Split the code standard into an explanation and the contributing rules
-Re-verify the repository layout against bootstrap
+Re-verify the repository layout against dev
 ```
 
 One logical change per commit. Pull before you write, because more than one of us edits this wiki.

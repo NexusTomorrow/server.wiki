@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev d7c89d1](https://img.shields.io/badge/dev-d7c89d1-6e7781)](https://github.com/NexusTomorrow/server/commit/d7c89d1)
 
 Running the test suite on your own machine, and running it in CI on GitHub's runners if you have write access to the repository. Why CI runs only when dispatched is on [Branches and workflow](Branches-and-workflow).
 
@@ -67,14 +67,14 @@ CI also checks formatting, commit messages, em dashes and wording. To catch them
 1. Dispatch the workflow on the branch, with any filter as `args`:
 
    ```powershell
-   gh workflow run Tests --repo NexusTomorrow/server --ref bootstrap -f args="--filter-class *Srp6* --ignore-exit-code 8"
+   gh workflow run Tests --repo NexusTomorrow/server --ref dev -f args="--filter-class *Srp6*"
    ```
 
-   Leave `args` out to run everything. A filter needs `--ignore-exit-code 8` here too, for the reason under [One test class](#one-test-class).
+   Leave `args` out to run everything. A filter in `args` brings its own `--ignore-exit-code 8`, so test applications it leaves empty don't fail the run, and a run whose filter matches no test at all fails at the **Executed tests** step instead.
 2. Find the run it started:
 
    ```powershell
-   gh run list --repo NexusTomorrow/server --workflow Tests --branch bootstrap --limit 1
+   gh run list --repo NexusTomorrow/server --workflow Tests --branch dev --limit 1
    ```
 
 3. Watch it to the end:
@@ -93,21 +93,21 @@ CI also checks formatting, commit messages, em dashes and wording. To catch them
 
 Push a throwaway copy, run it, and delete it afterwards:
 
-1. Push your current commit as a `wip/` branch:
+1. Push your current commit as a `ci/` branch:
 
    ```powershell
-   git push origin HEAD:wip/<topic>
+   git push origin HEAD:ci/<topic>
    ```
 
-2. Dispatch, watch and download as above, with `--ref wip/<topic>` and `--branch wip/<topic>`.
+2. Dispatch, watch and download as above, with `--ref ci/<topic>` and `--branch ci/<topic>`.
 3. Delete the branch once you have the results:
 
    ```powershell
-   git push origin --delete wip/<topic>
+   git push origin --delete ci/<topic>
    ```
 
 > [!IMPORTANT]
-> Never merge from a `wip/` branch. It's a copy for one test run, and it's gone once the run is.
+> Never merge from a `ci/` branch. It's a copy for one test run, and it's gone once the run is.
 
 ## Troubleshooting
 
@@ -128,9 +128,13 @@ There are no test results to download, so read the log: `gh run view <run id> --
 | **Format** | `dotnet format` would change something | Build, run `dotnet format Source/NexusTomorrow.slnx`, and commit the result |
 | **Prepare PostgreSQL** | The test database's role or its password couldn't be set up | Dispatch the run again; if it fails the same way, read the step's log |
 
-### A filtered run fails, though its tests passed
+### The run fails at Executed tests
 
-The log shows `Zero tests ran` for each test application the filter left empty. Each of those exits with code 8, and `dotnet test` fails the run on it. Add `--ignore-exit-code 8` after the filter, on your machine or in the dispatch's `args`, as [One test class](#one-test-class) shows.
+No test application ran a test, so the filter in `args` matched none. The step's log says how many result files it read and how many tests they executed. Check the filter's spelling and its wildcards, and dispatch again.
+
+### A filtered run fails on your machine, though its tests passed
+
+The output shows `Zero tests ran` for each test application the filter left empty. Each of those exits with code 8, and `dotnet test` fails the run on it. Add `--ignore-exit-code 8` after the filter, as [One test class](#one-test-class) shows. A CI dispatch adds it for you.
 
 ### The database tests skip locally
 

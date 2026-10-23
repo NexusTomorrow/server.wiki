@@ -1,6 +1,9 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev d7c89d1](https://img.shields.io/badge/dev-d7c89d1-6e7781)](https://github.com/NexusTomorrow/server/commit/d7c89d1)
 
 How the repository's branches are laid out today, how a change reaches `main`, and why the tests run only when someone asks for them. To run them yourself, see [Running the tests](Running-the-tests). A new branch workflow is agreed, `dev` in place of `bootstrap` with a weekly step to `main`: [Branches and workflow design](Branches-and-workflow-design) has it, and this page takes it on once the switch is made.
+
+> [!NOTE]
+> The switch has begun: `bootstrap` was renamed `dev` on 2026-10-23 and is now the default branch, and test copies are `ci/<topic>` branches. The tables below keep the old names until this page takes on the [new workflow](Branches-and-workflow-design), once its rules are committed.
 
 ## The shape
 
@@ -41,7 +44,7 @@ Repository-wide mechanical commits are listed in `.git-blame-ignore-revs`: today
 
 ### Tests run when dispatched
 
-The `Tests` workflow has one trigger: someone with write access dispatches it. Pushes and pull requests don't run it. Once dispatched, it checks the commit messages and scans for em dashes and method words before it builds, so a run fails fast on the cheap checks, then confirms the formatting after the build and runs the tests.
+The `Tests` workflow has one trigger: someone with write access dispatches it. Pushes and pull requests don't run it. Once dispatched, it checks the commit messages and scans for em dashes and method words before it builds, so a run fails fast on the cheap checks, then confirms the formatting after the build, runs the tests, and fails a run in which no test executed.
 
 That's deliberate, for a public repository. A workflow that runs on pull requests runs code from anyone's fork on our runners, and dispatching keeps that decision with a person. On top of that:
 

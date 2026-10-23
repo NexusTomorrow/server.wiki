@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213) [![run 2026-10-22](https://img.shields.io/badge/run-2026--10--22-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39704303553)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev d7c89d1](https://img.shields.io/badge/dev-d7c89d1-6e7781)](https://github.com/NexusTomorrow/server/commit/d7c89d1) [![run 2026-10-22](https://img.shields.io/badge/run-2026--10--22-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39704303553)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/main/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -12,7 +12,7 @@ We start from Microsoft's published C# conventions: the [coding conventions](htt
 
 A rule nobody's build checks is a rule reviewers end up arguing about. So every rule an analyser can check lives in `.editorconfig`, and the build treats every warning as an error, style rules included: a violation fails the build. It's the same stance the codec design takes on wire layouts, where a message field without an explicit width is a build error, not a review comment.
 
-CI adds four checks: before it builds, every commit message since `main`, a scan for em dashes in `.cs` and `.md` files, and a scan of the same files for words that say how a client fact was found; after it builds, `dotnet format` confirming it would change nothing. The format check has to follow the build, because it loads the codec's source generator from the build output. What only a reviewer can see, such as whether a summary says something useful, stays with review.
+CI adds five checks: before it builds, every commit message since `main`, a scan for em dashes in `.cs` and `.md` files, and a scan of the same files for words that say how a client fact was found; after it builds, `dotnet format` confirming it would change nothing; and after the tests, that at least one test ran, so a filter that matches nothing can't pass as green. The format check has to follow the build, because it loads the codec's source generator from the build output. What only a reviewer can see, such as whether a summary says something useful, stays with review.
 
 **The analysis level is pinned to a release,** `10-recommended`, not `latest`. A newer SDK can't add rules to a commit nobody touched; raising the level is a commit of its own, with whatever it finds fixed in the same change.
 
@@ -108,7 +108,7 @@ And analysers only catch intent. The truth is a measurement: once the core exist
 | **`.editorconfig`** | Every style and naming rule, with its severity, and every suppression with its reason |
 | **`Directory.Build.props`** | Nullable on for every project; every warning an error; code-style rules run in the build; the analysis level pinned to `10-recommended` |
 | **`Directory.Build.targets`**, **`Build/HotPath/`** | The hot-path switch, its ban list and the rules it raises to errors |
-| **`.github/workflows/test.yml`** | The commit message, em dash and method word checks before the build, and the format check after it |
+| **`.github/workflows/test.yml`** | The commit message, em dash and method word checks before the build, the format check after it, and the executed-tests check after the tests |
 | **`global.json`** | The SDK band (`10.0.400`, latest patch), so every machine and CI run the same compiler, analysers and formatter |
 | **`.gitattributes`** | Text stored with LF, checked out with CRLF everywhere; a byte order mark only on `.cs` files, set by `.editorconfig` |
 | **`.git-blame-ignore-revs`** | Repository-wide mechanical commits that `git blame` skips |
