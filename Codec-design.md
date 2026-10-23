@@ -1,4 +1,4 @@
-![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
+![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 112e7b0](https://img.shields.io/badge/dev-112e7b0-6e7781)](https://github.com/NexusTomorrow/server/commit/112e7b0) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40022180021)
 
 The design the codec was built to, build step 2 on the [Roadmap](Roadmap), and the record of how it was built: the conversion from the old message models, the order of the work, and the facts check's counts along the way. What's built is on [Codec](Codec) and its reference pages.
 
@@ -63,6 +63,7 @@ The check began on the empty path alone, and compared whole trees from `d3aa2dd`
 | **`1cb344f`** | [39976128053](https://github.com/NexusTomorrow/server/actions/runs/39976128053) | 1,095 | 32 | Reading chat's line and its links settled six pins; one copy of two links had declared 14 bits where the client reads 32 |
 | **`1931a18`** | [39980094104](https://github.com/NexusTomorrow/server/actions/runs/39980094104) | 1,096 | 31 | `0x015A`, the resurrection request, declared as the client reads it, 32, 7 and 32 bits, settling its pin |
 | **`fa4824d`** | [39982250243](https://github.com/NexusTomorrow/server/actions/runs/39982250243) | 1,097 | 30 | `0x0738`, the formatted floater, declared as one text block where it had a list of them, settling its pin |
+| **`112e7b0`** | [40022180021](https://github.com/NexusTomorrow/server/actions/runs/40022180021) | 1,098 | 25 | Reading the combat log, `0x0247`, arm by arm settled its five pins: a missing arm 34, arm 5's sixth field widened to 32 bits, and arms 11, 15 and 35 ending with the action |
 
 Most of the tree comparison's pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked.
 

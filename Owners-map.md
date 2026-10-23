@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 112e7b0](https://img.shields.io/badge/dev-112e7b0-6e7781)](https://github.com/NexusTomorrow/server/commit/112e7b0) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40022180021)
 
 The map owners: which worlds get a map, what a map does each tick, what it keeps of a character and when it saves it, how a character enters, leaves and logs out, and how a map stops. How owners fit the server is on [Owners](Owners), and how maps are ticked on [Map scheduler](Map-scheduler).
 

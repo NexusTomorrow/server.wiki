@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 112e7b0](https://img.shields.io/badge/dev-112e7b0-6e7781)](https://github.com/NexusTomorrow/server/commit/112e7b0) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40022180021)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core's first stage, the pregame server, is built; its systems are on [Host](Host), [Gateway](Gateway), [Owners](Owners), [Persistence](Persistence), [Command layer](Command-layer) and [Harness](Harness), the codec on [Codec](Codec), and the rest of the design on [Server core design](Server-core-design).
 
@@ -141,9 +141,9 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 
 ## Known edges
 
-- Every message, nested type and field carries a neutral name built from its opcode and position (`Client009A`, `Unknown0`) until it's checked against the client. Pregame, world entry, movement and logout have been, and so have most of the group, guild, housing, inventory, mail and quest messages; a checked message carries the name the check gave it. The verification check pins the 864 messages not yet read to their fields as unverified.
+- Every message, nested type and field carries a neutral name built from its opcode and position (`Client0094`, `Unknown0`) until it's checked against the client. Pregame, world entry, movement and logout have been, and so have many messages in the areas swept since; a checked message carries the name the check gave it. The verification check pins the 862 messages not yet read to their fields as unverified.
 - Each world message sits in the folder of the client feature it serves, under `Message/Model/` in `Network.World`: 49 areas, with structs used across areas in `Shared/`. A message whose area isn't confirmed yet sits provisionally in the area of its old folder, or in `Unsettled/` when there's none, 127 of them. Pregame's also use the `Network` and `Network.Auth` model folders.
-- The facts check pins 30 disagreements with the client's full layouts, each with its reason. The message audit settles them as it checks each feature area.
+- The facts check pins 25 disagreements with the client's full layouts, each with its reason. The message audit settles them as it checks each feature area.
 - `MapGenerator` and `ClientConnector` both work against a real client since the nullable work changed how they read their settings. `ClientConnector` sits in the client's folder and finds the client and its `config.json` there, whatever folder it's started from.
 - Permissions beyond the console's and the GM command definitions aren't here yet; roles and in-game commands come after the first stage.
 - Selecting a character can't enter the world until the map side is built.

@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 112e7b0](https://img.shields.io/badge/dev-112e7b0-6e7781)](https://github.com/NexusTomorrow/server/commit/112e7b0) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40022180021)
 
 The declaration language: the attributes a message is declared in, how they combine, how the irregular shapes are declared, and what the source generator writes or refuses. How the pieces hook together is on [Codec](Codec).
 
@@ -6,16 +6,14 @@ The declaration language: the attributes a message is declared in, how they comb
 
 ### A declaration
 
-`0x009A` is a client-to-server message of four fixed fields, 81 bits in all, not yet checked for what it means, so it carries neutral names:
+`0x0094` is a client-to-server message of two fixed fields, 82 bits in all, not yet checked for what it means, so it carries neutral names:
 
 ```csharp
-[WireMessage(GameMessageOpcode.Client009A, Direction.ClientToServer)]
-public sealed partial class Client009A
+[WireMessage(GameMessageOpcode.Client0094, Direction.ClientToServer)]
+public sealed partial class Client0094
 {
-    [UInt(32)] public uint Unknown0 { get; private set; }
-    [UInt(16)] public ushort Unknown1 { get; private set; }
-    [UInt(32)] public uint Unknown2 { get; private set; }
-    [UInt(1)] public bool Unknown3 { get; private set; }
+    [UInt(18)] public uint Unknown0 { get; private set; }
+    [UInt(64)] public ulong Unknown1 { get; private set; }
 }
 ```
 
