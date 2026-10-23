@@ -1,263 +1,281 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev f125b46](https://img.shields.io/badge/dev-f125b46-6e7781)](https://github.com/NexusTomorrow/server/commit/f125b46)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 7c40919](https://img.shields.io/badge/dev-7c40919-6e7781)](https://github.com/NexusTomorrow/server/commit/7c40919)
 
 Every message in the Guild area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `f125b46` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `7c40919` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
-### `0x024D` Server024D
+### `0x046F` GuildBankItemAdded
+
+Adds an item to a guild bank tab.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x024D` | server to client | unverified |
+| `0x046F` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 7 | unsigned |
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `Item` | | the fields below |
+| `Item.Unknown0` | | the fields below |
+| `Item.Unknown0.Unknown0` | 64 | unsigned |
+| `Item.Unknown0.Unknown1` | 64 | unsigned |
+| `Item.Unknown0.Unknown2` | 18 | unsigned |
+| `Item.Unknown0.Unknown3` | | the fields below |
+| `Item.Unknown0.Unknown3.Location` | 9 | unsigned |
+| `Item.Unknown0.Unknown3.Slot` | 32 | unsigned |
+| `Item.Unknown0.Unknown4` | 32 | unsigned |
+| `Item.Unknown0.Unknown5` | 32 | unsigned |
+| `Item.Unknown0.Unknown6` | 64 | unsigned |
+| `Item.Unknown0.Unknown7` | 32 | unsigned |
+| `Item.Unknown0.Unknown8` | 64 | unsigned |
+| `Item.Unknown0.Unknown9` | 32 | float |
+| `Item.Unknown0.Unknown10` | 32 | unsigned |
+| `Item.Unknown0.Unknown11` | 8 | unsigned |
+| `Item.Unknown0.Unknown12` | 32 | unsigned |
+| `Item.Unknown0.Unknown13` | 32 | unsigned |
+| `Item.Unknown0.Unknown14` | 32 | unsigned |
+| `Item.Unknown0.Unknown15[0]` | | the fields below |
+| `Item.Unknown0.Unknown15[0].Unknown0` | 3 | unsigned |
+| `Item.Unknown0.Unknown15[0].Unknown1` | 32 | unsigned |
+| `Item.Unknown0.Unknown15[0].Unknown2` | 32 | unsigned |
+| `Item.Unknown0.Unknown15[1]` | | the fields below |
+| `Item.Unknown0.Unknown15[1].Unknown0` | 3 | unsigned |
+| `Item.Unknown0.Unknown15[1].Unknown1` | 32 | unsigned |
+| `Item.Unknown0.Unknown15[1].Unknown2` | 32 | unsigned |
+| `Item.Unknown0.Unknown16` | 18 | unsigned |
+| `Item.Unknown0.Unknown17 count` | 3 | unsigned |
+| `Item.Unknown0.Unknown17` | | array, counted by `Item.Unknown0.Unknown17 count` |
+| `Item.Unknown0.Unknown17[]` | 32 | unsigned |
+| `Item.Unknown0.Unknown18 count` | 4 | unsigned |
+| `Item.Unknown0.Unknown18` | | array, counted by `Item.Unknown0.Unknown18 count` |
+| `Item.Unknown0.Unknown18[]` | 32 | unsigned |
+| `Item.Unknown0.Unknown19 count` | 6 | unsigned |
+| `Item.Unknown0.Unknown19` | | array, counted by `Item.Unknown0.Unknown19 count` |
+| `Item.Unknown0.Unknown19[].Unknown0` | 14 | unsigned |
+| `Item.Unknown0.Unknown19[].Unknown1` | 64 | unsigned |
+| `Item.Unknown0.Unknown20` | 32 | unsigned |
+| `Item.Unknown1` | 6 | unsigned |
 
-### `0x046F` Server046F
+The client puts the item in its tab's slot and raises GuildBankItem.
+
+### `0x0470` GuildBankItemRemoved
+
+Removes an item from a guild bank tab.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x046F` | server to client | unverified |
+| `0x0470` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | | the fields below |
-| `Unknown1.Unknown0.Unknown0` | 64 | unsigned |
-| `Unknown1.Unknown0.Unknown1` | 64 | unsigned |
-| `Unknown1.Unknown0.Unknown2` | 18 | unsigned |
-| `Unknown1.Unknown0.Unknown3` | | the fields below |
-| `Unknown1.Unknown0.Unknown3.Location` | 9 | unsigned |
-| `Unknown1.Unknown0.Unknown3.Slot` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown4` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown5` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown6` | 64 | unsigned |
-| `Unknown1.Unknown0.Unknown7` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown8` | 64 | unsigned |
-| `Unknown1.Unknown0.Unknown9` | 32 | float |
-| `Unknown1.Unknown0.Unknown10` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown11` | 8 | unsigned |
-| `Unknown1.Unknown0.Unknown12` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown13` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown14` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown15[0]` | | the fields below |
-| `Unknown1.Unknown0.Unknown15[0].Unknown0` | 3 | unsigned |
-| `Unknown1.Unknown0.Unknown15[0].Unknown1` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown15[0].Unknown2` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown15[1]` | | the fields below |
-| `Unknown1.Unknown0.Unknown15[1].Unknown0` | 3 | unsigned |
-| `Unknown1.Unknown0.Unknown15[1].Unknown1` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown15[1].Unknown2` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown16` | 18 | unsigned |
-| `Unknown1.Unknown0.Unknown17 count` | 3 | unsigned |
-| `Unknown1.Unknown0.Unknown17` | | array, counted by `Unknown1.Unknown0.Unknown17 count` |
-| `Unknown1.Unknown0.Unknown17[]` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown18 count` | 4 | unsigned |
-| `Unknown1.Unknown0.Unknown18` | | array, counted by `Unknown1.Unknown0.Unknown18 count` |
-| `Unknown1.Unknown0.Unknown18[]` | 32 | unsigned |
-| `Unknown1.Unknown0.Unknown19 count` | 6 | unsigned |
-| `Unknown1.Unknown0.Unknown19` | | array, counted by `Unknown1.Unknown0.Unknown19 count` |
-| `Unknown1.Unknown0.Unknown19[].Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown0.Unknown19[].Unknown1` | 64 | unsigned |
-| `Unknown1.Unknown0.Unknown20` | 32 | unsigned |
-| `Unknown1.Unknown1` | 6 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `ItemId` | 64 | unsigned | The item, by id. |
 
-### `0x0470` Server0470
+The client clears the item's slot and raises GuildBankItem.
+
+### `0x0476` GuildBankItemStackCountChanged
+
+Changes the stack count of an item in a guild bank tab.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0470` | server to client | unverified |
+| `0x0476` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `ItemId` | 64 | unsigned | The item, by id. |
+| `StackCount` | 32 | unsigned | The item's new stack count. |
 
-### `0x0476` Server0476
+### `0x0478` GuildBankTabCount
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0476` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 64 | unsigned |
-| `Unknown2` | 32 | unsigned |
-
-### `0x0478` Server0478
+Sets how many bank tabs a guild has.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0478` | server to client | unverified |
+| `0x0478` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `TabCount` | 32 | unsigned | How many bank tabs the guild has. |
 
-### `0x0479` Server0479
+GuildTypeLib's GetBankTabCount returns it; the client raises GuildBankTabCount when it changes.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0479` | server to client | unverified |
+### `0x0479` GuildBankTabNames
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1[0]` | varies | wide string |
-| `Unknown1[1]` | varies | wide string |
-| `Unknown1[2]` | varies | wide string |
-| `Unknown1[3]` | varies | wide string |
-| `Unknown1[4]` | varies | wide string |
-| `Unknown1[5]` | varies | wide string |
-| `Unknown1[6]` | varies | wide string |
-| `Unknown1[7]` | varies | wide string |
-| `Unknown1[8]` | varies | wide string |
-| `Unknown1[9]` | varies | wide string |
-
-### `0x047A` Server047A
+Names a guild's bank tabs.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x047A` | server to client | unverified |
+| `0x0479` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 9 | unsigned |
-| `Unknown2 count` | 32 | unsigned |
-| `Unknown2` | | array, counted by `Unknown2 count` |
-| `Unknown2[].Unknown0` | | the fields below |
-| `Unknown2[].Unknown0.Unknown0` | 64 | unsigned |
-| `Unknown2[].Unknown0.Unknown1` | 64 | unsigned |
-| `Unknown2[].Unknown0.Unknown2` | 18 | unsigned |
-| `Unknown2[].Unknown0.Unknown3` | | the fields below |
-| `Unknown2[].Unknown0.Unknown3.Location` | 9 | unsigned |
-| `Unknown2[].Unknown0.Unknown3.Slot` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown4` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown5` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown6` | 64 | unsigned |
-| `Unknown2[].Unknown0.Unknown7` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown8` | 64 | unsigned |
-| `Unknown2[].Unknown0.Unknown9` | 32 | float |
-| `Unknown2[].Unknown0.Unknown10` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown11` | 8 | unsigned |
-| `Unknown2[].Unknown0.Unknown12` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown13` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown14` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown15[0]` | | the fields below |
-| `Unknown2[].Unknown0.Unknown15[0].Unknown0` | 3 | unsigned |
-| `Unknown2[].Unknown0.Unknown15[0].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown15[0].Unknown2` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown15[1]` | | the fields below |
-| `Unknown2[].Unknown0.Unknown15[1].Unknown0` | 3 | unsigned |
-| `Unknown2[].Unknown0.Unknown15[1].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown15[1].Unknown2` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown16` | 18 | unsigned |
-| `Unknown2[].Unknown0.Unknown17 count` | 3 | unsigned |
-| `Unknown2[].Unknown0.Unknown17` | | array, counted by `Unknown2[].Unknown0.Unknown17 count` |
-| `Unknown2[].Unknown0.Unknown17[]` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown18 count` | 4 | unsigned |
-| `Unknown2[].Unknown0.Unknown18` | | array, counted by `Unknown2[].Unknown0.Unknown18 count` |
-| `Unknown2[].Unknown0.Unknown18[]` | 32 | unsigned |
-| `Unknown2[].Unknown0.Unknown19 count` | 6 | unsigned |
-| `Unknown2[].Unknown0.Unknown19` | | array, counted by `Unknown2[].Unknown0.Unknown19 count` |
-| `Unknown2[].Unknown0.Unknown19[].Unknown0` | 14 | unsigned |
-| `Unknown2[].Unknown0.Unknown19[].Unknown1` | 64 | unsigned |
-| `Unknown2[].Unknown0.Unknown20` | 32 | unsigned |
-| `Unknown2[].Unknown1` | 6 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `TabNames[0]` | varies | wide string | Each bank tab's name, in tab order. |
+| `TabNames[1]` | varies | wide string | |
+| `TabNames[2]` | varies | wide string | |
+| `TabNames[3]` | varies | wide string | |
+| `TabNames[4]` | varies | wide string | |
+| `TabNames[5]` | varies | wide string | |
+| `TabNames[6]` | varies | wide string | |
+| `TabNames[7]` | varies | wide string | |
+| `TabNames[8]` | varies | wide string | |
+| `TabNames[9]` | varies | wide string | |
 
-### `0x0480` Server0480
+GuildTypeLib's GetBankTabName returns each; the client raises GuildBankTabRename.
+
+### `0x047A` GuildBankTabItems
+
+Fills a guild bank tab with its items.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0480` | server to client | unverified |
+| `0x047A` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 3 | unsigned |
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `Location` | 9 | unsigned |
+| `Items count` | 32 | unsigned |
+| `Items` | | array, counted by `Items count` |
+| `Items[].Unknown0` | | the fields below |
+| `Items[].Unknown0.Unknown0` | 64 | unsigned |
+| `Items[].Unknown0.Unknown1` | 64 | unsigned |
+| `Items[].Unknown0.Unknown2` | 18 | unsigned |
+| `Items[].Unknown0.Unknown3` | | the fields below |
+| `Items[].Unknown0.Unknown3.Location` | 9 | unsigned |
+| `Items[].Unknown0.Unknown3.Slot` | 32 | unsigned |
+| `Items[].Unknown0.Unknown4` | 32 | unsigned |
+| `Items[].Unknown0.Unknown5` | 32 | unsigned |
+| `Items[].Unknown0.Unknown6` | 64 | unsigned |
+| `Items[].Unknown0.Unknown7` | 32 | unsigned |
+| `Items[].Unknown0.Unknown8` | 64 | unsigned |
+| `Items[].Unknown0.Unknown9` | 32 | float |
+| `Items[].Unknown0.Unknown10` | 32 | unsigned |
+| `Items[].Unknown0.Unknown11` | 8 | unsigned |
+| `Items[].Unknown0.Unknown12` | 32 | unsigned |
+| `Items[].Unknown0.Unknown13` | 32 | unsigned |
+| `Items[].Unknown0.Unknown14` | 32 | unsigned |
+| `Items[].Unknown0.Unknown15[0]` | | the fields below |
+| `Items[].Unknown0.Unknown15[0].Unknown0` | 3 | unsigned |
+| `Items[].Unknown0.Unknown15[0].Unknown1` | 32 | unsigned |
+| `Items[].Unknown0.Unknown15[0].Unknown2` | 32 | unsigned |
+| `Items[].Unknown0.Unknown15[1]` | | the fields below |
+| `Items[].Unknown0.Unknown15[1].Unknown0` | 3 | unsigned |
+| `Items[].Unknown0.Unknown15[1].Unknown1` | 32 | unsigned |
+| `Items[].Unknown0.Unknown15[1].Unknown2` | 32 | unsigned |
+| `Items[].Unknown0.Unknown16` | 18 | unsigned |
+| `Items[].Unknown0.Unknown17 count` | 3 | unsigned |
+| `Items[].Unknown0.Unknown17` | | array, counted by `Items[].Unknown0.Unknown17 count` |
+| `Items[].Unknown0.Unknown17[]` | 32 | unsigned |
+| `Items[].Unknown0.Unknown18 count` | 4 | unsigned |
+| `Items[].Unknown0.Unknown18` | | array, counted by `Items[].Unknown0.Unknown18 count` |
+| `Items[].Unknown0.Unknown18[]` | 32 | unsigned |
+| `Items[].Unknown0.Unknown19 count` | 6 | unsigned |
+| `Items[].Unknown0.Unknown19` | | array, counted by `Items[].Unknown0.Unknown19 count` |
+| `Items[].Unknown0.Unknown19[].Unknown0` | 14 | unsigned |
+| `Items[].Unknown0.Unknown19[].Unknown1` | 64 | unsigned |
+| `Items[].Unknown0.Unknown20` | 32 | unsigned |
+| `Items[].Unknown1` | 6 | unsigned |
 
-### `0x0487` Server0487
+The client marks the tab loaded and raises GuildBankTab with the tab's 1-based index.
+
+### `0x0480` GuildClassificationChanged
+
+Sets a guild's classification.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0487` | server to client | unverified |
+| `0x0480` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | | the fields below |
-| `Unknown0.Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Unknown0.Id` | 64 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
-| `Unknown0.Unknown2` | 17 | unsigned |
-| `Unknown0.Unknown3` | 64 | unsigned |
-| `Unknown0.Unknown4` | 64 | unsigned |
-| `Unknown0.Unknown5` | 64 | unsigned |
-| `Unknown0.Unknown6` | 64 | unsigned |
-| `Unknown0.Unknown7` | 32 | float |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Classification` | 3 | unsigned | The guild's classification, a GuildClassification value. |
 
-### `0x0489` Server0489
+GuildTypeLib's GetGuildClassification returns it.
+
+### `0x0487` GuildEventLogUpdate
+
+Adds an entry to a guild's event log, or replaces the entry with its id.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0489` | server to client | unverified |
+| `0x0487` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Entry` | | the fields below | The entry. |
+| `Entry.Id` | 64 | unsigned | The entry's id, which the client files it under. |
+| `Entry.Type` | 17 | unsigned | What happened, a GuildEventType value. In the bank log, 1000 is a money deposit, 1001 a withdrawal and 2000 a repair, and 100000 plus a tab times 1000 an item deposited in that tab (plus 0) or withdrawn (plus 1). |
+| `Entry.SubjectId` | 64 | unsigned | Whom or what the entry is about, by type: a member's character id, an achievement or a perk. |
+| `Entry.Value1` | 64 | unsigned | The entry's first value, by type: an item's id, an amount of money, or the old rank of a rank change. |
+| `Entry.Value2` | 64 | unsigned | The entry's second value, by type: an item's stack count, or the new rank of a rank change. |
+| `Entry.Unknown5` | 64 | unsigned | The client gives this value no meaning. |
+| `Entry.Time` | 32 | float | When it happened, in days from now: negative in the past. |
+
+The client files the entry by its id and raises GuildEventLogChange.
+
+### `0x0489` GuildEventLog
+
+Sends a guild's event log or its bank log.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0489` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
 | `Unknown1` | 1 | unsigned |
-| `Unknown2 count` | 32 | unsigned |
-| `Unknown2` | | array, counted by `Unknown2 count` |
-| `Unknown2[].Unknown0` | | the fields below |
-| `Unknown2[].Unknown0.RealmId` | 14 | unsigned |
-| `Unknown2[].Unknown0.Id` | 64 | unsigned |
-| `Unknown2[].Unknown1` | 64 | unsigned |
-| `Unknown2[].Unknown2` | 17 | unsigned |
-| `Unknown2[].Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown4` | 64 | unsigned |
-| `Unknown2[].Unknown5` | 64 | unsigned |
-| `Unknown2[].Unknown6` | 64 | unsigned |
-| `Unknown2[].Unknown7` | 32 | float |
+| `Entries count` | 32 | unsigned |
+| `Entries` | | array, counted by `Entries count` |
+| `Entries[].Id` | 64 | unsigned |
+| `Entries[].Type` | 17 | unsigned |
+| `Entries[].SubjectId` | 64 | unsigned |
+| `Entries[].Value1` | 64 | unsigned |
+| `Entries[].Value2` | 64 | unsigned |
+| `Entries[].Unknown5` | 64 | unsigned |
+| `Entries[].Time` | 32 | float |
 
-### `0x048A` Server048A
+### `0x048A` GuildEventLogEntryRemoved
+
+Removes an entry from a guild's event log.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x048A` | server to client | unverified |
+| `0x048A` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `EntryId` | 64 | unsigned | The entry, by its id in the log. |
 
 ### `0x048B` GuildFlags
 
@@ -296,32 +314,40 @@ Sets a guild's influence, money and war coins.
 
 The client raises GuildInfluenceAndMoney with the guild, the influence, the money and the bonus influence remaining, and GuildWarCoinsChanged with the difference when the war coins changed.
 
-### `0x048F` Server048F
+### `0x048F` GuildInfoMessageChanged
+
+Sets a guild's info message.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x048F` | server to client | unverified |
+| `0x048F` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | varies | wide string |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `InfoMessage` | varies | wide string | The guild's info message. |
 
-### `0x0491` Server0491
+GuildTypeLib's GetInfoMessage returns it; the client raises GuildInfoMessage.
+
+### `0x0491` GuildInviteReceived
+
+Invites the player to a guild.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0491` | server to client | unverified |
+| `0x0491` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | varies | wide string |
-| `Unknown1` | varies | wide string |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 4 | unsigned |
+| `InviterName` | varies | wide string |
+| `GuildName` | varies | wide string |
+| `GuildFlags` | 32 | unsigned |
+| `GuildType` | 4 | unsigned |
 | `Unknown4` | 64 | unsigned |
+
+The client raises GuildInvite with the guild's name, the inviter's, the type and the flags.
 
 ### `0x0493` Server0493
 
@@ -337,65 +363,65 @@ The client raises GuildInfluenceAndMoney with the guild, the influence, the mone
 | `Unknown0.Unknown2` | 32 | unsigned |
 | `Unknown0.Unknown3` | 4 | unsigned |
 | `Unknown0.Unknown4[0]` | | the fields below |
-| `Unknown0.Unknown4[0].Unknown0` | varies | wide string |
-| `Unknown0.Unknown4[0].Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown4[0].Unknown2` | 64 | unsigned |
-| `Unknown0.Unknown4[0].Unknown3` | 64 | unsigned |
-| `Unknown0.Unknown4[0].Unknown4` | 64 | unsigned |
+| `Unknown0.Unknown4[0].Name` | varies | wide string |
+| `Unknown0.Unknown4[0].Permissions` | 32 | unsigned |
+| `Unknown0.Unknown4[0].BankTabPermissions` | 64 | unsigned |
+| `Unknown0.Unknown4[0].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown0.Unknown4[0].RepairLimit` | 64 | unsigned |
 | `Unknown0.Unknown4[1]` | | the fields below |
-| `Unknown0.Unknown4[1].Unknown0` | varies | wide string |
-| `Unknown0.Unknown4[1].Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown4[1].Unknown2` | 64 | unsigned |
-| `Unknown0.Unknown4[1].Unknown3` | 64 | unsigned |
-| `Unknown0.Unknown4[1].Unknown4` | 64 | unsigned |
+| `Unknown0.Unknown4[1].Name` | varies | wide string |
+| `Unknown0.Unknown4[1].Permissions` | 32 | unsigned |
+| `Unknown0.Unknown4[1].BankTabPermissions` | 64 | unsigned |
+| `Unknown0.Unknown4[1].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown0.Unknown4[1].RepairLimit` | 64 | unsigned |
 | `Unknown0.Unknown4[2]` | | the fields below |
-| `Unknown0.Unknown4[2].Unknown0` | varies | wide string |
-| `Unknown0.Unknown4[2].Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown4[2].Unknown2` | 64 | unsigned |
-| `Unknown0.Unknown4[2].Unknown3` | 64 | unsigned |
-| `Unknown0.Unknown4[2].Unknown4` | 64 | unsigned |
+| `Unknown0.Unknown4[2].Name` | varies | wide string |
+| `Unknown0.Unknown4[2].Permissions` | 32 | unsigned |
+| `Unknown0.Unknown4[2].BankTabPermissions` | 64 | unsigned |
+| `Unknown0.Unknown4[2].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown0.Unknown4[2].RepairLimit` | 64 | unsigned |
 | `Unknown0.Unknown4[3]` | | the fields below |
-| `Unknown0.Unknown4[3].Unknown0` | varies | wide string |
-| `Unknown0.Unknown4[3].Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown4[3].Unknown2` | 64 | unsigned |
-| `Unknown0.Unknown4[3].Unknown3` | 64 | unsigned |
-| `Unknown0.Unknown4[3].Unknown4` | 64 | unsigned |
+| `Unknown0.Unknown4[3].Name` | varies | wide string |
+| `Unknown0.Unknown4[3].Permissions` | 32 | unsigned |
+| `Unknown0.Unknown4[3].BankTabPermissions` | 64 | unsigned |
+| `Unknown0.Unknown4[3].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown0.Unknown4[3].RepairLimit` | 64 | unsigned |
 | `Unknown0.Unknown4[4]` | | the fields below |
-| `Unknown0.Unknown4[4].Unknown0` | varies | wide string |
-| `Unknown0.Unknown4[4].Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown4[4].Unknown2` | 64 | unsigned |
-| `Unknown0.Unknown4[4].Unknown3` | 64 | unsigned |
-| `Unknown0.Unknown4[4].Unknown4` | 64 | unsigned |
+| `Unknown0.Unknown4[4].Name` | varies | wide string |
+| `Unknown0.Unknown4[4].Permissions` | 32 | unsigned |
+| `Unknown0.Unknown4[4].BankTabPermissions` | 64 | unsigned |
+| `Unknown0.Unknown4[4].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown0.Unknown4[4].RepairLimit` | 64 | unsigned |
 | `Unknown0.Unknown4[5]` | | the fields below |
-| `Unknown0.Unknown4[5].Unknown0` | varies | wide string |
-| `Unknown0.Unknown4[5].Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown4[5].Unknown2` | 64 | unsigned |
-| `Unknown0.Unknown4[5].Unknown3` | 64 | unsigned |
-| `Unknown0.Unknown4[5].Unknown4` | 64 | unsigned |
+| `Unknown0.Unknown4[5].Name` | varies | wide string |
+| `Unknown0.Unknown4[5].Permissions` | 32 | unsigned |
+| `Unknown0.Unknown4[5].BankTabPermissions` | 64 | unsigned |
+| `Unknown0.Unknown4[5].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown0.Unknown4[5].RepairLimit` | 64 | unsigned |
 | `Unknown0.Unknown4[6]` | | the fields below |
-| `Unknown0.Unknown4[6].Unknown0` | varies | wide string |
-| `Unknown0.Unknown4[6].Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown4[6].Unknown2` | 64 | unsigned |
-| `Unknown0.Unknown4[6].Unknown3` | 64 | unsigned |
-| `Unknown0.Unknown4[6].Unknown4` | 64 | unsigned |
+| `Unknown0.Unknown4[6].Name` | varies | wide string |
+| `Unknown0.Unknown4[6].Permissions` | 32 | unsigned |
+| `Unknown0.Unknown4[6].BankTabPermissions` | 64 | unsigned |
+| `Unknown0.Unknown4[6].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown0.Unknown4[6].RepairLimit` | 64 | unsigned |
 | `Unknown0.Unknown4[7]` | | the fields below |
-| `Unknown0.Unknown4[7].Unknown0` | varies | wide string |
-| `Unknown0.Unknown4[7].Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown4[7].Unknown2` | 64 | unsigned |
-| `Unknown0.Unknown4[7].Unknown3` | 64 | unsigned |
-| `Unknown0.Unknown4[7].Unknown4` | 64 | unsigned |
+| `Unknown0.Unknown4[7].Name` | varies | wide string |
+| `Unknown0.Unknown4[7].Permissions` | 32 | unsigned |
+| `Unknown0.Unknown4[7].BankTabPermissions` | 64 | unsigned |
+| `Unknown0.Unknown4[7].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown0.Unknown4[7].RepairLimit` | 64 | unsigned |
 | `Unknown0.Unknown4[8]` | | the fields below |
-| `Unknown0.Unknown4[8].Unknown0` | varies | wide string |
-| `Unknown0.Unknown4[8].Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown4[8].Unknown2` | 64 | unsigned |
-| `Unknown0.Unknown4[8].Unknown3` | 64 | unsigned |
-| `Unknown0.Unknown4[8].Unknown4` | 64 | unsigned |
+| `Unknown0.Unknown4[8].Name` | varies | wide string |
+| `Unknown0.Unknown4[8].Permissions` | 32 | unsigned |
+| `Unknown0.Unknown4[8].BankTabPermissions` | 64 | unsigned |
+| `Unknown0.Unknown4[8].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown0.Unknown4[8].RepairLimit` | 64 | unsigned |
 | `Unknown0.Unknown4[9]` | | the fields below |
-| `Unknown0.Unknown4[9].Unknown0` | varies | wide string |
-| `Unknown0.Unknown4[9].Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown4[9].Unknown2` | 64 | unsigned |
-| `Unknown0.Unknown4[9].Unknown3` | 64 | unsigned |
-| `Unknown0.Unknown4[9].Unknown4` | 64 | unsigned |
+| `Unknown0.Unknown4[9].Name` | varies | wide string |
+| `Unknown0.Unknown4[9].Permissions` | 32 | unsigned |
+| `Unknown0.Unknown4[9].BankTabPermissions` | 64 | unsigned |
+| `Unknown0.Unknown4[9].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown0.Unknown4[9].RepairLimit` | 64 | unsigned |
 | `Unknown0.Unknown5` | | the fields below |
 | `Unknown0.Unknown5.Background` | | the fields below |
 | `Unknown0.Unknown5.Background.PartId` | 14 | unsigned |
@@ -481,31 +507,35 @@ The client raises GuildInfluenceAndMoney with the guild, the influence, the mone
 | `Unknown1.Unknown14` | 32 | unsigned |
 | `Unknown1.Unknown15` | 32 | unsigned |
 | `Unknown2` | | the fields below |
-| `Unknown2.Unknown0` | 64 | unsigned |
-| `Unknown2.Unknown1[0]` | 32 | unsigned |
-| `Unknown2.Unknown1[1]` | 32 | unsigned |
-| `Unknown2.Unknown1[2]` | 32 | unsigned |
-| `Unknown2.Unknown1[3]` | 32 | unsigned |
-| `Unknown2.Unknown1[4]` | 32 | unsigned |
-| `Unknown2.Unknown1[5]` | 32 | unsigned |
-| `Unknown2.Unknown1[6]` | 32 | unsigned |
-| `Unknown2.Unknown1[7]` | 32 | unsigned |
-| `Unknown2.Unknown1[8]` | 32 | unsigned |
-| `Unknown2.Unknown1[9]` | 32 | unsigned |
-| `Unknown2.Unknown2` | 64 | unsigned |
+| `Unknown2.MoneyToday` | 64 | unsigned |
+| `Unknown2.ItemsToday[0]` | 32 | unsigned |
+| `Unknown2.ItemsToday[1]` | 32 | unsigned |
+| `Unknown2.ItemsToday[2]` | 32 | unsigned |
+| `Unknown2.ItemsToday[3]` | 32 | unsigned |
+| `Unknown2.ItemsToday[4]` | 32 | unsigned |
+| `Unknown2.ItemsToday[5]` | 32 | unsigned |
+| `Unknown2.ItemsToday[6]` | 32 | unsigned |
+| `Unknown2.ItemsToday[7]` | 32 | unsigned |
+| `Unknown2.ItemsToday[8]` | 32 | unsigned |
+| `Unknown2.ItemsToday[9]` | 32 | unsigned |
+| `Unknown2.RepairToday` | 64 | unsigned |
 | `Unknown3` | 1 | unsigned |
 
-### `0x0495` Server0495
+### `0x0495` GuildRemoved
+
+Takes the player out of a guild.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0495` | server to client | unverified |
+| `0x0495` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+
+The client leaves the guild's chat and drops the guild.
 
 ### `0x0497` Server0497
 
@@ -523,65 +553,65 @@ The client raises GuildInfluenceAndMoney with the guild, the influence, the mone
 | `Unknown2[].Unknown2` | 32 | unsigned |
 | `Unknown2[].Unknown3` | 4 | unsigned |
 | `Unknown2[].Unknown4[0]` | | the fields below |
-| `Unknown2[].Unknown4[0].Unknown0` | varies | wide string |
-| `Unknown2[].Unknown4[0].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown4[0].Unknown2` | 64 | unsigned |
-| `Unknown2[].Unknown4[0].Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown4[0].Unknown4` | 64 | unsigned |
+| `Unknown2[].Unknown4[0].Name` | varies | wide string |
+| `Unknown2[].Unknown4[0].Permissions` | 32 | unsigned |
+| `Unknown2[].Unknown4[0].BankTabPermissions` | 64 | unsigned |
+| `Unknown2[].Unknown4[0].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown2[].Unknown4[0].RepairLimit` | 64 | unsigned |
 | `Unknown2[].Unknown4[1]` | | the fields below |
-| `Unknown2[].Unknown4[1].Unknown0` | varies | wide string |
-| `Unknown2[].Unknown4[1].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown4[1].Unknown2` | 64 | unsigned |
-| `Unknown2[].Unknown4[1].Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown4[1].Unknown4` | 64 | unsigned |
+| `Unknown2[].Unknown4[1].Name` | varies | wide string |
+| `Unknown2[].Unknown4[1].Permissions` | 32 | unsigned |
+| `Unknown2[].Unknown4[1].BankTabPermissions` | 64 | unsigned |
+| `Unknown2[].Unknown4[1].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown2[].Unknown4[1].RepairLimit` | 64 | unsigned |
 | `Unknown2[].Unknown4[2]` | | the fields below |
-| `Unknown2[].Unknown4[2].Unknown0` | varies | wide string |
-| `Unknown2[].Unknown4[2].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown4[2].Unknown2` | 64 | unsigned |
-| `Unknown2[].Unknown4[2].Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown4[2].Unknown4` | 64 | unsigned |
+| `Unknown2[].Unknown4[2].Name` | varies | wide string |
+| `Unknown2[].Unknown4[2].Permissions` | 32 | unsigned |
+| `Unknown2[].Unknown4[2].BankTabPermissions` | 64 | unsigned |
+| `Unknown2[].Unknown4[2].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown2[].Unknown4[2].RepairLimit` | 64 | unsigned |
 | `Unknown2[].Unknown4[3]` | | the fields below |
-| `Unknown2[].Unknown4[3].Unknown0` | varies | wide string |
-| `Unknown2[].Unknown4[3].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown4[3].Unknown2` | 64 | unsigned |
-| `Unknown2[].Unknown4[3].Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown4[3].Unknown4` | 64 | unsigned |
+| `Unknown2[].Unknown4[3].Name` | varies | wide string |
+| `Unknown2[].Unknown4[3].Permissions` | 32 | unsigned |
+| `Unknown2[].Unknown4[3].BankTabPermissions` | 64 | unsigned |
+| `Unknown2[].Unknown4[3].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown2[].Unknown4[3].RepairLimit` | 64 | unsigned |
 | `Unknown2[].Unknown4[4]` | | the fields below |
-| `Unknown2[].Unknown4[4].Unknown0` | varies | wide string |
-| `Unknown2[].Unknown4[4].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown4[4].Unknown2` | 64 | unsigned |
-| `Unknown2[].Unknown4[4].Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown4[4].Unknown4` | 64 | unsigned |
+| `Unknown2[].Unknown4[4].Name` | varies | wide string |
+| `Unknown2[].Unknown4[4].Permissions` | 32 | unsigned |
+| `Unknown2[].Unknown4[4].BankTabPermissions` | 64 | unsigned |
+| `Unknown2[].Unknown4[4].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown2[].Unknown4[4].RepairLimit` | 64 | unsigned |
 | `Unknown2[].Unknown4[5]` | | the fields below |
-| `Unknown2[].Unknown4[5].Unknown0` | varies | wide string |
-| `Unknown2[].Unknown4[5].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown4[5].Unknown2` | 64 | unsigned |
-| `Unknown2[].Unknown4[5].Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown4[5].Unknown4` | 64 | unsigned |
+| `Unknown2[].Unknown4[5].Name` | varies | wide string |
+| `Unknown2[].Unknown4[5].Permissions` | 32 | unsigned |
+| `Unknown2[].Unknown4[5].BankTabPermissions` | 64 | unsigned |
+| `Unknown2[].Unknown4[5].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown2[].Unknown4[5].RepairLimit` | 64 | unsigned |
 | `Unknown2[].Unknown4[6]` | | the fields below |
-| `Unknown2[].Unknown4[6].Unknown0` | varies | wide string |
-| `Unknown2[].Unknown4[6].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown4[6].Unknown2` | 64 | unsigned |
-| `Unknown2[].Unknown4[6].Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown4[6].Unknown4` | 64 | unsigned |
+| `Unknown2[].Unknown4[6].Name` | varies | wide string |
+| `Unknown2[].Unknown4[6].Permissions` | 32 | unsigned |
+| `Unknown2[].Unknown4[6].BankTabPermissions` | 64 | unsigned |
+| `Unknown2[].Unknown4[6].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown2[].Unknown4[6].RepairLimit` | 64 | unsigned |
 | `Unknown2[].Unknown4[7]` | | the fields below |
-| `Unknown2[].Unknown4[7].Unknown0` | varies | wide string |
-| `Unknown2[].Unknown4[7].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown4[7].Unknown2` | 64 | unsigned |
-| `Unknown2[].Unknown4[7].Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown4[7].Unknown4` | 64 | unsigned |
+| `Unknown2[].Unknown4[7].Name` | varies | wide string |
+| `Unknown2[].Unknown4[7].Permissions` | 32 | unsigned |
+| `Unknown2[].Unknown4[7].BankTabPermissions` | 64 | unsigned |
+| `Unknown2[].Unknown4[7].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown2[].Unknown4[7].RepairLimit` | 64 | unsigned |
 | `Unknown2[].Unknown4[8]` | | the fields below |
-| `Unknown2[].Unknown4[8].Unknown0` | varies | wide string |
-| `Unknown2[].Unknown4[8].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown4[8].Unknown2` | 64 | unsigned |
-| `Unknown2[].Unknown4[8].Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown4[8].Unknown4` | 64 | unsigned |
+| `Unknown2[].Unknown4[8].Name` | varies | wide string |
+| `Unknown2[].Unknown4[8].Permissions` | 32 | unsigned |
+| `Unknown2[].Unknown4[8].BankTabPermissions` | 64 | unsigned |
+| `Unknown2[].Unknown4[8].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown2[].Unknown4[8].RepairLimit` | 64 | unsigned |
 | `Unknown2[].Unknown4[9]` | | the fields below |
-| `Unknown2[].Unknown4[9].Unknown0` | varies | wide string |
-| `Unknown2[].Unknown4[9].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown4[9].Unknown2` | 64 | unsigned |
-| `Unknown2[].Unknown4[9].Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown4[9].Unknown4` | 64 | unsigned |
+| `Unknown2[].Unknown4[9].Name` | varies | wide string |
+| `Unknown2[].Unknown4[9].Permissions` | 32 | unsigned |
+| `Unknown2[].Unknown4[9].BankTabPermissions` | 64 | unsigned |
+| `Unknown2[].Unknown4[9].MoneyWithdrawLimit` | 64 | unsigned |
+| `Unknown2[].Unknown4[9].RepairLimit` | 64 | unsigned |
 | `Unknown2[].Unknown5` | | the fields below |
 | `Unknown2[].Unknown5.Background` | | the fields below |
 | `Unknown2[].Unknown5.Background.PartId` | 14 | unsigned |
@@ -667,18 +697,18 @@ The client raises GuildInfluenceAndMoney with the guild, the influence, the mone
 | `Unknown3[].Unknown14` | 32 | unsigned |
 | `Unknown3[].Unknown15` | 32 | unsigned |
 | `Unknown4` | | array, counted by `Unknown0` |
-| `Unknown4[].Unknown0` | 64 | unsigned |
-| `Unknown4[].Unknown1[0]` | 32 | unsigned |
-| `Unknown4[].Unknown1[1]` | 32 | unsigned |
-| `Unknown4[].Unknown1[2]` | 32 | unsigned |
-| `Unknown4[].Unknown1[3]` | 32 | unsigned |
-| `Unknown4[].Unknown1[4]` | 32 | unsigned |
-| `Unknown4[].Unknown1[5]` | 32 | unsigned |
-| `Unknown4[].Unknown1[6]` | 32 | unsigned |
-| `Unknown4[].Unknown1[7]` | 32 | unsigned |
-| `Unknown4[].Unknown1[8]` | 32 | unsigned |
-| `Unknown4[].Unknown1[9]` | 32 | unsigned |
-| `Unknown4[].Unknown2` | 64 | unsigned |
+| `Unknown4[].MoneyToday` | 64 | unsigned |
+| `Unknown4[].ItemsToday[0]` | 32 | unsigned |
+| `Unknown4[].ItemsToday[1]` | 32 | unsigned |
+| `Unknown4[].ItemsToday[2]` | 32 | unsigned |
+| `Unknown4[].ItemsToday[3]` | 32 | unsigned |
+| `Unknown4[].ItemsToday[4]` | 32 | unsigned |
+| `Unknown4[].ItemsToday[5]` | 32 | unsigned |
+| `Unknown4[].ItemsToday[6]` | 32 | unsigned |
+| `Unknown4[].ItemsToday[7]` | 32 | unsigned |
+| `Unknown4[].ItemsToday[8]` | 32 | unsigned |
+| `Unknown4[].ItemsToday[9]` | 32 | unsigned |
+| `Unknown4[].RepairToday` | 64 | unsigned |
 
 ### `0x04A0` Server04A0
 
@@ -713,30 +743,34 @@ The client raises GuildInfluenceAndMoney with the guild, the influence, the mone
 | `Unknown1[].Unknown15` | 32 | unsigned |
 | `Unknown2` | 1 | unsigned |
 
-### `0x04A1` Server04A1
+### `0x04A1` GuildBankWithdrawalsChanged
+
+Updates what the player has withdrawn from the guild bank today.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04A1` | server to client | unverified |
+| `0x04A1` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 64 | unsigned |
-| `Unknown1.Unknown1[0]` | 32 | unsigned |
-| `Unknown1.Unknown1[1]` | 32 | unsigned |
-| `Unknown1.Unknown1[2]` | 32 | unsigned |
-| `Unknown1.Unknown1[3]` | 32 | unsigned |
-| `Unknown1.Unknown1[4]` | 32 | unsigned |
-| `Unknown1.Unknown1[5]` | 32 | unsigned |
-| `Unknown1.Unknown1[6]` | 32 | unsigned |
-| `Unknown1.Unknown1[7]` | 32 | unsigned |
-| `Unknown1.Unknown1[8]` | 32 | unsigned |
-| `Unknown1.Unknown1[9]` | 32 | unsigned |
-| `Unknown1.Unknown2` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Withdrawals` | | the fields below | What the player has withdrawn today. |
+| `Withdrawals.MoneyToday` | 64 | unsigned | The money withdrawn today. |
+| `Withdrawals.ItemsToday[0]` | 32 | unsigned | The items withdrawn today, a count for each tab in tab order. |
+| `Withdrawals.ItemsToday[1]` | 32 | unsigned | |
+| `Withdrawals.ItemsToday[2]` | 32 | unsigned | |
+| `Withdrawals.ItemsToday[3]` | 32 | unsigned | |
+| `Withdrawals.ItemsToday[4]` | 32 | unsigned | |
+| `Withdrawals.ItemsToday[5]` | 32 | unsigned | |
+| `Withdrawals.ItemsToday[6]` | 32 | unsigned | |
+| `Withdrawals.ItemsToday[7]` | 32 | unsigned | |
+| `Withdrawals.ItemsToday[8]` | 32 | unsigned | |
+| `Withdrawals.ItemsToday[9]` | 32 | unsigned | |
+| `Withdrawals.RepairToday` | 64 | unsigned | The money spent on repairs today; GuildTypeLib's GetBankMoneyRepairRemaining is the rank's repair limit less this. |
+
+The client raises GuildBankWithdraw.
 
 ### `0x04A2` GuildMemberRemove
 
@@ -796,30 +830,38 @@ Updates one member of a guild and sets its member counts.
 
 The client then raises GuildMemberChange.
 
-### `0x04A5` Server04A5
+### `0x04A5` GuildMessageOfTheDayChanged
+
+Sets a guild's message of the day.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04A5` | server to client | unverified |
+| `0x04A5` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | varies | wide string |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `MessageOfTheDay` | varies | wide string | The guild's message of the day. |
 
-### `0x04AC` Server04AC
+GuildTypeLib's GetMessageOfTheDay returns it; the client raises GuildMessageOfTheDay.
+
+### `0x04AC` GuildNameplateChanged
+
+Sets the guild the player shows on their nameplate.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04AC` | server to client | unverified |
+| `0x04AC` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+
+GuildTypeLib's IsNameplate is true for that guild alone; the client raises GuildNameplateChange.
 
 ### `0x04AE` Server04AE
 
@@ -833,159 +875,187 @@ The client then raises GuildMemberChange.
 | `Unknown1` | varies | wide string |
 | `Unknown2` | 4 | unsigned |
 
-### `0x04AF` Server04AF
+### `0x04AF` GuildRenamed
+
+Renames a guild.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04AF` | server to client | unverified |
+| `0x04AF` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | varies | wide string |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Name` | varies | wide string | The guild's new name. |
 
-### `0x04B6` Server04B6
+GuildTypeLib's GetName returns the name; the client raises GuildName.
+
+### `0x04B6` GuildPerkActivated
+
+Activates one of a guild's perks.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04B6` | server to client | unverified |
+| `0x04B6` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 14 | unsigned |
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `PerkId` | 14 | unsigned |
 | `Unknown2` | 32 | float |
 
-### `0x04BA` Server04BA
+The client files the perk among the active ones and raises GuildPerkActivated.
+
+### `0x04BA` GuildPerkDeactivated
+
+Deactivates one of a guild's perks.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04BA` | server to client | unverified |
+| `0x04BA` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 14 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `PerkId` | 14 | unsigned | The perk, by id. |
 
-### `0x04BD` Server04BD
+The client removes the perk from the active ones and raises GuildPerkDeactivated.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04BD` | server to client | unverified |
+### `0x04BD` GuildPerkUnlocked
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 14 | unsigned |
-
-### `0x04C1` Server04C1
+Unlocks one of a guild's perks.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04C1` | server to client | unverified |
+| `0x04BD` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
-| `Unknown4` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `PerkId` | 14 | unsigned | The perk, by id. |
 
-### `0x04C3` Server04C3
+The client raises GuildPerkUnlocked.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04C3` | server to client | unverified |
+### `0x04C1` GuildPvpRatingChanged
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 3 | unsigned |
-
-### `0x04C5` Server04C5
+Updates a guild's PvP record.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04C5` | server to client | unverified |
+| `0x04C1` | server to client | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Wins` | 32 | unsigned | The guild's wins. |
+| `Losses` | 32 | unsigned | The guild's losses. |
+| `Draws` | 32 | unsigned | The guild's draws. |
+| `Rating` | 32 | unsigned | The guild's rating. |
+
+GuildTypeLib's GetPvpRatings reports the four values as nWins, nLosses, nDraws and nRating.
+
+### `0x04C3` GuildQueueStateChanged
+
+Sets a guild's queue state.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1[0]` | | the fields below |
-| `Unknown1[0].Unknown0` | varies | wide string |
-| `Unknown1[0].Unknown1` | 32 | unsigned |
-| `Unknown1[0].Unknown2` | 64 | unsigned |
-| `Unknown1[0].Unknown3` | 64 | unsigned |
-| `Unknown1[0].Unknown4` | 64 | unsigned |
-| `Unknown1[1]` | | the fields below |
-| `Unknown1[1].Unknown0` | varies | wide string |
-| `Unknown1[1].Unknown1` | 32 | unsigned |
-| `Unknown1[1].Unknown2` | 64 | unsigned |
-| `Unknown1[1].Unknown3` | 64 | unsigned |
-| `Unknown1[1].Unknown4` | 64 | unsigned |
-| `Unknown1[2]` | | the fields below |
-| `Unknown1[2].Unknown0` | varies | wide string |
-| `Unknown1[2].Unknown1` | 32 | unsigned |
-| `Unknown1[2].Unknown2` | 64 | unsigned |
-| `Unknown1[2].Unknown3` | 64 | unsigned |
-| `Unknown1[2].Unknown4` | 64 | unsigned |
-| `Unknown1[3]` | | the fields below |
-| `Unknown1[3].Unknown0` | varies | wide string |
-| `Unknown1[3].Unknown1` | 32 | unsigned |
-| `Unknown1[3].Unknown2` | 64 | unsigned |
-| `Unknown1[3].Unknown3` | 64 | unsigned |
-| `Unknown1[3].Unknown4` | 64 | unsigned |
-| `Unknown1[4]` | | the fields below |
-| `Unknown1[4].Unknown0` | varies | wide string |
-| `Unknown1[4].Unknown1` | 32 | unsigned |
-| `Unknown1[4].Unknown2` | 64 | unsigned |
-| `Unknown1[4].Unknown3` | 64 | unsigned |
-| `Unknown1[4].Unknown4` | 64 | unsigned |
-| `Unknown1[5]` | | the fields below |
-| `Unknown1[5].Unknown0` | varies | wide string |
-| `Unknown1[5].Unknown1` | 32 | unsigned |
-| `Unknown1[5].Unknown2` | 64 | unsigned |
-| `Unknown1[5].Unknown3` | 64 | unsigned |
-| `Unknown1[5].Unknown4` | 64 | unsigned |
-| `Unknown1[6]` | | the fields below |
-| `Unknown1[6].Unknown0` | varies | wide string |
-| `Unknown1[6].Unknown1` | 32 | unsigned |
-| `Unknown1[6].Unknown2` | 64 | unsigned |
-| `Unknown1[6].Unknown3` | 64 | unsigned |
-| `Unknown1[6].Unknown4` | 64 | unsigned |
-| `Unknown1[7]` | | the fields below |
-| `Unknown1[7].Unknown0` | varies | wide string |
-| `Unknown1[7].Unknown1` | 32 | unsigned |
-| `Unknown1[7].Unknown2` | 64 | unsigned |
-| `Unknown1[7].Unknown3` | 64 | unsigned |
-| `Unknown1[7].Unknown4` | 64 | unsigned |
-| `Unknown1[8]` | | the fields below |
-| `Unknown1[8].Unknown0` | varies | wide string |
-| `Unknown1[8].Unknown1` | 32 | unsigned |
-| `Unknown1[8].Unknown2` | 64 | unsigned |
-| `Unknown1[8].Unknown3` | 64 | unsigned |
-| `Unknown1[8].Unknown4` | 64 | unsigned |
-| `Unknown1[9]` | | the fields below |
-| `Unknown1[9].Unknown0` | varies | wide string |
-| `Unknown1[9].Unknown1` | 32 | unsigned |
-| `Unknown1[9].Unknown2` | 64 | unsigned |
-| `Unknown1[9].Unknown3` | 64 | unsigned |
-| `Unknown1[9].Unknown4` | 64 | unsigned |
+| `0x04C3` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `State` | 3 | unsigned | The guild's queue state, a GuildQueueState value. |
+
+GuildTypeLib's GetQueueState returns it; on a change the client raises GuildQueueStateChanged with the old and the new state.
+
+### `0x04C5` GuildRanksChanged
+
+Sets a guild's ranks.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x04C5` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Ranks[0]` | | the fields below | The guild's ten ranks, in rank order. |
+| `Ranks[0].Name` | varies | wide string | The rank's name. |
+| `Ranks[0].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
+| `Ranks[0].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
+| `Ranks[0].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[0].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[1]` | | the fields below | |
+| `Ranks[1].Name` | varies | wide string | The rank's name. |
+| `Ranks[1].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
+| `Ranks[1].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
+| `Ranks[1].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[1].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[2]` | | the fields below | |
+| `Ranks[2].Name` | varies | wide string | The rank's name. |
+| `Ranks[2].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
+| `Ranks[2].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
+| `Ranks[2].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[2].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[3]` | | the fields below | |
+| `Ranks[3].Name` | varies | wide string | The rank's name. |
+| `Ranks[3].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
+| `Ranks[3].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
+| `Ranks[3].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[3].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[4]` | | the fields below | |
+| `Ranks[4].Name` | varies | wide string | The rank's name. |
+| `Ranks[4].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
+| `Ranks[4].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
+| `Ranks[4].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[4].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[5]` | | the fields below | |
+| `Ranks[5].Name` | varies | wide string | The rank's name. |
+| `Ranks[5].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
+| `Ranks[5].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
+| `Ranks[5].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[5].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[6]` | | the fields below | |
+| `Ranks[6].Name` | varies | wide string | The rank's name. |
+| `Ranks[6].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
+| `Ranks[6].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
+| `Ranks[6].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[6].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[7]` | | the fields below | |
+| `Ranks[7].Name` | varies | wide string | The rank's name. |
+| `Ranks[7].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
+| `Ranks[7].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
+| `Ranks[7].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[7].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[8]` | | the fields below | |
+| `Ranks[8].Name` | varies | wide string | The rank's name. |
+| `Ranks[8].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
+| `Ranks[8].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
+| `Ranks[8].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[8].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[9]` | | the fields below | |
+| `Ranks[9].Name` | varies | wide string | The rank's name. |
+| `Ranks[9].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
+| `Ranks[9].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
+| `Ranks[9].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+| `Ranks[9].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
+
+The client raises GuildRankChange.
 
 ### `0x04C9` GuildOperationResult
 
@@ -1021,33 +1091,37 @@ The client raises GuildResult with the guild it holds under `GuildId`, if any, a
 | `TargetName` | varies | wide string |
 | `Result` | 8 | unsigned |
 
-### `0x04D0` Server04D0
+### `0x04D0` GuildStandardChanged
+
+Sets a guild's standard.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04D0` | server to client | unverified |
+| `0x04D0` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Background` | | the fields below |
-| `Unknown1.Background.PartId` | 14 | unsigned |
-| `Unknown1.Background.Color1` | 14 | unsigned |
-| `Unknown1.Background.Color2` | 14 | unsigned |
-| `Unknown1.Background.Color3` | 14 | unsigned |
-| `Unknown1.Foreground` | | the fields below |
-| `Unknown1.Foreground.PartId` | 14 | unsigned |
-| `Unknown1.Foreground.Color1` | 14 | unsigned |
-| `Unknown1.Foreground.Color2` | 14 | unsigned |
-| `Unknown1.Foreground.Color3` | 14 | unsigned |
-| `Unknown1.ScanLines` | | the fields below |
-| `Unknown1.ScanLines.PartId` | 14 | unsigned |
-| `Unknown1.ScanLines.Color1` | 14 | unsigned |
-| `Unknown1.ScanLines.Color2` | 14 | unsigned |
-| `Unknown1.ScanLines.Color3` | 14 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Holomark` | | the fields below | The guild's standard, laid out as a holomark. |
+| `Holomark.Background` | | the fields below | The background layer. |
+| `Holomark.Background.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
+| `Holomark.Background.Color1` | 14 | unsigned | The part's first color, by id. |
+| `Holomark.Background.Color2` | 14 | unsigned | The part's second color, by id. |
+| `Holomark.Background.Color3` | 14 | unsigned | The part's third color, by id. |
+| `Holomark.Foreground` | | the fields below | The foreground layer. |
+| `Holomark.Foreground.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
+| `Holomark.Foreground.Color1` | 14 | unsigned | The part's first color, by id. |
+| `Holomark.Foreground.Color2` | 14 | unsigned | The part's second color, by id. |
+| `Holomark.Foreground.Color3` | 14 | unsigned | The part's third color, by id. |
+| `Holomark.ScanLines` | | the fields below | The scan lines layer. |
+| `Holomark.ScanLines.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
+| `Holomark.ScanLines.Color1` | 14 | unsigned | The part's first color, by id. |
+| `Holomark.ScanLines.Color2` | 14 | unsigned | The part's second color, by id. |
+| `Holomark.ScanLines.Color3` | 14 | unsigned | The part's third color, by id. |
+
+GuildTypeLib's GetStandard returns it; the client raises GuildStandard.
 
 ### `0x0767` Server0767
 
@@ -1070,43 +1144,51 @@ The client raises GuildResult with the guild it holds under `GuildId`, if any, a
 | `Unknown0[].Unknown4` | | array, counted by `Unknown0[].Unknown4 count` |
 | `Unknown0[].Unknown4[]` | varies | wide string |
 
-### `0x0768` Server0768
+### `0x0768` GuildRecruitmentDemandsChanged
+
+Sets what a recruiting guild asks for.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0768` | server to client | unverified |
+| `0x0768` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 8 | unsigned |
-| `Unknown1.Unknown1` | 8 | unsigned |
-| `Unknown1.Unknown2` | 8 | unsigned |
-| `Unknown1.Unknown3` | 8 | unsigned |
-| `Unknown1.Unknown4` | 8 | unsigned |
-| `Unknown1.Unknown5` | 8 | unsigned |
-| `Unknown1.Unknown6` | 8 | unsigned |
-| `Unknown1.Unknown7` | 8 | unsigned |
-| `Unknown1.Unknown8` | 8 | unsigned |
-| `Unknown1.Unknown9` | 8 | unsigned |
-| `Unknown1.Unknown10` | 8 | unsigned |
-| `Unknown1.Unknown11` | 8 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Demands` | | the fields below | What the guild asks for. |
+| `Demands.WarriorAssault` | 8 | unsigned | The guild's demand for assault warriors. |
+| `Demands.WarriorSupport` | 8 | unsigned | The guild's demand for support warriors. |
+| `Demands.EngineerAssault` | 8 | unsigned | The guild's demand for assault engineers. |
+| `Demands.EngineerSupport` | 8 | unsigned | The guild's demand for support engineers. |
+| `Demands.EsperAssault` | 8 | unsigned | The guild's demand for assault espers. |
+| `Demands.EsperSupport` | 8 | unsigned | The guild's demand for support espers. |
+| `Demands.MedicAssault` | 8 | unsigned | The guild's demand for assault medics. |
+| `Demands.MedicSupport` | 8 | unsigned | The guild's demand for support medics. |
+| `Demands.StalkerAssault` | 8 | unsigned | The guild's demand for assault stalkers. |
+| `Demands.StalkerSupport` | 8 | unsigned | The guild's demand for support stalkers. |
+| `Demands.SpellslingerAssault` | 8 | unsigned | The guild's demand for assault spellslingers. |
+| `Demands.SpellslingerSupport` | 8 | unsigned | The guild's demand for support spellslingers. |
 
-### `0x0769` Server0769
+The client raises RecruitmentDemands.
+
+### `0x0769` GuildRecruitmentDescriptionChanged
+
+Sets a recruiting guild's description.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0769` | server to client | unverified |
+| `0x0769` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | varies | wide string |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Description` | varies | wide string | The guild's recruitment description. |
+
+GuildTypeLib's GetRecruitmentDescription returns it; the client raises RecruitmentDescription.
 
 ### `0x076A` Server076A
 
@@ -1124,18 +1206,18 @@ The client raises GuildResult with the guild it holds under `GuildId`, if any, a
 | `Unknown3` | 1 | unsigned |
 | `Unknown4` | 32 | unsigned |
 | `Unknown5` | | the fields below |
-| `Unknown5.Unknown0` | 8 | unsigned |
-| `Unknown5.Unknown1` | 8 | unsigned |
-| `Unknown5.Unknown2` | 8 | unsigned |
-| `Unknown5.Unknown3` | 8 | unsigned |
-| `Unknown5.Unknown4` | 8 | unsigned |
-| `Unknown5.Unknown5` | 8 | unsigned |
-| `Unknown5.Unknown6` | 8 | unsigned |
-| `Unknown5.Unknown7` | 8 | unsigned |
-| `Unknown5.Unknown8` | 8 | unsigned |
-| `Unknown5.Unknown9` | 8 | unsigned |
-| `Unknown5.Unknown10` | 8 | unsigned |
-| `Unknown5.Unknown11` | 8 | unsigned |
+| `Unknown5.WarriorAssault` | 8 | unsigned |
+| `Unknown5.WarriorSupport` | 8 | unsigned |
+| `Unknown5.EngineerAssault` | 8 | unsigned |
+| `Unknown5.EngineerSupport` | 8 | unsigned |
+| `Unknown5.EsperAssault` | 8 | unsigned |
+| `Unknown5.EsperSupport` | 8 | unsigned |
+| `Unknown5.MedicAssault` | 8 | unsigned |
+| `Unknown5.MedicSupport` | 8 | unsigned |
+| `Unknown5.StalkerAssault` | 8 | unsigned |
+| `Unknown5.StalkerSupport` | 8 | unsigned |
+| `Unknown5.SpellslingerAssault` | 8 | unsigned |
+| `Unknown5.SpellslingerSupport` | 8 | unsigned |
 
 ### `0x076B` Server076B
 
@@ -1155,18 +1237,22 @@ The client raises GuildResult with the guild it holds under `GuildId`, if any, a
 | `Unknown0[].Unknown3.Unknown1` | 16 | unsigned |
 | `Unknown0[].Unknown3.Unknown2` | 3 | unsigned |
 
-### `0x076C` Server076C
+### `0x076C` GuildRecruitmentMinLevelChanged
+
+Sets the lowest level a recruiting guild takes.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x076C` | server to client | unverified |
+| `0x076C` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `MinLevel` | 32 | unsigned | The lowest level the guild recruits. |
+
+GuildTypeLib's GetRecruitmentMinLevel returns it; the client raises RecruitmentMinLevel.
 
 ### `0x076D` Server076D
 
@@ -1186,34 +1272,48 @@ The client raises GuildResult with the guild it holds under `GuildId`, if any, a
 | `Unknown0[].Unknown4` | | array, counted by `Unknown0[].Unknown2` |
 | `Unknown0[].Unknown4[]` | 1 | unsigned |
 
-### `0x0951` Server0951
+### `0x0951` WarPartyBossTokens
+
+Lists a war party's boss tokens.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0951` | server to client | unverified |
+| `0x0951` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1 count` | 32 | unsigned |
-| `Unknown1` | | array, counted by `Unknown1 count` |
-| `Unknown1[].Unknown0` | 18 | unsigned |
-| `Unknown1[].Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The war party, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Tokens count` | 32 | unsigned | |
+| `Tokens` | | array, counted by `Tokens count` | The war party's boss tokens. |
+| `Tokens[].ItemId` | 18 | unsigned | The token, by item id. |
+| `Tokens[].Count` | 32 | unsigned | How many the war party holds. |
 
-### `0x0954` Server0954
+The client replaces the tokens it holds and raises WarPartyBossTokensUpdated.
+
+### `0x0954` WarPartyMatchResults
+
+Reports a war plot match's results for both sides.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0954` | server to client | unverified |
+| `0x0954` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Sides[0]` | | the fields below | Each side's results. |
+| `Sides[0].Rating` | 32 | unsigned | The side's rating. |
+| `Sides[0].RepairCost` | 32 | unsigned | What the side's repairs cost. |
+| `Sides[0].DestroyedPlugs` | 32 | unsigned | How many of its plugs were destroyed. |
+| `Sides[0].WarCoinsEarned` | 32 | unsigned | The war coins it earned. |
+| `Sides[1]` | | the fields below | |
+| `Sides[1].Rating` | 32 | unsigned | The side's rating. |
+| `Sides[1].RepairCost` | 32 | unsigned | What the side's repairs cost. |
+| `Sides[1].DestroyedPlugs` | 32 | unsigned | How many of its plugs were destroyed. |
+| `Sides[1].WarCoinsEarned` | 32 | unsigned | The war coins it earned. |
+
+The client raises WarPartyMatchResults with each side's rating, repair cost, destroyed plugs and war coins earned.
 
 ## Client to server
 

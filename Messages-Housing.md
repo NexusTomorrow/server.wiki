@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev f125b46](https://img.shields.io/badge/dev-f125b46-6e7781)](https://github.com/NexusTomorrow/server/commit/f125b46)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 7c40919](https://img.shields.io/badge/dev-7c40919-6e7781)](https://github.com/NexusTomorrow/server/commit/7c40919)
 
 Every message in the Housing area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `f125b46` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `7c40919` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -22,6 +22,23 @@ Tells the client which residence the player is in, and its privacy.
 | `PrivacyFlags` | 32 | unsigned |
 
 The client raises HousingPrivacyUpdated with bit 0 of the privacy flags.
+
+### `0x024D` HousingCommunityRenameResult
+
+Reports the result of renaming a community: the answer to `HousingRenameCommunity`.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x024D` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Unknown0` | | the fields below | The client gives this value no meaning. |
+| `Unknown0.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `Unknown0.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Result` | 7 | unsigned | The result, which the client passes to CommunityRenameResult. |
+
+The client raises CommunityRenameResult with the result, for results 0, 1, 14, 47, 56 and 65 only.
 
 ### `0x04DD` HousingCommunityPlacedResidences
 
