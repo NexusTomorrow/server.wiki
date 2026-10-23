@@ -1,4 +1,4 @@
-![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev af27964](https://img.shields.io/badge/dev-af27964-6e7781)](https://github.com/NexusTomorrow/server/commit/af27964) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40032056091)
+![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev b355a2e](https://img.shields.io/badge/dev-b355a2e-6e7781)](https://github.com/NexusTomorrow/server/commit/b355a2e) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40032720577)
 
 The design the codec was built to, build step 2 on the [Roadmap](Roadmap), and the record of how it was built: the conversion from the old message models, the order of the work, and the facts check's counts along the way. What's built is on [Codec](Codec) and its reference pages.
 
@@ -64,6 +64,7 @@ The check began on the empty path alone, and compared whole trees from `d3aa2dd`
 | **`1931a18`** | [39980094104](https://github.com/NexusTomorrow/server/actions/runs/39980094104) | 1,096 | 31 | `0x015A`, the resurrection request, declared as the client reads it, 32, 7 and 32 bits, settling its pin |
 | **`fa4824d`** | [39982250243](https://github.com/NexusTomorrow/server/actions/runs/39982250243) | 1,097 | 30 | `0x0738`, the formatted floater, declared as one text block where it had a list of them, settling its pin |
 | **`112e7b0`** | [40022180021](https://github.com/NexusTomorrow/server/actions/runs/40022180021) | 1,098 | 25 | Reading the combat log, `0x0247`, arm by arm settled its five pins: a missing arm 34, arm 5's sixth field widened to 32 bits, and arms 11, 15 and 35 ending with the action |
+| **`b355a2e`** | [40032720577](https://github.com/NexusTomorrow/server/actions/runs/40032720577) | 1,100 | 22 | Reading matchmaking gave each queued-players entry in `0x060A` its 2-bit sixth value and `0x05E7`'s killer union its arm 2, settling three pins |
 
 Most of the tree comparison's pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked.
 
