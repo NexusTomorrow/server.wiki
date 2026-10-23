@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 6ed4a19](https://img.shields.io/badge/dev-6ed4a19-6e7781)](https://github.com/NexusTomorrow/server/commit/6ed4a19) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39972067083)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1cb344f](https://img.shields.io/badge/dev-1cb344f-6e7781)](https://github.com/NexusTomorrow/server/commit/1cb344f) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39976128053)
 
 How the codec works as built: one declaration per message, a source generator that writes each declaration's reader and writer, and a table of the client's own layouts that every declaration is checked against. The facts to look up are on [Codec declarations](Codec-declarations), [Codec layout tree](Codec-layout-tree) and [Codec facts check](Codec-facts-check); every declared message is in the generated [message reference](Messages), how each is checked for what it means is on [Message audit design](Message-audit-design), and how the codec was built is on [Codec design](Codec-design).
 
@@ -65,7 +65,7 @@ The codec has no runtime settings. Two things are set at build time: `<HotPath>t
 
 ## Known edges
 
-- 38 disagreements with the client's layouts are pinned, each settled as the [message audit](Message-audit-design) reads its area. [Codec facts check](Codec-facts-check) has the count from the latest run.
+- 32 disagreements with the client's layouts are pinned, each settled as the [message audit](Message-audit-design) reads its area. [Codec facts check](Codec-facts-check) has the count from the latest run.
 - The facts check can't see a swap of two fields of equal width, signedness, or meaning; generated round trips and the audit cover those.
 - Which client fields are signed is settled message by message, as the audit reads each one's fields.
 
