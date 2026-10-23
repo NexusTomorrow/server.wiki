@@ -1,4 +1,4 @@
-![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213) [![run 2026-10-22](https://img.shields.io/badge/run-2026--10--22-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39704303553)
 
 The design the codec was built to, build step 2 on the [Roadmap](Roadmap), and the record of how it was built: the conversion from the old message models, the order of the work, and the facts check's counts along the way. What's built is on [Codec](Codec) and its reference pages.
 
@@ -57,6 +57,7 @@ The check began on the empty path alone, and compared whole trees from `d3aa2dd`
 | **`cd601a0`** | [38915570345](https://github.com/NexusTomorrow/server/actions/runs/38915570345) | 1,022 | 152 | The first area corrected ten facts rows (`0x010B`, `0x0247`, `0x025E`, `0x0262`, `0x0427`, `0x067B`, `0x0761`, `0x0856`, `0x090B`, `0x098B`) and settled pins of its own |
 | **`c136cc7`** | [39003475287](https://github.com/NexusTomorrow/server/actions/runs/39003475287) | 1,030 | 104 | The union-tail form and a narrower fold since replaced settled 45 pins; correcting three of `0x0262`'s arms settled three more |
 | **`cb7a9f0`** | [39054474869](https://github.com/NexusTomorrow/server/actions/runs/39054474869) | 1,087 | 43 | Comparing the same bits on every path settled 64 pins; three new disagreements in `0x098B`, whose union lacks an arm the client has |
+| **`b094213`** | [39704303553](https://github.com/NexusTomorrow/server/actions/runs/39704303553) | 1,088 | 42 | Reading chat's channel key gave `0x01C0` the one-bit field its declaration lacked |
 
 Most of the tree comparison's pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked.
 

@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39104724887)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213) [![run 2026-10-22](https://img.shields.io/badge/run-2026--10--22-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39704303553)
 
 What's in the repository today: the files at its root, every project and what it depends on, the tests and the CI workflow. The server core's first stage, the pregame server, is built; its systems are on [Host](Host), [Gateway](Gateway), [Owners](Owners), [Persistence](Persistence), [Command layer](Command-layer) and [Harness](Harness), the codec on [Codec](Codec), and the rest of the design on [Server core design](Server-core-design).
 
@@ -16,7 +16,7 @@ What's in the repository today: the files at its root, every project and what it
 | **`.config/dotnet-tools.json`** | The `dotnet-ef` tool, pinned, for writing migrations |
 | **`.editorconfig`** | Formatting, style and naming rules, and every suppression with its reason |
 | **`.gitattributes`** | `* text=auto eol=crlf`: text stored with LF, checked out with CRLF on every system |
-| **`.git-blame-ignore-revs`** | Mechanical commits `git blame` skips: the line-ending normalization, the formatting pass, the renames to the code standard, and the wire models' neutral rename |
+| **`.git-blame-ignore-revs`** | Mechanical commits `git blame` skips: the line-ending normalization, the formatting pass, the renames to the code standard, the wire models' neutral rename, and the renames that give checked messages and shared parts names of their own |
 | **`README.md`**, **`CONTRIBUTING.md`**, **`SECURITY.md`**, **`LICENSE`** | The front door, the contributor rules, how to report a security problem, the AGPL-3.0 |
 
 ### Folders
@@ -138,9 +138,9 @@ Every action is pinned to a full commit. [Running the tests](Running-the-tests) 
 
 ## Known edges
 
-- Every message, nested type and field carries a neutral name built from its opcode and position (`Client009A`, `Unknown0`) until it's checked against the client. Pregame, world entry, movement and logout have been, and their messages carry the names the check gave them. The verification check pins the 1,066 messages not yet read to their fields as unverified.
+- Every message, nested type and field carries a neutral name built from its opcode and position (`Client009A`, `Unknown0`) until it's checked against the client. Pregame, world entry, movement and logout have been, and so have most of the group, guild, housing, inventory, mail and quest messages; a checked message carries the name the check gave it. The verification check pins the 1,008 messages not yet read to their fields as unverified.
 - Each world message sits in the folder of the client feature it serves, under `Message/Model/` in `Network.World`: 49 areas, with structs used across areas in `Shared/`. A message whose area isn't confirmed yet sits provisionally in the area of its old folder, or in `Unsettled/` when there's none, 127 of them. Pregame's also use the `Network` and `Network.Auth` model folders.
-- The facts check pins 43 disagreements with the client's full layouts, each with its reason. The message audit settles them as it checks each feature area.
+- The facts check pins 42 disagreements with the client's full layouts, each with its reason. The message audit settles them as it checks each feature area.
 - `MapGenerator` and `ClientConnector` both work against a real client since the nullable work changed how they read their settings. `ClientConnector` sits in the client's folder and finds the client and its `config.json` there, whatever folder it's started from.
 - Permissions beyond the console's and the GM command definitions aren't here yet; roles and in-game commands come after the first stage.
 - Selecting a character can't enter the world until the map side is built.

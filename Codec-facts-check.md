@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap c3409ba](https://img.shields.io/badge/bootstrap-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213) [![run 2026-10-22](https://img.shields.io/badge/run-2026--10--22-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39704303553)
 
 The client facts table and the check that holds every declaration to it: the table's format, how two layouts are compared, how a disagreement is pinned, and where the check stands. Why the codec is checked this way is on [Codec](Codec).
 
@@ -62,8 +62,8 @@ Each run reports the check on its own lines. In the CI run in the header badge:
 
 | Line | Reads |
 |---|---|
-| **The facts check** | "1119 declared messages: 1087 agree with the client facts; 43 disagreements pinned." |
-| **The split gate** | "53 messages at fields; 0 splits settled." |
+| **The facts check** | "1119 declared messages: 1088 agree with the client facts; 42 disagreements pinned." |
+| **The split gate** | "111 messages at fields; 0 splits settled." |
 
 Most pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked.
 
