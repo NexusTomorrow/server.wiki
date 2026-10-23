@@ -1,4 +1,4 @@
-![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 7c40919](https://img.shields.io/badge/dev-7c40919-6e7781)](https://github.com/NexusTomorrow/server/commit/7c40919) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39966867289)
+![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 6485f50](https://img.shields.io/badge/dev-6485f50-6e7781)](https://github.com/NexusTomorrow/server/commit/6485f50) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39968000618)
 
 The design the codec was built to, build step 2 on the [Roadmap](Roadmap), and the record of how it was built: the conversion from the old message models, the order of the work, and the facts check's counts along the way. What's built is on [Codec](Codec) and its reference pages.
 
@@ -59,6 +59,7 @@ The check began on the empty path alone, and compared whole trees from `d3aa2dd`
 | **`cb7a9f0`** | [39054474869](https://github.com/NexusTomorrow/server/actions/runs/39054474869) | 1,087 | 43 | Comparing the same bits on every path settled 64 pins; three new disagreements in `0x098B`, whose union lacks an arm the client has |
 | **`b094213`** | [39704303553](https://github.com/NexusTomorrow/server/actions/runs/39704303553) | 1,088 | 42 | Reading chat's channel key gave `0x01C0` the one-bit field its declaration lacked |
 | **`7c40919`** | [39966867289](https://github.com/NexusTomorrow/server/actions/runs/39966867289) | 1,090 | 40 | Reading the guild's state messages declared `0x0954`'s two sides in full and `0x0489`'s entries without a guild id each, settling both pins |
+| **`6485f50`** | [39968000618](https://github.com/NexusTomorrow/server/actions/runs/39968000618) | 1,092 | 38 | `0x046F` and `0x047A` carry the bare item record, without the six bits only `0x0111` adds, settling both pins |
 
 Most of the tree comparison's pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked.
 

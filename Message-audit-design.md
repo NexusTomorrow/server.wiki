@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 7c40919](https://img.shields.io/badge/dev-7c40919-6e7781)](https://github.com/NexusTomorrow/server/commit/7c40919) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39966867289)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 6485f50](https://img.shields.io/badge/dev-6485f50-6e7781)](https://github.com/NexusTomorrow/server/commit/6485f50) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39968000618)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It runs alongside the core skeleton on the [Roadmap](Roadmap), milestone one's messages first, and builds on the declarations and facts check described on [Codec](Codec). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -49,7 +49,7 @@ An enum-typed field gets its enum back only once its set of values is confirmed,
 
 ### The test that holds it
 
-`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `7c40919`, with pregame, world entry, the tagged wrapper, movement, logout and the group, guild, housing, inventory, mail and quest areas merged, it reads "1119 declared messages: 169 read to fields; 950 unverified."
+`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `6485f50`, with pregame, world entry, the tagged wrapper, movement, logout and the group, guild, housing, inventory, mail and quest areas merged, it reads "1119 declared messages: 169 read to fields; 950 unverified."
 
 - **Every declared message is at `Fields` or above, or listed in a pinned `Unverified` set.** A listed message that reaches `Fields` fails as stale, so the list only ever shrinks. It starts as every declaration and ends empty.
 - **A message at `Purpose` or above has a name of its own and a `<summary>`.** Its neutral `Client`, `Server` or `Message` number gives way to a name for what it does. At `Fields` or above, every wire member of every layout it reaches has a summary, whatever the member's accessibility and whichever model project holds the layout, and a member still named `Unknown<n>` begins its summary with "The client gives this value no meaning." One sentence covers both directions: a value the client ignores when it reads, and one it writes with no meaning.
@@ -155,7 +155,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 | Claim | Basis |
 |---|---|
 | **1,132 registrations, the same in the 64-bit and the 32-bit client:** 366 client to server, 718 server to client, 35 both ways, 13 that aren't wire ids | Established from the client |
-| **The full layout of 1,090 of the 1,119 declared messages** puts the same bits on every path as the client's. 40 disagreements are pinned, to be settled area by area | The tree check, in the CI run in the header badge |
+| **The full layout of 1,092 of the 1,119 declared messages** puts the same bits on every path as the client's. 38 disagreements are pinned, to be settled area by area | The tree check, in the CI run in the header badge |
 | **No message at `Fields` splits a value the client reads whole** | The split gate, in the CI run in the header badge: 169 messages at fields, 0 splits settled |
 | **The client's full layouts** hold for both the 64-bit and the 32-bit client on 1,145 of 1,154 sides | Established from the client. Of the 9 others, 6 are envelopes, 3 differ in two selector values far out of range, and `0x098B` also in one arm, left for its area |
 | **Names, field meanings, integer or float, value sets** | Not checked yet. The old code's guesses are out of the code since the rename at `86b7f28`. R2 and R3 |
