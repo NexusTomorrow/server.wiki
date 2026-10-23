@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 112e7b0](https://img.shields.io/badge/dev-112e7b0-6e7781)](https://github.com/NexusTomorrow/server/commit/112e7b0)
 
 Every message in the Spell area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `1a27ee7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `112e7b0` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -198,270 +198,291 @@ Ends the player's interaction with a unit.
 
 The client ends the interaction only when it is with that unit, as UnitInteract began it.
 
-### `0x0247` Server0247
+### `0x0247` CombatLog
+
+Reports one combat event to the combat log and the floaters.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0247` | server to client | unverified |
+| `0x0247` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 6 | unsigned; selects `Unknown1` |
-| `Unknown1` | | union, selected by `Unknown0` |
-| `Unknown1(0)` | | when `Unknown0` is 0 |
-| `Unknown1(0).Unknown0` | 32 | unsigned |
-| `Unknown1(0).Unknown1` | | the fields below |
-| `Unknown1(0).Unknown1.Unknown0` | 32 | unsigned |
-| `Unknown1(0).Unknown1.Unknown1` | 32 | unsigned |
-| `Unknown1(0).Unknown1.Unknown2` | 18 | unsigned |
-| `Unknown1(0).Unknown1.Unknown3` | 4 | unsigned |
-| `Unknown1(1)` | | when `Unknown0` is 1 |
-| `Unknown1(1).Unknown0` | 5 | unsigned |
-| `Unknown1(1).Unknown1` | 1 | unsigned |
-| `Unknown1(1).Unknown2` | 32 | unsigned |
-| `Unknown1(1).Unknown3` | 4 | unsigned |
-| `Unknown1(1).Unknown4` | 14 | unsigned |
-| `Unknown1(1).Unknown5` | | the fields below |
-| `Unknown1(1).Unknown5.Unknown0` | 32 | unsigned |
-| `Unknown1(1).Unknown5.Unknown1` | 32 | unsigned |
-| `Unknown1(1).Unknown5.Unknown2` | 18 | unsigned |
-| `Unknown1(1).Unknown5.Unknown3` | 4 | unsigned |
-| `Unknown1(2)` | | when `Unknown0` is 2 |
-| `Unknown1(2).Unknown0` | 32 | unsigned |
-| `Unknown1(2).Unknown1` | 5 | unsigned |
-| `Unknown1(3)` | | when `Unknown0` is 3 |
-| `Unknown1(3).Unknown0` | 32 | unsigned |
-| `Unknown1(3).Unknown1` | 32 | unsigned |
-| `Unknown1(3).Unknown2` | 32 | unsigned |
-| `Unknown1(3).Unknown3` | 32 | unsigned |
-| `Unknown1(3).Unknown4` | 32 | unsigned |
-| `Unknown1(3).Unknown5` | 32 | unsigned |
-| `Unknown1(3).Unknown6` | 1 | unsigned |
-| `Unknown1(3).Unknown7` | 1 | unsigned |
-| `Unknown1(3).Unknown8` | 1 | unsigned |
-| `Unknown1(3).Unknown9` | 3 | unsigned |
-| `Unknown1(3).Unknown10` | 8 | unsigned |
-| `Unknown1(3).Unknown11` | | the fields below |
-| `Unknown1(3).Unknown11.Unknown0` | 32 | unsigned |
-| `Unknown1(3).Unknown11.Unknown1` | 32 | unsigned |
-| `Unknown1(3).Unknown11.Unknown2` | 18 | unsigned |
-| `Unknown1(3).Unknown11.Unknown3` | 4 | unsigned |
-| `Unknown1(4)` | | when `Unknown0` is 4 |
-| `Unknown1(4).Unknown0` | 32 | unsigned |
-| `Unknown1(4).Unknown1` | 32 | unsigned |
-| `Unknown1(4).Unknown2` | 32 | unsigned |
-| `Unknown1(4).Unknown3` | 32 | unsigned |
-| `Unknown1(4).Unknown4` | 32 | unsigned |
-| `Unknown1(4).Unknown5` | 32 | unsigned |
-| `Unknown1(4).Unknown6` | 1 | unsigned |
-| `Unknown1(4).Unknown7` | 1 | unsigned |
-| `Unknown1(4).Unknown8` | 1 | unsigned |
-| `Unknown1(4).Unknown9` | 3 | unsigned |
-| `Unknown1(4).Unknown10` | 8 | unsigned |
-| `Unknown1(4).Unknown11` | | the fields below |
-| `Unknown1(4).Unknown11.Unknown0` | 32 | unsigned |
-| `Unknown1(4).Unknown11.Unknown1` | 32 | unsigned |
-| `Unknown1(4).Unknown11.Unknown2` | 18 | unsigned |
-| `Unknown1(4).Unknown11.Unknown3` | 4 | unsigned |
-| `Unknown1(5)` | | when `Unknown0` is 5 |
-| `Unknown1(5).Unknown0` | 32 | unsigned |
-| `Unknown1(5).Unknown1` | 32 | unsigned |
-| `Unknown1(5).Unknown2` | 32 | unsigned |
-| `Unknown1(5).Unknown3` | 32 | unsigned |
-| `Unknown1(5).Unknown4` | 32 | unsigned |
-| `Unknown1(5).Unknown5` | 1 | unsigned |
-| `Unknown1(5).Unknown6` | 1 | unsigned |
-| `Unknown1(5).Unknown7` | 1 | unsigned |
-| `Unknown1(5).Unknown8` | 3 | unsigned |
-| `Unknown1(5).Unknown9` | 8 | unsigned |
-| `Unknown1(5).Unknown10` | | the fields below |
-| `Unknown1(5).Unknown10.Unknown0` | 32 | unsigned |
-| `Unknown1(5).Unknown10.Unknown1` | 32 | unsigned |
-| `Unknown1(5).Unknown10.Unknown2` | 18 | unsigned |
-| `Unknown1(5).Unknown10.Unknown3` | 4 | unsigned |
-| `Unknown1(6)` | | when `Unknown0` is 6 |
-| `Unknown1(6).Unknown0` | 32 | unsigned |
-| `Unknown1(6).Unknown1` | 32 | unsigned |
-| `Unknown1(6).Unknown2` | 32 | unsigned |
-| `Unknown1(6).Unknown3` | 32 | unsigned |
-| `Unknown1(6).Unknown4` | 32 | unsigned |
-| `Unknown1(6).Unknown5` | 32 | unsigned |
-| `Unknown1(6).Unknown6` | 1 | unsigned |
-| `Unknown1(6).Unknown7` | 1 | unsigned |
-| `Unknown1(6).Unknown8` | 1 | unsigned |
-| `Unknown1(6).Unknown9` | 3 | unsigned |
-| `Unknown1(6).Unknown10` | 8 | unsigned |
-| `Unknown1(6).Unknown11` | | the fields below |
-| `Unknown1(6).Unknown11.Unknown0` | 32 | unsigned |
-| `Unknown1(6).Unknown11.Unknown1` | 32 | unsigned |
-| `Unknown1(6).Unknown11.Unknown2` | 18 | unsigned |
-| `Unknown1(6).Unknown11.Unknown3` | 4 | unsigned |
-| `Unknown1(7)` | | when `Unknown0` is 7 |
-| `Unknown1(7).Unknown0` | 32 | unsigned |
-| `Unknown1(7).Unknown1` | 32 | unsigned |
-| `Unknown1(7).Unknown2` | 32 | unsigned |
-| `Unknown1(7).Unknown3` | 32 | unsigned |
-| `Unknown1(7).Unknown4` | 32 | unsigned |
-| `Unknown1(7).Unknown5` | 32 | unsigned |
-| `Unknown1(7).Unknown6` | 1 | unsigned |
-| `Unknown1(7).Unknown7` | 1 | unsigned |
-| `Unknown1(7).Unknown8` | 1 | unsigned |
-| `Unknown1(7).Unknown9` | 3 | unsigned |
-| `Unknown1(7).Unknown10` | 8 | unsigned |
-| `Unknown1(7).Unknown11` | | the fields below |
-| `Unknown1(7).Unknown11.Unknown0` | 32 | unsigned |
-| `Unknown1(7).Unknown11.Unknown1` | 32 | unsigned |
-| `Unknown1(7).Unknown11.Unknown2` | 18 | unsigned |
-| `Unknown1(7).Unknown11.Unknown3` | 4 | unsigned |
-| `Unknown1(8)` | | when `Unknown0` is 8 |
-| `Unknown1(8).Unknown0` | 32 | unsigned |
-| `Unknown1(8).Unknown1` | 32 | unsigned |
-| `Unknown1(9)` | | when `Unknown0` is 9 |
-| `Unknown1(9).Unknown0` | 32 | unsigned |
-| `Unknown1(9).Unknown1` | 32 | unsigned |
-| `Unknown1(9).Unknown2` | 32 | unsigned |
-| `Unknown1(10)` | | when `Unknown0` is 10 |
-| `Unknown1(10).Unknown0` | | the fields below |
-| `Unknown1(10).Unknown0.Unknown0` | 32 | unsigned |
-| `Unknown1(10).Unknown0.Unknown1` | 32 | unsigned |
-| `Unknown1(10).Unknown0.Unknown2` | 18 | unsigned |
-| `Unknown1(10).Unknown0.Unknown3` | 4 | unsigned |
-| `Unknown1(11)` | | when `Unknown0` is 11 |
-| `Unknown1(11).Unknown0` | 1 | unsigned |
-| `Unknown1(11).Unknown1` | 32 | unsigned |
-| `Unknown1(11).Unknown2` | 18 | unsigned |
-| `Unknown1(12)` | | when `Unknown0` is 12 |
-| `Unknown1(12).Unknown0` | 32 | unsigned |
-| `Unknown1(12).Unknown1` | 32 | unsigned |
-| `Unknown1(12).Unknown2` | 32 | unsigned |
-| `Unknown1(12).Unknown3` | 8 | unsigned |
-| `Unknown1(12).Unknown4` | | the fields below |
-| `Unknown1(12).Unknown4.Unknown0` | 32 | unsigned |
-| `Unknown1(12).Unknown4.Unknown1` | 32 | unsigned |
-| `Unknown1(12).Unknown4.Unknown2` | 18 | unsigned |
-| `Unknown1(12).Unknown4.Unknown3` | 4 | unsigned |
-| `Unknown1(13)` | | when `Unknown0` is 13 |
-| `Unknown1(13).Unknown0` | 32 | unsigned |
-| `Unknown1(13).Unknown1` | 32 | unsigned |
-| `Unknown1(13).Unknown2` | 32 | unsigned |
-| `Unknown1(13).Unknown3` | 8 | unsigned |
-| `Unknown1(13).Unknown4` | | the fields below |
-| `Unknown1(13).Unknown4.Unknown0` | 32 | unsigned |
-| `Unknown1(13).Unknown4.Unknown1` | 32 | unsigned |
-| `Unknown1(13).Unknown4.Unknown2` | 18 | unsigned |
-| `Unknown1(13).Unknown4.Unknown3` | 4 | unsigned |
-| `Unknown1(14)` | | when `Unknown0` is 14 |
-| `Unknown1(14).Unknown0` | 32 | unsigned |
-| `Unknown1(14).Unknown1` | | the fields below |
-| `Unknown1(14).Unknown1.Unknown0` | 32 | unsigned |
-| `Unknown1(14).Unknown1.Unknown1` | 32 | unsigned |
-| `Unknown1(14).Unknown1.Unknown2` | 18 | unsigned |
-| `Unknown1(14).Unknown1.Unknown3` | 4 | unsigned |
-| `Unknown1(15)` | | when `Unknown0` is 15 |
-| `Unknown1(15).Unknown0` | 32 | unsigned |
-| `Unknown1(15).Unknown1` | 3 | unsigned |
-| `Unknown1(15).Unknown2` | 32 | unsigned |
-| `Unknown1(15).Unknown3` | 32 | unsigned |
-| `Unknown1(15).Unknown4` | 32 | unsigned |
-| `Unknown1(15).Unknown5` | 32 | unsigned |
-| `Unknown1(15).Unknown6` | 1 | unsigned |
-| `Unknown1(15).Unknown7 count` | 32 | unsigned |
-| `Unknown1(15).Unknown7` | | array, counted by `Unknown1(15).Unknown7 count` |
-| `Unknown1(15).Unknown7[].Unknown0` | 32 | unsigned |
-| `Unknown1(15).Unknown7[].Unknown1` | 32 | unsigned |
-| `Unknown1(15).Unknown7[].Unknown2` | 5 | unsigned |
-| `Unknown1(15).Unknown7[].Unknown3` | 32 | unsigned |
-| `Unknown1(15).Unknown7[].Unknown4` | 32 | unsigned |
-| `Unknown1(16)` | | when `Unknown0` is 16 |
-| `Unknown1(16).Unknown0` | 32 | float |
-| `Unknown1(16).Unknown1` | 5 | unsigned |
-| `Unknown1(16).Unknown2` | 1 | unsigned |
-| `Unknown1(16).Unknown3` | | the fields below |
-| `Unknown1(16).Unknown3.Unknown0` | 32 | unsigned |
-| `Unknown1(16).Unknown3.Unknown1` | 32 | unsigned |
-| `Unknown1(16).Unknown3.Unknown2` | 18 | unsigned |
-| `Unknown1(16).Unknown3.Unknown3` | 4 | unsigned |
-| `Unknown1(17)` | | when `Unknown0` is 17 |
-| `Unknown1(17).Unknown0` | 1 | unsigned |
-| `Unknown1(17).Unknown1` | | the fields below |
-| `Unknown1(17).Unknown1.Unknown0` | 32 | unsigned |
-| `Unknown1(17).Unknown1.Unknown1` | 32 | unsigned |
-| `Unknown1(17).Unknown1.Unknown2` | 18 | unsigned |
-| `Unknown1(17).Unknown1.Unknown3` | 4 | unsigned |
-| `Unknown1(18)` | | when `Unknown0` is 18 |
-| `Unknown1(18).Unknown0` | | the fields below |
-| `Unknown1(18).Unknown0.Unknown0` | 32 | unsigned |
-| `Unknown1(18).Unknown0.Unknown1` | 32 | unsigned |
-| `Unknown1(18).Unknown0.Unknown2` | 18 | unsigned |
-| `Unknown1(18).Unknown0.Unknown3` | 4 | unsigned |
-| `Unknown1(19)` | | when `Unknown0` is 19 |
-| `Unknown1(19).Unknown0` | 18 | unsigned |
-| `Unknown1(19).Unknown1` | 9 | unsigned |
-| `Unknown1(19).Unknown2` | | the fields below |
-| `Unknown1(19).Unknown2.Unknown0` | 32 | unsigned |
-| `Unknown1(19).Unknown2.Unknown1` | 32 | unsigned |
-| `Unknown1(19).Unknown2.Unknown2` | 18 | unsigned |
-| `Unknown1(19).Unknown2.Unknown3` | 4 | unsigned |
-| `Unknown1(20)` | | when `Unknown0` is 20 |
-| `Unknown1(20).Unknown0` | 32 | unsigned |
-| `Unknown1(20).Unknown1` | 5 | unsigned |
-| `Unknown1(20).Unknown2` | 32 | unsigned |
-| `Unknown1(21)` | | when `Unknown0` is 21 |
-| `Unknown1(21).Unknown0` | | the fields below |
-| `Unknown1(21).Unknown0.Unknown0` | 32 | unsigned |
-| `Unknown1(21).Unknown0.Unknown1` | 32 | unsigned |
-| `Unknown1(21).Unknown0.Unknown2` | 18 | unsigned |
-| `Unknown1(21).Unknown0.Unknown3` | 4 | unsigned |
-| `Unknown1(22)` | | when `Unknown0` is 22 |
-| `Unknown1(22).Unknown0` | 32 | unsigned |
-| `Unknown1(23)` | | when `Unknown0` is 23 |
-| `Unknown1(23).Unknown0` | 32 | unsigned |
-| `Unknown1(24)` | | when `Unknown0` is 24 |
-| `Unknown1(24).Unknown0` | 32 | unsigned |
-| `Unknown1(24).Unknown1` | 1 | unsigned |
-| `Unknown1(25)` | | when `Unknown0` is 25 |
-| `Unknown1(25).Unknown0` | 1 | unsigned |
-| `Unknown1(25).Unknown1` | | the fields below |
-| `Unknown1(25).Unknown1.Unknown0` | 32 | unsigned |
-| `Unknown1(25).Unknown1.Unknown1` | 32 | unsigned |
-| `Unknown1(25).Unknown1.Unknown2` | 18 | unsigned |
-| `Unknown1(25).Unknown1.Unknown3` | 4 | unsigned |
-| `Unknown1(26)` | | when `Unknown0` is 26 |
-| `Unknown1(26).Unknown0` | 1 | unsigned |
-| `Unknown1(26).Unknown1` | 1 | unsigned |
-| `Unknown1(26).Unknown2` | | the fields below |
-| `Unknown1(26).Unknown2.Unknown0` | 32 | unsigned |
-| `Unknown1(26).Unknown2.Unknown1` | 32 | unsigned |
-| `Unknown1(26).Unknown2.Unknown2` | 18 | unsigned |
-| `Unknown1(26).Unknown2.Unknown3` | 4 | unsigned |
-| `Unknown1(27)` | | when `Unknown0` is 27 |
-| `Unknown1(27).Unknown0` | 32 | unsigned |
-| `Unknown1(27).Unknown1` | 32 | unsigned |
-| `Unknown1(27).Unknown2` | 32 | unsigned |
-| `Unknown1(27).Unknown3` | 32 | unsigned |
-| `Unknown1(27).Unknown4` | 32 | unsigned |
-| `Unknown1(28)` | | when `Unknown0` is 28 |
-| `Unknown1(28).Unknown0` | 32 | unsigned |
-| `Unknown1(28).Unknown1` | 18 | unsigned |
-| `Unknown1(28).Unknown2` | 32 | unsigned |
-| `Unknown1(28).Unknown3` | 32 | unsigned |
-| `Unknown1(29)` | | when `Unknown0` is 29 |
-| `Unknown1(29).Unknown0` | 32 | unsigned |
-| `Unknown1(29).Unknown1` | 32 | float |
-| `Unknown1(30)` | | when `Unknown0` is 30 |
-| `Unknown1(30).Unknown0` | 32 | unsigned |
-| `Unknown1(30).Unknown1` | 18 | unsigned |
-| `Unknown1(31)` | | when `Unknown0` is 31 |
-| `Unknown1(31).Unknown0` | 32 | unsigned |
-| `Unknown1(32)` | | when `Unknown0` is 32 |
-| `Unknown1(32).Unknown0` | 32 | unsigned |
-| `Unknown1(32).Unknown1` | 3 | unsigned |
-| `Unknown1(33)` | | when `Unknown0` is 33 |
-| `Unknown1(33).Unknown0` | 32 | unsigned |
-| `Unknown1(33).Unknown1` | 3 | unsigned |
-| `Unknown1(33).Unknown2` | 1 | unsigned |
-| `Unknown1(35)` | | when `Unknown0` is 35 |
-| `Unknown1(35).Unknown0` | 32 | unsigned |
+| `Type` | 6 | unsigned; selects `Payload` |
+| `Payload` | | union, selected by `Type` |
+| `Payload(0)` | | when `Type` is 0 |
+| `Payload(0).Amount` | 32 | unsigned |
+| `Payload(0).Action` | | the fields below |
+| `Payload(0).Action.CasterId` | 32 | unsigned |
+| `Payload(0).Action.TargetId` | 32 | unsigned |
+| `Payload(0).Action.SpellId` | 18 | unsigned |
+| `Payload(0).Action.CombatResult` | 4 | unsigned |
+| `Payload(1)` | | when `Type` is 1 |
+| `Payload(1).State` | 5 | unsigned |
+| `Payload(1).Removed` | 1 | unsigned |
+| `Payload(1).InterruptArmorHit` | 32 | unsigned |
+| `Payload(1).Result` | 4 | unsigned |
+| `Payload(1).TriggerCapCategory` | 14 | unsigned |
+| `Payload(1).Action` | | the fields below |
+| `Payload(1).Action.CasterId` | 32 | unsigned |
+| `Payload(1).Action.TargetId` | 32 | unsigned |
+| `Payload(1).Action.SpellId` | 18 | unsigned |
+| `Payload(1).Action.CombatResult` | 4 | unsigned |
+| `Payload(2)` | | when `Type` is 2 |
+| `Payload(2).CasterId` | 32 | unsigned |
+| `Payload(2).State` | 5 | unsigned |
+| `Payload(3)` | | when `Type` is 3 |
+| `Payload(3).DamageAmount` | 32 | unsigned |
+| `Payload(3).Unknown1` | 32 | unsigned |
+| `Payload(3).Shield` | 32 | unsigned |
+| `Payload(3).Absorption` | 32 | unsigned |
+| `Payload(3).Overkill` | 32 | unsigned |
+| `Payload(3).GlanceAmount` | 32 | unsigned |
+| `Payload(3).TargetVulnerable` | 1 | unsigned |
+| `Payload(3).TargetKilled` | 1 | unsigned |
+| `Payload(3).Periodic` | 1 | unsigned |
+| `Payload(3).DamageType` | 3 | unsigned |
+| `Payload(3).EffectType` | 8 | unsigned |
+| `Payload(3).Action` | | the fields below |
+| `Payload(3).Action.CasterId` | 32 | unsigned |
+| `Payload(3).Action.TargetId` | 32 | unsigned |
+| `Payload(3).Action.SpellId` | 18 | unsigned |
+| `Payload(3).Action.CombatResult` | 4 | unsigned |
+| `Payload(4)` | | when `Type` is 4 |
+| `Payload(4).DamageAmount` | 32 | unsigned |
+| `Payload(4).Unknown1` | 32 | unsigned |
+| `Payload(4).Shield` | 32 | unsigned |
+| `Payload(4).Absorption` | 32 | unsigned |
+| `Payload(4).Overkill` | 32 | unsigned |
+| `Payload(4).GlanceAmount` | 32 | unsigned |
+| `Payload(4).TargetVulnerable` | 1 | unsigned |
+| `Payload(4).TargetKilled` | 1 | unsigned |
+| `Payload(4).Periodic` | 1 | unsigned |
+| `Payload(4).DamageType` | 3 | unsigned |
+| `Payload(4).EffectType` | 8 | unsigned |
+| `Payload(4).Action` | | the fields below |
+| `Payload(4).Action.CasterId` | 32 | unsigned |
+| `Payload(4).Action.TargetId` | 32 | unsigned |
+| `Payload(4).Action.SpellId` | 18 | unsigned |
+| `Payload(4).Action.CombatResult` | 4 | unsigned |
+| `Payload(5)` | | when `Type` is 5 |
+| `Payload(5).DamageAmount` | 32 | unsigned |
+| `Payload(5).Unknown1` | 32 | unsigned |
+| `Payload(5).Shield` | 32 | unsigned |
+| `Payload(5).Absorption` | 32 | unsigned |
+| `Payload(5).Unknown4` | 32 | unsigned |
+| `Payload(5).GlanceAmount` | 32 | unsigned |
+| `Payload(5).TargetKilled` | 1 | unsigned |
+| `Payload(5).Unknown7` | 1 | unsigned |
+| `Payload(5).DamageType` | 3 | unsigned |
+| `Payload(5).Unknown9` | 8 | unsigned |
+| `Payload(5).Action` | | the fields below |
+| `Payload(5).Action.CasterId` | 32 | unsigned |
+| `Payload(5).Action.TargetId` | 32 | unsigned |
+| `Payload(5).Action.SpellId` | 18 | unsigned |
+| `Payload(5).Action.CombatResult` | 4 | unsigned |
+| `Payload(6)` | | when `Type` is 6 |
+| `Payload(6).DamageAmount` | 32 | unsigned |
+| `Payload(6).Unknown1` | 32 | unsigned |
+| `Payload(6).Shield` | 32 | unsigned |
+| `Payload(6).Absorption` | 32 | unsigned |
+| `Payload(6).Overkill` | 32 | unsigned |
+| `Payload(6).GlanceAmount` | 32 | unsigned |
+| `Payload(6).TargetVulnerable` | 1 | unsigned |
+| `Payload(6).TargetKilled` | 1 | unsigned |
+| `Payload(6).Periodic` | 1 | unsigned |
+| `Payload(6).DamageType` | 3 | unsigned |
+| `Payload(6).EffectType` | 8 | unsigned |
+| `Payload(6).Action` | | the fields below |
+| `Payload(6).Action.CasterId` | 32 | unsigned |
+| `Payload(6).Action.TargetId` | 32 | unsigned |
+| `Payload(6).Action.SpellId` | 18 | unsigned |
+| `Payload(6).Action.CombatResult` | 4 | unsigned |
+| `Payload(7)` | | when `Type` is 7 |
+| `Payload(7).DamageAmount` | 32 | unsigned |
+| `Payload(7).Unknown1` | 32 | unsigned |
+| `Payload(7).Shield` | 32 | unsigned |
+| `Payload(7).Absorption` | 32 | unsigned |
+| `Payload(7).Overkill` | 32 | unsigned |
+| `Payload(7).GlanceAmount` | 32 | unsigned |
+| `Payload(7).TargetVulnerable` | 1 | unsigned |
+| `Payload(7).TargetKilled` | 1 | unsigned |
+| `Payload(7).Periodic` | 1 | unsigned |
+| `Payload(7).DamageType` | 3 | unsigned |
+| `Payload(7).EffectType` | 8 | unsigned |
+| `Payload(7).Action` | | the fields below |
+| `Payload(7).Action.CasterId` | 32 | unsigned |
+| `Payload(7).Action.TargetId` | 32 | unsigned |
+| `Payload(7).Action.SpellId` | 18 | unsigned |
+| `Payload(7).Action.CombatResult` | 4 | unsigned |
+| `Payload(8)` | | when `Type` is 8 |
+| `Payload(8).CasterId` | 32 | unsigned |
+| `Payload(8).DamageAmount` | 32 | unsigned |
+| `Payload(9)` | | when `Type` is 9 |
+| `Payload(9).CasterId` | 32 | unsigned |
+| `Payload(9).HealthStolen` | 32 | unsigned |
+| `Payload(9).Absorption` | 32 | unsigned |
+| `Payload(10)` | | when `Type` is 10 |
+| `Payload(10).Action` | | the fields below |
+| `Payload(10).Action.CasterId` | 32 | unsigned |
+| `Payload(10).Action.TargetId` | 32 | unsigned |
+| `Payload(10).Action.SpellId` | 18 | unsigned |
+| `Payload(10).Action.CombatResult` | 4 | unsigned |
+| `Payload(11)` | | when `Type` is 11 |
+| `Payload(11).RemovesSingleInstance` | 1 | unsigned |
+| `Payload(11).InstancesRemoved` | 32 | unsigned |
+| `Payload(11).RemovedSpellId` | 18 | unsigned |
+| `Payload(11).Action` | | the fields below |
+| `Payload(11).Action.CasterId` | 32 | unsigned |
+| `Payload(11).Action.TargetId` | 32 | unsigned |
+| `Payload(11).Action.SpellId` | 18 | unsigned |
+| `Payload(11).Action.CombatResult` | 4 | unsigned |
+| `Payload(12)` | | when `Type` is 12 |
+| `Payload(12).HealAmount` | 32 | unsigned |
+| `Payload(12).Overheal` | 32 | unsigned |
+| `Payload(12).Absorption` | 32 | unsigned |
+| `Payload(12).EffectType` | 8 | unsigned |
+| `Payload(12).Action` | | the fields below |
+| `Payload(12).Action.CasterId` | 32 | unsigned |
+| `Payload(12).Action.TargetId` | 32 | unsigned |
+| `Payload(12).Action.SpellId` | 18 | unsigned |
+| `Payload(12).Action.CombatResult` | 4 | unsigned |
+| `Payload(13)` | | when `Type` is 13 |
+| `Payload(13).HealAmount` | 32 | unsigned |
+| `Payload(13).Overheal` | 32 | unsigned |
+| `Payload(13).Absorption` | 32 | unsigned |
+| `Payload(13).EffectType` | 8 | unsigned |
+| `Payload(13).Action` | | the fields below |
+| `Payload(13).Action.CasterId` | 32 | unsigned |
+| `Payload(13).Action.TargetId` | 32 | unsigned |
+| `Payload(13).Action.SpellId` | 18 | unsigned |
+| `Payload(13).Action.CombatResult` | 4 | unsigned |
+| `Payload(14)` | | when `Type` is 14 |
+| `Payload(14).Amount` | 32 | unsigned |
+| `Payload(14).Action` | | the fields below |
+| `Payload(14).Action.CasterId` | 32 | unsigned |
+| `Payload(14).Action.TargetId` | 32 | unsigned |
+| `Payload(14).Action.SpellId` | 18 | unsigned |
+| `Payload(14).Action.CombatResult` | 4 | unsigned |
+| `Payload(15)` | | when `Type` is 15 |
+| `Payload(15).DamageAmount` | 32 | unsigned |
+| `Payload(15).DamageType` | 3 | unsigned |
+| `Payload(15).Shield` | 32 | unsigned |
+| `Payload(15).Absorption` | 32 | unsigned |
+| `Payload(15).Overkill` | 32 | unsigned |
+| `Payload(15).GlanceAmount` | 32 | unsigned |
+| `Payload(15).TargetVulnerable` | 1 | unsigned |
+| `Payload(15).Heals count` | 32 | unsigned |
+| `Payload(15).Heals` | | array, counted by `Payload(15).Heals count` |
+| `Payload(15).Heals[].HealedUnitId` | 32 | unsigned |
+| `Payload(15).Heals[].HealAmount` | 32 | unsigned |
+| `Payload(15).Heals[].VitalType` | 5 | unsigned |
+| `Payload(15).Heals[].Overheal` | 32 | unsigned |
+| `Payload(15).Heals[].Absorption` | 32 | unsigned |
+| `Payload(15).Action` | | the fields below |
+| `Payload(15).Action.CasterId` | 32 | unsigned |
+| `Payload(15).Action.TargetId` | 32 | unsigned |
+| `Payload(15).Action.SpellId` | 18 | unsigned |
+| `Payload(15).Action.CombatResult` | 4 | unsigned |
+| `Payload(16)` | | when `Type` is 16 |
+| `Payload(16).Amount` | 32 | float |
+| `Payload(16).VitalType` | 5 | unsigned |
+| `Payload(16).ShowCombatLog` | 1 | unsigned |
+| `Payload(16).Action` | | the fields below |
+| `Payload(16).Action.CasterId` | 32 | unsigned |
+| `Payload(16).Action.TargetId` | 32 | unsigned |
+| `Payload(16).Action.SpellId` | 18 | unsigned |
+| `Payload(16).Action.CombatResult` | 4 | unsigned |
+| `Payload(17)` | | when `Type` is 17 |
+| `Payload(17).MultiHit` | 1 | unsigned |
+| `Payload(17).Action` | | the fields below |
+| `Payload(17).Action.CasterId` | 32 | unsigned |
+| `Payload(17).Action.TargetId` | 32 | unsigned |
+| `Payload(17).Action.SpellId` | 18 | unsigned |
+| `Payload(17).Action.CombatResult` | 4 | unsigned |
+| `Payload(18)` | | when `Type` is 18 |
+| `Payload(18).Action` | | the fields below |
+| `Payload(18).Action.CasterId` | 32 | unsigned |
+| `Payload(18).Action.TargetId` | 32 | unsigned |
+| `Payload(18).Action.SpellId` | 18 | unsigned |
+| `Payload(18).Action.CombatResult` | 4 | unsigned |
+| `Payload(19)` | | when `Type` is 19 |
+| `Payload(19).InterruptingSpellId` | 18 | unsigned |
+| `Payload(19).CastResult` | 9 | unsigned |
+| `Payload(19).Action` | | the fields below |
+| `Payload(19).Action.CasterId` | 32 | unsigned |
+| `Payload(19).Action.TargetId` | 32 | unsigned |
+| `Payload(19).Action.SpellId` | 18 | unsigned |
+| `Payload(19).Action.CombatResult` | 4 | unsigned |
+| `Payload(20)` | | when `Type` is 20 |
+| `Payload(20).CasterId` | 32 | unsigned |
+| `Payload(20).StatType` | 5 | unsigned |
+| `Payload(20).StreakAmount` | 32 | unsigned |
+| `Payload(21)` | | when `Type` is 21 |
+| `Payload(21).Action` | | the fields below |
+| `Payload(21).Action.CasterId` | 32 | unsigned |
+| `Payload(21).Action.TargetId` | 32 | unsigned |
+| `Payload(21).Action.SpellId` | 18 | unsigned |
+| `Payload(21).Action.CombatResult` | 4 | unsigned |
+| `Payload(22)` | | when `Type` is 22 |
+| `Payload(22).CasterId` | 32 | unsigned |
+| `Payload(23)` | | when `Type` is 23 |
+| `Payload(23).CasterId` | 32 | unsigned |
+| `Payload(24)` | | when `Type` is 24 |
+| `Payload(24).CasterId` | 32 | unsigned |
+| `Payload(24).Exiting` | 1 | unsigned |
+| `Payload(25)` | | when `Type` is 25 |
+| `Payload(25).Dismounted` | 1 | unsigned |
+| `Payload(25).Action` | | the fields below |
+| `Payload(25).Action.CasterId` | 32 | unsigned |
+| `Payload(25).Action.TargetId` | 32 | unsigned |
+| `Payload(25).Action.SpellId` | 18 | unsigned |
+| `Payload(25).Action.CombatResult` | 4 | unsigned |
+| `Payload(26)` | | when `Type` is 26 |
+| `Payload(26).Dismissed` | 1 | unsigned |
+| `Payload(26).Killed` | 1 | unsigned |
+| `Payload(26).Action` | | the fields below |
+| `Payload(26).Action.CasterId` | 32 | unsigned |
+| `Payload(26).Action.TargetId` | 32 | unsigned |
+| `Payload(26).Action.SpellId` | 18 | unsigned |
+| `Payload(26).Action.CombatResult` | 4 | unsigned |
+| `Payload(27)` | | when `Type` is 27 |
+| `Payload(27).CasterId` | 32 | unsigned |
+| `Payload(27).Xp` | 32 | unsigned |
+| `Payload(27).RestXp` | 32 | unsigned |
+| `Payload(27).ElderPoints` | 32 | unsigned |
+| `Payload(27).RestElderPoints` | 32 | unsigned |
+| `Payload(28)` | | when `Type` is 28 |
+| `Payload(28).CasterId` | 32 | unsigned |
+| `Payload(28).HostItemId` | 18 | unsigned |
+| `Payload(28).AddedItemId` | 32 | unsigned |
+| `Payload(28).RemovedItemId` | 32 | unsigned |
+| `Payload(29)` | | when `Type` is 29 |
+| `Payload(29).Unknown0` | 32 | unsigned |
+| `Payload(29).Unknown1` | 32 | float |
+| `Payload(30)` | | when `Type` is 30 |
+| `Payload(30).CasterId` | 32 | unsigned |
+| `Payload(30).ItemId` | 18 | unsigned |
+| `Payload(31)` | | when `Type` is 31 |
+| `Payload(31).CasterId` | 32 | unsigned |
+| `Payload(32)` | | when `Type` is 32 |
+| `Payload(32).CasterId` | 32 | unsigned |
+| `Payload(32).NewSpecIndex` | 3 | unsigned |
+| `Payload(33)` | | when `Type` is 33 |
+| `Payload(33).CasterId` | 32 | unsigned |
+| `Payload(33).DatacubeType` | 3 | unsigned |
+| `Payload(33).HasPieces` | 1 | unsigned |
+| `Payload(34)` | | when `Type` is 34 |
+| `Payload(34).Unknown0` | 32 | unsigned |
+| `Payload(35)` | | when `Type` is 35 |
+| `Payload(35).Amount` | 32 | unsigned |
+| `Payload(35).Action` | | the fields below |
+| `Payload(35).Action.CasterId` | 32 | unsigned |
+| `Payload(35).Action.TargetId` | 32 | unsigned |
+| `Payload(35).Action.SpellId` | 18 | unsigned |
+| `Payload(35).Action.CombatResult` | 4 | unsigned |
+
+The client drops a kind the player's combat log settings hide, except kinds 4 to 7 and 13, which it passes on whatever the settings. For most kinds it raises the event the kind names (CombatLogDamage, CombatLogHeal and the rest) with the entry; `CombatLogItemDestroyed` and `Server0247Union0Arm22` say what becomes of theirs. A payload that names its caster in a CasterId, in place of a `CombatLogAction`, is shown only when the caster is a player or a unit a player owns.
 
 ### `0x025F` MissileAdded
 
@@ -570,81 +591,85 @@ Adds a spell visual group to a unit.
 | `Unknown3` | | array, counted by `Unknown3 count` |
 | `Unknown3[]` | 32 | unsigned |
 
-### `0x0551` Server0551
+### `0x0551` PlayerSpells
+
+Creates the player's spells.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0551` | server to client | unverified |
+| `0x0551` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | 32 | unsigned |
-| `Unknown0[].Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown2` | 32 | unsigned |
-| `Unknown0[].Unknown3` | 18 | unsigned |
-| `Unknown0[].Unknown4` | 1 | unsigned |
-| `Unknown0[].Unknown5 count` | 32 | unsigned |
-| `Unknown0[].Unknown5` | | array, counted by `Unknown0[].Unknown5 count` |
-| `Unknown0[].Unknown5[].Unknown0` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown1` | 8 | unsigned |
-| `Unknown0[].Unknown5[].Unknown2` | 8 | unsigned |
-| `Unknown0[].Unknown5[].Unknown3` | 16 | unsigned |
-| `Unknown0[].Unknown5[].Unknown4` | 4 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5 count` | 8 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5` | | array, counted by `Unknown0[].Unknown5[].Unknown5 count` |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown0` | 19 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown2` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown3` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown4` | 2 | unsigned; selects `Unknown0[].Unknown5[].Unknown5[].Unknown5` |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5` | | union, selected by `Unknown0[].Unknown5[].Unknown5[].Unknown4` |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(0)` | | when `Unknown0[].Unknown5[].Unknown5[].Unknown4` is 0 |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(0).Unknown0` | 1 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1)` | | when `Unknown0[].Unknown5[].Unknown5[].Unknown4` is 1 |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0` | | the fields below |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown0` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown2` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown3` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown4` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown5` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown6` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown7` | 1 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown8` | 4 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown9` | 3 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10 count` | 8 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10` | | array, counted by `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10 count` |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown0` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown2` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown3` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown4` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown5` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown6` | 32 | unsigned |
-| `Unknown0[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown7` | 3 | unsigned |
-| `Unknown0[].Unknown6 count` | 8 | unsigned |
-| `Unknown0[].Unknown6` | | array, counted by `Unknown0[].Unknown6 count` |
-| `Unknown0[].Unknown6[].Unknown0` | 32 | unsigned |
-| `Unknown0[].Unknown6[].Unknown1` | 8 | unsigned |
-| `Unknown0[].Unknown6[].Unknown2` | | the fields below |
-| `Unknown0[].Unknown6[].Unknown2.Unknown0.X` | 32 | float |
-| `Unknown0[].Unknown6[].Unknown2.Unknown0.Y` | 32 | float |
-| `Unknown0[].Unknown6[].Unknown2.Unknown0.Z` | 32 | float |
-| `Unknown0[].Unknown6[].Unknown3` | 32 | float |
-| `Unknown0[].Unknown6[].Unknown4` | 32 | float |
-| `Unknown0[].Unknown7 count` | 8 | unsigned |
-| `Unknown0[].Unknown7` | | array, counted by `Unknown0[].Unknown7 count` |
-| `Unknown0[].Unknown7[].Unknown0` | 16 | unsigned |
-| `Unknown0[].Unknown7[].Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown7[].Unknown2` | 8 | unsigned |
-| `Unknown0[].Unknown7[].Unknown3` | | the fields below |
-| `Unknown0[].Unknown7[].Unknown3.Unknown0.X` | 32 | float |
-| `Unknown0[].Unknown7[].Unknown3.Unknown0.Y` | 32 | float |
-| `Unknown0[].Unknown7[].Unknown3.Unknown0.Z` | 32 | float |
-| `Unknown0[].Unknown7[].Unknown4` | 32 | float |
-| `Unknown0[].Unknown7[].Unknown5` | 32 | float |
+| `Spells count` | 32 | unsigned |
+| `Spells` | | array, counted by `Spells count` |
+| `Spells[].Unknown0` | 32 | unsigned |
+| `Spells[].Unknown1` | 32 | unsigned |
+| `Spells[].Unknown2` | 32 | unsigned |
+| `Spells[].Unknown3` | 18 | unsigned |
+| `Spells[].Unknown4` | 1 | unsigned |
+| `Spells[].Unknown5 count` | 32 | unsigned |
+| `Spells[].Unknown5` | | array, counted by `Spells[].Unknown5 count` |
+| `Spells[].Unknown5[].Unknown0` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown1` | 8 | unsigned |
+| `Spells[].Unknown5[].Unknown2` | 8 | unsigned |
+| `Spells[].Unknown5[].Unknown3` | 16 | unsigned |
+| `Spells[].Unknown5[].Unknown4` | 4 | unsigned |
+| `Spells[].Unknown5[].Unknown5 count` | 8 | unsigned |
+| `Spells[].Unknown5[].Unknown5` | | array, counted by `Spells[].Unknown5[].Unknown5 count` |
+| `Spells[].Unknown5[].Unknown5[].Unknown0` | 19 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown1` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown2` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown3` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown4` | 2 | unsigned; selects `Spells[].Unknown5[].Unknown5[].Unknown5` |
+| `Spells[].Unknown5[].Unknown5[].Unknown5` | | union, selected by `Spells[].Unknown5[].Unknown5[].Unknown4` |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(0)` | | when `Spells[].Unknown5[].Unknown5[].Unknown4` is 0 |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(0).Unknown0` | 1 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1)` | | when `Spells[].Unknown5[].Unknown5[].Unknown4` is 1 |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0` | | the fields below |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown0` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown2` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown3` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown4` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown5` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown6` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown7` | 1 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown8` | 4 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown9` | 3 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10 count` | 8 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10` | | array, counted by `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10 count` |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown0` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown1` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown2` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown3` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown4` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown5` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown6` | 32 | unsigned |
+| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown7` | 3 | unsigned |
+| `Spells[].Unknown6 count` | 8 | unsigned |
+| `Spells[].Unknown6` | | array, counted by `Spells[].Unknown6 count` |
+| `Spells[].Unknown6[].Unknown0` | 32 | unsigned |
+| `Spells[].Unknown6[].Unknown1` | 8 | unsigned |
+| `Spells[].Unknown6[].Unknown2` | | the fields below |
+| `Spells[].Unknown6[].Unknown2.Unknown0.X` | 32 | float |
+| `Spells[].Unknown6[].Unknown2.Unknown0.Y` | 32 | float |
+| `Spells[].Unknown6[].Unknown2.Unknown0.Z` | 32 | float |
+| `Spells[].Unknown6[].Unknown3` | 32 | float |
+| `Spells[].Unknown6[].Unknown4` | 32 | float |
+| `Spells[].Unknown7 count` | 8 | unsigned |
+| `Spells[].Unknown7` | | array, counted by `Spells[].Unknown7 count` |
+| `Spells[].Unknown7[].Unknown0` | 16 | unsigned |
+| `Spells[].Unknown7[].Unknown1` | 32 | unsigned |
+| `Spells[].Unknown7[].Unknown2` | 8 | unsigned |
+| `Spells[].Unknown7[].Unknown3` | | the fields below |
+| `Spells[].Unknown7[].Unknown3.Unknown0.X` | 32 | float |
+| `Spells[].Unknown7[].Unknown3.Unknown0.Y` | 32 | float |
+| `Spells[].Unknown7[].Unknown3.Unknown0.Z` | 32 | float |
+| `Spells[].Unknown7[].Unknown4` | 32 | float |
+| `Spells[].Unknown7[].Unknown5` | 32 | float |
+
+The client creates each spell on the player's unit and files it with the unit's spells, as it does for the spells a `UnitCreate` carries.
 
 ### `0x0723` GenericFloaterText
 
@@ -1594,20 +1619,41 @@ Casts the bind spell on a unit that is a bind point.
 
 The client starts the cast itself; the server answers by its id with `SpellConfirmCast` or `SpellCastResult`.
 
-### `0x009B` Client009B
+### `0x009A` SpellCastAtUnit
+
+Casts a spell on its primary target.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x009B` | client to server | unverified |
+| `0x009A` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `ClientCastId` | 32 | unsigned |
 | `Unknown1` | 16 | unsigned |
-| `Unknown2` | | the fields below |
-| `Unknown2.Unknown0.X` | 32 | float |
-| `Unknown2.Unknown0.Y` | 32 | float |
-| `Unknown2.Unknown0.Z` | 32 | float |
+| `TargetUnitId` | 32 | unsigned |
+| `Unknown3` | 1 | unsigned |
+
+The client starts the cast itself; the server answers by its id with `SpellConfirmCast` or `SpellCastResult`.
+
+### `0x009B` SpellCastAtPosition
+
+Casts a spell at the ground point.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x009B` | client to server | purpose |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `ClientCastId` | 32 | unsigned |
+| `Unknown1` | 16 | unsigned |
+| `Position` | | the fields below |
+| `Position.Unknown0.X` | 32 | float |
+| `Position.Unknown0.Y` | 32 | float |
+| `Position.Unknown0.Z` | 32 | float |
+
+The client sends it in place of `SpellCastAtUnit` when the spell's data asks for it. The client starts the cast itself; the server answers by its id with `SpellConfirmCast` or `SpellCastResult`.
 
 ### `0x009D` ObjectiveAbilityCast
 

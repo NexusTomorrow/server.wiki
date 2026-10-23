@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 112e7b0](https://img.shields.io/badge/dev-112e7b0-6e7781)](https://github.com/NexusTomorrow/server/commit/112e7b0)
 
 Every message in the Pregame area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `1a27ee7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `112e7b0` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -159,15 +159,15 @@ The account's characters and its character creation options, the answer to `Char
 | `Characters[].PlainItems count` | 32 | unsigned | |
 | `Characters[].PlainItems` | | array, counted by `Characters[].PlainItems count` | Items that set a slot's look only: the client reads each item's slot and display id here, and neither colour field. |
 | `Characters[].PlainItems[].Slot` | 7 | unsigned | The item slot, 0 to 71. |
-| `Characters[].PlainItems[].DisplayId` | 15 | unsigned | The look to show in the slot, as a display id. |
-| `Characters[].PlainItems[].ColorSetId` | 14 | unsigned | A colour set, as an id in the ItemColorSet table, used when `Color` is 0. |
-| `Characters[].PlainItems[].Color` | 32 | unsigned | The slot's colour, with the top bit set and three 10-bit channels below it; 0 means the colour comes from `ColorSetId`. |
+| `Characters[].PlainItems[].DisplayId` | 15 | unsigned | The look to show in the slot, as an id in the ItemDisplay table. |
+| `Characters[].PlainItems[].ColorSetId` | 14 | unsigned | A colour set, as an id in the ItemColorSet table. |
+| `Characters[].PlainItems[].Color` | 32 | unsigned | The slot's colour: a top bit and three 10-bit channels below it. In the character list, 0 takes the whole colour from `ColorSetId`'s set and any other value is used as sent. On a unit, a colour with the top bit clear takes the whole colour from the set, or 0 when there is no set; with the top bit set, each channel left at 0 takes the set's when `ColorSetId` is not 0. |
 | `Characters[].ColoredItems count` | 32 | unsigned | |
 | `Characters[].ColoredItems` | | array, counted by `Characters[].ColoredItems count` | Items that set a slot's look and colour, applied after `PlainItems` and over it for the same slot. |
 | `Characters[].ColoredItems[].Slot` | 7 | unsigned | The item slot, 0 to 71. |
-| `Characters[].ColoredItems[].DisplayId` | 15 | unsigned | The look to show in the slot, as a display id. |
-| `Characters[].ColoredItems[].ColorSetId` | 14 | unsigned | A colour set, as an id in the ItemColorSet table, used when `Color` is 0. |
-| `Characters[].ColoredItems[].Color` | 32 | unsigned | The slot's colour, with the top bit set and three 10-bit channels below it; 0 means the colour comes from `ColorSetId`. |
+| `Characters[].ColoredItems[].DisplayId` | 15 | unsigned | The look to show in the slot, as an id in the ItemDisplay table. |
+| `Characters[].ColoredItems[].ColorSetId` | 14 | unsigned | A colour set, as an id in the ItemColorSet table. |
+| `Characters[].ColoredItems[].Color` | 32 | unsigned | The slot's colour: a top bit and three 10-bit channels below it. In the character list, 0 takes the whole colour from `ColorSetId`'s set and any other value is used as sent. On a unit, a colour with the top bit clear takes the whole colour from the set, or 0 when there is no set; with the top bit set, each channel left at 0 takes the set's when `ColorSetId` is not 0. |
 | `Characters[].WorldId` | 15 | unsigned | The world the character is in. |
 | `Characters[].ZoneId` | 15 | unsigned | A zone id the client uses, with `WorldId` and `Position`, to pick the zone whose name it hands to its interface. |
 | `Characters[].Unknown11` | 14 | unsigned | The client gives this value no meaning. |

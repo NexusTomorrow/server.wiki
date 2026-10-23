@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 112e7b0](https://img.shields.io/badge/dev-112e7b0-6e7781)](https://github.com/NexusTomorrow/server/commit/112e7b0)
 
 Every message in the PlayerPath area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `1a27ee7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `112e7b0` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -474,12 +474,12 @@ The player's path state: the active path, each path's XP, which paths are unlock
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
-| `ActivePath` | 3 | unsigned | The player's active path; the client's path lookups use it when they name no path. |
-| `PathXp[0]` | 32 | unsigned | The XP of each path, by path. |
+| `ActivePath` | 3 | unsigned | The player's active path: Soldier 0, Settler 1, Scientist 2, Explorer 3. The client's path lookups use it when they name no path. |
+| `PathXp[0]` | 32 | unsigned | The XP of each path, indexed by the path's number (`ActivePath`). |
 | `PathXp[1]` | 32 | unsigned | |
 | `PathXp[2]` | 32 | unsigned | |
 | `PathXp[3]` | 32 | unsigned | |
-| `UnlockedPaths` | 4 | unsigned | Which paths are unlocked: bit n for path n. |
+| `UnlockedPaths` | 4 | unsigned | Which paths are unlocked: bit n for path number n (`ActivePath`). |
 | `CooldownTime` | 32 | float | A number of days the client adds to its clock; it measures its path-change cooldown against the result. |
 
 Dropped until `PlayerUnit` has named the player. It replaces the client's path state; until the first one arrives the client drops its other path messages.
@@ -597,19 +597,6 @@ Dropped until `PlayerUnit` has named the player. It replaces the client's path s
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 2 | unsigned |
 | `Unknown2` | 14 | unsigned |
-
-### `0x009A` Client009A
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x009A` | client to server | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 16 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 1 | unsigned |
 
 ### `0x00F0` Client00F0
 
