@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `5aae370` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `b094213` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -45,11 +45,11 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00B7` | [Server00B7](Messages-Unsettled#0x00b7-server00b7) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x00B8` | [Client00B8](Messages-Friendship#0x00b8-client00b8) | client to server | unverified | [Friendship](Messages-Friendship) |
 | `0x00B9` | [Client00B9](Messages-Unsettled#0x00b9-client00b9) | client to server | unverified | [Unsettled](Messages-Unsettled) |
-| `0x00BA` | [Server00BA](Messages-Inventory#0x00ba-server00ba) | server to client | unverified | [Inventory](Messages-Inventory) |
-| `0x00BB` | [Client00BB](Messages-Inventory#0x00bb-client00bb) | client to server | unverified | [Inventory](Messages-Inventory) |
-| `0x00BC` | [Server00BC](Messages-Inventory#0x00bc-server00bc) | server to client | unverified | [Inventory](Messages-Inventory) |
-| `0x00BD` | [Server00BD](Messages-Inventory#0x00bd-server00bd) | server to client | unverified | [Inventory](Messages-Inventory) |
-| `0x00BE` | [Client00BE](Messages-Inventory#0x00be-client00be) | client to server | unverified | [Inventory](Messages-Inventory) |
+| `0x00BA` | [BuybackItemUpdated](Messages-Inventory#0x00ba-buybackitemupdated) | server to client | purpose | [Inventory](Messages-Inventory) |
+| `0x00BB` | [BuybackItemFromVendor](Messages-Inventory#0x00bb-buybackitemfromvendor) | client to server | fields | [Inventory](Messages-Inventory) |
+| `0x00BC` | [BuybackItems](Messages-Inventory#0x00bc-buybackitems) | server to client | purpose | [Inventory](Messages-Inventory) |
+| `0x00BD` | [BuybackItemRemoved](Messages-Inventory#0x00bd-buybackitemremoved) | server to client | fields | [Inventory](Messages-Inventory) |
+| `0x00BE` | [BuyItemFromVendor](Messages-Inventory#0x00be-buyitemfromvendor) | client to server | fields | [Inventory](Messages-Inventory) |
 | `0x00BF` | [LogoutRequest](Messages-WorldEntry#0x00bf-logoutrequest) | client to server | fields | [WorldEntry](Messages-WorldEntry) |
 | `0x00C0` | [LogoutConfirm](Messages-WorldEntry#0x00c0-logoutconfirm) | client to server | fields | [WorldEntry](Messages-WorldEntry) |
 | `0x00C1` | [Server00C1](Messages-Pvp#0x00c1-server00c1) | server to client | unverified | [Pvp](Messages-Pvp) |
@@ -60,7 +60,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00C6` | [Server00C6](Messages-Challenges#0x00c6-server00c6) | server to client | unverified | [Challenges](Messages-Challenges) |
 | `0x00C7` | [Message00C7](Messages-Challenges#0x00c7-message00c7) | server to client | unverified | [Challenges](Messages-Challenges) |
 | `0x00C8` | [Client00C8](Messages-Unsettled#0x00c8-client00c8) | client to server | unverified | [Unsettled](Messages-Unsettled) |
-| `0x00C9` | [Client00C9](Messages-Housing#0x00c9-client00c9) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x00C9` | [HousingSetResidencePrivacyLevel](Messages-Housing#0x00c9-housingsetresidenceprivacylevel) | client to server | fields | [Housing](Messages-Housing) |
 | `0x00CA` | [Server00CA](Messages-Unsettled#0x00ca-server00ca) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x00CB` | [Server00CB](Messages-Unsettled#0x00cb-server00cb) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x00CC` | [Server00CC](Messages-Unsettled#0x00cc-server00cc) | server to client | unverified | [Unsettled](Messages-Unsettled) |
@@ -119,12 +119,12 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0109` | [Server0109](Messages-Hazard#0x0109-server0109) | server to client | unverified | [Hazard](Messages-Hazard) |
 | `0x010A` | [Message010A](Messages-Hazard#0x010a-message010a) | server to client | unverified | [Hazard](Messages-Hazard) |
 | `0x010B` | [Message010B](Messages-Hazard#0x010b-message010b) | server to client | unverified | [Hazard](Messages-Hazard) |
-| `0x010C` | [Client010C](Messages-Guild#0x010c-client010c) | client to server | unverified | [Guild](Messages-Guild) |
+| `0x010C` | [GuildSetHolomark](Messages-Guild#0x010c-guildsetholomark) | client to server | fields | [Guild](Messages-Guild) |
 | `0x010D` | [Server010D](Messages-Unsettled#0x010d-server010d) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x010E` | [Server010E](Messages-Housing#0x010e-server010e) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x010F` | [Server010F](Messages-Unsettled#0x010f-server010f) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0110` | [Server0110](Messages-Unsettled#0x0110-server0110) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x0111` | [Server0111](Messages-Inventory#0x0111-server0111) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x0111` | [ItemAdded](Messages-Inventory#0x0111-itemadded) | server to client | purpose | [Inventory](Messages-Inventory) |
 | `0x0112` | [Server0112](Messages-PublicEvent#0x0112-server0112) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x0113` | [Server0113](Messages-PublicEvent#0x0113-server0113) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x0114` | [Server0114](Messages-Pvp#0x0114-server0114) | server to client | unverified | [Pvp](Messages-Pvp) |
@@ -133,15 +133,15 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x011B` | [Client011B](Messages-Unsettled#0x011b-client011b) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x011C` | [Server011C](Messages-Loot#0x011c-server011c) | server to client | unverified | [Loot](Messages-Loot) |
 | `0x011D` | [Client011D](Messages-Unsettled#0x011d-client011d) | client to server | unverified | [Unsettled](Messages-Unsettled) |
-| `0x011E` | [Client011E](Messages-Mail#0x011e-client011e) | client to server | unverified | [Mail](Messages-Mail) |
-| `0x0122` | [Client0122](Messages-Mail#0x0122-client0122) | client to server | unverified | [Mail](Messages-Mail) |
-| `0x0123` | [Client0123](Messages-Mail#0x0123-client0123) | client to server | unverified | [Mail](Messages-Mail) |
-| `0x0124` | [Client0124](Messages-Mail#0x0124-client0124) | client to server | unverified | [Mail](Messages-Mail) |
-| `0x0125` | [Client0125](Messages-Mail#0x0125-client0125) | client to server | unverified | [Mail](Messages-Mail) |
-| `0x0126` | [Client0126](Messages-Mail#0x0126-client0126) | client to server | unverified | [Mail](Messages-Mail) |
-| `0x0127` | [Client0127](Messages-Mail#0x0127-client0127) | client to server | unverified | [Mail](Messages-Mail) |
+| `0x011E` | [MailDeleteMessages](Messages-Mail#0x011e-maildeletemessages) | client to server | fields | [Mail](Messages-Mail) |
+| `0x0122` | [MailMarkAsRead](Messages-Mail#0x0122-mailmarkasread) | client to server | fields | [Mail](Messages-Mail) |
+| `0x0123` | [MailPayCod](Messages-Mail#0x0123-mailpaycod) | client to server | fields | [Mail](Messages-Mail) |
+| `0x0124` | [MailReturnToSender](Messages-Mail#0x0124-mailreturntosender) | client to server | fields | [Mail](Messages-Mail) |
+| `0x0125` | [MailTakeAllAttachments](Messages-Mail#0x0125-mailtakeallattachments) | client to server | fields | [Mail](Messages-Mail) |
+| `0x0126` | [MailTakeAttachment](Messages-Mail#0x0126-mailtakeattachment) | client to server | fields | [Mail](Messages-Mail) |
+| `0x0127` | [MailTakeMoney](Messages-Mail#0x0127-mailtakemoney) | client to server | fields | [Mail](Messages-Mail) |
 | `0x0129` | [Server0129](Messages-GenericUnlock#0x0129-server0129) | server to client | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x012A` | [Client012A](Messages-Inventory#0x012a-client012a) | client to server | unverified | [Inventory](Messages-Inventory) |
+| `0x012A` | [ItemMoveToSupplySatchel](Messages-Inventory#0x012a-itemmovetosupplysatchel) | client to server | fields | [Inventory](Messages-Inventory) |
 | `0x012B` | [Client012B](Messages-Option#0x012b-client012b) | client to server | unverified | [Option](Messages-Option) |
 | `0x012C` | [Server012C](Messages-Quest#0x012c-server012c) | server to client | unverified | [Quest](Messages-Quest) |
 | `0x012D` | [Client012D](Messages-Unsettled#0x012d-client012d) | client to server | unverified | [Unsettled](Messages-Unsettled) |
@@ -168,12 +168,12 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0143` | [Server0143](Messages-Mail#0x0143-server0143) | server to client | unverified | [Mail](Messages-Mail) |
 | `0x0144` | [Client0144](Messages-Costume#0x0144-client0144) | client to server | unverified | [Costume](Messages-Costume) |
 | `0x0145` | [Server0145](Messages-Costume#0x0145-server0145) | server to client | unverified | [Costume](Messages-Costume) |
-| `0x0148` | [Server0148](Messages-Inventory#0x0148-server0148) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x0148` | [ItemRemoved](Messages-Inventory#0x0148-itemremoved) | server to client | fields | [Inventory](Messages-Inventory) |
 | `0x0149` | [Client0149](Messages-Inventory#0x0149-client0149) | client to server | unverified | [Inventory](Messages-Inventory) |
 | `0x014A` | [Server014A](Messages-Abilities#0x014a-server014a) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x014B` | [CharacterRenameResult](Messages-Pregame#0x014b-characterrenameresult) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x014C` | [Client014C](Messages-Guild#0x014c-client014c) | client to server | unverified | [Guild](Messages-Guild) |
-| `0x014D` | [Server014D](Messages-Inventory#0x014d-server014d) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x014D` | [RepairItemCompleted](Messages-Inventory#0x014d-repairitemcompleted) | server to client | fields | [Inventory](Messages-Inventory) |
 | `0x014E` | [Client014E](Messages-Entity#0x014e-client014e) | client to server | unverified | [Entity](Messages-Entity) |
 | `0x014F` | [Client014F](Messages-Loot#0x014f-client014f) | client to server | unverified | [Loot](Messages-Loot) |
 | `0x0150` | [Client0150](Messages-Unsettled#0x0150-client0150) | client to server | unverified | [Unsettled](Messages-Unsettled) |
@@ -194,7 +194,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0162` | [CharacterSelectFailed](Messages-Pregame#0x0162-characterselectfailed) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x0163` | [Client0163](Messages-Instance#0x0163-client0163) | client to server | unverified | [Instance](Messages-Instance) |
 | `0x0164` | [Server0164](Messages-Instance#0x0164-server0164) | server to client | unverified | [Instance](Messages-Instance) |
-| `0x0166` | [Client0166](Messages-Inventory#0x0166-client0166) | client to server | unverified | [Inventory](Messages-Inventory) |
+| `0x0166` | [SellItemToVendor](Messages-Inventory#0x0166-sellitemtovendor) | client to server | fields | [Inventory](Messages-Inventory) |
 | `0x0167` | [Client0167](Messages-Unsettled#0x0167-client0167) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0168` | [Client0168](Messages-Mail#0x0168-client0168) | client to server | unverified | [Mail](Messages-Mail) |
 | `0x0169` | [Server0169](Messages-Abilities#0x0169-server0169) | server to client | unverified | [Abilities](Messages-Abilities) |
@@ -219,10 +219,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x017C` | [Client017C](Messages-Unsettled#0x017c-client017c) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x017D` | [Client017D](Messages-Inventory#0x017d-client017d) | client to server | unverified | [Inventory](Messages-Inventory) |
 | `0x017E` | [Client017E](Messages-Unsettled#0x017e-client017e) | client to server | unverified | [Unsettled](Messages-Unsettled) |
-| `0x017F` | [Server017F](Messages-Inventory#0x017f-server017f) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x017F` | [ItemStackCountChanged](Messages-Inventory#0x017f-itemstackcountchanged) | server to client | fields | [Inventory](Messages-Inventory) |
 | `0x0180` | [Client0180](Messages-PlayerPath#0x0180-client0180) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
 | `0x0181` | [Server0181](Messages-Unsettled#0x0181-server0181) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x0182` | [Client0182](Messages-Inventory#0x0182-client0182) | client to server | unverified | [Inventory](Messages-Inventory) |
+| `0x0182` | [ItemMove](Messages-Inventory#0x0182-itemmove) | client to server | fields | [Inventory](Messages-Inventory) |
 | `0x0183` | [Server0183](Messages-Unsettled#0x0183-server0183) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0184` | [Client0184](Messages-Inventory#0x0184-client0184) | client to server | unverified | [Inventory](Messages-Inventory) |
 | `0x0185` | [Client0185](Messages-Entity#0x0185-client0185) | client to server | unverified | [Entity](Messages-Entity) |
@@ -259,7 +259,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x01A4` | [Server01A4](Messages-Progression#0x01a4-server01a4) | server to client | unverified | [Progression](Messages-Progression) |
 | `0x01A5` | [Server01A5](Messages-Reputation#0x01a5-server01a5) | server to client | unverified | [Reputation](Messages-Reputation) |
 | `0x01A6` | [Server01A6](Messages-Entity#0x01a6-server01a6) | server to client | unverified | [Entity](Messages-Entity) |
-| `0x01A7` | [Server01A7](Messages-Inventory#0x01a7-server01a7) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x01A7` | [ItemDurabilityUpdate](Messages-Inventory#0x01a7-itemdurabilityupdate) | server to client | fields | [Inventory](Messages-Inventory) |
 | `0x01A8` | [Server01A8](Messages-Unsettled#0x01a8-server01a8) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x01A9` | [Server01A9](Messages-Unsettled#0x01a9-server01a9) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x01AA` | [Server01AA](Messages-PlayerPath#0x01aa-server01aa) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
@@ -394,18 +394,18 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0357` | [Server0357](Messages-Story#0x0357-server0357) | server to client | unverified | [Story](Messages-Story) |
 | `0x0358` | [Server0358](Messages-Story#0x0358-server0358) | server to client | unverified | [Story](Messages-Story) |
 | `0x0359` | [Server0359](Messages-Quest#0x0359-server0359) | server to client | unverified | [Quest](Messages-Quest) |
-| `0x035A` | [Client035A](Messages-Quest#0x035a-client035a) | client to server | unverified | [Quest](Messages-Quest) |
-| `0x035B` | [Client035B](Messages-Contract#0x035b-client035b) | client to server | unverified | [Contract](Messages-Contract) |
-| `0x035C` | [Server035C](Messages-Contract#0x035c-server035c) | server to client | unverified | [Contract](Messages-Contract) |
+| `0x035A` | [QuestAbandon](Messages-Quest#0x035a-questabandon) | client to server | fields | [Quest](Messages-Quest) |
+| `0x035B` | [QuestAccept](Messages-Quest#0x035b-questaccept) | client to server | purpose | [Quest](Messages-Quest) |
+| `0x035C` | [QuestStateChanged](Messages-Quest#0x035c-queststatechanged) | server to client | purpose | [Quest](Messages-Quest) |
 | `0x035D` | [Client035D](Messages-Contract#0x035d-client035d) | client to server | unverified | [Contract](Messages-Contract) |
-| `0x035E` | [Client035E](Messages-Quest#0x035e-client035e) | client to server | unverified | [Quest](Messages-Quest) |
+| `0x035E` | [QuestSetIgnored](Messages-Quest#0x035e-questsetignored) | client to server | fields | [Quest](Messages-Quest) |
 | `0x035F` | [Server035F](Messages-Quest#0x035f-server035f) | server to client | unverified | [Quest](Messages-Quest) |
 | `0x0360` | [Client0360](Messages-Story#0x0360-client0360) | client to server | unverified | [Story](Messages-Story) |
-| `0x0361` | [Server0361](Messages-Contract#0x0361-server0361) | server to client | unverified | [Contract](Messages-Contract) |
-| `0x0362` | [Server0362](Messages-Quest#0x0362-server0362) | server to client | unverified | [Quest](Messages-Quest) |
-| `0x0363` | [Server0363](Messages-Quest#0x0363-server0363) | server to client | unverified | [Quest](Messages-Quest) |
-| `0x0364` | [Client0364](Messages-Quest#0x0364-client0364) | client to server | unverified | [Quest](Messages-Quest) |
-| `0x0365` | [Client0365](Messages-Quest#0x0365-client0365) | client to server | unverified | [Quest](Messages-Quest) |
+| `0x0361` | [QuestObjectiveUpdated](Messages-Quest#0x0361-questobjectiveupdated) | server to client | fields | [Quest](Messages-Quest) |
+| `0x0362` | [QuestPeriodicReset](Messages-Quest#0x0362-questperiodicreset) | server to client | purpose | [Quest](Messages-Quest) |
+| `0x0363` | [DialogQuestShare](Messages-Quest#0x0363-dialogquestshare) | server to client | fields | [Quest](Messages-Quest) |
+| `0x0364` | [QuestSetTracked](Messages-Quest#0x0364-questsettracked) | client to server | fields | [Quest](Messages-Quest) |
+| `0x0365` | [QuestReaccept](Messages-Quest#0x0365-questreaccept) | client to server | fields | [Quest](Messages-Quest) |
 | `0x0366` | [Server0366](Messages-Info#0x0366-server0366) | server to client | unverified | [Info](Messages-Info) |
 | `0x036A` | [Kicked](Messages-Pregame#0x036a-kicked) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x036F` | [Server036F](Messages-PublicEvent#0x036f-server036f) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
@@ -482,31 +482,31 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x03F1` | [Client03F1](Messages-AccountInventory#0x03f1-client03f1) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x03F2` | [Client03F2](Messages-AccountInventory#0x03f2-client03f2) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x0400` | [Client0400](Messages-GenericUnlock#0x0400-client0400) | client to server | unverified | [GenericUnlock](Messages-GenericUnlock) |
-| `0x0405` | [Server0405](Messages-Group#0x0405-server0405) | server to client | unverified | [Group](Messages-Group) |
-| `0x0406` | [Client0406](Messages-Group#0x0406-client0406) | client to server | unverified | [Group](Messages-Group) |
-| `0x0408` | [Client0408](Messages-Group#0x0408-client0408) | client to server | unverified | [Group](Messages-Group) |
-| `0x0410` | [Server0410](Messages-Group#0x0410-server0410) | server to client | unverified | [Group](Messages-Group) |
+| `0x0405` | [GroupAdd](Messages-Group#0x0405-groupadd) | server to client | purpose | [Group](Messages-Group) |
+| `0x0406` | [GroupSetFlags](Messages-Group#0x0406-groupsetflags) | client to server | purpose | [Group](Messages-Group) |
+| `0x0408` | [GroupSetMemberFlags](Messages-Group#0x0408-groupsetmemberflags) | client to server | fields | [Group](Messages-Group) |
+| `0x0410` | [GroupFlagsChanged](Messages-Group#0x0410-groupflagschanged) | server to client | purpose | [Group](Messages-Group) |
 | `0x0411` | [Client0411](Messages-Group#0x0411-client0411) | client to server | unverified | [Group](Messages-Group) |
 | `0x0412` | [Client0412](Messages-Group#0x0412-client0412) | client to server | unverified | [Group](Messages-Group) |
 | `0x0414` | [Server0414](Messages-Group#0x0414-server0414) | server to client | unverified | [Group](Messages-Group) |
-| `0x0416` | [Client0416](Messages-Group#0x0416-client0416) | client to server | unverified | [Group](Messages-Group) |
-| `0x041A` | [Client041A](Messages-Group#0x041a-client041a) | client to server | unverified | [Group](Messages-Group) |
+| `0x0416` | [GroupInvite](Messages-Group#0x0416-groupinvite) | client to server | fields | [Group](Messages-Group) |
+| `0x041A` | [GroupInviteAnswer](Messages-Group#0x041a-groupinviteanswer) | client to server | purpose | [Group](Messages-Group) |
 | `0x041D` | [Server041D](Messages-Group#0x041d-server041d) | server to client | unverified | [Group](Messages-Group) |
 | `0x041F` | [Server041F](Messages-Group#0x041f-server041f) | server to client | unverified | [Group](Messages-Group) |
-| `0x0422` | [Client0422](Messages-Group#0x0422-client0422) | client to server | unverified | [Group](Messages-Group) |
+| `0x0422` | [GroupJoin](Messages-Group#0x0422-groupjoin) | client to server | fields | [Group](Messages-Group) |
 | `0x0424` | [Server0424](Messages-Group#0x0424-server0424) | server to client | unverified | [Group](Messages-Group) |
 | `0x0427` | [Server0427](Messages-Group#0x0427-server0427) | server to client | unverified | [Group](Messages-Group) |
 | `0x0428` | [Client0428](Messages-Group#0x0428-client0428) | client to server | unverified | [Group](Messages-Group) |
 | `0x042A` | [Server042A](Messages-Group#0x042a-server042a) | server to client | unverified | [Group](Messages-Group) |
-| `0x042B` | [Client042B](Messages-Group#0x042b-client042b) | client to server | unverified | [Group](Messages-Group) |
-| `0x042D` | [Server042D](Messages-Group#0x042d-server042d) | server to client | unverified | [Group](Messages-Group) |
-| `0x042E` | [Client042E](Messages-Group#0x042e-client042e) | client to server | unverified | [Group](Messages-Group) |
-| `0x042F` | [Server042F](Messages-Group#0x042f-server042f) | server to client | unverified | [Group](Messages-Group) |
+| `0x042B` | [GroupLeave](Messages-Group#0x042b-groupleave) | client to server | fields | [Group](Messages-Group) |
+| `0x042D` | [GroupLeft](Messages-Group#0x042d-groupleft) | server to client | fields | [Group](Messages-Group) |
+| `0x042E` | [GroupSetLootRules](Messages-Group#0x042e-groupsetlootrules) | client to server | fields | [Group](Messages-Group) |
+| `0x042F` | [GroupLootRulesChanged](Messages-Group#0x042f-grouplootruleschanged) | server to client | fields | [Group](Messages-Group) |
 | `0x0431` | [Server0431](Messages-Friendship#0x0431-server0431) | server to client | unverified | [Friendship](Messages-Friendship) |
 | `0x0432` | [Client0432](Messages-Entity#0x0432-client0432) | client to server | unverified | [Entity](Messages-Entity) |
 | `0x0436` | [Server0436](Messages-MatchingGame#0x0436-server0436) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x0437` | [Server0437](Messages-Group#0x0437-server0437) | server to client | unverified | [Group](Messages-Group) |
-| `0x0438` | [Server0438](Messages-Group#0x0438-server0438) | server to client | unverified | [Group](Messages-Group) |
+| `0x0437` | [GroupMemberFlagsChanged](Messages-Group#0x0437-groupmemberflagschanged) | server to client | fields | [Group](Messages-Group) |
+| `0x0438` | [GroupMemberOrderChanged](Messages-Group#0x0438-groupmemberorderchanged) | server to client | fields | [Group](Messages-Group) |
 | `0x0439` | [Client0439](Messages-Group#0x0439-client0439) | client to server | unverified | [Group](Messages-Group) |
 | `0x043A` | [Server043A](Messages-Group#0x043a-server043a) | server to client | unverified | [Group](Messages-Group) |
 | `0x043B` | [Client043B](Messages-Group#0x043b-client043b) | client to server | unverified | [Group](Messages-Group) |
@@ -514,22 +514,22 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0441` | [Server0441](Messages-Group#0x0441-server0441) | server to client | unverified | [Group](Messages-Group) |
 | `0x0443` | [Server0443](Messages-Group#0x0443-server0443) | server to client | unverified | [Group](Messages-Group) |
 | `0x0446` | [Client0446](Messages-Group#0x0446-client0446) | client to server | unverified | [Group](Messages-Group) |
-| `0x0447` | [Server0447](Messages-Group#0x0447-server0447) | server to client | unverified | [Group](Messages-Group) |
-| `0x044A` | [Client044A](Messages-Group#0x044a-client044a) | client to server | unverified | [Group](Messages-Group) |
-| `0x044C` | [Server044C](Messages-Group#0x044c-server044c) | server to client | unverified | [Group](Messages-Group) |
+| `0x0447` | [GroupMemberPromoted](Messages-Group#0x0447-groupmemberpromoted) | server to client | fields | [Group](Messages-Group) |
+| `0x044A` | [GroupStartReadyCheck](Messages-Group#0x044a-groupstartreadycheck) | client to server | fields | [Group](Messages-Group) |
+| `0x044C` | [GroupReadyCheck](Messages-Group#0x044c-groupreadycheck) | server to client | fields | [Group](Messages-Group) |
 | `0x044F` | [Server044F](Messages-Group#0x044f-server044f) | server to client | unverified | [Group](Messages-Group) |
-| `0x0450` | [Server0450](Messages-Group#0x0450-server0450) | server to client | unverified | [Group](Messages-Group) |
-| `0x0453` | [Client0453](Messages-Group#0x0453-client0453) | client to server | unverified | [Group](Messages-Group) |
-| `0x0456` | [Server0456](Messages-Group#0x0456-server0456) | server to client | unverified | [Group](Messages-Group) |
+| `0x0450` | [GroupRemove](Messages-Group#0x0450-groupremove) | server to client | fields | [Group](Messages-Group) |
+| `0x0453` | [GroupRequestAnswer](Messages-Group#0x0453-grouprequestanswer) | client to server | purpose | [Group](Messages-Group) |
+| `0x0456` | [GroupRequestResult](Messages-Group#0x0456-grouprequestresult) | server to client | fields | [Group](Messages-Group) |
 | `0x0459` | [Client0459](Messages-Unsettled#0x0459-client0459) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x045A` | [Server045A](Messages-Unsettled#0x045a-server045a) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x045B` | [Server045B](Messages-Group#0x045b-server045b) | server to client | unverified | [Group](Messages-Group) |
 | `0x045C` | [Client045C](Messages-Unsettled#0x045c-client045c) | client to server | unverified | [Unsettled](Messages-Unsettled) |
-| `0x045E` | [Client045E](Messages-Quest#0x045e-client045e) | client to server | unverified | [Quest](Messages-Quest) |
-| `0x045F` | [Client045F](Messages-Quest#0x045f-client045f) | client to server | unverified | [Quest](Messages-Quest) |
+| `0x045E` | [AcceptSharedQuest](Messages-Quest#0x045e-acceptsharedquest) | client to server | fields | [Quest](Messages-Quest) |
+| `0x045F` | [QuestShare](Messages-Quest#0x045f-questshare) | client to server | fields | [Quest](Messages-Quest) |
 | `0x0460` | [Client0460](Messages-Unsettled#0x0460-client0460) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0461` | [Server0461](Messages-Unsettled#0x0461-server0461) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x0462` | [Server0462](Messages-Group#0x0462-server0462) | server to client | unverified | [Group](Messages-Group) |
+| `0x0462` | [GroupMaxSizeChanged](Messages-Group#0x0462-groupmaxsizechanged) | server to client | fields | [Group](Messages-Group) |
 | `0x0463` | [Client0463](Messages-Unsettled#0x0463-client0463) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0466` | [Server0466](Messages-Group#0x0466-server0466) | server to client | unverified | [Group](Messages-Group) |
 | `0x0467` | [Server0467](Messages-Group#0x0467-server0467) | server to client | unverified | [Group](Messages-Group) |
@@ -549,10 +549,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0487` | [Server0487](Messages-Guild#0x0487-server0487) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x0489` | [Server0489](Messages-Guild#0x0489-server0489) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x048A` | [Server048A](Messages-Guild#0x048a-server048a) | server to client | unverified | [Guild](Messages-Guild) |
-| `0x048B` | [Server048B](Messages-Guild#0x048b-server048b) | server to client | unverified | [Guild](Messages-Guild) |
-| `0x048D` | [Server048D](Messages-Guild#0x048d-server048d) | server to client | unverified | [Guild](Messages-Guild) |
+| `0x048B` | [GuildFlags](Messages-Guild#0x048b-guildflags) | server to client | purpose | [Guild](Messages-Guild) |
+| `0x048D` | [GuildInfluenceAndMoney](Messages-Guild#0x048d-guildinfluenceandmoney) | server to client | fields | [Guild](Messages-Guild) |
 | `0x048F` | [Server048F](Messages-Guild#0x048f-server048f) | server to client | unverified | [Guild](Messages-Guild) |
-| `0x0490` | [Client0490](Messages-Guild#0x0490-client0490) | client to server | unverified | [Guild](Messages-Guild) |
+| `0x0490` | [GuildInviteAnswer](Messages-Guild#0x0490-guildinviteanswer) | client to server | fields | [Guild](Messages-Guild) |
 | `0x0491` | [Server0491](Messages-Guild#0x0491-server0491) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x0493` | [Server0493](Messages-Guild#0x0493-server0493) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x0495` | [Server0495](Messages-Guild#0x0495-server0495) | server to client | unverified | [Guild](Messages-Guild) |
@@ -560,8 +560,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x049F` | [Server049F](Messages-Group#0x049f-server049f) | server to client | unverified | [Group](Messages-Group) |
 | `0x04A0` | [Server04A0](Messages-Guild#0x04a0-server04a0) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x04A1` | [Server04A1](Messages-Guild#0x04a1-server04a1) | server to client | unverified | [Guild](Messages-Guild) |
-| `0x04A2` | [Server04A2](Messages-Guild#0x04a2-server04a2) | server to client | unverified | [Guild](Messages-Guild) |
-| `0x04A3` | [Server04A3](Messages-Guild#0x04a3-server04a3) | server to client | unverified | [Guild](Messages-Guild) |
+| `0x04A2` | [GuildMemberRemove](Messages-Guild#0x04a2-guildmemberremove) | server to client | purpose | [Guild](Messages-Guild) |
+| `0x04A3` | [GuildMemberChange](Messages-Guild#0x04a3-guildmemberchange) | server to client | purpose | [Guild](Messages-Guild) |
 | `0x04A5` | [Server04A5](Messages-Guild#0x04a5-server04a5) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x04A6` | [Client04A6](Messages-Guild#0x04a6-client04a6) | client to server | unverified | [Guild](Messages-Guild) |
 | `0x04A8` | [Client04A8](Messages-Guild#0x04a8-client04a8) | client to server | unverified | [Guild](Messages-Guild) |
@@ -577,7 +577,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x04C1` | [Server04C1](Messages-Guild#0x04c1-server04c1) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x04C3` | [Server04C3](Messages-Guild#0x04c3-server04c3) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x04C5` | [Server04C5](Messages-Guild#0x04c5-server04c5) | server to client | unverified | [Guild](Messages-Guild) |
-| `0x04C9` | [Server04C9](Messages-Guild#0x04c9-server04c9) | server to client | unverified | [Guild](Messages-Guild) |
+| `0x04C9` | [GuildOperationResult](Messages-Guild#0x04c9-guildoperationresult) | server to client | fields | [Guild](Messages-Guild) |
 | `0x04CA` | [Server04CA](Messages-Guild#0x04ca-server04ca) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x04CF` | [Client04CF](Messages-Guild#0x04cf-client04cf) | client to server | unverified | [Guild](Messages-Guild) |
 | `0x04D0` | [Server04D0](Messages-Guild#0x04d0-server04d0) | server to client | unverified | [Guild](Messages-Guild) |
@@ -589,9 +589,9 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x04DF` | [Server04DF](Messages-Housing#0x04df-server04df) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x04E1` | [Server04E1](Messages-Housing#0x04e1-server04e1) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x04E6` | [Client04E6](Messages-Housing#0x04e6-client04e6) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x04E7` | [Client04E7](Messages-Housing#0x04e7-client04e7) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x04EA` | [Client04EA](Messages-Housing#0x04ea-client04ea) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x04EC` | [Client04EC](Messages-Housing#0x04ec-client04ec) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x04E7` | [HousingAddItemToCrate](Messages-Housing#0x04e7-housingadditemtocrate) | client to server | fields | [Housing](Messages-Housing) |
+| `0x04EA` | [HousingRequestCommunityRemoveResidence](Messages-Housing#0x04ea-housingrequestcommunityremoveresidence) | client to server | fields | [Housing](Messages-Housing) |
+| `0x04EC` | [HousingCrateAllDecor](Messages-Housing#0x04ec-housingcratealldecor) | client to server | fields | [Housing](Messages-Housing) |
 | `0x04ED` | [Client04ED](Messages-Unsettled#0x04ed-client04ed) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x04F5` | [Client04F5](Messages-Housing#0x04f5-client04f5) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x04FE` | [Server04FE](Messages-Loot#0x04fe-server04fe) | server to client | unverified | [Loot](Messages-Loot) |
@@ -605,8 +605,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x050D` | [Client050D](Messages-Housing#0x050d-client050d) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x050E` | [Client050E](Messages-Housing#0x050e-client050e) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x0510` | [Client0510](Messages-Housing#0x0510-client0510) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x0512` | [Client0512](Messages-Housing#0x0512-client0512) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x0513` | [Client0513](Messages-Housing#0x0513-client0513) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x0512` | [HousingNeighborInvite](Messages-Housing#0x0512-housingneighborinvite) | client to server | purpose | [Housing](Messages-Housing) |
+| `0x0513` | [HousingNeighborInviteAnswer](Messages-Housing#0x0513-housingneighborinviteanswer) | client to server | fields | [Housing](Messages-Housing) |
 | `0x0514` | [Server0514](Messages-Housing#0x0514-server0514) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x0515` | [Client0515](Messages-Housing#0x0515-client0515) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x0516` | [Server0516](Messages-Unsettled#0x0516-server0516) | server to client | unverified | [Unsettled](Messages-Unsettled) |
@@ -619,11 +619,11 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0526` | [Server0526](Messages-Housing#0x0526-server0526) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x0527` | [Server0527](Messages-Housing#0x0527-server0527) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x0529` | [Client0529](Messages-Housing#0x0529-client0529) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x052A` | [Client052A](Messages-Housing#0x052a-client052a) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x052A` | [HousingRequestCommunityPlacedResidencesList](Messages-Housing#0x052a-housingrequestcommunityplacedresidenceslist) | client to server | fields | [Housing](Messages-Housing) |
 | `0x052B` | [Client052B](Messages-Housing#0x052b-client052b) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x052C` | [Client052C](Messages-Housing#0x052c-client052c) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x052D` | [Client052D](Messages-Housing#0x052d-client052d) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x052E` | [Client052E](Messages-Housing#0x052e-client052e) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x052C` | [HousingRequestRandomCommunityList](Messages-Housing#0x052c-housingrequestrandomcommunitylist) | client to server | fields | [Housing](Messages-Housing) |
+| `0x052D` | [HousingRequestRandomResidenceList](Messages-Housing#0x052d-housingrequestrandomresidencelist) | client to server | fields | [Housing](Messages-Housing) |
+| `0x052E` | [HousingRequestTakeMeHome](Messages-Housing#0x052e-housingrequesttakemehome) | client to server | fields | [Housing](Messages-Housing) |
 | `0x052F` | [Client052F](Messages-Housing#0x052f-client052f) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x0531` | [Client0531](Messages-Housing#0x0531-client0531) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x0533` | [Server0533](Messages-Housing#0x0533-server0533) | server to client | unverified | [Housing](Messages-Housing) |
@@ -631,7 +631,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0538` | [Client0538](Messages-Housing#0x0538-client0538) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x053A` | [Server053A](Messages-Housing#0x053a-server053a) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x053B` | [Server053B](Messages-Housing#0x053b-server053b) | server to client | unverified | [Housing](Messages-Housing) |
-| `0x053C` | [Client053C](Messages-Housing#0x053c-client053c) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x053C` | [HousingSetEditMode](Messages-Housing#0x053c-housingseteditmode) | client to server | fields | [Housing](Messages-Housing) |
 | `0x0546` | [Client0546](Messages-ICComm#0x0546-client0546) | client to server | unverified | [ICComm](Messages-ICComm) |
 | `0x0547` | [Server0547](Messages-ICComm#0x0547-server0547) | server to client | unverified | [ICComm](Messages-ICComm) |
 | `0x0548` | [Server0548](Messages-ICComm#0x0548-server0548) | server to client | unverified | [ICComm](Messages-ICComm) |
@@ -655,7 +655,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0563` | [Server0563](Messages-Marketplace#0x0563-server0563) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x0564` | [Server0564](Messages-Marketplace#0x0564-server0564) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x0565` | [Server0565](Messages-Marketplace#0x0565-server0565) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x0566` | [Server0566](Messages-Inventory#0x0566-server0566) | server to client | unverified | [Inventory](Messages-Inventory) |
+| `0x0566` | [ItemDeprecationAlert](Messages-Mail#0x0566-itemdeprecationalert) | server to client | fields | [Mail](Messages-Mail) |
 | `0x0567` | [Server0567](Messages-Abilities#0x0567-server0567) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x0568` | [Server0568](Messages-Entity#0x0568-server0568) | server to client | unverified | [Entity](Messages-Entity) |
 | `0x0569` | [Server0569](Messages-Entity#0x0569-server0569) | server to client | unverified | [Entity](Messages-Entity) |
@@ -684,10 +684,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x059F` | [Client059F](Messages-Unsettled#0x059f-client059f) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x05A0` | [Server05A0](Messages-Unsettled#0x05a0-server05a0) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x05A1` | [Server05A1](Messages-Unsettled#0x05a1-server05a1) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x05A2` | [Server05A2](Messages-Mail#0x05a2-server05a2) | server to client | unverified | [Mail](Messages-Mail) |
-| `0x05A3` | [Message05A3](Messages-Mail#0x05a3-message05a3) | server to client | unverified | [Mail](Messages-Mail) |
-| `0x05A7` | [Server05A7](Messages-Mail#0x05a7-server05a7) | server to client | unverified | [Mail](Messages-Mail) |
-| `0x05A8` | [Server05A8](Messages-Mail#0x05a8-server05a8) | server to client | unverified | [Mail](Messages-Mail) |
+| `0x05A2` | [MailResult](Messages-Mail#0x05a2-mailresult) | server to client | purpose | [Mail](Messages-Mail) |
+| `0x05A3` | [AvailableMail](Messages-Mail#0x05a3-availablemail) | server to client | purpose | [Mail](Messages-Mail) |
+| `0x05A7` | [UnavailableMail](Messages-Mail#0x05a7-unavailablemail) | server to client | fields | [Mail](Messages-Mail) |
+| `0x05A8` | [MailAttachmentResult](Messages-Mail#0x05a8-mailattachmentresult) | server to client | fields | [Mail](Messages-Mail) |
 | `0x05B0` | [Server05B0](Messages-MatchingGame#0x05b0-server05b0) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
 | `0x05B2` | [Client05B2](Messages-MatchingGame#0x05b2-client05b2) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
 | `0x05B4` | [Client05B4](Messages-MatchingGame#0x05b4-client05b4) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
@@ -874,7 +874,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x076C` | [Server076C](Messages-Guild#0x076c-server076c) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x076D` | [Server076D](Messages-Guild#0x076d-server076d) | server to client | unverified | [Guild](Messages-Guild) |
 | `0x076E` | [Client076E](Messages-Guild#0x076e-client076e) | client to server | unverified | [Guild](Messages-Guild) |
-| `0x076F` | [Client076F](Messages-Guild#0x076f-client076f) | client to server | unverified | [Guild](Messages-Guild) |
+| `0x076F` | [GuildRecruitmentSubscribe](Messages-Guild#0x076f-guildrecruitmentsubscribe) | client to server | fields | [Guild](Messages-Guild) |
 | `0x0770` | [Client0770](Messages-AccountInventory#0x0770-client0770) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x0775` | [Server0775](Messages-Unsettled#0x0775-server0775) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x077D` | [Server077D](Messages-Spell#0x077d-server077d) | server to client | unverified | [Spell](Messages-Spell) |
@@ -1140,7 +1140,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Chat](Messages-Chat) | 27 | 0 |
 | [Cinematic](Messages-Cinematic) | 42 | 0 |
 | [Connection](Messages-Connection) | 6 | 1 |
-| [Contract](Messages-Contract) | 5 | 0 |
+| [Contract](Messages-Contract) | 2 | 0 |
 | [Costume](Messages-Costume) | 12 | 0 |
 | [Crafting](Messages-Crafting) | 29 | 0 |
 | [Entity](Messages-Entity) | 41 | 1 |
@@ -1148,17 +1148,17 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Friendship](Messages-Friendship) | 48 | 0 |
 | [GalacticArchive](Messages-GalacticArchive) | 5 | 0 |
 | [GenericUnlock](Messages-GenericUnlock) | 10 | 0 |
-| [Group](Messages-Group) | 45 | 0 |
-| [Guild](Messages-Guild) | 60 | 0 |
+| [Group](Messages-Group) | 45 | 15 |
+| [Guild](Messages-Guild) | 60 | 5 |
 | [Hazard](Messages-Hazard) | 4 | 0 |
-| [Housing](Messages-Housing) | 46 | 0 |
+| [Housing](Messages-Housing) | 46 | 10 |
 | [ICComm](Messages-ICComm) | 9 | 0 |
 | [Info](Messages-Info) | 9 | 0 |
 | [Instance](Messages-Instance) | 12 | 0 |
-| [Inventory](Messages-Inventory) | 28 | 0 |
+| [Inventory](Messages-Inventory) | 27 | 10 |
 | [Leaderboard](Messages-Leaderboard) | 4 | 0 |
 | [Loot](Messages-Loot) | 15 | 0 |
-| [Mail](Messages-Mail) | 13 | 0 |
+| [Mail](Messages-Mail) | 14 | 10 |
 | [Map](Messages-Map) | 16 | 0 |
 | [Marketplace](Messages-Marketplace) | 32 | 0 |
 | [MatchingGame](Messages-MatchingGame) | 48 | 0 |
@@ -1170,7 +1170,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Progression](Messages-Progression) | 2 | 0 |
 | [PublicEvent](Messages-PublicEvent) | 27 | 0 |
 | [Pvp](Messages-Pvp) | 24 | 0 |
-| [Quest](Messages-Quest) | 13 | 0 |
+| [Quest](Messages-Quest) | 16 | 8 |
 | [Reputation](Messages-Reputation) | 4 | 0 |
 | [Reward](Messages-Reward) | 13 | 0 |
 | [Spell](Messages-Spell) | 78 | 0 |

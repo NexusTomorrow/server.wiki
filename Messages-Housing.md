@@ -1,11 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213)
 
 Every message in the Housing area: its opcode, direction, how far it is verified, and its fields.
 
-This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
-
 > [!NOTE]
-> Generated from the message declarations at bootstrap `5aae370` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `b094213` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -32,8 +30,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0 count` | 32 | unsigned |
 | `Unknown0` | | array, counted by `Unknown0 count` |
 | `Unknown0[].Unknown0` | | the fields below |
-| `Unknown0[].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0[].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0[].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0[].Unknown0.Id` | 64 | unsigned |
 | `Unknown0[].Unknown1` | varies | wide string |
 | `Unknown0[].Unknown2` | 32 | unsigned |
 
@@ -49,8 +47,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | | array, counted by `Unknown0` |
 | `Unknown2[].Unknown0` | | the fields below |
-| `Unknown2[].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown2[].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown2[].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown2[].Unknown0.Id` | 64 | unsigned |
 | `Unknown2[].Unknown1` | 64 | unsigned |
 | `Unknown2[].Unknown2` | 32 | unsigned |
 | `Unknown2[].Unknown3` | 32 | unsigned |
@@ -81,8 +79,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0 count` | 32 | unsigned |
 | `Unknown0` | | array, counted by `Unknown0 count` |
 | `Unknown0[].Unknown0` | | the fields below |
-| `Unknown0[].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0[].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0[].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0[].Unknown0.Id` | 64 | unsigned |
 | `Unknown0[].Unknown1` | 64 | unsigned |
 | `Unknown0[].Unknown2` | 64 | unsigned |
 | `Unknown0[].Unknown3` | 64 | unsigned |
@@ -120,8 +118,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1 count` | 32 | unsigned |
 | `Unknown1` | | array, counted by `Unknown1 count` |
 | `Unknown1[].Unknown0` | 32 | unsigned |
@@ -195,8 +193,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0[].Unknown0` | 64 | unsigned |
 | `Unknown0[].Unknown1` | 64 | unsigned |
 | `Unknown0[].Unknown2` | | the fields below |
-| `Unknown0[].Unknown2.Unknown0` | 14 | unsigned |
-| `Unknown0[].Unknown2.Unknown1` | 64 | unsigned |
+| `Unknown0[].Unknown2.RealmId` | 14 | unsigned |
+| `Unknown0[].Unknown2.Id` | 64 | unsigned |
 | `Unknown0[].Unknown3` | 32 | unsigned |
 
 ### `0x0508` Server0508
@@ -224,8 +222,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 
 ### `0x0519` Server0519
@@ -240,8 +238,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0.Unknown0` | 64 | unsigned |
 | `Unknown0.Unknown1` | 64 | unsigned |
 | `Unknown0.Unknown2` | | the fields below |
-| `Unknown0.Unknown2.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown2.Unknown1` | 64 | unsigned |
+| `Unknown0.Unknown2.RealmId` | 14 | unsigned |
+| `Unknown0.Unknown2.Id` | 64 | unsigned |
 | `Unknown0.Unknown3` | 32 | unsigned |
 | `Unknown1` | 3 | unsigned |
 
@@ -254,8 +252,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
 ### `0x0526` Server0526
@@ -269,8 +267,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0 count` | 32 | unsigned |
 | `Unknown0` | | array, counted by `Unknown0 count` |
 | `Unknown0[].Unknown0` | | the fields below |
-| `Unknown0[].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0[].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0[].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0[].Unknown0.Id` | 64 | unsigned |
 | `Unknown0[].Unknown1` | varies | wide string |
 | `Unknown0[].Unknown2` | varies | wide string |
 
@@ -285,8 +283,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0 count` | 32 | unsigned |
 | `Unknown0` | | array, counted by `Unknown0 count` |
 | `Unknown0[].Unknown0` | | the fields below |
-| `Unknown0[].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0[].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0[].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0[].Unknown0.Id` | 64 | unsigned |
 | `Unknown0[].Unknown1` | varies | wide string |
 | `Unknown0[].Unknown2` | varies | wide string |
 
@@ -299,8 +297,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
 ### `0x0536` Server0536
@@ -312,8 +310,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 | `Unknown2` | 7 | unsigned |
 
@@ -326,8 +324,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 64 | unsigned |
 | `Unknown2` | 32 | unsigned |
 
@@ -340,8 +338,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
 | `Unknown3` | 3 | unsigned |
@@ -366,15 +364,19 @@ This area groups messages by the client feature they belong to; a message may si
 
 ## Client to server
 
-### `0x00C9` Client00C9
+### `0x00C9` HousingSetResidencePrivacyLevel
+
+Sets the residence's privacy level: the request Residence:SetResidencePrivacyLevel sends, among others.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00C9` | client to server | unverified |
+| `0x00C9` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `PrivacyLevel` | 32 | unsigned | A HousingLib.ResidencePrivacyLevel value: the script call's second argument; the client's other senders send 0 (Public) and 3 (Private). |
+
+It names no residence.
 
 ### `0x04E6` Client04E6
 
@@ -385,8 +387,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 64 | unsigned |
 | `Unknown2` | 32 | unsigned |
 | `Unknown3` | 3 | unsigned |
@@ -398,39 +400,49 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown5.Z` | 32 | float |
 | `Unknown5.W` | 32 | float |
 
-### `0x04E7` Client04E7
+### `0x04E7` HousingAddItemToCrate
+
+Puts an inventory item into the housing crate: the request HousingLib.AddItemToCrate sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04E7` | client to server | unverified |
+| `0x04E7` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ItemId` | 64 | unsigned | The item, by id. |
 
-### `0x04EA` Client04EA
+The client sends it only for an item with a HousingDecorInfo row.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04EA` | client to server | unverified |
+### `0x04EA` HousingRequestCommunityRemoveResidence
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
-
-### `0x04EC` Client04EC
+Asks to remove the player's residence from its community: the request HousingLib.RequestCommunityRemoveResidence sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04EC` | client to server | unverified |
+| `0x04EA` | client to server | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ResidenceId` | | the fields below | The player's own residence. |
+| `ResidenceId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `ResidenceId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+
+The client sends it only while the player has a residence of its own and is in a guild of type 7.
+
+### `0x04EC` HousingCrateAllDecor
+
+Puts all decor of the player's current residence into the crate: the request HousingLib.CrateAllDecor sends.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `0x04EC` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ResidenceId` | | the fields below | The residence the player is on. |
+| `ResidenceId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `ResidenceId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
 
 ### `0x04F5` Client04F5
 
@@ -443,8 +455,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0 count` | 32 | unsigned |
 | `Unknown0` | | array, counted by `Unknown0 count` |
 | `Unknown0[].Unknown0` | | the fields below |
-| `Unknown0[].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0[].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0[].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0[].Unknown0.Id` | 64 | unsigned |
 | `Unknown0[].Unknown1` | 64 | unsigned |
 | `Unknown0[].Unknown2` | 32 | unsigned |
 | `Unknown0[].Unknown3` | 16 | unsigned |
@@ -474,8 +486,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
 | `Unknown3` | 32 | unsigned |
@@ -498,8 +510,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown2` | | array, counted by `Unknown1` |
 | `Unknown2[].Unknown0` | | the fields below |
 | `Unknown2[].Unknown0.Unknown0` | | the fields below |
-| `Unknown2[].Unknown0.Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown2[].Unknown0.Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown2[].Unknown0.Unknown0.RealmId` | 14 | unsigned |
+| `Unknown2[].Unknown0.Unknown0.Id` | 64 | unsigned |
 | `Unknown2[].Unknown0.Unknown1` | 64 | unsigned |
 | `Unknown2[].Unknown0.Unknown2` | 32 | unsigned |
 | `Unknown2[].Unknown0.Unknown3` | 16 | unsigned |
@@ -538,8 +550,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0[5]` | 32 | unsigned |
 | `Unknown1[0]` | | the fields below |
 | `Unknown1[0].Unknown0` | | the fields below |
-| `Unknown1[0].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1[0].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1[0].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown1[0].Unknown0.Id` | 64 | unsigned |
 | `Unknown1[0].Unknown1` | 64 | unsigned |
 | `Unknown1[0].Unknown2` | 32 | unsigned |
 | `Unknown1[0].Unknown3` | 16 | unsigned |
@@ -561,8 +573,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1[0].Unknown14` | 14 | unsigned |
 | `Unknown1[1]` | | the fields below |
 | `Unknown1[1].Unknown0` | | the fields below |
-| `Unknown1[1].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1[1].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1[1].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown1[1].Unknown0.Id` | 64 | unsigned |
 | `Unknown1[1].Unknown1` | 64 | unsigned |
 | `Unknown1[1].Unknown2` | 32 | unsigned |
 | `Unknown1[1].Unknown3` | 16 | unsigned |
@@ -584,8 +596,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1[1].Unknown14` | 14 | unsigned |
 | `Unknown1[2]` | | the fields below |
 | `Unknown1[2].Unknown0` | | the fields below |
-| `Unknown1[2].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1[2].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1[2].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown1[2].Unknown0.Id` | 64 | unsigned |
 | `Unknown1[2].Unknown1` | 64 | unsigned |
 | `Unknown1[2].Unknown2` | 32 | unsigned |
 | `Unknown1[2].Unknown3` | 16 | unsigned |
@@ -607,8 +619,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1[2].Unknown14` | 14 | unsigned |
 | `Unknown1[3]` | | the fields below |
 | `Unknown1[3].Unknown0` | | the fields below |
-| `Unknown1[3].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1[3].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1[3].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown1[3].Unknown0.Id` | 64 | unsigned |
 | `Unknown1[3].Unknown1` | 64 | unsigned |
 | `Unknown1[3].Unknown2` | 32 | unsigned |
 | `Unknown1[3].Unknown3` | 16 | unsigned |
@@ -630,8 +642,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1[3].Unknown14` | 14 | unsigned |
 | `Unknown1[4]` | | the fields below |
 | `Unknown1[4].Unknown0` | | the fields below |
-| `Unknown1[4].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1[4].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1[4].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown1[4].Unknown0.Id` | 64 | unsigned |
 | `Unknown1[4].Unknown1` | 64 | unsigned |
 | `Unknown1[4].Unknown2` | 32 | unsigned |
 | `Unknown1[4].Unknown3` | 16 | unsigned |
@@ -653,8 +665,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1[4].Unknown14` | 14 | unsigned |
 | `Unknown1[5]` | | the fields below |
 | `Unknown1[5].Unknown0` | | the fields below |
-| `Unknown1[5].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1[5].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1[5].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown1[5].Unknown0.Id` | 64 | unsigned |
 | `Unknown1[5].Unknown1` | 64 | unsigned |
 | `Unknown1[5].Unknown2` | 32 | unsigned |
 | `Unknown1[5].Unknown3` | 16 | unsigned |
@@ -684,8 +696,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 3 | unsigned |
 | `Unknown3` | 3 | unsigned |
@@ -699,8 +711,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
 | `Unknown3` | 32 | unsigned |
@@ -737,27 +749,33 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown6[4].Unknown3` | 32 | unsigned |
 | `Unknown6[4].Unknown4` | 32 | unsigned |
 
-### `0x0512` Client0512
+### `0x0512` HousingNeighborInvite
+
+Invites a player to be a neighbor: the request HousingLib.NeighborInviteByName sends, among others.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0512` | client to server | unverified |
+| `0x0512` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 14 | unsigned |
 | `Unknown1` | 64 | unsigned |
-| `Unknown2` | varies | wide string |
+| `PlayerName` | varies | wide string |
 
-### `0x0513` Client0513
+By name the client sends the first two fields as 0; another sender sends a pair from the targeted unit and an empty name.
+
+### `0x0513` HousingNeighborInviteAnswer
+
+Answers a neighbor invitation: the request HousingLib.NeighborInviteAccept and HousingLib.NeighborInviteDecline send.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0513` | client to server | unverified |
+| `0x0513` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Accepted` | 1 | unsigned | True from HousingLib.NeighborInviteAccept, false from HousingLib.NeighborInviteDecline. |
 
 ### `0x0515` Client0515
 
@@ -768,8 +786,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 
 ### `0x0518` Client0518
@@ -781,8 +799,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 | `Unknown2` | 32 | unsigned |
 
@@ -795,8 +813,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 2 | unsigned |
 
 ### `0x0529` Client0529
@@ -808,19 +826,21 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 
-### `0x052A` Client052A
+### `0x052A` HousingRequestCommunityPlacedResidencesList
+
+The request HousingLib.RequestCommunityPlacedResidencesList sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x052A` | client to server | unverified |
+| `0x052A` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
 
 ### `0x052B` Client052B
 
@@ -831,39 +851,45 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
-### `0x052C` Client052C
+### `0x052C` HousingRequestRandomCommunityList
+
+The request HousingLib.RequestRandomCommunityList sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x052C` | client to server | unverified |
+| `0x052C` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
 
-### `0x052D` Client052D
+### `0x052D` HousingRequestRandomResidenceList
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x052D` | client to server | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
-
-### `0x052E` Client052E
+The request HousingLib.RequestRandomResidenceList sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x052E` | client to server | unverified |
+| `0x052D` | client to server | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
+
+### `0x052E` HousingRequestTakeMeHome
+
+The request HousingLib.RequestTakeMeHome sends.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| (none) | 0 | |
+| `0x052E` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
 
 ### `0x052F` Client052F
 
@@ -874,8 +900,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 
 ### `0x0531` Client0531
 
@@ -887,12 +913,12 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 64 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
+| `Unknown1.RealmId` | 14 | unsigned |
+| `Unknown1.Id` | 64 | unsigned |
 | `Unknown2` | varies | wide string |
 | `Unknown3` | | the fields below |
-| `Unknown3.Unknown0` | 14 | unsigned |
-| `Unknown3.Unknown1` | 64 | unsigned |
+| `Unknown3.RealmId` | 14 | unsigned |
+| `Unknown3.Id` | 64 | unsigned |
 | `Unknown4` | varies | wide string |
 
 ### `0x0538` Client0538
@@ -904,22 +930,26 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 1 | unsigned |
 
-### `0x053C` Client053C
+### `0x053C` HousingSetEditMode
+
+Turns decor edit mode on or off on the player's current residence: the request HousingLib.SetEditMode sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x053C` | client to server | unverified |
+| `0x053C` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
-| `Unknown1` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ResidenceId` | | the fields below | The residence the player is on. |
+| `ResidenceId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `ResidenceId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `EditMode` | 1 | unsigned | True to turn edit mode on, false to turn it off. |
+
+The client sends it only when the mode changes.
 
 ### `0x0788` Client0788
 
@@ -930,8 +960,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 | `Unknown2` | 1 | unsigned |
 

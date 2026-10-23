@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213)
 
 Every message in the Chat area: its opcode, direction, how far it is verified, and its fields.
 
 This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `5aae370` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `b094213` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -18,8 +18,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 | `Unknown2` | varies | wide string |
 | `Unknown3` | 4 | unsigned |
@@ -33,8 +33,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
 ### `0x01BB` Server01BB
@@ -58,8 +58,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 | `Unknown2` | 32 | unsigned |
 | `Unknown3` | 32 | unsigned |
@@ -74,8 +74,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 2 | unsigned |
 
 ### `0x01C0` Server01C0
@@ -86,13 +86,15 @@ This area groups messages by the client feature they belong to; a message may si
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 14 | unsigned |
-| `Unknown1` | 64 | unsigned |
-| `Unknown2` | 32 | unsigned; counts `Unknown3`, `Unknown4` |
-| `Unknown3` | | array, counted by `Unknown2` |
-| `Unknown3[]` | varies | wide string |
-| `Unknown4` | | array, counted by `Unknown2` |
-| `Unknown4[]` | 32 | unsigned |
+| `Unknown0` | | the fields below |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
+| `Unknown1` | 32 | unsigned; counts `Unknown2`, `Unknown3` |
+| `Unknown2` | | array, counted by `Unknown1` |
+| `Unknown2[]` | varies | wide string |
+| `Unknown3` | | array, counted by `Unknown1` |
+| `Unknown3[]` | 32 | unsigned |
+| `Unknown4` | 1 | unsigned |
 
 ### `0x01C2` Server01C2
 
@@ -136,8 +138,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 21 | unsigned |
 | `Unknown2` | 21 | unsigned |
 
@@ -150,14 +152,14 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 1 | unsigned |
 | `Unknown2` | 1 | unsigned |
 | `Unknown3` | 1 | unsigned |
 | `Unknown4` | | the fields below |
-| `Unknown4.Unknown0` | 14 | unsigned |
-| `Unknown4.Unknown1` | 64 | unsigned |
+| `Unknown4.RealmId` | 14 | unsigned |
+| `Unknown4.Id` | 64 | unsigned |
 | `Unknown5` | varies | wide string |
 | `Unknown6` | varies | wide string |
 | `Unknown7` | 3 | unsigned |
@@ -223,8 +225,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 21 | unsigned |
 | `Unknown2` | varies | wide string |
 
@@ -237,8 +239,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 5 | unsigned |
 | `Unknown2` | 16 | unsigned |
 
@@ -288,8 +290,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 
 ### `0x01BE` Client01BE
@@ -301,8 +303,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 
 ### `0x01C3` Client01C3
 
@@ -313,8 +315,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 | `Unknown2 count` | 5 | unsigned |
 | `Unknown2` | | array, counted by `Unknown2 count` |
@@ -374,8 +376,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 | `Unknown2` | 1 | unsigned |
 
@@ -388,8 +390,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 | `Unknown2` | 1 | unsigned |
 
@@ -402,8 +404,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 
 ### `0x01D0` Client01D0
@@ -415,8 +417,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 
 ### `0x01D2` Client01D2
@@ -428,8 +430,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.Type` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 
 ### `0x01D4` Client01D4
 

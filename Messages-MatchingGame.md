@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213)
 
 Every message in the MatchingGame area: its opcode, direction, how far it is verified, and its fields.
 
 This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `5aae370` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `b094213` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -294,8 +294,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1` | | union, selected by `Unknown0` |
 | `Unknown1(0)` | | when `Unknown0` is 0 |
 | `Unknown1(0).Unknown0` | | the fields below |
-| `Unknown1(0).Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1(0).Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1(0).Unknown0.RealmId` | 14 | unsigned |
+| `Unknown1(0).Unknown0.Id` | 64 | unsigned |
 | `Unknown1(0).Unknown1` | 5 | unsigned |
 | `Unknown1(1)` | | when `Unknown0` is 1 |
 | `Unknown1(1).Unknown0` | 32 | unsigned |
@@ -304,8 +304,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown3` | | union, selected by `Unknown2` |
 | `Unknown3(0)` | | when `Unknown2` is 0 |
 | `Unknown3(0).Unknown0` | | the fields below |
-| `Unknown3(0).Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown3(0).Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown3(0).Unknown0.RealmId` | 14 | unsigned |
+| `Unknown3(0).Unknown0.Id` | 64 | unsigned |
 | `Unknown3(0).Unknown1` | 5 | unsigned |
 | `Unknown3(1)` | | when `Unknown2` is 1 |
 | `Unknown3(1).Unknown0` | 32 | unsigned |
@@ -355,8 +355,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1 count` | 32 | unsigned |
 | `Unknown1` | | array, counted by `Unknown1 count` |
 | `Unknown1[].Unknown0` | | the fields below |
-| `Unknown1[].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1[].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1[].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown1[].Unknown0.Id` | 64 | unsigned |
 | `Unknown1[].Unknown1` | varies | wide string |
 | `Unknown1[].Unknown2` | 14 | unsigned |
 | `Unknown1[].Unknown3` | 14 | unsigned |
@@ -417,11 +417,11 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
+| `Unknown1.RealmId` | 14 | unsigned |
+| `Unknown1.Id` | 64 | unsigned |
 
 ### `0x0616` Server0616
 
@@ -549,8 +549,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 
 ### `0x05D3` Client05D3
 
@@ -671,8 +671,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 1 | unsigned |
 
 ### `0x0624` Client0624

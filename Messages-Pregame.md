@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213)
 
 Every message in the Pregame area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `5aae370` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `b094213` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -196,9 +196,9 @@ The account's characters and its character creation options, the answer to `Char
 | `WithheldCreationIds` | | array, counted by `WithheldCreationIds count` | Character creation options to withhold, as ids in the CharacterCreation table. |
 | `WithheldCreationIds[]` | 32 | unsigned | |
 | `RealmId` | 14 | unsigned | A realm id; the client takes it as its current realm when a character is selected. |
-| `Removal` | | the fields below | A character the client hands to its interface with `RemovalTime`, when both parts are not 0 and the character is listed. |
-| `Removal.Unknown0` | 14 | unsigned | The client gives this value no meaning. The client uses the pair only when this is not 0. |
-| `Removal.CharacterId` | 64 | unsigned | The character, as listed in `Characters`. |
+| `Removal` | | the fields below | A listed character, by its realm and its id as in `Characters`, that the client hands to its interface with `RemovalTime`, when both parts are not 0 and the character is listed. |
+| `Removal.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `Removal.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
 | `RemovalTime` | 32 | unsigned | Milliseconds left before the character in `Removal` is removed. |
 | `Reservations` | 32 | unsigned | The number of character reservations, which the client hands to its interface. |
 | `Unknown8` | 32 | unsigned | The client gives this value no meaning. It hands it to its interface with the list. |

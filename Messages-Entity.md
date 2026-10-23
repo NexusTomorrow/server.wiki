@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `5aae370` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `b094213` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -602,8 +602,8 @@ The client ignores a create for an id it already has, and that unit keeps what i
 | `Unknown1[].Unknown1` | 64 | unsigned |
 | `Unknown1[].Unknown2` | 18 | unsigned |
 | `Unknown1[].Unknown3` | | the fields below |
-| `Unknown1[].Unknown3.Unknown0` | 9 | unsigned |
-| `Unknown1[].Unknown3.Unknown1` | 32 | unsigned |
+| `Unknown1[].Unknown3.Location` | 9 | unsigned |
+| `Unknown1[].Unknown3.Slot` | 32 | unsigned |
 | `Unknown1[].Unknown4` | 32 | unsigned |
 | `Unknown1[].Unknown5` | 32 | unsigned |
 | `Unknown1[].Unknown6` | 64 | unsigned |
@@ -829,8 +829,8 @@ The client ignores a create for an id it already has, and that unit keeps what i
 | `Unknown2.Unknown11` | 32 | unsigned |
 | `Unknown2.Unknown12 count` | 32 | unsigned |
 | `Unknown2.Unknown12` | | array, counted by `Unknown2.Unknown12 count` |
-| `Unknown2.Unknown12[].Unknown0` | 14 | unsigned |
-| `Unknown2.Unknown12[].Unknown1` | 64 | unsigned |
+| `Unknown2.Unknown12[].RealmId` | 14 | unsigned |
+| `Unknown2.Unknown12[].Id` | 64 | unsigned |
 
 ### `0x08A8` Server08A8
 

@@ -1,24 +1,24 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213)
 
 Every message in the Inventory area: its opcode, direction, how far it is verified, and its fields.
 
-This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
-
 > [!NOTE]
-> Generated from the message declarations at bootstrap `5aae370` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `b094213` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
-### `0x00BA` Server00BA
+### `0x00BA` BuybackItemUpdated
+
+Stores one record in the vendor buyback list.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00BA` | server to client | unverified |
+| `0x00BA` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 32 | unsigned |
+| `Unknown0.BuybackItemId` | 32 | unsigned |
 | `Unknown0.Unknown1` | 18 | unsigned |
 | `Unknown0.Unknown2` | 32 | unsigned |
 | `Unknown0.Unknown3` | 64 | unsigned |
@@ -84,17 +84,21 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0.Unknown11[1]` | 4 | unsigned |
 | `Unknown0.Unknown12` | 32 | unsigned |
 
-### `0x00BC` Server00BC
+The client raises BuybackItemsUpdated once the record is stored.
+
+### `0x00BC` BuybackItems
+
+Replaces the vendor buyback list with these records.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00BC` | server to client | unverified |
+| `0x00BC` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0 count` | 32 | unsigned |
 | `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | 32 | unsigned |
+| `Unknown0[].BuybackItemId` | 32 | unsigned |
 | `Unknown0[].Unknown1` | 18 | unsigned |
 | `Unknown0[].Unknown2` | 32 | unsigned |
 | `Unknown0[].Unknown3` | 64 | unsigned |
@@ -160,21 +164,29 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0[].Unknown11[1]` | 4 | unsigned |
 | `Unknown0[].Unknown12` | 32 | unsigned |
 
-### `0x00BD` Server00BD
+The client raises BuybackItemsUpdated once every record is stored.
+
+### `0x00BD` BuybackItemRemoved
+
+Removes one record from the vendor buyback list.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00BD` | server to client | unverified |
+| `0x00BD` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `BuybackItemId` | 32 | unsigned | The record, by `BuybackItemId`. |
 
-### `0x0111` Server0111
+The client then raises BuybackItemsUpdated; an id matching no record does nothing.
+
+### `0x0111` ItemAdded
+
+Adds an item to the client's inventory.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0111` | server to client | unverified |
+| `0x0111` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -184,8 +196,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0.Unknown0.Unknown1` | 64 | unsigned |
 | `Unknown0.Unknown0.Unknown2` | 18 | unsigned |
 | `Unknown0.Unknown0.Unknown3` | | the fields below |
-| `Unknown0.Unknown0.Unknown3.Unknown0` | 9 | unsigned |
-| `Unknown0.Unknown0.Unknown3.Unknown1` | 32 | unsigned |
+| `Unknown0.Unknown0.Unknown3.Location` | 9 | unsigned |
+| `Unknown0.Unknown0.Unknown3.Slot` | 32 | unsigned |
 | `Unknown0.Unknown0.Unknown4` | 32 | unsigned |
 | `Unknown0.Unknown0.Unknown5` | 32 | unsigned |
 | `Unknown0.Unknown0.Unknown6` | 64 | unsigned |
@@ -219,38 +231,50 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0.Unknown0.Unknown20` | 32 | unsigned |
 | `Unknown0.Unknown1` | 6 | unsigned |
 
-### `0x0148` Server0148
+Unless the item's location is 4, the client then raises ItemAdded.
+
+### `0x0148` ItemRemoved
+
+Removes an item from the client's inventory.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0148` | server to client | unverified |
+| `0x0148` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 6 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ItemId` | 64 | unsigned | The item, by id. |
+| `Reason` | 6 | unsigned | Why: an Item.CodeEnumItemUpdateReason value, which the client's events pass on. |
 
-### `0x014D` Server014D
+The client raises ItemRemoved with the item, its whole stack and `Reason`, or ItemSentToCrate for reason 24 (HousingCrate).
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x014D` | server to client | unverified |
+### `0x014D` RepairItemCompleted
 
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
-
-### `0x017F` Server017F
+Raises the client's RepairItemCompleted event.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x017F` | server to client | unverified |
+| `0x014D` | server to client | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
+
+### `0x017F` ItemStackCountChanged
+
+Sets an item's stack count.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 6 | unsigned |
+| `0x017F` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ItemId` | 64 | unsigned | The item, by id. |
+| `StackCount` | 32 | unsigned | The item's new stack count. |
+| `Reason` | 6 | unsigned | Why: an Item.CodeEnumItemUpdateReason value, which the client's events pass on. |
+
+The client raises ItemAdded when the count rose and ItemRemoved (ItemSentToCrate for reason 24) otherwise, each with the difference and `Reason`.
 
 ### `0x019E` Server019E
 
@@ -262,28 +286,20 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 
-### `0x01A7` Server01A7
+### `0x01A7` ItemDurabilityUpdate
+
+Sets an item's durability.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x01A7` | server to client | unverified |
+| `0x01A7` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ItemId` | 64 | unsigned | The item, by id. |
+| `Durability` | 32 | float | The item's new durability, kept as a float; a new item starts at 1.0. |
 
-### `0x0566` Server0566
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0566` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[]` | 64 | unsigned |
+The client then raises ItemDurabilityUpdate with the item and its previous durability.
 
 ### `0x056A` Server056A
 
@@ -418,37 +434,47 @@ This area groups messages by the client feature they belong to; a message may si
 
 ## Client to server
 
-### `0x00BB` Client00BB
+### `0x00BB` BuybackItemFromVendor
+
+Buys back an item sold to the vendor: the request the global script call BuybackItemFromVendor sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00BB` | client to server | unverified |
+| `0x00BB` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `BuybackItemId` | 32 | unsigned | The script call's idItem, documented as the unique id of the item being bought back. |
 
-### `0x00BE` Client00BE
+The client sends it only while the player interacts with a vendor.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00BE` | client to server | unverified |
+### `0x00BE` BuyItemFromVendor
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-
-### `0x012A` Client012A
+Buys an item from the vendor: the request the global script call BuyItemFromVendor sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x012A` | client to server | unverified |
+| `0x00BE` | client to server | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ItemId` | 32 | unsigned | The script call's idUnique, documented as the item's unique id number. |
+| `Quantity` | 32 | unsigned | How many to buy: the script call's nQuantity. |
+
+The client sends it only while the player interacts with a vendor.
+
+### `0x012A` ItemMoveToSupplySatchel
+
+Moves an item into the supply satchel: the request the script call Item:MoveToSupplySatchel sends, among others.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `0x012A` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ItemId` | 64 | unsigned | The item, by id. |
+| `Count` | 32 | unsigned | How many to move: the script call's second argument, or the whole stack without one. |
 
 ### `0x0149` Client0149
 
@@ -459,8 +485,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 9 | unsigned |
-| `Unknown0.Unknown1` | 32 | unsigned |
+| `Unknown0.Location` | 9 | unsigned |
+| `Unknown0.Slot` | 32 | unsigned |
 
 ### `0x015E` Client015E
 
@@ -474,18 +500,22 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 64 | unsigned |
 
-### `0x0166` Client0166
+### `0x0166` SellItemToVendor
+
+Sells an item to the vendor: the request the global script calls SellItemToVendor and SellItemToVendorById send, among others.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0166` | client to server | unverified |
+| `0x0166` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 9 | unsigned |
-| `Unknown0.Unknown1` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Location` | | the fields below | Where the item is. |
+| `Location.Location` | 9 | unsigned | Which inventory holds the item, the public interface's EInventoryLocation: 0 the equipped items, 1 the bags. 300, with a slot of 0xFFFFFFFF, means no location. |
+| `Location.Slot` | 32 | unsigned | The slot in that inventory. |
+| `Quantity` | 32 | unsigned | How many to sell. |
+
+The client sends it only while the player interacts with a vendor.
 
 ### `0x017D` Client017D
 
@@ -497,24 +527,28 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 64 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 9 | unsigned |
-| `Unknown1.Unknown1` | 32 | unsigned |
+| `Unknown1.Location` | 9 | unsigned |
+| `Unknown1.Slot` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
 
-### `0x0182` Client0182
+### `0x0182` ItemMove
+
+Moves an item from one location to another: the request the script call GameLib.SwapBagItems leads to, among others.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0182` | client to server | unverified |
+| `0x0182` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 9 | unsigned |
-| `Unknown0.Unknown1` | 32 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 9 | unsigned |
-| `Unknown1.Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `From` | | the fields below | Where the item is. |
+| `From.Location` | 9 | unsigned | Which inventory holds the item, the public interface's EInventoryLocation: 0 the equipped items, 1 the bags. 300, with a slot of 0xFFFFFFFF, means no location. |
+| `From.Slot` | 32 | unsigned | The slot in that inventory. |
+| `To` | | the fields below | Where it goes. |
+| `To.Location` | 9 | unsigned | Which inventory holds the item, the public interface's EInventoryLocation: 0 the equipped items, 1 the bags. 300, with a slot of 0xFFFFFFFF, means no location. |
+| `To.Slot` | 32 | unsigned | The slot in that inventory. |
+
+The client refuses a destination at location 300 or more, at slot 0xFFFFFFFF, or among the equipped items (location 0) above slot 30.
 
 ### `0x0184` Client0184
 
@@ -539,12 +573,12 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 9 | unsigned |
-| `Unknown1.Unknown1` | 32 | unsigned |
+| `Unknown1.Location` | 9 | unsigned |
+| `Unknown1.Slot` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
 | `Unknown3` | | the fields below |
-| `Unknown3.Unknown0` | 9 | unsigned |
-| `Unknown3.Unknown1` | 32 | unsigned |
+| `Unknown3.Location` | 9 | unsigned |
+| `Unknown3.Slot` | 32 | unsigned |
 | `Unknown4` | | the fields below |
 | `Unknown4.Unknown0.X` | 32 | float |
 | `Unknown4.Unknown0.Y` | 32 | float |

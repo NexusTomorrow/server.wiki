@@ -1,97 +1,103 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213)
 
 Every message in the Group area: its opcode, direction, how far it is verified, and its fields.
 
-This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
-
 > [!NOTE]
-> Generated from the message declarations at bootstrap `5aae370` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `b094213` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
-### `0x0405` Server0405
+### `0x0405` GroupAdd
+
+Adds a member to one of the player's groups.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0405` | server to client | unverified |
+| `0x0405` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 64 | unsigned |
+| `GroupId` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
-| `Unknown2` | | the fields below |
-| `Unknown2.Unknown0` | | the fields below |
-| `Unknown2.Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown2.Unknown0.Unknown1` | 64 | unsigned |
-| `Unknown2.Unknown1` | 32 | unsigned |
-| `Unknown2.Unknown2` | | the fields below |
-| `Unknown2.Unknown2.Unknown0` | varies | wide string |
-| `Unknown2.Unknown2.Unknown1` | 14 | unsigned |
-| `Unknown2.Unknown2.Unknown2` | 8 | unsigned |
-| `Unknown2.Unknown2.Unknown3` | 6 | unsigned |
-| `Unknown2.Unknown2.Unknown4` | 8 | unsigned |
-| `Unknown2.Unknown2.Unknown5` | 6 | unsigned |
-| `Unknown2.Unknown2.Unknown6` | 2 | unsigned |
-| `Unknown2.Unknown2.Unknown7` | 7 | unsigned |
-| `Unknown2.Unknown2.Unknown8` | 7 | unsigned |
-| `Unknown2.Unknown2.Unknown9` | 3 | unsigned |
-| `Unknown2.Unknown2.Unknown10` | 17 | unsigned |
-| `Unknown2.Unknown2.Unknown11` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown12[0]` | | the fields below |
-| `Unknown2.Unknown2.Unknown12[0].Unknown0` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown12[0].Unknown1` | 8 | unsigned |
-| `Unknown2.Unknown2.Unknown12[1]` | | the fields below |
-| `Unknown2.Unknown2.Unknown12[1].Unknown0` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown12[1].Unknown1` | 8 | unsigned |
-| `Unknown2.Unknown2.Unknown12[2]` | | the fields below |
-| `Unknown2.Unknown2.Unknown12[2].Unknown0` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown12[2].Unknown1` | 8 | unsigned |
-| `Unknown2.Unknown2.Unknown12[3]` | | the fields below |
-| `Unknown2.Unknown2.Unknown12[3].Unknown0` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown12[3].Unknown1` | 8 | unsigned |
-| `Unknown2.Unknown2.Unknown12[4]` | | the fields below |
-| `Unknown2.Unknown2.Unknown12[4].Unknown0` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown12[4].Unknown1` | 8 | unsigned |
-| `Unknown2.Unknown2.Unknown13` | | the fields below |
-| `Unknown2.Unknown2.Unknown13.Unknown0` | 14 | unsigned |
-| `Unknown2.Unknown2.Unknown13.Unknown1` | 64 | unsigned |
-| `Unknown2.Unknown2.Unknown14` | 32 | unsigned |
-| `Unknown2.Unknown2.Unknown15` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown16` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown17` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown18` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown19` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown20` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown21` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown22` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown23` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown24` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown25` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown26` | 16 | unsigned |
-| `Unknown2.Unknown2.Unknown27` | 14 | unsigned |
-| `Unknown2.Unknown2.Unknown28` | 15 | unsigned |
-| `Unknown2.Unknown2.Unknown29` | 32 | unsigned |
-| `Unknown2.Unknown2.Unknown30` | 32 | unsigned |
-| `Unknown2.Unknown2.Unknown31` | 1 | unsigned |
-| `Unknown2.Unknown2.Unknown32` | 32 | unsigned |
-| `Unknown2.Unknown2.Unknown33` | 32 | unsigned |
-| `Unknown2.Unknown2.Unknown34 count` | 32 | unsigned |
-| `Unknown2.Unknown2.Unknown34` | | array, counted by `Unknown2.Unknown2.Unknown34 count` |
-| `Unknown2.Unknown2.Unknown34[].Unknown0` | 15 | unsigned |
-| `Unknown2.Unknown2.Unknown34[].Unknown1` | 16 | unsigned |
-| `Unknown2.Unknown3` | 32 | unsigned |
+| `Member` | | the fields below |
+| `Member.Unknown0` | | the fields below |
+| `Member.Unknown0.RealmId` | 14 | unsigned |
+| `Member.Unknown0.Id` | 64 | unsigned |
+| `Member.Unknown1` | 32 | unsigned |
+| `Member.Unknown2` | | the fields below |
+| `Member.Unknown2.Unknown0` | varies | wide string |
+| `Member.Unknown2.Unknown1` | 14 | unsigned |
+| `Member.Unknown2.Unknown2` | 8 | unsigned |
+| `Member.Unknown2.Unknown3` | 6 | unsigned |
+| `Member.Unknown2.Unknown4` | 8 | unsigned |
+| `Member.Unknown2.Unknown5` | 6 | unsigned |
+| `Member.Unknown2.Unknown6` | 2 | unsigned |
+| `Member.Unknown2.Unknown7` | 7 | unsigned |
+| `Member.Unknown2.Unknown8` | 7 | unsigned |
+| `Member.Unknown2.Unknown9` | 3 | unsigned |
+| `Member.Unknown2.Unknown10` | 17 | unsigned |
+| `Member.Unknown2.Unknown11` | 16 | unsigned |
+| `Member.Unknown2.Unknown12[0]` | | the fields below |
+| `Member.Unknown2.Unknown12[0].Unknown0` | 16 | unsigned |
+| `Member.Unknown2.Unknown12[0].Unknown1` | 8 | unsigned |
+| `Member.Unknown2.Unknown12[1]` | | the fields below |
+| `Member.Unknown2.Unknown12[1].Unknown0` | 16 | unsigned |
+| `Member.Unknown2.Unknown12[1].Unknown1` | 8 | unsigned |
+| `Member.Unknown2.Unknown12[2]` | | the fields below |
+| `Member.Unknown2.Unknown12[2].Unknown0` | 16 | unsigned |
+| `Member.Unknown2.Unknown12[2].Unknown1` | 8 | unsigned |
+| `Member.Unknown2.Unknown12[3]` | | the fields below |
+| `Member.Unknown2.Unknown12[3].Unknown0` | 16 | unsigned |
+| `Member.Unknown2.Unknown12[3].Unknown1` | 8 | unsigned |
+| `Member.Unknown2.Unknown12[4]` | | the fields below |
+| `Member.Unknown2.Unknown12[4].Unknown0` | 16 | unsigned |
+| `Member.Unknown2.Unknown12[4].Unknown1` | 8 | unsigned |
+| `Member.Unknown2.Unknown13` | | the fields below |
+| `Member.Unknown2.Unknown13.RealmId` | 14 | unsigned |
+| `Member.Unknown2.Unknown13.Id` | 64 | unsigned |
+| `Member.Unknown2.Unknown14` | 32 | unsigned |
+| `Member.Unknown2.Unknown15` | 16 | unsigned |
+| `Member.Unknown2.Unknown16` | 16 | unsigned |
+| `Member.Unknown2.Unknown17` | 16 | unsigned |
+| `Member.Unknown2.Unknown18` | 16 | unsigned |
+| `Member.Unknown2.Unknown19` | 16 | unsigned |
+| `Member.Unknown2.Unknown20` | 16 | unsigned |
+| `Member.Unknown2.Unknown21` | 16 | unsigned |
+| `Member.Unknown2.Unknown22` | 16 | unsigned |
+| `Member.Unknown2.Unknown23` | 16 | unsigned |
+| `Member.Unknown2.Unknown24` | 16 | unsigned |
+| `Member.Unknown2.Unknown25` | 16 | unsigned |
+| `Member.Unknown2.Unknown26` | 16 | unsigned |
+| `Member.Unknown2.Unknown27` | 14 | unsigned |
+| `Member.Unknown2.Unknown28` | 15 | unsigned |
+| `Member.Unknown2.Unknown29` | 32 | unsigned |
+| `Member.Unknown2.Unknown30` | 32 | unsigned |
+| `Member.Unknown2.Unknown31` | 1 | unsigned |
+| `Member.Unknown2.Unknown32` | 32 | unsigned |
+| `Member.Unknown2.Unknown33` | 32 | unsigned |
+| `Member.Unknown2.Unknown34 count` | 32 | unsigned |
+| `Member.Unknown2.Unknown34` | | array, counted by `Member.Unknown2.Unknown34 count` |
+| `Member.Unknown2.Unknown34[].Unknown0` | 15 | unsigned |
+| `Member.Unknown2.Unknown34[].Unknown1` | 16 | unsigned |
+| `Member.Unknown3` | 32 | unsigned |
 
-### `0x0410` Server0410
+For its current group the client raises Group_Add with the member's name.
+
+### `0x0410` GroupFlagsChanged
+
+Sets a group's flags.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0410` | server to client | unverified |
+| `0x0410` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 64 | unsigned |
+| `GroupId` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| `Flags` | 32 | unsigned |
+
+For its current group the client then raises Group_FlagsChanged.
 
 ### `0x0414` Server0414
 
@@ -158,8 +164,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown3[].Unknown12[4].Unknown0` | 16 | unsigned |
 | `Unknown3[].Unknown12[4].Unknown1` | 8 | unsigned |
 | `Unknown3[].Unknown13` | | the fields below |
-| `Unknown3[].Unknown13.Unknown0` | 14 | unsigned |
-| `Unknown3[].Unknown13.Unknown1` | 64 | unsigned |
+| `Unknown3[].Unknown13.RealmId` | 14 | unsigned |
+| `Unknown3[].Unknown13.Id` | 64 | unsigned |
 | `Unknown3[].Unknown14` | 32 | unsigned |
 | `Unknown3[].Unknown15` | 16 | unsigned |
 | `Unknown3[].Unknown16` | 16 | unsigned |
@@ -196,8 +202,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0` | 64 | unsigned |
 | `Unknown1` | | the fields below |
 | `Unknown1.Unknown0` | | the fields below |
-| `Unknown1.Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1.Unknown0.RealmId` | 14 | unsigned |
+| `Unknown1.Unknown0.Id` | 64 | unsigned |
 | `Unknown1.Unknown1` | 32 | unsigned |
 | `Unknown1.Unknown2` | | the fields below |
 | `Unknown1.Unknown2.Unknown0` | varies | wide string |
@@ -228,8 +234,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1.Unknown2.Unknown12[4].Unknown0` | 16 | unsigned |
 | `Unknown1.Unknown2.Unknown12[4].Unknown1` | 8 | unsigned |
 | `Unknown1.Unknown2.Unknown13` | | the fields below |
-| `Unknown1.Unknown2.Unknown13.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown2.Unknown13.Unknown1` | 64 | unsigned |
+| `Unknown1.Unknown2.Unknown13.RealmId` | 14 | unsigned |
+| `Unknown1.Unknown2.Unknown13.Id` | 64 | unsigned |
 | `Unknown1.Unknown2.Unknown14` | 32 | unsigned |
 | `Unknown1.Unknown2.Unknown15` | 16 | unsigned |
 | `Unknown1.Unknown2.Unknown16` | 16 | unsigned |
@@ -265,8 +271,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | | the fields below |
 | `Unknown1.Unknown0` | 64 | unsigned |
 | `Unknown1.Unknown1` | 32 | unsigned |
@@ -278,8 +284,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1.Unknown7` | 2 | unsigned |
 | `Unknown1.Unknown8` | | array, counted by `Unknown1.Unknown2` |
 | `Unknown1.Unknown8[].Unknown0` | | the fields below |
-| `Unknown1.Unknown8[].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown8[].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1.Unknown8[].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown1.Unknown8[].Unknown0.Id` | 64 | unsigned |
 | `Unknown1.Unknown8[].Unknown1` | 32 | unsigned |
 | `Unknown1.Unknown8[].Unknown2` | | the fields below |
 | `Unknown1.Unknown8[].Unknown2.Unknown0` | varies | wide string |
@@ -310,8 +316,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1.Unknown8[].Unknown2.Unknown12[4].Unknown0` | 16 | unsigned |
 | `Unknown1.Unknown8[].Unknown2.Unknown12[4].Unknown1` | 8 | unsigned |
 | `Unknown1.Unknown8[].Unknown2.Unknown13` | | the fields below |
-| `Unknown1.Unknown8[].Unknown2.Unknown13.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown8[].Unknown2.Unknown13.Unknown1` | 64 | unsigned |
+| `Unknown1.Unknown8[].Unknown2.Unknown13.RealmId` | 14 | unsigned |
+| `Unknown1.Unknown8[].Unknown2.Unknown13.Id` | 64 | unsigned |
 | `Unknown1.Unknown8[].Unknown2.Unknown14` | 32 | unsigned |
 | `Unknown1.Unknown8[].Unknown2.Unknown15` | 16 | unsigned |
 | `Unknown1.Unknown8[].Unknown2.Unknown16` | 16 | unsigned |
@@ -338,8 +344,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1.Unknown8[].Unknown2.Unknown34[].Unknown1` | 16 | unsigned |
 | `Unknown1.Unknown8[].Unknown3` | 32 | unsigned |
 | `Unknown1.Unknown9` | | the fields below |
-| `Unknown1.Unknown9.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown9.Unknown1` | 64 | unsigned |
+| `Unknown1.Unknown9.RealmId` | 14 | unsigned |
+| `Unknown1.Unknown9.Id` | 64 | unsigned |
 | `Unknown1.Unknown10` | 14 | unsigned |
 | `Unknown1.Unknown11` | | the fields below |
 | `Unknown1.Unknown11.Unknown0 count` | 32 | unsigned |
@@ -359,64 +365,80 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 1 | unsigned |
 
-### `0x042D` Server042D
+### `0x042D` GroupLeft
+
+Takes the player out of a group.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x042D` | server to client | unverified |
+| `0x042D` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 4 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The group, by id. |
+| `Reason` | 4 | unsigned | Why, a GroupLib.RemoveReason value. |
 
-### `0x042F` Server042F
+For its current group the client raises Group_Left with `Reason` and makes its previous group current.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x042F` | server to client | unverified |
+### `0x042F` GroupLootRulesChanged
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 3 | unsigned |
-| `Unknown3` | 3 | unsigned |
-| `Unknown4` | 4 | unsigned |
-| `Unknown5` | 2 | unsigned |
-
-### `0x0437` Server0437
+Sets a group's loot rules.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0437` | server to client | unverified |
+| `0x042F` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | | the fields below |
-| `Unknown2.Unknown0` | 14 | unsigned |
-| `Unknown2.Unknown1` | 64 | unsigned |
-| `Unknown3` | 32 | unsigned |
-| `Unknown4` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The group, by id. |
+| `Unknown1` | 32 | unsigned | The client gives this value no meaning. |
+| `NormalRule` | 3 | unsigned | The rule GroupLib.GetLootRules reports as eNormalRule. |
+| `ThresholdRule` | 3 | unsigned | The rule GroupLib.GetLootRules reports as eThresholdRule. |
+| `ThresholdQuality` | 4 | unsigned | The quality GroupLib.GetLootRules reports as eThresholdQuality. |
+| `HarvestRule` | 2 | unsigned | The rule GroupLib.GetLootRules reports as eHarvestRule. |
 
-### `0x0438` Server0438
+For its current group the client then raises Group_LootRulesChanged.
+
+### `0x0437` GroupMemberFlagsChanged
+
+Sets a group member's flags.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0438` | server to client | unverified |
+| `0x0437` | server to client | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The group, by id. |
+| `Unknown1` | 32 | unsigned | The client gives this value no meaning. |
+| `MemberId` | | the fields below | The member. |
+| `MemberId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `MemberId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Flags` | 32 | unsigned | The member's flags, by bit under the names the event's tFlags uses: 0x2 bCanInvite, 0x4 bCanKick, 0x8 bDisconnected, 0x10 bPending, 0x20 bTank, 0x40 bHealer, 0x80 bDPS, 0x100 bMainTank, 0x200 bMainAssist, 0x400 bRaidAssistant, 0x800 bReady, 0x1000 bRoleLocked, 0x2000 bCanMark, 0x4000 bHasSetReady. |
+| `IsFromPromotion` | 1 | unsigned | Passed to the event as bIsFromPromotion. |
+
+For its current group the client raises Group_MemberFlagsChanged with the member, `IsFromPromotion` and the changed flags by name, when any changed.
+
+### `0x0438` GroupMemberOrderChanged
+
+Sets the order of a group's members.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned; counts `Unknown3`, `Unknown4` |
-| `Unknown3` | | array, counted by `Unknown2` |
-| `Unknown3[].Unknown0` | 14 | unsigned |
-| `Unknown3[].Unknown1` | 64 | unsigned |
-| `Unknown4` | | array, counted by `Unknown2` |
-| `Unknown4[]` | 32 | unsigned |
+| `0x0438` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The group, by id. |
+| `Unknown1` | 32 | unsigned | The client gives this value no meaning. |
+| `MemberCount` | 32 | unsigned; counts `MemberIds`, `Orders` | How many members the two lists hold. |
+| `MemberIds` | | array, counted by `MemberCount` | The members, by id. |
+| `MemberIds[].RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `MemberIds[].Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Orders` | | array, counted by `MemberCount` | Each member's order, in the same position; GroupLib.GetGroupMember reports it plus one as nOrder. |
+| `Orders[]` | 32 | unsigned | |
+
+For its current group the client then raises Group_MemberOrderChanged.
 
 ### `0x043A` Server043A
 
@@ -455,37 +477,45 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 64 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
+| `Unknown1.RealmId` | 14 | unsigned |
+| `Unknown1.Id` | 64 | unsigned |
 | `Unknown2` | 6 | unsigned |
 
-### `0x0447` Server0447
+### `0x0447` GroupMemberPromoted
+
+Makes a member the group's leader.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0447` | server to client | unverified |
+| `0x0447` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | | the fields below |
-| `Unknown2.Unknown0` | 14 | unsigned |
-| `Unknown2.Unknown1` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The group, by id. |
+| `Unknown1` | 32 | unsigned | The client gives this value no meaning. |
+| `LeaderId` | | the fields below | The new leader. |
+| `LeaderId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `LeaderId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
 
-### `0x044C` Server044C
+The client clears the old leader's mark and marks the new one; for its current group it raises Group_MemberPromoted with the new leader's name and whether that is the player.
+
+### `0x044C` GroupReadyCheck
+
+Starts a ready check in the player's current group.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x044C` | server to client | unverified |
+| `0x044C` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
-| `Unknown2` | varies | wide string |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The group, by id. |
+| `MemberId` | | the fields below | The member the event names as nMemberIdx. |
+| `MemberId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `MemberId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Message` | varies | wide string | The text the event passes as strMessage. |
+
+The client raises Group_ReadyCheck and starts a timer of GameFormula row 1128's value (60000 when the row is missing).
 
 ### `0x044F` Server044F
 
@@ -497,37 +527,45 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 64 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
+| `Unknown1.RealmId` | 14 | unsigned |
+| `Unknown1.Id` | 64 | unsigned |
 | `Unknown2` | varies | wide string |
 
-### `0x0450` Server0450
+### `0x0450` GroupRemove
+
+Removes a member from one of the player's groups.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0450` | server to client | unverified |
+| `0x0450` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | | the fields below |
-| `Unknown2.Unknown0` | 14 | unsigned |
-| `Unknown2.Unknown1` | 64 | unsigned |
-| `Unknown3` | 4 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The group, by id. |
+| `Unknown1` | 32 | unsigned | The client gives this value no meaning. |
+| `MemberId` | | the fields below | The member to remove. |
+| `MemberId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `MemberId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Reason` | 4 | unsigned | Why, a GroupLib.RemoveReason value. |
 
-### `0x0456` Server0456
+For its current group the client raises Group_Remove with the member's name and `Reason`.
+
+### `0x0456` GroupRequestResult
+
+Reports how the server processed a request to join a group.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0456` | server to client | unverified |
+| `0x0456` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | varies | wide string |
-| `Unknown2` | 5 | unsigned |
-| `Unknown3` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Unknown0` | 64 | unsigned | The client gives this value no meaning. |
+| `PlayerName` | varies | wide string | The name the event passes as strPlayerName. |
+| `Result` | 5 | unsigned | A GroupLib.Result value, the event's eResult. |
+| `IsJoin` | 1 | unsigned | The event's bIsJoin. |
+
+The client raises Group_Request_Result with the three named fields.
 
 ### `0x045B` Server045B
 
@@ -541,17 +579,19 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
 
-### `0x0462` Server0462
+### `0x0462` GroupMaxSizeChanged
+
+Sets a group's maximum size, which GroupLib.GetGroupMaxSize reports.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0462` | server to client | unverified |
+| `0x0462` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The group, by id. |
+| `Unknown1` | 32 | unsigned | The client gives this value no meaning. |
+| `MaxSize` | 32 | unsigned | The maximum size. |
 
 ### `0x0466` Server0466
 
@@ -563,8 +603,8 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 64 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
+| `Unknown1.RealmId` | 14 | unsigned |
+| `Unknown1.Id` | 64 | unsigned |
 | `Unknown2` | 7 | unsigned |
 | `Unknown3` | 7 | unsigned |
 | `Unknown4` | 17 | unsigned |
@@ -610,8 +650,8 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 64 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
+| `Unknown1.RealmId` | 14 | unsigned |
+| `Unknown1.Id` | 64 | unsigned |
 | `Unknown2` | 14 | unsigned |
 | `Unknown3` | 15 | unsigned |
 | `Unknown4` | 32 | unsigned |
@@ -627,11 +667,11 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
+| `Unknown1.RealmId` | 14 | unsigned |
+| `Unknown1.Id` | 64 | unsigned |
 | `Unknown2` | 32 | unsigned |
 
 ### `0x0600` Server0600
@@ -643,8 +683,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown0.RealmId` | 14 | unsigned |
+| `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
 ### `0x071A` Server071A
@@ -689,31 +729,39 @@ This area groups messages by the client feature they belong to; a message may si
 
 ## Client to server
 
-### `0x0406` Client0406
+### `0x0406` GroupSetFlags
+
+Sets the group's flags: the request GroupLib.ConvertToRaid sends, among others.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0406` | client to server | unverified |
+| `0x0406` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `GroupId` | 64 | unsigned |
+| `Flags` | 32 | unsigned |
 
-### `0x0408` Client0408
+GroupLib.ConvertToRaid sends the group's flags with 0x2 set.
+
+### `0x0408` GroupSetMemberFlags
+
+Sets a group member's flags: the request GroupLib.SetReady sends, among others.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0408` | client to server | unverified |
+| `0x0408` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The player's current group, by id. |
+| `MemberId` | | the fields below | The member. |
+| `MemberId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `MemberId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Flags` | 32 | unsigned | The member's flags as the client asks for them, by bit as `Flags`. |
+| `ChangedFlags` | 32 | unsigned | The bits that differ from the member's flags as the client holds them. |
+
+GroupLib.SetReady sends the player's own member, with 0x800 (bReady) set or cleared and 0x4000 (bHasSetReady) set.
 
 ### `0x0411` Client0411
 
@@ -736,39 +784,49 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0` | 64 | unsigned |
 | `Unknown1` | 2 | unsigned |
 
-### `0x0416` Client0416
+### `0x0416` GroupInvite
+
+Invites a player to the group: the request GroupLib.Invite and Unit:InviteToGroup send.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0416` | client to server | unverified |
+| `0x0416` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | varies | wide string |
-| `Unknown1` | varies | wide string |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `PlayerName` | varies | wide string | The player: GroupLib.Invite's strPlayerName, or the unit's name. |
+| `RealmName` | varies | wide string | GroupLib.Invite's strRealmName; Unit:InviteToGroup sends it empty. |
 
-### `0x041A` Client041A
+GroupLib.Invite's third argument, strMessage, is not sent.
+
+### `0x041A` GroupInviteAnswer
+
+Answers a group invitation: the request GroupLib.AcceptInvite and GroupLib.DeclineInvite send.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x041A` | client to server | unverified |
+| `0x041A` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 64 | unsigned |
-| `Unknown1` | 1 | unsigned |
+| `Accepted` | 1 | unsigned |
 | `Unknown2` | 32 | unsigned |
 
-### `0x0422` Client0422
+### `0x0422` GroupJoin
+
+Asks to join a player's group: the request GroupLib.Join sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0422` | client to server | unverified |
+| `0x0422` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | varies | wide string |
-| `Unknown1` | varies | wide string |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `PlayerName` | varies | wide string | The player whose group to join. |
+| `RealmName` | varies | wide string | That player's realm, empty when the call gives none. |
+
+The shipped add-ons call it as GroupLib.Join(strDisplayName, strRealmName).
 
 ### `0x0428` Client0428
 
@@ -780,33 +838,39 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 64 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
+| `Unknown1.RealmId` | 14 | unsigned |
+| `Unknown1.Id` | 64 | unsigned |
 
-### `0x042B` Client042B
+### `0x042B` GroupLeave
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x042B` | client to server | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 1 | unsigned |
-
-### `0x042E` Client042E
+Leaves or disbands the player's current group: the request GroupLib.LeaveGroup and GroupLib.DisbandGroup send.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x042E` | client to server | unverified |
+| `0x042B` | client to server | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The player's current group, by id. |
+| `Disband` | 1 | unsigned | True from GroupLib.DisbandGroup, false from GroupLib.LeaveGroup. |
+
+### `0x042E` GroupSetLootRules
+
+Sets the group's loot rules: the request GroupLib.SetLootRules sends.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 3 | unsigned |
-| `Unknown2` | 3 | unsigned |
-| `Unknown3` | 4 | unsigned |
-| `Unknown4` | 2 | unsigned |
+| `0x042E` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The player's current group, by id. |
+| `NormalRule` | 3 | unsigned | The rule GroupLib.GetLootRules reports as eNormalRule. |
+| `ThresholdRule` | 3 | unsigned | The rule GroupLib.GetLootRules reports as eThresholdRule. |
+| `ThresholdQuality` | 4 | unsigned | The quality GroupLib.GetLootRules reports as eThresholdQuality. |
+| `HarvestRule` | 2 | unsigned | The rule GroupLib.GetLootRules reports as eHarvestRule. |
+
+The shipped add-ons call it with the four rules GroupLib.GetLootRules reports, in this order.
 
 ### `0x0439` Client0439
 
@@ -852,30 +916,36 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 64 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
+| `Unknown1.RealmId` | 14 | unsigned |
+| `Unknown1.Id` | 64 | unsigned |
 
-### `0x044A` Client044A
+### `0x044A` GroupStartReadyCheck
+
+Starts a ready check: the request GroupLib.ReadyCheck sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x044A` | client to server | unverified |
+| `0x044A` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The player's current group, by id. |
+| `Message` | varies | wide string | The script call's message. |
+
+The client sends it only while no ready check is running.
+
+### `0x0453` GroupRequestAnswer
+
+Answers a request to join the group: the request GroupLib.AcceptRequest and GroupLib.DenyRequest send.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0453` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 64 | unsigned |
-| `Unknown1` | varies | wide string |
-
-### `0x0453` Client0453
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0453` | client to server | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 1 | unsigned |
+| `Accepted` | 1 | unsigned |
 | `Unknown2` | varies | wide string |
 | `Unknown3` | 1 | unsigned |
 

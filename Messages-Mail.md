@@ -1,11 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213)
 
 Every message in the Mail area: its opcode, direction, how far it is verified, and its fields.
 
-This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
-
 > [!NOTE]
-> Generated from the message declarations at bootstrap `5aae370` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `b094213` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -19,172 +17,224 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | (none) | 0 | |
 
-### `0x05A2` Server05A2
+### `0x0566` ItemDeprecationAlert
+
+Mails for which the client raises its ItemDeprecationAlert event, passing the mail.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x05A2` | server to client | unverified |
+| `0x0566` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `MailIds count` | 32 | unsigned | |
+| `MailIds` | | array, counted by `MailIds count` | The mails, by id. |
+| `MailIds[]` | 64 | unsigned | |
+
+For a listed mail it holds the client raises the event at once; it keeps the other ids and raises the event when that mail arrives.
+
+### `0x05A2` MailResult
+
+The result of a mail action on one mail.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x05A2` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
-| `Unknown1` | 64 | unsigned |
-| `Unknown2` | 8 | unsigned |
+| `MailId` | 64 | unsigned |
+| `Result` | 8 | unsigned |
 
-### `0x05A3` Message05A3
+Any result but 0 the client raises as its MailResult event. On 0 with `Unknown0` 2 or 3, for a mail it holds, it clears the mail's gift and CoD amounts and marks it read and not returnable.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05A3` | server to client | unverified |
+### `0x05A3` AvailableMail
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 1 | unsigned |
-| `Unknown1 count` | 32 | unsigned |
-| `Unknown1` | | array, counted by `Unknown1 count` |
-| `Unknown1[].Unknown0` | 64 | unsigned |
-| `Unknown1[].Unknown1` | 32 | unsigned |
-| `Unknown1[].Unknown2` | 14 | unsigned |
-| `Unknown1[].Unknown3` | varies | wide string |
-| `Unknown1[].Unknown4` | varies | wide string |
-| `Unknown1[].Unknown5` | 21 | unsigned |
-| `Unknown1[].Unknown6` | 21 | unsigned |
-| `Unknown1[].Unknown7` | 18 | unsigned |
-| `Unknown1[].Unknown8` | 4 | unsigned |
-| `Unknown1[].Unknown9` | 64 | unsigned |
-| `Unknown1[].Unknown10` | 64 | unsigned |
-| `Unknown1[].Unknown11` | 32 | float |
-| `Unknown1[].Unknown12` | 32 | unsigned |
-| `Unknown1[].Unknown13` | | the fields below |
-| `Unknown1[].Unknown13.Unknown0` | 14 | unsigned |
-| `Unknown1[].Unknown13.Unknown1` | 64 | unsigned |
-| `Unknown1[].Unknown14 count` | 32 | unsigned |
-| `Unknown1[].Unknown14` | | array, counted by `Unknown1[].Unknown14 count` |
-| `Unknown1[].Unknown14[].Unknown0` | 18 | unsigned |
-| `Unknown1[].Unknown14[].Unknown1` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown2` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown3` | 64 | unsigned |
-| `Unknown1[].Unknown14[].Unknown4` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown5` | 64 | unsigned |
-| `Unknown1[].Unknown14[].Unknown6` | 18 | unsigned |
-| `Unknown1[].Unknown14[].Unknown7[0]` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown7[1]` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown7[2]` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown7[3]` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown7[4]` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown8[0]` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown8[1]` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown8[2]` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown8[3]` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown8[4]` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown8[5]` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown8[6]` | 32 | unsigned |
-| `Unknown1[].Unknown14[].Unknown8[7]` | 32 | unsigned |
-
-### `0x05A7` Server05A7
+Adds mails to the client's mailbox; a mail it already holds is left as it is. If it added any, the client raises its AvailableMail event.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x05A7` | server to client | unverified |
+| `0x05A3` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 64 | unsigned |
+| `IsNewMail` | 1 | unsigned |
+| `Mails count` | 32 | unsigned |
+| `Mails` | | array, counted by `Mails count` |
+| `Mails[].MailId` | 64 | unsigned |
+| `Mails[].SenderType` | 32 | unsigned |
+| `Mails[].Unknown2` | 14 | unsigned |
+| `Mails[].Unknown3` | varies | wide string |
+| `Mails[].Unknown4` | varies | wide string |
+| `Mails[].Unknown5` | 21 | unsigned |
+| `Mails[].Unknown6` | 21 | unsigned |
+| `Mails[].Unknown7` | 18 | unsigned |
+| `Mails[].Unknown8` | 4 | unsigned |
+| `Mails[].GiftAmount` | 64 | unsigned |
+| `Mails[].CodAmount` | 64 | unsigned |
+| `Mails[].Expiration` | 32 | float |
+| `Mails[].Flags` | 32 | unsigned |
+| `Mails[].Unknown13` | | the fields below |
+| `Mails[].Unknown13.RealmId` | 14 | unsigned |
+| `Mails[].Unknown13.Id` | 64 | unsigned |
+| `Mails[].Unknown14 count` | 32 | unsigned |
+| `Mails[].Unknown14` | | array, counted by `Mails[].Unknown14 count` |
+| `Mails[].Unknown14[].Unknown0` | 18 | unsigned |
+| `Mails[].Unknown14[].Unknown1` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown2` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown3` | 64 | unsigned |
+| `Mails[].Unknown14[].Unknown4` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown5` | 64 | unsigned |
+| `Mails[].Unknown14[].Unknown6` | 18 | unsigned |
+| `Mails[].Unknown14[].Unknown7[0]` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown7[1]` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown7[2]` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown7[3]` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown7[4]` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown8[0]` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown8[1]` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown8[2]` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown8[3]` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown8[4]` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown8[5]` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown8[6]` | 32 | unsigned |
+| `Mails[].Unknown14[].Unknown8[7]` | 32 | unsigned |
 
-### `0x05A8` Server05A8
+### `0x05A7` UnavailableMail
+
+Removes one mail from the client's mailbox.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x05A8` | server to client | unverified |
+| `0x05A7` | server to client | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `MailId` | 64 | unsigned | The mail. |
+
+The client then raises its UnavailableMail event with the mail's id.
+
+### `0x05A8` MailAttachmentResult
+
+Removes one attachment from a mail the client holds when `Result` is 0, and marks the mail read and not returnable.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 8 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| `0x05A8` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `MailId` | 64 | unsigned | The mail. |
+| `Result` | 8 | unsigned | 0 to remove the attachment; any other value is a GameLib.CodeEnumGenericError code. |
+| `AttachmentIndex` | 32 | unsigned | The attachment's position among the mail's attachments; the client ignores a position past the last. |
+
+Any other result the client raises as its MailResult event, changing nothing.
 
 ## Client to server
 
-### `0x011E` Client011E
+### `0x011E` MailDeleteMessages
+
+Deletes mails: the request the script calls MailSystemLib DeleteMessage and DeleteMultipleMessages send.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x011E` | client to server | unverified |
+| `0x011E` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[]` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `MailIds count` | 32 | unsigned | |
+| `MailIds` | | array, counted by `MailIds count` | The mails, by id. |
+| `MailIds[]` | 64 | unsigned | |
 
-### `0x0122` Client0122
+The client sends only mails it holds, each once.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0122` | client to server | unverified |
+### `0x0122` MailMarkAsRead
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[]` | 64 | unsigned |
-
-### `0x0123` Client0123
+Marks mails read: the request the script calls MailSystemLib MarkAsRead and MarkMultipleMessagesAsRead send.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0123` | client to server | unverified |
+| `0x0122` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `MailIds count` | 32 | unsigned | |
+| `MailIds` | | array, counted by `MailIds count` | The mails, by id. |
+| `MailIds[]` | 64 | unsigned | |
 
-### `0x0124` Client0124
+The client marks the mails read itself as it sends, and sends only mails it holds that were unread, each once.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0124` | client to server | unverified |
+### `0x0123` MailPayCod
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-
-### `0x0125` Client0125
+Pays a mail's CoD: the request the script call MailSystemLib PayCoD sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0125` | client to server | unverified |
+| `0x0123` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[]` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `MailId` | 64 | unsigned | The mail. |
+| `MailboxUnitId` | 32 | unsigned | The mailbox, as a unit id. |
 
-### `0x0126` Client0126
+### `0x0124` MailReturnToSender
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0126` | client to server | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-
-### `0x0127` Client0127
+Returns a mail to its sender: the request the script call MailSystemLib ReturnToSender sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0127` | client to server | unverified |
+| `0x0124` | client to server | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `MailId` | 64 | unsigned | The mail. |
+
+The client sends it only for a mail it holds whose flags lack 0x8; otherwise it raises GameLib.CodeEnumGenericError.Mail_DoesNotExist or Mail_CannotReturn as its MailResult event.
+
+### `0x0125` MailTakeAllAttachments
+
+Takes all attachments from one or more mails: the request the script calls MailSystemLib TakeAllAttachments and TakeAllAttachmentsFromMultipleMessages send.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `0x0125` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `MailIds count` | 32 | unsigned | |
+| `MailIds` | | array, counted by `MailIds count` | The mails, by id. |
+| `MailIds[]` | 64 | unsigned | |
+| `MailboxUnitId` | 32 | unsigned | The mailbox, as a unit id. |
+
+The client sends only mails it holds, each once.
+
+### `0x0126` MailTakeAttachment
+
+Takes one attachment from a mail: the request the script call MailSystemLib TakeAttachment sends.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0126` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `MailId` | 64 | unsigned | The mail. |
+| `AttachmentIndex` | 32 | unsigned | The attachment's position among the mail's attachments. |
+| `MailboxUnitId` | 32 | unsigned | The mailbox, as a unit id. |
+
+### `0x0127` MailTakeMoney
+
+Takes a mail's money: the request the script call MailSystemLib TakeMoney sends.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0127` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `MailId` | 64 | unsigned | The mail. |
+| `MailboxUnitId` | 32 | unsigned | The mailbox, as a unit id. |
 
 ### `0x0168` Client0168
 

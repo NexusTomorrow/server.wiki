@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![bootstrap 5aae370](https://img.shields.io/badge/bootstrap-5aae370-6e7781)](https://github.com/NexusTomorrow/server/commit/5aae370)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![bootstrap b094213](https://img.shields.io/badge/bootstrap-b094213-6e7781)](https://github.com/NexusTomorrow/server/commit/b094213)
 
 Every message in the Loot area: its opcode, direction, how far it is verified, and its fields.
 
 This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
 
 > [!NOTE]
-> Generated from the message declarations at bootstrap `5aae370` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at bootstrap `b094213` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -84,8 +84,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown3[].Unknown11` | 32 | unsigned |
 | `Unknown3[].Unknown12 count` | 32 | unsigned |
 | `Unknown3[].Unknown12` | | array, counted by `Unknown3[].Unknown12 count` |
-| `Unknown3[].Unknown12[].Unknown0` | 14 | unsigned |
-| `Unknown3[].Unknown12[].Unknown1` | 64 | unsigned |
+| `Unknown3[].Unknown12[].RealmId` | 14 | unsigned |
+| `Unknown3[].Unknown12[].Id` | 64 | unsigned |
 
 ### `0x089F` Server089F
 
@@ -117,8 +117,8 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
+| `Unknown1.RealmId` | 14 | unsigned |
+| `Unknown1.Id` | 64 | unsigned |
 | `Unknown2` | 18 | unsigned |
 | `Unknown3` | 32 | unsigned |
 
@@ -133,15 +133,15 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | | the fields below |
 | `Unknown1.Unknown0` | | the fields below |
-| `Unknown1.Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown1.Unknown0.RealmId` | 14 | unsigned |
+| `Unknown1.Unknown0.Id` | 64 | unsigned |
 | `Unknown1.Unknown1` | 32 | unsigned |
 | `Unknown2` | 18 | unsigned |
 | `Unknown3 count` | 32 | unsigned |
 | `Unknown3` | | array, counted by `Unknown3 count` |
 | `Unknown3[].Unknown0` | | the fields below |
-| `Unknown3[].Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown3[].Unknown0.Unknown1` | 64 | unsigned |
+| `Unknown3[].Unknown0.RealmId` | 14 | unsigned |
+| `Unknown3[].Unknown0.Id` | 64 | unsigned |
 | `Unknown3[].Unknown1` | 32 | unsigned |
 
 ### `0x08A6` Server08A6
@@ -189,8 +189,8 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | | the fields below |
-| `Unknown2.Unknown0` | 14 | unsigned |
-| `Unknown2.Unknown1` | 64 | unsigned |
+| `Unknown2.RealmId` | 14 | unsigned |
+| `Unknown2.Id` | 64 | unsigned |
 
 ### `0x014F` Client014F
 
