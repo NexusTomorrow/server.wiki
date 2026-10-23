@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1cb344f](https://img.shields.io/badge/dev-1cb344f-6e7781)](https://github.com/NexusTomorrow/server/commit/1cb344f) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39976128053)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c08ca81](https://img.shields.io/badge/dev-c08ca81-6e7781)](https://github.com/NexusTomorrow/server/commit/c08ca81) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39977441086)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It runs alongside the core skeleton on the [Roadmap](Roadmap), milestone one's messages first, and builds on the declarations and facts check described on [Codec](Codec). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -49,7 +49,7 @@ An enum-typed field gets its enum back only once its set of values is confirmed,
 
 ### The test that holds it
 
-`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `1cb344f`, with pregame, world entry, the tagged wrapper, movement, logout and the group, guild, housing, inventory, mail and quest areas merged, it reads "1119 declared messages: 198 read to fields; 921 unverified."
+`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `c08ca81`, with pregame, world entry, the tagged wrapper, movement, logout and the group, guild, housing, inventory, mail and quest areas merged, it reads "1119 declared messages: 198 read to fields; 921 unverified."
 
 - **Every declared message is at `Fields` or above, or listed in a pinned `Unverified` set.** A listed message that reaches `Fields` fails as stale, so the list only ever shrinks. It starts as every declaration and ends empty.
 - **A message at `Purpose` or above has a name of its own and a `<summary>`.** Its neutral `Client`, `Server` or `Message` number gives way to a name for what it does. At `Fields` or above, every wire member of every layout it reaches has a summary, whatever the member's accessibility and whichever model project holds the layout, and a member still named `Unknown<n>` begins its summary with "The client gives this value no meaning." One sentence covers both directions: a value the client ignores when it reads, and one it writes with no meaning.
