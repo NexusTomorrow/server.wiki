@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![dev c3409ba](https://img.shields.io/badge/dev-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
 
 How the command layer works as built, and why: one dispatcher behind every front end, checking, running and auditing every admin action. The facts to look up are on [Command layer dispatcher](Command-layer-dispatcher) and the generated [Command layer commands](Command-layer-commands); the web console, the player portal and in-game commands are on [Command layer design](Command-layer-design).
 
@@ -30,9 +30,7 @@ A permission checked only in a front end is a permission anyone who gets past th
 
 ## Knobs
 
-| Setting | Default | Sets |
-|---|---|---|
-| **`Cli:Enabled`** | on | Whether the server reads commands from its console |
+One setting, `Cli:Enabled` ([Host settings](Host-settings#cli)): whether the server reads admin commands from its console. It's on by default, and the console stays off whenever standard input is redirected.
 
 ## Known edges
 

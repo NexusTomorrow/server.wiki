@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 112e7b0](https://img.shields.io/badge/dev-112e7b0-6e7781)](https://github.com/NexusTomorrow/server/commit/112e7b0) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40022180021)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
 
 The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
 
@@ -105,7 +105,7 @@ The codec is built and on `main`: the bit reader and writer, the hot-path switch
 
 | Claim | Basis |
 |---|---|
-| **Steps 1 and 2, and step 3's Stage 1 and Stage 2a, build and their tests pass** | The CI run in the header badge: 941 of 941, step 1's seven among them |
+| **Steps 1 and 2, and step 3's Stage 1 and Stage 2a, build and their tests pass** | The CI run in the header badge: 988 of 988, step 1's seven among them |
 | **One character alone in the world works with the real client** | Seen against our own server on 2026-10-18: entry at the configured start in the client's order, the map ticking 40 times a second with none skipped, Log Out back to character select, Exit Game, a closed client and a killed one logging back in, and the chosen path shown. Dashing and sprinting don't work yet |
 | **The SRP6 key fix** | A test that fails on the old derivation and passes on the new one |
 | **`MapGenerator` still works** | Run against a real client for step 3's first stage: all 384 tables extracted |

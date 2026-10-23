@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
 
 How to run the server on your own machine and log in with your own client. Today it takes the client from the login screen into the world, where your character stands and moves alone; other players come with the next stage.
 
@@ -82,7 +82,7 @@ Settings come from `appsettings.json`, then the environment (with `__` for `:`),
 | **`Realm:Name`**, **`Realm:Id`** | `NexusTomorrow`, `1` | How the realm presents itself; the id is 1 to 16,383 |
 | **`Realm:MaxCharactersPerAccount`** | `12` | Characters per account |
 
-Each system's full list is on its own page: [Gateway](Gateway#knobs), [Owners](Owners#knobs), [Map scheduler](Map-scheduler#knobs), [Persistence](Persistence#knobs), [Host](Host#knobs).
+Every setting, with its default and what the host checks at start-up, is on [Host settings](Host-settings).
 
 ## What to expect
 

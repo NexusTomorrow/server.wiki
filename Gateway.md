@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
 
 How the gateway works as built, and why: the three client ports, what each connection does with the client, the gate every message passes, and the limits at the door. The facts to look up are on [Gateway connections](Gateway-connections), [Gateway sign-on](Gateway-sign-on), [Gateway gate](Gateway-gate), [Gateway limits](Gateway-limits) and the generated [Gateway opcode table](Gateway-opcode-table). What's still to build is on [Gateway design](Gateway-design), and the conversation the client holds is on [Client protocol](Client-protocol).
 
@@ -40,18 +40,9 @@ The ports face whoever can reach them, so the limits belong at the door. Every p
 
 ## Knobs
 
-| Setting | Default | Sets |
-|---|---|---|
-| **`Gateway:Sts`**, **`Gateway:Login`**, **`Gateway:World`** | `127.0.0.1` on 6600, 23115 and 24000 | Each listener's address and port; the ports have to differ |
-| **`Gateway:WorldPublicAddress`** | `127.0.0.1` | The world address handed to the client, IPv4 |
-| **`Gateway:UnknownAccountSecret`** | none, required | At least 32 bytes in base64, the same across restarts |
-| **`Gateway:MaxClientFrameBytes`** | 65,536 | The largest frame a client may send, 64 to 1,048,576 |
-| **`Gateway:ConnectionsPerAddress`** | 8 | Connections per address on each listener |
-| **`Gateway:PreAuthTimeout`** | 30 s | Time to complete a login |
-| **`Gateway:OutboundQueueCapacity`** | 4,096 | A session's outbound queue |
-| **`Gateway:DisconnectGrace`** | 5 s | Time a disconnecting session gets, 0 to 1 minute |
-| **`Gateway:LoginAttemptsPerMinute`** | 10 | Login attempts per address |
-| **`Gateway:DisabledOpcodes`** | none | Client opcodes to drop, the kill switch |
+Every gateway setting, with its default and what the host checks, is on [Host settings](Host-settings#gateway).
+
+The three listeners each take an address and a port, and the ports have to differ. `Gateway:WorldPublicAddress` is the address the login server hands the client for the world listener, so it's the one to change when the client runs on another machine. `Gateway:UnknownAccountSecret` keys the stand-in credentials an unknown account gets, so it has to stay the same across restarts. The connection, login-rate, frame-size, queue and disconnect settings are the limits on [Gateway limits](Gateway-limits). `Gateway:DisabledOpcodes` is the kill switch: a client opcode listed there is dropped and counted as if it had no table row.
 
 Sign-on's header and body caps, each row's largest body and the writer's batch of 64 are fixed in code.
 

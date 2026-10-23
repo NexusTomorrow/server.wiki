@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
 
 How the host works as built, and why: the one process that composes the server, checks its settings and the database before it listens, and starts and stops everything in order. The steps are on [Host lifecycle](Host-lifecycle), running it is on [Running a server](Running-a-server), and how it was designed on [Host design](Host-design).
 
@@ -25,12 +25,7 @@ The harness builds this same host in-process, so the composition the tests drive
 
 ## Knobs
 
-| Setting | Default | Sets |
-|---|---|---|
-| **`Cli:Enabled`** | on | Whether the console reads commands |
-| **Logging** | Information; Warning for ASP.NET Core and EF Core | How much the server logs |
-
-Each system's own settings are on its page: [Gateway](Gateway#knobs), [Owners](Owners#knobs), [Persistence](Persistence#knobs), [Command layer](Command-layer#knobs).
+Every setting the server reads, with its default and what the host checks at start-up, is on [Host settings](Host-settings), section by section; each system's own page explains what its settings do together. Logging sits outside them: Information by default, Warning for ASP.NET Core and EF Core.
 
 ## Known edges
 
@@ -43,6 +38,6 @@ Each system's own settings are on its page: [Gateway](Gateway#knobs), [Owners](O
 | The program and the `migrate` verb | `Source/NexusTomorrow.Server/Program.cs`, `Source/NexusTomorrow.Server/ServerHost.cs` |
 | The composition root | `Source/NexusTomorrow.Server/CoreServices.cs` |
 | Start-up and shutdown | `Source/NexusTomorrow.Server/CoreLifetime.cs` |
-| Settings checks | `Source/NexusTomorrow.Server/OptionsValidation.cs` |
+| Settings checks | `Source/NexusTomorrow.Settings/`; each section's rules sit on its settings class |
 | Default settings | `Source/NexusTomorrow.Server/appsettings.json` |
 | Tests | `Tests/NexusTomorrow.Server.Tests/` |

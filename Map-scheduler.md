@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
 
 How the map scheduler works as built, and why: every map ticked to its own deadline, on a shared pool or a thread of its own. The facts to look up are on [Map scheduler ticks](Map-scheduler-ticks) and [Map scheduler metrics](Map-scheduler-metrics); what a map does inside a tick is on [Owners map](Owners-map), and what's still to build is on [Map scheduler design](Map-scheduler-design).
 
@@ -37,12 +37,9 @@ Every house is an instance, so a server holds far more maps than cores, and most
 
 ## Knobs
 
-| Setting | Default | Sets |
-|---|---|---|
-| **`Maps:PoolThreads`** | the cores less three, at least 1 | The shared pool that runs the long tail of maps |
-| **`Maps:DedicatedThreads`** | `0` | How many threads heavy maps may hold between them |
-| **`Maps:TickMs`** | `25` | The map tick: 25, 50, 125 or 250 ms |
-| **`Maps:ReplicationEveryTicks`** | `5` | Ticks per update interval; the interval has to fall within 25 to 1,000 ms |
+The scheduler's settings, with their defaults and what the host checks, are on [Host settings](Host-settings#maps).
+
+`Maps:PoolThreads` is the shared pool that runs every map without a thread of its own; by default it leaves three logical processors for the gateway, the realm and account owners and the garbage collector. `Maps:DedicatedThreads` is how many heavy maps may each hold a thread; a placement past that runs in the pool. `Maps:TickMs` is the tick, 25, 50, 125 or 250 ms, each dividing 250 so an effect timed on a multiple of 250 ms lands on a tick. The tick times `Maps:ReplicationEveryTicks` is the update interval, the one the client is told to send its movement at, and it has to fall within 25 to 1,000 ms.
 
 ## Known edges
 
@@ -55,6 +52,6 @@ Every house is an instance, so a server holds far more maps than cores, and most
 | Piece | Path |
 |---|---|
 | The scheduler, its deadline queue and its waits | `Source/NexusTomorrow.Maps/Scheduling/` |
-| The settings and their checks | `Source/NexusTomorrow.Maps/MapOptions.cs`, `Source/NexusTomorrow.Server/OptionsValidation.cs` |
+| The settings and their rules | `Source/NexusTomorrow.Maps/MapOptions.cs`, checked by `Source/NexusTomorrow.Settings/` |
 | The metrics | `Source/NexusTomorrow.Maps/MapMetrics.cs` |
 | Tests | `Tests/NexusTomorrow.Maps.Tests/Scheduling/` |

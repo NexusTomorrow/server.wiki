@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 112e7b0](https://img.shields.io/badge/dev-112e7b0-6e7781)](https://github.com/NexusTomorrow/server/commit/112e7b0) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40022180021)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
 
 How the owners work as built, and why: one owner per side of the game, the account, the realm and a map per open world, how a character passes between the realm and its map, and how they reach the gateway and the database. The facts to look up are on [Owners base](Owners-base), [Owners account](Owners-account), [Owners realm](Owners-realm) and [Owners map](Owners-map); what's still to build is on [Owners design](Owners-design).
 
@@ -39,18 +39,9 @@ The client already splits the game three ways: most of its messages travel under
 
 ## Knobs
 
-| Setting | Default | Sets |
-|---|---|---|
-| **`Account:TokenLifetime`** | 60 s | How long a game token and a session key last; above zero |
-| **`Realm:Id`** | `1` | The realm's id, 1 to 16,383: a character's unit carries it, and the client refuses 0 |
-| **`Realm:Name`** | `NexusTomorrow` | The realm's name; required |
-| **`Realm:Flags`**, **`Realm:PvpType`**, **`Realm:NoteTextId`** | `0` | What the realm hands the client about itself; the PvP type is 0 or 1 |
-| **`Realm:MaxCharactersPerAccount`** | `12` | Characters per account, 1 to 50 |
-| **`Realm:StartLocations`** | none | Per faction: world, zone and position for a new character |
-| **`Content:ClientDataPath`** | none | The folder holding your extracted tables, for the creation options and which worlds are open |
-| **`Maps:SaveInterval`** | 60 s | How often a map saves a character that changed; at least 1 s |
-| **`Maps:NormalDrainFloor`** | `32` | Normal-priority messages a map handles each tick before its budget applies |
-| **`Maps:NormalDrainBudget`** | 5 ms | How far into a tick a map keeps draining normal-priority messages once past the floor |
+The owners' settings, with their defaults and what the host checks, are on Host settings under [Account](Host-settings#account), [Realm](Host-settings#realm), [Content](Host-settings#content) and [Maps](Host-settings#maps).
+
+The account owner keeps a game token and a session key redeemable for `Account:TokenLifetime`. The realm's settings are what it hands the client about itself: its id, which every character's unit carries, so it's 1 to 16,383 and never 0; its name, flags, PvP type and note; and how many characters an account may hold. `Realm:StartLocations` places a new character by faction. `Content:ClientDataPath` is the folder of your own extracted tables, which the realm reads for the creation options and the world catalog for which worlds are open. A map saves a character that changed every `Maps:SaveInterval`, and each tick handles at least `Maps:NormalDrainFloor` normal-priority messages before `Maps:NormalDrainBudget` caps the rest ([Owners map](Owners-map)).
 
 ## Vocabulary
 

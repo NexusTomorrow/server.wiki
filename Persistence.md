@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
 
 How persistence works as built, and why: one database with a schema per owner, and a queue that carries every owner's work to it so no owner ever waits. The facts to look up are on [Persistence schemas](Persistence-schemas) and [Persistence write-behind](Persistence-write-behind); what's still to build is on [Persistence design](Persistence-design).
 
@@ -35,13 +35,9 @@ PostgreSQL 18 is the minimum because names and emails use a case-insensitive ICU
 
 ## Knobs
 
-| Setting | Default | Sets |
-|---|---|---|
-| **`Persistence:ConnectionString`** | none, required | The database |
-| **`Persistence:SaveWorkers`** | 4 | Workers applying work, at least one |
-| **`Persistence:FirstRetryDelay`** | 100 ms | The first wait before a retry |
-| **`Persistence:MaxRetryDelay`** | 30 s | The longest wait between retries |
-| **`Persistence:FirstIdBlockTimeout`** | 30 s | How long start-up waits for the first block of character ids |
+Persistence's settings, with their defaults and what the host checks, are on [Host settings](Host-settings#persistence).
+
+`Persistence:ConnectionString` is the one setting with no default: the database, and a secret the server never logs. `Persistence:SaveWorkers` is how many queue workers apply work at once. Failed work waits `Persistence:FirstRetryDelay` before its first retry, doubling each time up to `Persistence:MaxRetryDelay`, so the first can't be longer than the longest. Start-up fails if the first block of character ids hasn't come within `Persistence:FirstIdBlockTimeout`.
 
 ## Vocabulary
 

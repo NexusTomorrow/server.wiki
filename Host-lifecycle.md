@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
 
 The server process from start to stop: its two verbs, the settings it checks, the order it starts in and the order it stops in. Why it's built this way is on [Host](Host), and running it is on [Running a server](Running-a-server).
 
@@ -11,20 +11,7 @@ The server process from start to stop: its two verbs, the settings it checks, th
 
 ## Settings
 
-Settings come from `appsettings.json`, then the environment (with `__` for `:`), then the command line. Every settings class is checked when the host starts, before anything touches the database, and a setting that fails stops it with the setting's name, never its value. Among the checks:
-
-| Setting | Must be |
-|---|---|
-| **`Persistence:ConnectionString`** | Set |
-| **`Gateway:UnknownAccountSecret`** | At least 32 bytes, in base64 |
-| **`Gateway:WorldPublicAddress`** | An IPv4 address |
-| **The three client ports** | Different from each other |
-| **`Realm:Id`** | 1 to 16,383: the character list carries it in 14 bits, and the client refuses 0 on a character's unit |
-| **`Maps:TickMs`** | 25, 50, 125 or 250 |
-| **`Maps:ReplicationEveryTicks`** | At least 1, with the update interval it makes 25 to 1,000 ms |
-| **`Realm:Name`** | Set |
-
-Each system's settings are on its own page: [Gateway](Gateway#knobs), [Owners](Owners#knobs), [Map scheduler](Map-scheduler#knobs), [Persistence](Persistence#knobs), [Command layer](Command-layer#knobs).
+Settings come from `appsettings.json`, then the environment (with `__` for `:`), then the command line. Every settings class is checked when the host starts, before it listens and before anything touches the database, and a setting that fails stops it with the setting's name, never its value. Every check is on [Host settings](Host-settings): each setting's in its Must be column, and a rule that spans two settings in a sentence under its section.
 
 ## Start-up
 
@@ -66,7 +53,7 @@ If any of steps 3 to 6 fails, the scheduler is stopped, the owners already start
 |---|---|
 | The program and the `migrate` verb | `Source/NexusTomorrow.Server/Program.cs`, `Source/NexusTomorrow.Server/ServerHost.cs` |
 | Start-up and shutdown | `Source/NexusTomorrow.Server/CoreLifetime.cs` |
-| Settings checks | `Source/NexusTomorrow.Server/OptionsValidation.cs` |
+| Settings checks | `Source/NexusTomorrow.Settings/`; each section's rules sit on its settings class |
 | The console and the watchdog service | `Source/NexusTomorrow.Server/ConsoleFrontEnd.cs`, `Source/NexusTomorrow.Server/OwnerWatchdogService.cs` |
 | Default settings | `Source/NexusTomorrow.Server/appsettings.json` |
 | Tests | `Tests/NexusTomorrow.Server.Tests/` |
