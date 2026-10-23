@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![dev c3409ba](https://img.shields.io/badge/dev-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
 
 The declaration language: the attributes a message is declared in, how they combine, how the irregular shapes are declared, and what the source generator writes or refuses. How the pieces hook together is on [Codec](Codec).
 
@@ -40,6 +40,7 @@ public sealed partial class Client009A
 | **`[Pad(n)]`** | A `Pad` field | Zeros on write, skipped on read |
 | **`[NotOnWire]`** | Any member | Left out of the layout |
 | **`[Verified(rung)]`** | A message | Nothing on the wire: how far the message has been checked against the client |
+| **`[VerifiedMember]`** | A member | Nothing on the wire: its meaning is established twice and written in its summary, so the server may set it |
 
 ### How they combine
 
@@ -49,6 +50,21 @@ public sealed partial class Client009A
 - **A message can sit inside another layout,** as a member or a list element, since the client nests whole message bodies in lists (`0x0260` carries a list of `0x025F` bodies), unless it holds an aligned blob, which needs the byte boundary only a message's start guarantees.
 - **A union's selector comes from its arm.** The writer takes the selector value from the arm's `[UnionCase]` and sets the selector to match, so the two can't disagree. A `[UInt(n)]` selector carries its cases' unsigned bits even on a signed type; an `[SInt(n)]` selector compares its cases as signed numbers. One selector serves exactly one union.
 - **A value or count that doesn't fit its field throws a `CodecException`,** and so does a read past the end of a message's body or an unknown selector.
+
+### Verified members
+
+A message at `Purpose` may be sent once every member the server sets is marked `[VerifiedMember]`. A test fails a mark on a member with no summary. The generator judges a message member by member:
+
+| Member | Passes when |
+|---|---|
+| **Unmarked** | It holds its whole value at the default: zero, false, an empty string or list, a struct or union at its defaults |
+| **Marked, holding a nested layout** | Every member of that layout passes in turn, element by element in an array |
+| **Marked, a value** | Always |
+| **A count or a union's selector** | Judged through the array or union it describes, since the writer derives it |
+| **A marked union** | Its chosen arm passes by that arm's own marks; while its selector is unmarked, only its first arm may be chosen |
+| **An unmarked union** | It holds its first arm at its defaults |
+
+The [send gate](Gateway-gate#going-out) runs the check before a message is serialized, and names the first member that fails.
 
 ### Irregular shapes
 
@@ -72,7 +88,8 @@ For each declared type, the generator writes:
 - a reader and a writer, `ref struct`s over spans, least significant bit first, as the client reads and writes;
 - its size in bits, and a constant for a fixed layout;
 - the widths on its empty path, and its full layout tree as `WireLayout.TreeText` ([Codec layout tree](Codec-layout-tree));
-- `[WireLayoutData]`, so a struct declared in another assembly nests into its holder's tree.
+- `[WireLayoutData]`, so a struct declared in another assembly nests into its holder's tree;
+- its send check, `FindUnverifiedValue`, which names the first set member that isn't verified, and `IsDefault`.
 
 One registry per assembly, `WireMessages`, holds every message's layout and a factory per direction keyed by opcode. The write path allocates nothing: the size picks a pooled buffer, and the writer fills a span. An aligned blob's alignment counts as a width on the empty path, since the writer emits it.
 

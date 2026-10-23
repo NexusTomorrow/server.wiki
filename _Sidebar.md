@@ -15,8 +15,8 @@
 - [Persistence](Persistence)
 - [Command layer](Command-layer)
 - [Harness](Harness)
-- [Map scheduler design](Map-scheduler-design)
-- [Timer wheel design](Timer-wheel-design)
+- [Map scheduler](Map-scheduler)
+- [Timer wheel](Timer-wheel)
 
 **The protocol**
 

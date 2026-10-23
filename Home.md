@@ -1,4 +1,4 @@
-![index, committed](https://img.shields.io/badge/index-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
+![index, committed](https://img.shields.io/badge/index-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781)
 
 NexusTomorrow is a server for the WildStar client, build 16042 (the game's final patch), written in C# on .NET 10. It started from [NexusForever](https://github.com/NexusForever/NexusForever)'s `game_rework` branch and builds its own server core. Today a real client logs in through it and creates characters; entering the world comes next.
 
@@ -31,12 +31,12 @@ Grouped by area, each with its kind: guides give steps, references give facts to
 - [Roadmap](Roadmap) (design) - the six build steps, milestone one exactly, and where each step stands.
 - [Host](Host) (explanation), with [Host lifecycle](Host-lifecycle) (reference), and [Host design](Host-design) (design) - the one process: its composition, the settings it checks at start, `migrate`, and the order it starts and stops in.
 - [Gateway](Gateway) (explanation), with [Gateway connections](Gateway-connections), [Gateway sign-on](Gateway-sign-on), [Gateway gate](Gateway-gate), [Gateway limits](Gateway-limits) and [Gateway opcode table](Gateway-opcode-table) (reference), and [Gateway design](Gateway-design) (design) - the client ports and every connection: sign-on, the gate every message passes, the opcode table and each of its rows, keys and limits.
-- [Owners](Owners) (explanation), with [Owners base](Owners-base), [Owners account](Owners-account) and [Owners realm](Owners-realm) (reference), and [Owners design](Owners-design) (design) - one thread per owner over its message queue: the account, realm and map owners, the watchdog, and the protocols between owners.
-- [Map scheduler design](Map-scheduler-design) (design) - every map ticked to its own deadline on a shared pool or a thread of its own, missed ticks skipped, the tick and the update interval.
-- [Timer wheel design](Timer-wheel-design) (design) - every rule in milliseconds: each owner's timers, waits and cooldowns, fired in order without allocating.
+- [Owners](Owners) (explanation), with [Owners base](Owners-base), [Owners account](Owners-account), [Owners realm](Owners-realm) and [Owners map](Owners-map) (reference), and [Owners design](Owners-design) (design) - one thread per owner over its message queue: the account, realm and map owners, the watchdog, how a character passes from the realm to its world's map and back, and the protocols between owners.
+- [Map scheduler](Map-scheduler) (explanation), with [Map scheduler ticks](Map-scheduler-ticks) and [Map scheduler metrics](Map-scheduler-metrics) (reference), and [Map scheduler design](Map-scheduler-design) (design) - every map ticked to its own deadline on a shared pool or a thread of its own, missed ticks skipped, the tick and the update interval.
+- [Timer wheel](Timer-wheel) (explanation), with [Timer wheel rules](Timer-wheel-rules) (reference), and [Timer wheel design](Timer-wheel-design) (design) - every rule in milliseconds: each owner's timers fired in order without allocating, and the cooldowns still to build.
 - [Persistence](Persistence) (explanation), with [Persistence schemas](Persistence-schemas) and [Persistence write-behind](Persistence-write-behind) (reference), and [Persistence design](Persistence-design) (design) - one PostgreSQL 18 database with a schema per owner, character id blocks, and the write-behind queue that keeps every key's work in order.
 - [Command layer](Command-layer) (explanation), with [Command layer dispatcher](Command-layer-dispatcher) and [Command layer commands](Command-layer-commands) (reference), and [Command layer design](Command-layer-design) (design) - typed admin commands, checked on the server and audited, and every command with its permission.
-- [Harness](Harness) (explanation), with [Harness server](Harness-server) and [Harness scenarios](Harness-scenarios) (reference), and [Harness design](Harness-design) (design) - the real server in-process with headless clients, and the pregame scenarios.
+- [Harness](Harness) (explanation), with [Harness server](Harness-server) and [Harness scenarios](Harness-scenarios) (reference), and [Harness design](Harness-design) (design) - the real server in-process with headless clients, its stepped maps, and the pregame and world scenarios.
 
 ### The protocol
 

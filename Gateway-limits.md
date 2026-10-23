@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![dev c3409ba](https://img.shields.io/badge/dev-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
 
 The limits the gateway holds at its ports, and what it logs. Each limit's setting is on [Gateway](Gateway#knobs), and a message's own rate limit is on [Gateway gate](Gateway-gate#the-rate-limit).
 
@@ -8,9 +8,10 @@ The limits the gateway holds at its ports, and what it logs. Each limit's settin
 |---|---|
 | **Connections per address** | Each listener's handler takes a slot from the per-address limit, refuses a connection past it, and hands the rest to their connection class |
 | **Frame size** | A frame longer than `MaxClientFrameBytes`, or shorter than its own header, ends the connection, judged before the body arrives |
+| **A message's body** | An opcode table row may set a largest body; a message over it ends the session before its body is read ([Gateway gate](Gateway-gate)) |
 | **Time to log in** | Every connection has `PreAuthTimeout` to complete a login. After a grant there's no idle limit yet |
 | **Login attempts** | Limited per address per minute, IPv4 and its IPv6-mapped form counted as one. A refused attempt doesn't extend the wait |
-| **The outbound queue** | A session's queue is bounded, and a full one ends the connection |
+| **The outbound queue** | A session's queue is bounded and holds each message already serialized. A send to a full queue ends the connection, unless its writer has already stopped |
 | **Disconnecting** | What's already queued is sent, then the connection gets `DisconnectGrace` before it's closed by force, so a client that stops reading can't hold it open |
 
 ## Logging

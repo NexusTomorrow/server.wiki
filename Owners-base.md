@@ -1,10 +1,10 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![dev c3409ba](https://img.shields.io/badge/dev-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
 
 The owner base every owner runs on, and the watchdog that reports a stalled one. How owners fit the server is on [Owners](Owners).
 
 ## The owner base
 
-An owner is a class holding one side of the game, run by one background thread that drains one message queue.
+An owner is a class holding one side of the game, run by one background thread that drains one message queue. The account and realm owners run on this base; a map owner drains its queues on its own tick instead, on the [map scheduler](Map-scheduler) ([Owners map](Owners-map)).
 
 | Operation | Does |
 |---|---|
@@ -20,7 +20,7 @@ Anything that needs the database goes to the write-behind queue as work and come
 | Holds | Value |
 |---|---|
 | **How often it checks** | Once a second, on the host's clock |
-| **What it asks** | How many messages each owner has handled |
+| **What it asks** | How many messages each owner has handled, or for a map how many ticks it has completed, of every owner that exists at the check, so maps are watched while they exist |
 | **What it reports** | An owner with messages waiting that hasn't handled one for 10 seconds, logged as stalled, and again while it lasts |
 | **What it never does** | Stop or restart an owner |
 

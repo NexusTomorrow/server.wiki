@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![dev c3409ba](https://img.shields.io/badge/dev-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
 
 How persistence works as built, and why: one database with a schema per owner, and a queue that carries every owner's work to it so no owner ever waits. The facts to look up are on [Persistence schemas](Persistence-schemas) and [Persistence write-behind](Persistence-write-behind); what's still to build is on [Persistence design](Persistence-design).
 
@@ -31,6 +31,7 @@ PostgreSQL 18 is the minimum because names and emails use a case-insensitive ICU
 | Idea | What killed it |
 |---|---|
 | **`citext` for names and emails** | An ICU collation does the same job, and PostgreSQL 18 lets `LIKE` work on it |
+| **Clearing dirty state before the commit confirms** | A failed write then loses the change silently |
 
 ## Knobs
 
@@ -53,7 +54,7 @@ PostgreSQL 18 is the minimum because names and emails use a case-insensitive ICU
 ## Known edges
 
 - Work that fails for a reason other than the database retries forever, blocking its keys; [Persistence write-behind](Persistence-write-behind) has the detail.
-- The `content` schema and the load workers come later ([Persistence design](Persistence-design)).
+- The `content` schema, load workers of their own and transfers come later ([Persistence design](Persistence-design)).
 
 ## Where the code lives
 

@@ -1,14 +1,14 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e77816e7781) [![dev 737a7d0](https://img.shields.io/badge/dev-737a7d0-6e7781)](https://github.com/NexusTomorrow/server/commit/737a7d0) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39092971388)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
 
-How to run the server on your own machine and log in with your own client. Today it takes the client from the login screen to character select and character creation; entering the world comes with the next stage.
+How to run the server on your own machine and log in with your own client. Today it takes the client from the login screen into the world, where your character stands and moves alone; other players come with the next stage.
 
 ## What you'll have
 
-A server on your machine that your WildStar 16042 client logs in to, where you can create and delete characters. Everything listens on `127.0.0.1` unless you configure otherwise.
+A server on your machine that your WildStar 16042 client logs in to, where you can create a character, enter the world, move around and log out, and come back where you stood. Everything listens on `127.0.0.1` unless you configure otherwise.
 
 ## How it works, briefly
 
-The server is one process. Your client signs on, logs in and reaches character select through it, and everything is saved to PostgreSQL. Character creation reads two of your client's own tables, so you extract them first with `MapGenerator`. [Host](Host) has what happens at start-up and shutdown, and the [server core design](Server-core-design) has the rest.
+The server is one process. Your client signs on, logs in, reaches character select and enters the world through it, and everything is saved to PostgreSQL. Character creation and the list of worlds a character can enter come from your client's own tables, so you extract them first with `MapGenerator`. [Host](Host) has what happens at start-up and shutdown, and the [server core design](Server-core-design) has the rest.
 
 ## Before you start
 
@@ -40,21 +40,33 @@ The server is one process. Your client signs on, logs in and reaches character s
    $env:Content__ClientDataPath = "<the folder MapGenerator wrote>"
    ```
 
-   Without it, character creation offers nothing.
-5. **Start the server:**
+   Without it, character creation offers nothing and no world can be entered.
+5. **Give each faction a start location:** the world it starts in, a zone and a point in that world, all taken from your own client's data. A character enters only an open-world map, and the four classic starting zones are open world; the server warns at start-up about a start location it can't host. For one faction:
+
+   ```powershell
+   $env:Realm__StartLocations__0__FactionId = "<faction id>"
+   $env:Realm__StartLocations__0__WorldId = "<world id>"
+   $env:Realm__StartLocations__0__ZoneId = "<zone id>"
+   $env:Realm__StartLocations__0__X = "<x>"
+   $env:Realm__StartLocations__0__Y = "<y>"
+   $env:Realm__StartLocations__0__Z = "<z>"
+   ```
+
+   The next faction takes `__1__`, and so on.
+6. **Start the server:**
 
    ```powershell
    dotnet run --project Source/NexusTomorrow.Server
    ```
 
-6. **Create an account** at the server's console:
+7. **Create an account** at the server's console:
 
    ```text
    account create <email> <password>
    ```
 
    Quote a password that has spaces. `help` lists the commands, and [Command layer commands](Command-layer-commands) has every one.
-7. **Start your client with `ClientConnector`,** pointed at `127.0.0.1`, and log in with that account. Copy `ClientConnector` into your client's `Client64` folder, beside the client; you can start it from there or from a shortcut. On its first run it asks for the host and language and saves them beside itself, and after that it starts the client straight away.
+8. **Start your client with `ClientConnector`,** pointed at `127.0.0.1`, and log in with that account. Copy `ClientConnector` into your client's `Client64` folder, beside the client; you can start it from there or from a shortcut. On its first run it asks for the host and language and saves them beside itself, and after that it starts the client straight away.
 
 ## Settings
 
@@ -66,15 +78,18 @@ Settings come from `appsettings.json`, then the environment (with `__` for `:`),
 | **`Gateway:UnknownAccountSecret`** | none | Unknown accounts' stand-in credentials |
 | **`Content:ClientDataPath`** | none | Your extracted tables |
 | **`Gateway:WorldPublicAddress`** | `127.0.0.1` | The address your client reaches the world on |
-| **`Realm:Name`**, **`Realm:Id`** | `NexusTomorrow`, `1` | How the realm presents itself |
+| **`Realm:StartLocations`** | none | Where each faction's new characters stand |
+| **`Realm:Name`**, **`Realm:Id`** | `NexusTomorrow`, `1` | How the realm presents itself; the id is 1 to 16,383 |
 | **`Realm:MaxCharactersPerAccount`** | `12` | Characters per account |
 
-Each system's full list is on its own page: [Gateway](Gateway#knobs), [Owners](Owners#knobs), [Persistence](Persistence#knobs), [Host](Host#knobs).
+Each system's full list is on its own page: [Gateway](Gateway#knobs), [Owners](Owners#knobs), [Map scheduler](Map-scheduler#knobs), [Persistence](Persistence#knobs), [Host](Host#knobs).
 
 ## What to expect
 
 - Logging in takes you to character select.
-- A character you create appears in the list. The client then selects it by itself and plays its opening cinematic, and after that it waits, because there's no world to enter yet.
+- A character you create appears in the list. The client then selects it by itself, plays its opening cinematic, and enters the world at its faction's start location.
+- You can walk, run, jump and turn; dash and sprint don't work yet. You're alone: other players and creatures come next, and your character shows as a plain silhouette, with no face, hair or gear yet.
+- Log Out at the Escape menu returns you to character select; Exit Game quits. Either way, or closing the client, saves where you stood, and you enter there next time.
 
 ## Troubleshooting
 
@@ -84,10 +99,12 @@ Each system's full list is on its own page: [Gateway](Gateway#knobs), [Owners](O
 | **"run `NexusTomorrow.Server migrate` first"** | Run step 3 again |
 | **The server won't start, waiting on its first character ids** | Check the database is up and the connection string reaches it |
 | **Creation offers no options** | Set `Content:ClientDataPath` to the folder holding `tbl`, and restart |
+| **Selecting a character fails** | Its world has no map: check its faction's start location names an open-world map, and the server's start-up warnings. A character made before the world could be entered stands in world 0, which no map hosts |
 | **The original launcher opens instead of the game** | Start the client with `ClientConnector`: the client only connects to a server when its command line begins with `/auth` |
 | **Logins are refused** | The database is unreachable; `server status` at the console says so |
 | **`ClientConnector` says it can't find the client** | Copy it into your client's `Client64` folder, beside the client |
 | **You want to see what the client and server exchange** | Set `Logging__LogLevel__NexusTomorrow.Gateway` to `Debug` and restart: every message in and out is logged by opcode and name, never its values |
+| **You want to see the map tick rate** | Run `dotnet-counters monitor --name NexusTomorrow.Server --counters NexusTomorrow.Maps`; [Map scheduler metrics](Map-scheduler-metrics) has what healthy looks like |
 
 ## Quick reference
 

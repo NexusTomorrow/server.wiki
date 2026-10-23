@@ -1,16 +1,16 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781)
 
-The design for what's still to build in persistence: the `content` schema and the console's settings, loads on workers of their own, saves as change sets, and transfers that are never half done. Step 3's first stage built the `account`, `realm` and `ops` schemas and the write-behind queue, described on [Persistence](Persistence) and its references; this page holds the rest, and [Roadmap](Roadmap) says how far it has got.
+The design for what's still to build in persistence: the `content` schema and the console's settings, loads on workers of their own, every owner's state saved as change sets, and transfers that are never half done. Step 3's first and second stages built the `account`, `realm` and `ops` schemas, the write-behind queue, a character's load and the save of where it stands, described on [Persistence](Persistence) and its references; this page holds the rest, and [Roadmap](Roadmap) says how far it has got.
 
 ## The idea
 
 ### In short
 
-Every owner's reads, not only its writes, go through the queue, so no owner waits on the database once the server runs. An owner snapshots what changed into a change set, and a change counts as saved only once its commit is confirmed. A transfer between characters or owners commits in one transaction, or not at all.
+Loads get workers of their own, so a busy save queue never delays a login. Every piece of an owner's state saves the way a character's location already does, as a change set whose dirty mark clears only once its commit is confirmed. A transfer between characters or owners commits in one transaction, or not at all.
 
 ### Why
 
-Maps hold characters for hours and save them as they change, and trades, mail and the storefront move things between characters and between owners. Each needs its loads ordered behind the saves they depend on, and every transfer whole.
+Trades, mail and the storefront move things between characters and between owners. A transfer saved as two writes can be half done, and that's how items get duplicated.
 
 ## Decisions
 
@@ -20,14 +20,11 @@ Maps hold characters for hours and save them as they change, and trades, mail an
 
 **Ids come from sequences in blocks** of `IdBlockSize`, handed out in memory and refilled off the tick, so an id exists before the save does. Each sequence steps by the block size, so one fetch is one block.
 
-**No owner waits on the database once the server runs.** Owners ask, workers read, and the results come back as messages; only loading at start-up, before an owner ticks, is exempt. The character list and the full load at character select run on load workers. Each load carries a ticket, so a result nobody still wants is dropped, and the result arrives as a message rather than an `await` on the realm's thread, so the realm can't skip re-checking what changed while it waited. The account owner's entitlements and a housing map's plot load the same way, and a map receives its character in the handoff.
+**Loads run on load workers,** apart from the save workers. The account owner's entitlements and a housing map's plot load the same way a character does: ticketed, arriving as a message.
 
-**A dirty mark clears only when its commit is confirmed.** An owner snapshots its dirty state on its own thread into an immutable change set and hands it to the write-behind queue, where a save worker applies it in one transaction.
+**Every owner's dirty state saves as a change set.** An owner snapshots what changed on its own thread into an immutable change set naming the keys it touches (character, account, guild, plot), and its dirty mark clears only when the commit is confirmed. A newer snapshot merges into a waiting save for the same key, carrying both dirty sets.
 
-**The queue keeps saves and loads in order.** Every change set names the persistent keys it touches: character, account, guild, plot.
-
-- **One database operation per key is in flight.** A load queues behind any save for the same character, and a newer snapshot merges into a waiting save for the same key, carrying both dirty sets. A transfer that touches several keys never merges.
-- **Transfers are all or nothing.** A trade is one change set holding both characters, committed before either client hears about it. Escrow and account spend commit both owners' rows in one transaction.
+**Transfers are all or nothing.** A trade is one change set holding both characters, committed before either client hears about it, and it never merges. Escrow and account spend commit both owners' rows in one transaction.
 
 The connection pool is sized to the workers plus the console. What survives a crash: everything committed. What's lost: anything since the last commit, bounded by the save interval. Transfers are never half done.
 
@@ -46,7 +43,6 @@ The connection pool is sized to the workers plus the console. What survives a cr
 
 | Idea | What killed it |
 |---|---|
-| **Clearing dirty state before the commit confirms** | A failed write then loses the change silently |
 | **Saving a transfer as two saves** | The one save-ordering item duplication on record in another game server came from exactly that |
 
 ## Verification status

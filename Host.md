@@ -1,18 +1,21 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![dev c3409ba](https://img.shields.io/badge/dev-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
 
-How the host works as built, and why: the one process that composes the server, checks its settings and the database before it listens, and starts and stops everything in order. The steps are on [Host lifecycle](Host-lifecycle), running it is on [Running a server](Running-a-server), and what's still to build is on [Host design](Host-design).
+How the host works as built, and why: the one process that composes the server, checks its settings and the database before it listens, and starts and stops everything in order. The steps are on [Host lifecycle](Host-lifecycle), running it is on [Running a server](Running-a-server), and how it was designed on [Host design](Host-design).
+
+> [!NOTE]
+> **This page and [Host lifecycle](Host-lifecycle) replace [Host design](Host-design),** whose every decision is built.
 
 ## How it fits together
 
 ### The shape
 
-**One process, one composition root.** `NexusTomorrow.Server` is one ASP.NET Core process. Its composition root registers the owners, persistence, the gateway's pieces and the command layer once, and the [harness](Harness) builds the same host in-process with its own settings.
+**One process, one composition root.** `NexusTomorrow.Server` is one ASP.NET Core process. Its composition root registers the owners, the maps and their scheduler, persistence, the gateway's pieces and the command layer once, and the [harness](Harness) builds the same host in-process with its own settings.
 
 **Settings are checked before anything else.** Every settings class is checked when the host starts, before anything touches the database, so a setting it can't use stops the start with the setting's name, never its value.
 
 **Migrating is its own step.** The server refuses to start while a schema has migrations pending, and `NexusTomorrow.Server migrate` applies them and exits.
 
-**Start-up builds from the back.** The write-behind queue starts first, then the owners behind it, and only then the listeners, so nothing a client can reach runs before what it depends on. Shutdown runs the other way: stop taking work, finish the work already taken, then wait for the database ([Host lifecycle](Host-lifecycle)).
+**Start-up builds from the back.** The write-behind queue starts first, then the owners behind it, then the map scheduler, and only then the listeners, so nothing a client can reach runs before what it depends on. Shutdown runs the other way: stop taking connections, stop the maps while the scheduler still ticks so each hands its characters back, stop the owners, then wait for the database ([Host lifecycle](Host-lifecycle)).
 
 **The host keeps the clock.** No code reads the system clock: the host supplies one injected clock, and the harness swaps in a fake one.
 

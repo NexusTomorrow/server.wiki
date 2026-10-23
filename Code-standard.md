@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e77816e7781) [![dev 7297572](https://img.shields.io/badge/dev-7297572-6e7781)](https://github.com/NexusTomorrow/server/commit/7297572) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39984722742)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e77816e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/main/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -46,7 +46,7 @@ One level of indentation less in every file, and the default in .NET's own templ
 
 Every public type and member gets a `/// <summary>`, except in data declarations. Game table row models and enums document the type, and a member only when its name can't carry its meaning: units, a bit layout, why an unknown value is still unknown. Ten thousand summaries saying "The item id." would be noise that drifts.
 
-Wire messages are documented by how far they've been checked against the client, because their documentation is what that check found. A message at the `Purpose` rung has a name for what it does in place of its neutral number, and a summary on its type. At `Fields`, every wire member of every layout it reaches has a summary too, whatever its accessibility, and a member that keeps its neutral `Unknown<n>` name begins its summary with "The client gives this value no meaning." The registry verification tests hold every message to its rung, so the compiler's missing-summary warning, CS1591, doesn't govern wire declarations. A message nobody has checked carries no documentation rather than a guess.
+Wire messages are documented by how far they've been checked against the client, because their documentation is what that check found. A message at the `Purpose` rung has a name for what it does in place of its neutral number, and a summary on its type. At `Fields`, every wire member of every layout it reaches has a summary too, whatever its accessibility, and a member that keeps its neutral `Unknown<n>` name begins its summary with "The client gives this value no meaning." A member marked `[VerifiedMember]`, below `Fields`, has a summary too. The registry verification tests hold every message to its rung and every mark to its summary, so the compiler's missing-summary warning, CS1591, doesn't govern wire declarations. A message nobody has checked carries no documentation rather than a guess.
 
 ### Sealed by default
 
@@ -80,7 +80,7 @@ A rule that genuinely doesn't fit some code is switched off for that code, in `.
 
 ### A switch per project
 
-Code that runs on every tick or for every message is held to more than the general rules, because at 40 ticks a second on every busy map, an allocation or a blocking call isn't a style problem. A project opts in with `<HotPath>true</HotPath>`. `Directory.Build.targets` then adds the banned-API analyser with the list in `Build/HotPath/BannedSymbols.txt`, and raises the performance rules to errors through `Build/HotPath/HotPath.globalconfig`. The codec and the transport set it; the map tick, replication, the session writer and the timer wheel join them when the core is built.
+Code that runs on every tick or for every message is held to more than the general rules, because at 40 ticks a second on every busy map, an allocation or a blocking call isn't a style problem. A project opts in with `<HotPath>true</HotPath>`. `Directory.Build.targets` then adds the banned-API analyser with the list in `Build/HotPath/BannedSymbols.txt`, and raises the performance rules to errors through `Build/HotPath/HotPath.globalconfig`. The codec, the transport and the maps set it, so the map tick and the timer wheel are held to it; the session writer and replication are still to join them.
 
 | Banned | Why |
 |---|---|

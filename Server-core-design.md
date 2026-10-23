@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781)
 
 The design for the server core we're building: how one process splits the game between owners, how every message is declared, how state reaches the database, how the core is hosted, and how we check all of it against the client. Step 3's first stage, the pregame server, is built and the rest is agreed; [Roadmap](Roadmap) says in what order it gets built and how far along that is. Creature AI, the volume of combat rules and the volume of content are out of scope here: this page fixes their shape, not their contents.
 
@@ -79,7 +79,7 @@ The gateway frames, decrypts and unwraps each message, looks up its opcode's row
 | **`HardUnsentBytesPerSession`** | several times the soft limit | The backlog that drops a session at once |
 | **`ConsoleUrl`** | loopback | Where the admin console listens |
 
-AOI and sleeping cells have their own settings, listed with them below. The gateway's, the owners', persistence's and the map scheduler's knobs, the tick and the update interval among them, are on their own design pages.
+AOI and sleeping cells have their own settings, listed with them below. The gateway's, the owners', persistence's and the map scheduler's knobs, the tick and the update interval among them, are on each system's own pages.
 
 ### The systems
 
@@ -91,8 +91,8 @@ The core is built as these systems. Each one's design is on this page until the 
 | **Gateway** | Client connections: framing, decryption, the opcode table, login, and each session's writer | [Gateway](Gateway), [Gateway design](Gateway-design) |
 | **Codec** | Reads and writes every message from one declaration | [Codec](Codec), [Message audit design](Message-audit-design) |
 | **Owners** | The account, realm and map owners and their message queues | [Owners](Owners), [Owners design](Owners-design) |
-| **Map scheduler** | Runs maps to their deadlines on the pool and dedicated threads | [Map scheduler design](Map-scheduler-design) |
-| **Timer wheel** | Millisecond timers, waits and cooldowns per owner | [Timer wheel design](Timer-wheel-design) |
+| **Map scheduler** | Runs maps to their deadlines on the pool and dedicated threads | [Map scheduler](Map-scheduler), [Map scheduler design](Map-scheduler-design) |
+| **Timer wheel** | Millisecond timers, waits and cooldowns per owner | [Timer wheel](Timer-wheel), [Timer wheel design](Timer-wheel-design) |
 | **Event stream** | Typed game events per owner, dispatched from a queue | [Events and read models](#events-and-read-models) |
 | **Read model** | What a map needs from the realm or account, pushed as refreshes | [Events and read models](#events-and-read-models) |
 | **Entities** | World entities, units, players and creatures, and player components | [Entities, replication and the codec](#entities-replication-and-the-codec) |
@@ -109,13 +109,13 @@ The core is built as these systems. Each one's design is on this page until the 
 
 ## Decisions
 
-The systems step 3 builds first, the host, the gateway, the owners, persistence, the command layer and the harness, have pages of their own, what's built and its design, linked from [the systems](#the-systems). What's below is the rest of the core, and the decisions that span systems.
+The systems step 3 builds first, the host, the gateway, the owners, persistence, the command layer, the harness, the map scheduler and the timer wheel, have pages of their own, what's built and its design, linked from [the systems](#the-systems). What's below is the rest of the core, and the decisions that span systems.
 
 ### Ownership and the tick
 
 **One world.** An open-world zone is one map instance that every player in it shares, never copied into layers, shards or channels, so the people in a place can always see and interact with each other. A crowded zone is answered by making its map's tick cheaper: AOI, update rates, a dedicated thread. Instanced content (dungeons, raids, PvP, housing) stays instanced, as the game designed it. The four classic starting zones are open world in the client's tables, so each is one shared map too; the new-player tutorial and the maps around it carry a marker no continent has, and are likely instanced once it's understood. That makes one map's capacity the ceiling on how many players can gather in one place, and the load test under [Hosting](#hosting) measures exactly that.
 
-The owners themselves, their message queues, how a character passes between them, the protocols between them and what a map's tick does are on [Owners design](Owners-design). How maps share the process, the tick and the update interval included, is on [Map scheduler design](Map-scheduler-design), and how owners keep time on [Timer wheel design](Timer-wheel-design). What follows is the rule for what runs at all.
+The owners themselves, their message queues, how a character passes between them and the protocols between them are on [Owners](Owners), and what a map's tick does on [Owners map](Owners-map). How maps share the process, the tick and the update interval included, is on [Map scheduler](Map-scheduler), and how owners keep time on [Timer wheel](Timer-wheel). Each links its design page for what's still to build. What follows is the rule for what runs at all.
 
 **Only what a player can reach runs.** Each grid cell in a map carries an awake flag, recomputed when a player crosses a cell boundary.
 

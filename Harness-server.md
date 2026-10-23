@@ -1,6 +1,6 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![dev c3409ba](https://img.shields.io/badge/dev-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified YYYY-MM-DD](https://img.shields.io/badge/verified-YYYY--MM--DD-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run YYYY-MM-DD](https://img.shields.io/badge/run-YYYY--MM--DD-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
 
-The harness's moving parts: the harness server and its overrides, the headless client, and the test database. The scenarios that use them are on [Harness scenarios](Harness-scenarios), and why the harness is built this way on [Harness](Harness).
+The harness's moving parts: the harness server and its overrides, the stepped map scheduler, the headless client, and the test database. The scenarios that use them are on [Harness scenarios](Harness-scenarios), and why the harness is built this way on [Harness](Harness).
 
 ## The harness server
 
@@ -12,15 +12,38 @@ The harness server runs the real [host](Host) in the test process with these ove
 | **The ports** | Three free loopback ports |
 | **The console** | Off |
 | **The unknown-account secret** | A random one |
-| **Creation options** | A fixture list with made-up values: one offered, one disabled |
+| **Randomness** | One seeded source, seed 1 unless a scenario passes another |
+| **Creation options** | Three, with made-up values: one offered and one disabled for faction 166, one offered for faction 167 |
+| **Worlds** | World 1 open, world 2 held |
+| **Start locations** | Faction 166 in world 1, zone 3, at (100, 10, -200); faction 167 in held world 2 |
+| **The save interval** | One hour, so a scenario saves only when it means to |
+| **The maps** | The stepped scheduler below, in place of the real one |
 
-It runs commands as the actor `harness`, with every permission. On teardown it waits for every owner's queue to empty before it stops the host, and an owner that stalls fails the scenario that stalled it.
+It runs commands as the actor `harness`, with every permission. On teardown it resumes the maps, waits for every owner's queue and every map's queue to empty, each within 10 s, and stops the host within 30 s. An owner that stalls, or a map whose tick threw, fails the scenario.
+
+## The stepped scheduler
+
+A scenario's maps run on a stepped scheduler instead of the real one, so the test says when the world moves.
+
+| Control | Does |
+|---|---|
+| **Resume** | Runs a background loop: one step, then a short wait, again |
+| **Pause** | Stops the loop, waits for the step in progress, then reports any fault it held |
+| **Tick n** | Runs n steps on the caller's thread |
+| **Tick until** | Steps until a condition holds or a cap is reached |
+
+- **A step is 25 ms of test time:** the clock moves only inside a step, and each step ticks every map that's due, in the order the maps registered.
+- **No stagger:** a map's first deadline is the moment it registers, so a paused scenario is deterministic.
+- **A tick that throws** is caught for that map and the step goes on to the next. The first fault is held and reported once, by the next step, pause or check.
 
 ## The headless client
 
 - **A scripted login** signs on, logs in and enters character select in one call.
 - **A world session** lists, creates, deletes and selects characters, and waits for any message it expects.
-- **Its side of each message** comes from the same declarations as the server's.
+- **Entering the world** is one call: select the character, read the entry messages in the client's order, take control, report the zone, and wait for the end of the loading screen.
+- **Moving** sends one movement message: a position and a facing.
+- **Logging out** sends the request, takes the countdown, confirms, and waits for the return to character select.
+- **Its side of each message** comes from the same declarations as the server's, and a tagged message goes inside `TaggedMessage` (`0x038C`) under its row's tag.
 
 ## The test database
 
@@ -29,10 +52,11 @@ A fresh database is made for each scenario and dropped afterwards, from `NEXUSTO
 ## Known edges
 
 - Free ports are unique within one test process, so two test applications can rarely pick the same just-freed port.
+- The seed isn't logged, so a scenario that passes its own has to say which.
 
 ## Where the code lives
 
 | Piece | Path |
 |---|---|
-| The harness server, headless client and world session | `Tests/NexusTomorrow.Harness/` |
+| The harness server, the stepped scheduler, the headless client and world session | `Tests/NexusTomorrow.Harness/` |
 | Test databases and fakes shared by every test project | `Tests/NexusTomorrow.Testing/` |

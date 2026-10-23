@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![dev c3409ba](https://img.shields.io/badge/dev-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified YYYY-MM-DD](https://img.shields.io/badge/verified-YYYY--MM--DD-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run YYYY-MM-DD](https://img.shields.io/badge/run-YYYY--MM--DD-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
 
 Every scenario the harness runs, and what each proves. The parts they run on are on [Harness server](Harness-server).
 
@@ -8,7 +8,7 @@ Every scenario the harness runs, and what each proves. The parts they run on are
 |---|---|
 | **A scripted login reaches an empty character list** | Sign-on, login and world in one go, on the configured realm |
 | **A mixed-case email logs in to the account** | Case doesn't matter at any step |
-| **A created character appears in the next list** | Create, then select refused for want of a world, then the list |
+| **A created character appears in the next list** | Create, then the list |
 | **A character survives a restart** | A second host on the same database lists it |
 | **Two accounts can't share a name in any case** | The name rule holds across accounts |
 | **A wrong password never reaches the login server** | Sign-on refuses it |
@@ -18,12 +18,29 @@ Every scenario the harness runs, and what each proves. The parts they run on are
 | **A second login replaces the first** | The first session is kicked and closed |
 | **A suspended account is denied** | After `account suspend ... forever` |
 | **Delete removes a character from the list** | The list no longer holds it |
-| **A message with no row is dropped and the session continues** | The gate drops it without ending the session |
+| **A message with no row is dropped and the session continues** | A tagged request with no row is dropped without ending the session |
 | **A created character is committed once the harness has stopped** | The harness's own drain; the host's shutdown wait is proven by the host's tests |
+
+## The world scenarios
+
+| Scenario | Proves |
+|---|---|
+| **A created character enters the world in the client's order** | The entry messages in order, at the start location, with one unit across them |
+| **The zone the client reports is saved when it leaves** | The reported zone is in the character's row after the session ends |
+| **A character re-enters where it stood** | Its moved position and facing come back on the next entry |
+| **A second login enters once the first hands the character back** | With the maps paused, the select waits while the map still holds the character, and completes when they resume |
+| **A character whose world is held can't enter** | The select fails with the general reason, and no map is made |
+| **A world message under another tag ends the session** | The tag check holds |
+| **Stopping the server saves where the character stood** | The zone, position and facing are saved on shutdown |
+| **A steady-state map tick allocates nothing** | A hundred paused steps, none allocating |
+| **A tick that applies the client's movement allocates nothing** | Once warm, applying movement allocates nothing, and the hand-back saves the last position |
+| **A logged-out character can be selected again** | The countdown, the return to character select, and entering again |
+
+The stepped scheduler has a test of its own: a map whose tick throws fails the next step with that fault, while the other maps keep ticking.
 
 ## Known edges
 
-- The world scenarios arrive with step 3's second stage ([Harness design](Harness-design)).
+- The shutdown scenario saves one character; more than one in a map is held by the map's own tests.
 
 ## Where the code lives
 

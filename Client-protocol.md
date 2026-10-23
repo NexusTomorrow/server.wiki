@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 7297572](https://img.shields.io/badge/dev-7297572-6e7781)](https://github.com/NexusTomorrow/server/commit/7297572) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39984722742)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area: pregame's are on [Messages-Pregame](Messages-Pregame), and world entry's on [Messages-WorldEntry](Messages-WorldEntry), [Messages-Entity](Messages-Entity), [Messages-Movement](Messages-Movement) and [Messages-PlayerPath](Messages-PlayerPath).
 
@@ -164,7 +164,7 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 
 ### Leaving
 
-**Logging out.** The client asks to leave the world with `LogoutRequest` (`0x00BF`), the same request however the player chose to leave: whether it was logging out or exiting the game, the client keeps to itself. It can cancel the request with another while it's still counting down. The server's `LogoutCountdown` (`0x0092`) starts the countdown, or cancels the pending request. While a request is pending, the client sends `LogoutConfirm` (`0x00C0`) once: when the countdown ends, or at once when the player confirms.
+**Logging out.** The client asks to leave the world with `LogoutRequest` (`0x00BF`), the same request however the player chose to leave: whether it was logging out or exiting the game, the client keeps to itself. It can cancel the request with another while it's still counting down. The server's `LogoutCountdown` (`0x0092`) starts the countdown, or cancels the pending request. While a request is pending, the client sends `LogoutConfirm` (`0x00C0`) once: when the countdown ends, or at once when the player confirms. Seen with the real client against our own server: after the same exchange, the client goes back to character select when the player chose to log out, and closes when they chose to exit the game.
 
 | Message | Opcode | Taken on | The client |
 |---|---|---|---|
@@ -188,15 +188,14 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 |---|---|
 | **Every message named here but `UnitCreate`, `PlayerState`, `ClientMovement`, `UnitMovement` and `LogoutCountdown`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
 | **`UnitCreate` (`0x0262`), `PlayerState` (`0x025E`), `ClientMovement` (`0x0637`), `UnitMovement` (`0x0638`) and `LogoutCountdown` (`0x0092`)** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields. The server may send the four it sends once every member it sets is verified, and handle the client's `ClientMovement` once every member its handler reads is |
-| **The order and the conditions on each step** | Established from the client. Pregame's are seen with the real client up to character creation; world entry's become the check at milestone one |
+| **The order and the conditions on each step** | Established from the client, and seen with the real client against our own server from login through entering the world, moving and logging out |
 | **Sign-on** | Our own server's, and a real client signs on through it; a text exchange, outside the audit |
-| **The conversation up to character select and creation** | Seen with the real client against our own server; entering the world waits for the map side |
+| **The conversation from login to logging out** | Seen with the real client against our own server: logging in, character select and creation, entering the world, moving, logging out and exiting |
 
 ## Known edges
 
 - Only what the message audit has verified is here; world messages join as their areas are checked.
 - What each routing tag stands for isn't established yet.
-- World entry's order is established from the client, and seen with the real client once step 3's second stage runs.
 
 ## Where the code lives
 
