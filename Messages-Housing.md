@@ -1,39 +1,47 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 7786c4e](https://img.shields.io/badge/dev-7786c4e-6e7781)](https://github.com/NexusTomorrow/server/commit/7786c4e)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 37fccf5](https://img.shields.io/badge/dev-37fccf5-6e7781)](https://github.com/NexusTomorrow/server/commit/37fccf5)
 
 Every message in the Housing area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `7786c4e` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `37fccf5` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
-### `0x010E` Server010E
+### `0x010E` HousingBasics
+
+Tells the client which residence the player is in, and its privacy.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x010E` | server to client | unverified |
+| `0x010E` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 64 | unsigned |
+| `ResidenceId` | 64 | unsigned |
 | `Unknown1` | 64 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| `PrivacyFlags` | 32 | unsigned |
 
-### `0x04DD` Server04DD
+The client raises HousingPrivacyUpdated with bit 0 of the privacy flags.
+
+### `0x04DD` HousingCommunityPlacedResidences
+
+Lists the residences placed in the player's community.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04DD` | server to client | unverified |
+| `0x04DD` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | | the fields below |
-| `Unknown0[].Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0[].Unknown0.Id` | 64 | unsigned |
-| `Unknown0[].Unknown1` | varies | wide string |
-| `Unknown0[].Unknown2` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Residences count` | 32 | unsigned | |
+| `Residences` | | array, counted by `Residences count` | The placed residences. |
+| `Residences[].Unknown0` | | the fields below | The client gives this value no meaning. |
+| `Residences[].Unknown0.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `Residences[].Unknown0.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Residences[].PlayerName` | varies | wide string | The residence's owner, by name: the event's strPlayerName. |
+| `Residences[].PropertyIndex` | 32 | unsigned | The plot it occupies, from 0: the event's nPropertyIndex. |
+
+The client raises HousingCommunityPlacedResidencesListRecieved with each residence's owner and plot.
 
 ### `0x04DE` Server04DE
 
@@ -68,46 +76,48 @@ Every message in the Housing area: its opcode, direction, how far it is verified
 | `Unknown2[].Unknown12` | 64 | unsigned |
 | `Unknown2[].Unknown13` | 14 | unsigned |
 
-### `0x04DF` Server04DF
+### `0x04DF` HousingResidences
+
+Updates the residences the client holds: it adds or refreshes each residence listed, or removes it when the record says so.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04DF` | server to client | unverified |
+| `0x04DF` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | | the fields below |
-| `Unknown0[].Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0[].Unknown0.Id` | 64 | unsigned |
-| `Unknown0[].Unknown1` | 64 | unsigned |
-| `Unknown0[].Unknown2` | 64 | unsigned |
-| `Unknown0[].Unknown3` | 64 | unsigned |
-| `Unknown0[].Unknown4` | 14 | unsigned |
-| `Unknown0[].Unknown5` | 32 | unsigned |
-| `Unknown0[].Unknown6` | varies | wide string |
-| `Unknown0[].Unknown7` | 32 | unsigned |
-| `Unknown0[].Unknown8` | 32 | unsigned |
-| `Unknown0[].Unknown9` | 32 | unsigned |
-| `Unknown0[].Unknown10` | 32 | unsigned |
-| `Unknown0[].Unknown11` | 32 | unsigned |
-| `Unknown0[].Unknown12` | 32 | unsigned |
-| `Unknown0[].Unknown13` | 32 | unsigned |
-| `Unknown0[].Unknown14` | 32 | unsigned |
-| `Unknown0[].Unknown15` | 32 | unsigned |
-| `Unknown0[].Unknown16` | 32 | unsigned |
-| `Unknown0[].Unknown17` | 32 | unsigned |
-| `Unknown0[].Unknown18` | 32 | unsigned |
-| `Unknown0[].Unknown19[0]` | 64 | unsigned |
-| `Unknown0[].Unknown19[1]` | 64 | unsigned |
-| `Unknown0[].Unknown19[2]` | 64 | unsigned |
-| `Unknown0[].Unknown19[3]` | 64 | unsigned |
-| `Unknown0[].Unknown19[4]` | 64 | unsigned |
-| `Unknown0[].Unknown19[5]` | 64 | unsigned |
-| `Unknown0[].Unknown19[6]` | 64 | unsigned |
-| `Unknown0[].Unknown19[7]` | 64 | unsigned |
-| `Unknown0[].Unknown20` | 1 | unsigned |
+| `Residences count` | 32 | unsigned |
+| `Residences` | | array, counted by `Residences count` |
+| `Residences[].Id` | | the fields below |
+| `Residences[].Id.RealmId` | 14 | unsigned |
+| `Residences[].Id.Id` | 64 | unsigned |
+| `Residences[].Unknown1` | 64 | unsigned |
+| `Residences[].OwnerId` | 64 | unsigned |
+| `Residences[].OwnerGuildId` | 64 | unsigned |
+| `Residences[].Kind` | 14 | unsigned |
+| `Residences[].Unknown5` | 32 | unsigned |
+| `Residences[].PropertyName` | varies | wide string |
+| `Residences[].PropertyInfoId` | 32 | unsigned |
+| `Residences[].Unknown8` | 32 | unsigned |
+| `Residences[].Unknown9` | 32 | unsigned |
+| `Residences[].Unknown10` | 32 | unsigned |
+| `Residences[].Unknown11` | 32 | unsigned |
+| `Residences[].Unknown12` | 32 | unsigned |
+| `Residences[].Unknown13` | 32 | unsigned |
+| `Residences[].Unknown14` | 32 | unsigned |
+| `Residences[].Unknown15` | 32 | unsigned |
+| `Residences[].Flags` | 32 | unsigned |
+| `Residences[].HarvestSplit` | 32 | unsigned |
+| `Residences[].GardenSplit` | 32 | unsigned |
+| `Residences[].Unknown19[0]` | 64 | unsigned |
+| `Residences[].Unknown19[1]` | 64 | unsigned |
+| `Residences[].Unknown19[2]` | 64 | unsigned |
+| `Residences[].Unknown19[3]` | 64 | unsigned |
+| `Residences[].Unknown19[4]` | 64 | unsigned |
+| `Residences[].Unknown19[5]` | 64 | unsigned |
+| `Residences[].Unknown19[6]` | 64 | unsigned |
+| `Residences[].Unknown19[7]` | 64 | unsigned |
+| `Residences[].Removed` | 1 | unsigned |
 
 ### `0x04E1` Server04E1
 
@@ -180,169 +190,205 @@ Every message in the Housing area: its opcode, direction, how far it is verified
 | `Unknown1[].Unknown6` | 32 | unsigned |
 | `Unknown1[].Unknown7` | 32 | unsigned |
 
-### `0x0507` Server0507
+### `0x0507` HousingNeighbors
+
+Lists the player's neighbors.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0507` | server to client | unverified |
+| `0x0507` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | 64 | unsigned |
-| `Unknown0[].Unknown1` | 64 | unsigned |
-| `Unknown0[].Unknown2` | | the fields below |
-| `Unknown0[].Unknown2.RealmId` | 14 | unsigned |
-| `Unknown0[].Unknown2.Id` | 64 | unsigned |
-| `Unknown0[].Unknown3` | 32 | unsigned |
+| `Neighbors count` | 32 | unsigned |
+| `Neighbors` | | array, counted by `Neighbors count` |
+| `Neighbors[].Unknown0` | 64 | unsigned |
+| `Neighbors[].Unknown1` | 64 | unsigned |
+| `Neighbors[].CharacterId` | | the fields below |
+| `Neighbors[].CharacterId.RealmId` | 14 | unsigned |
+| `Neighbors[].CharacterId.Id` | 64 | unsigned |
+| `Neighbors[].Permission` | 32 | unsigned |
 
-### `0x0508` Server0508
+The client skips a record for the player's own character.
+
+### `0x0508` HousingVendorList
+
+Lists what a residence's vendor offers.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0508` | server to client | unverified |
+| `0x0508` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | 64 | unsigned |
-| `Unknown0[].Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown2` | 32 | unsigned |
-| `Unknown0[].Unknown3` | 32 | unsigned |
+| `Items count` | 32 | unsigned |
+| `Items` | | array, counted by `Items count` |
+| `Items[].Unknown0` | 64 | unsigned |
+| `Items[].PlugItemId` | 32 | unsigned |
+| `Items[].Unknown2` | 32 | unsigned |
+| `Items[].Unknown3` | 32 | unsigned |
 | `Unknown1` | 2 | unsigned |
 
-### `0x0514` Server0514
+### `0x0514` HousingNeighborInviteReceived
+
+Tells the player of an invitation to be someone's neighbor.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0514` | server to client | unverified |
+| `0x0514` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | | the fields below |
 | `Unknown0.RealmId` | 14 | unsigned |
 | `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | varies | wide string |
+| `InviterName` | varies | wide string |
 
-### `0x0519` Server0519
+The client keeps the invitation and raises HousingNeighborInviteRecieved with the inviter's name.
+
+### `0x0519` HousingNeighborUpdate
+
+Changes one of the player's neighbors.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0519` | server to client | unverified |
+| `0x0519` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 64 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
-| `Unknown0.Unknown2` | | the fields below |
-| `Unknown0.Unknown2.RealmId` | 14 | unsigned |
-| `Unknown0.Unknown2.Id` | 64 | unsigned |
-| `Unknown0.Unknown3` | 32 | unsigned |
+| `Neighbor` | | the fields below |
+| `Neighbor.Unknown0` | 64 | unsigned |
+| `Neighbor.Unknown1` | 64 | unsigned |
+| `Neighbor.CharacterId` | | the fields below |
+| `Neighbor.CharacterId.RealmId` | 14 | unsigned |
+| `Neighbor.CharacterId.Id` | 64 | unsigned |
+| `Neighbor.Permission` | 32 | unsigned |
 | `Unknown1` | 3 | unsigned |
 
-### `0x051F` Server051F
+### `0x051F` HousingCrateAllDecorOnPlot
+
+Crates the decor on one of a residence's plots.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x051F` | server to client | unverified |
+| `0x051F` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| `ResidenceId` | | the fields below |
+| `ResidenceId.RealmId` | 14 | unsigned |
+| `ResidenceId.Id` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
-### `0x0526` Server0526
+### `0x0526` HousingRandomCommunityList
+
+Lists communities the player can visit at random.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0526` | server to client | unverified |
+| `0x0526` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | | the fields below |
-| `Unknown0[].Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0[].Unknown0.Id` | 64 | unsigned |
-| `Unknown0[].Unknown1` | varies | wide string |
-| `Unknown0[].Unknown2` | varies | wide string |
+| `Communities count` | 32 | unsigned |
+| `Communities` | | array, counted by `Communities count` |
+| `Communities[].CommunityId` | | the fields below |
+| `Communities[].CommunityId.RealmId` | 14 | unsigned |
+| `Communities[].CommunityId.Id` | 64 | unsigned |
+| `Communities[].ResidenceName` | varies | wide string |
+| `Communities[].LeaderName` | varies | wide string |
 
-### `0x0527` Server0527
+HousingLib.RequestRandomCommunityVisit sends a listed community's id back as `CommunityId`.
+
+### `0x0527` HousingRandomResidenceList
+
+Lists residences the player can visit at random.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0527` | server to client | unverified |
+| `0x0527` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | | the fields below |
-| `Unknown0[].Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0[].Unknown0.Id` | 64 | unsigned |
-| `Unknown0[].Unknown1` | varies | wide string |
-| `Unknown0[].Unknown2` | varies | wide string |
+| `Residences count` | 32 | unsigned |
+| `Residences` | | array, counted by `Residences count` |
+| `Residences[].OwnerId` | | the fields below |
+| `Residences[].OwnerId.RealmId` | 14 | unsigned |
+| `Residences[].OwnerId.Id` | 64 | unsigned |
+| `Residences[].OwnerName` | varies | wide string |
+| `Residences[].ResidenceName` | varies | wide string |
 
-### `0x0533` Server0533
+HousingLib.RequestRandomVisit sends a listed owner's id back as `PlayerId`.
+
+### `0x0533` HousingOwnership
+
+Updates a residence's ownership state.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0533` | server to client | unverified |
+| `0x0533` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| `ResidenceId` | | the fields below |
+| `ResidenceId.RealmId` | 14 | unsigned |
+| `ResidenceId.Id` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
-### `0x0536` Server0536
+For a value of 1 or 2 the client raises HousingOwnershipRecieved; for any other it closes the ownership panel when the residence is the current one.
+
+### `0x0536` HousingOperationResult
+
+Reports the result of a housing operation.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0536` | server to client | unverified |
+| `0x0536` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | varies | wide string |
-| `Unknown2` | 7 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Unknown0` | | the fields below | The client gives this value no meaning. |
+| `Unknown0.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `Unknown0.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `PlayerName` | varies | wide string | The player the result concerns, by name. |
+| `Result` | 7 | unsigned | A HousingLib.HousingResult value. |
 
-### `0x053A` Server053A
+The client raises HousingResult with the name and the result; for results 12, 13 and 44 it also raises HousingNeighborInviteDeclined with the name, and for 16 HousingNeighborInviteAccepted.
+
+### `0x053A` HousingAttachUnitToDecor
+
+Attaches a unit to a piece of a residence's decor.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x053A` | server to client | unverified |
+| `0x053A` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| `ResidenceId` | | the fields below |
+| `ResidenceId.RealmId` | 14 | unsigned |
+| `ResidenceId.Id` | 64 | unsigned |
 | `Unknown1` | 64 | unsigned |
 | `Unknown2` | 32 | unsigned |
 
-### `0x053B` Server053B
+### `0x053B` HousingBuildState
+
+Updates the build on one of a residence's plots.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x053B` | server to client | unverified |
+| `0x053B` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| `ResidenceId` | | the fields below |
+| `ResidenceId.RealmId` | 14 | unsigned |
+| `ResidenceId.Id` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
 | `Unknown3` | 3 | unsigned |
+
+When a build starts, the client raises HousingBuildStarted with the plot's index plus one.
 
 ### `0x0958` Server0958
 
