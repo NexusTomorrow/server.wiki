@@ -1,6 +1,6 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
+![design, committed](https://img.shields.io/badge/design-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781)
 
-The design for how work moves through the repository: the branches it lives on, what each change records, and how often and on what evidence it reaches `main`. It replaces the `bootstrap` branch and the "merge when ready" cadence on [Branches and workflow](Branches-and-workflow), which describes the repository as it is today and takes this design on once the switch is made. The switch goes ahead without waiting for step 3's second stage, which merges into `dev` when it lands (decided 2026-10-23).
+The design for how work moves through the repository: the branches it lives on, what each change records, and how often and on what evidence it reaches `main`. It replaced the `bootstrap` branch and the "merge when ready" cadence, and it's built: [Branches and workflow](Branches-and-workflow) describes the repository as it is, and `CONTRIBUTING.md` holds the rules. The switch was made on 2026-10-23, ahead of step 3's second stage, which merges into `dev` when it lands.
 
 ## The idea
 
@@ -89,6 +89,7 @@ Neither is rewritten once pushed: a ruleset on each refuses force pushes and del
 |---|---|
 | **A branch and a branch under its name can't coexist** | How Git stores branch names, as paths |
 | **Renaming a branch on GitHub keeps links and pull requests working** | GitHub's rename redirects them |
+| **The switch** | Made 2026-10-23: `bootstrap` renamed `dev` and made the default, a ruleset refusing force pushes and deletion on `main` and `dev`, and the branch rules and changelog committed at `737a7d0` |
 
 ## Open questions
 
