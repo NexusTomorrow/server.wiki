@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 478796e](https://img.shields.io/badge/dev-478796e-6e7781)](https://github.com/NexusTomorrow/server/commit/478796e)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0d35ebc](https://img.shields.io/badge/dev-0d35ebc-6e7781)](https://github.com/NexusTomorrow/server/commit/0d35ebc)
 
 How the repository's branches are laid out, how a change reaches `dev` and then `main`, and why the tests run only when someone asks for them. To run them yourself, see [Running the tests](Running-the-tests).
 
@@ -55,7 +55,7 @@ A release is a tag on `main`, cut at each milestone, versioned by date (`2026.10
 
 The seed came in with its full history, so every original author's commits are still there and still theirs. `git log --follow` traces a file that came over from NexusForever back through the rename to its first commit; seven very small files, mostly tiny interfaces, changed too much in the rename for git to see it, and show as a delete and an add. Our own work starts where the seed ends.
 
-Repository-wide mechanical commits are listed in `.git-blame-ignore-revs`: today the line-ending normalization, the formatting pass, the renames that brought the tree to the [code standard](Code-standard), and the neutral rename of the wire models. GitHub's blame view skips them on its own; locally, `git config blame.ignoreRevsFile .git-blame-ignore-revs` does the same.
+Repository-wide mechanical commits are listed in `.git-blame-ignore-revs`: today the line-ending normalization, the formatting pass, the renames that brought the tree to the [code standard](Code-standard), the neutral rename of the wire models, and the renames that give checked messages and shared parts names of their own. GitHub's blame view skips them on its own; locally, `git config blame.ignoreRevsFile .git-blame-ignore-revs` does the same.
 
 ## Why it's built this way
 
