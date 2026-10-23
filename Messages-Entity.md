@@ -1,21 +1,25 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c08ca81](https://img.shields.io/badge/dev-c08ca81-6e7781)](https://github.com/NexusTomorrow/server/commit/c08ca81)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1931a18](https://img.shields.io/badge/dev-1931a18-6e7781)](https://github.com/NexusTomorrow/server/commit/1931a18)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `c08ca81` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `1931a18` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
-### `0x00C4` Server00C4
+### `0x00C4` StunBreakoutDirection
+
+Starts a stun breakout: the direction the player presses to break free.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00C4` | server to client | unverified |
+| `0x00C4` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 8 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Direction` | 8 | unsigned | The direction to press. |
+
+The client raises ActivateCCStateStun with the direction and starts its breakout progress over.
 
 ### `0x019B` PlayerUnit
 
@@ -32,15 +36,19 @@ Names the player's own unit: the client takes it as the player and as the unit i
 
 Taken after `EnterWorld`. The client refuses it while it already has a player, when no unit has the id (the player's `UnitCreate` comes first), and when that unit has no base faction. It takes the unit as the player and as the unit it moves before it checks the base faction, and a refusal for the faction undoes neither, so the client keeps that player and goes on refusing `PlayerUnit` while it has it. The client needs it to finish entering the world; until it arrives the client ignores `MovementControl` and `PathState`, and refuses the player's own state (`PlayerState`).
 
-### `0x01A6` Server01A6
+### `0x01A6` GearScoreChanged
+
+Sets the player's gear score.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x01A6` | server to client | unverified |
+| `0x01A6` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GearScore` | 32 | float | The gear score. |
+
+The client raises UpdateGearScore.
 
 ### `0x0262` UnitCreate
 
@@ -548,238 +556,268 @@ Creates a unit in the client's world under an id the client then knows it by: it
 
 The client ignores a create for an id it already has, and that unit keeps what it had. Among the units it refuses are a unit whose type (`Unknown1`) is 21, 26 or 28, a unit with a command it cannot apply, a unit that names a creature the client does not have unless its type is 10 or 16, a type-20 unit whose `Unknown0` or `Unknown1` is 0 or whose `Unknown3` is above 17, and a type-23 unit whose `Unknown3` is above 17. The player's unit comes from this message before `PlayerUnit` names it, and the client refuses that `PlayerUnit` unless `Unknown12` is an id in the client's Faction2 table. If `MovementControl` named the id before the unit existed, the client takes control of the unit as it creates it.
 
-### `0x0355` Server0355
+### `0x0355` UnitDestroyed
+
+Destroys a unit.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0355` | server to client | unverified |
+| `0x0355` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `UnitId` | 32 | unsigned |
 | `Unknown1` | 1 | unsigned |
 
-### `0x037F` Server037F
+### `0x037F` UnitEmote
+
+Plays an emote on another unit.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x037F` | server to client | unverified |
+| `0x037F` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 14 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
-| `Unknown4` | 1 | unsigned |
+| `EmoteId` | 14 | unsigned |
+| `Seed` | 32 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `TargetUnitId` | 32 | unsigned |
+| `HasTarget` | 1 | unsigned |
 | `Unknown5` | 1 | unsigned |
 
-### `0x04D4` Server04D4
+### `0x04D4` UnitGuildsChanged
+
+Sets the guilds a unit belongs to.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04D4` | server to client | unverified |
+| `0x04D4` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1 count` | 8 | unsigned |
-| `Unknown1` | | array, counted by `Unknown1 count` |
-| `Unknown1[]` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `GuildIds count` | 8 | unsigned | |
+| `GuildIds` | | array, counted by `GuildIds count` | The unit's guilds, by their ids within the realm. |
+| `GuildIds[]` | 64 | unsigned | |
 
-### `0x0553` Server0553
+The client raises UnitMemberOfGuildChange.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0553` | server to client | unverified |
+### `0x0553` InspectResponse
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1 count` | 5 | unsigned |
-| `Unknown1` | | array, counted by `Unknown1 count` |
-| `Unknown1[].Unknown0` | 64 | unsigned |
-| `Unknown1[].Unknown1` | 64 | unsigned |
-| `Unknown1[].Unknown2` | 18 | unsigned |
-| `Unknown1[].Unknown3` | | the fields below |
-| `Unknown1[].Unknown3.Location` | 9 | unsigned |
-| `Unknown1[].Unknown3.Slot` | 32 | unsigned |
-| `Unknown1[].Unknown4` | 32 | unsigned |
-| `Unknown1[].Unknown5` | 32 | unsigned |
-| `Unknown1[].Unknown6` | 64 | unsigned |
-| `Unknown1[].Unknown7` | 32 | unsigned |
-| `Unknown1[].Unknown8` | 64 | unsigned |
-| `Unknown1[].Unknown9` | 32 | float |
-| `Unknown1[].Unknown10` | 32 | unsigned |
-| `Unknown1[].Unknown11` | 8 | unsigned |
-| `Unknown1[].Unknown12` | 32 | unsigned |
-| `Unknown1[].Unknown13` | 32 | unsigned |
-| `Unknown1[].Unknown14` | 32 | unsigned |
-| `Unknown1[].Unknown15[0]` | | the fields below |
-| `Unknown1[].Unknown15[0].Unknown0` | 3 | unsigned |
-| `Unknown1[].Unknown15[0].Unknown1` | 32 | unsigned |
-| `Unknown1[].Unknown15[0].Unknown2` | 32 | unsigned |
-| `Unknown1[].Unknown15[1]` | | the fields below |
-| `Unknown1[].Unknown15[1].Unknown0` | 3 | unsigned |
-| `Unknown1[].Unknown15[1].Unknown1` | 32 | unsigned |
-| `Unknown1[].Unknown15[1].Unknown2` | 32 | unsigned |
-| `Unknown1[].Unknown16` | 18 | unsigned |
-| `Unknown1[].Unknown17 count` | 3 | unsigned |
-| `Unknown1[].Unknown17` | | array, counted by `Unknown1[].Unknown17 count` |
-| `Unknown1[].Unknown17[]` | 32 | unsigned |
-| `Unknown1[].Unknown18 count` | 4 | unsigned |
-| `Unknown1[].Unknown18` | | array, counted by `Unknown1[].Unknown18 count` |
-| `Unknown1[].Unknown18[]` | 32 | unsigned |
-| `Unknown1[].Unknown19 count` | 6 | unsigned |
-| `Unknown1[].Unknown19` | | array, counted by `Unknown1[].Unknown19 count` |
-| `Unknown1[].Unknown19[].Unknown0` | 14 | unsigned |
-| `Unknown1[].Unknown19[].Unknown1` | 64 | unsigned |
-| `Unknown1[].Unknown20` | 32 | unsigned |
-
-### `0x0568` Server0568
+Answers an `InspectRequest` with a unit's equipped items.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0568` | server to client | unverified |
+| `0x0553` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 64 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 64 | unsigned |
-| `Unknown1.Unknown1` | 64 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `Items count` | 5 | unsigned |
+| `Items` | | array, counted by `Items count` |
+| `Items[].Unknown0` | 64 | unsigned |
+| `Items[].Unknown1` | 64 | unsigned |
+| `Items[].Unknown2` | 18 | unsigned |
+| `Items[].Unknown3` | | the fields below |
+| `Items[].Unknown3.Location` | 9 | unsigned |
+| `Items[].Unknown3.Slot` | 32 | unsigned |
+| `Items[].Unknown4` | 32 | unsigned |
+| `Items[].Unknown5` | 32 | unsigned |
+| `Items[].Unknown6` | 64 | unsigned |
+| `Items[].Unknown7` | 32 | unsigned |
+| `Items[].Unknown8` | 64 | unsigned |
+| `Items[].Unknown9` | 32 | float |
+| `Items[].Unknown10` | 32 | unsigned |
+| `Items[].Unknown11` | 8 | unsigned |
+| `Items[].Unknown12` | 32 | unsigned |
+| `Items[].Unknown13` | 32 | unsigned |
+| `Items[].Unknown14` | 32 | unsigned |
+| `Items[].Unknown15[0]` | | the fields below |
+| `Items[].Unknown15[0].Unknown0` | 3 | unsigned |
+| `Items[].Unknown15[0].Unknown1` | 32 | unsigned |
+| `Items[].Unknown15[0].Unknown2` | 32 | unsigned |
+| `Items[].Unknown15[1]` | | the fields below |
+| `Items[].Unknown15[1].Unknown0` | 3 | unsigned |
+| `Items[].Unknown15[1].Unknown1` | 32 | unsigned |
+| `Items[].Unknown15[1].Unknown2` | 32 | unsigned |
+| `Items[].Unknown16` | 18 | unsigned |
+| `Items[].Unknown17 count` | 3 | unsigned |
+| `Items[].Unknown17` | | array, counted by `Items[].Unknown17 count` |
+| `Items[].Unknown17[]` | 32 | unsigned |
+| `Items[].Unknown18 count` | 4 | unsigned |
+| `Items[].Unknown18` | | array, counted by `Items[].Unknown18 count` |
+| `Items[].Unknown18[]` | 32 | unsigned |
+| `Items[].Unknown19 count` | 6 | unsigned |
+| `Items[].Unknown19` | | array, counted by `Items[].Unknown19 count` |
+| `Items[].Unknown19[].Unknown0` | 14 | unsigned |
+| `Items[].Unknown19[].Unknown1` | 64 | unsigned |
+| `Items[].Unknown20` | 32 | unsigned |
 
-### `0x0569` Server0569
+The client raises Inspect with the items, and averages their item levels into the unit's effective item level.
+
+### `0x0568` ItemsSwapped
+
+Swaps two items among the player's inventories.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0569` | server to client | unverified |
+| `0x0568` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 64 | unsigned |
-| `Unknown0.Unknown1` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `First` | | the fields below | The first item and its slot. |
+| `First.ItemId` | 64 | unsigned | The item, by id. |
+| `First.Location` | 64 | unsigned | The slot: the inventory in bits 8 to 15, as `Location` holds it, and the slot within it in bits 0 to 7. |
+| `Second` | | the fields below | The second item and its slot. |
+| `Second.ItemId` | 64 | unsigned | The item, by id. |
+| `Second.Location` | 64 | unsigned | The slot: the inventory in bits 8 to 15, as `Location` holds it, and the slot within it in bits 0 to 7. |
 
-### `0x0753` Server0753
+The client raises PlayerEquippedItemChanged for each equipped slot involved.
+
+### `0x0569` ItemMoved
+
+Moves an item among the player's inventories.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0753` | server to client | unverified |
+| `0x0569` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Placement` | | the fields below | The item and the slot it moves to. |
+| `Placement.ItemId` | 64 | unsigned | The item, by id. |
+| `Placement.Location` | 64 | unsigned | The slot: the inventory in bits 8 to 15, as `Location` holds it, and the slot within it in bits 0 to 7. |
+
+The client raises PlayerEquippedItemChanged for an equipped slot the item leaves or enters.
+
+### `0x0753` UnitSay
+
+A unit says a line.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0753` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 32 | unsigned |
-| `Unknown0.Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown2 count` | 8 | unsigned |
-| `Unknown0.Unknown2` | | array, counted by `Unknown0.Unknown2 count` |
-| `Unknown0.Unknown2[].Unknown0` | 3 | unsigned; selects `Unknown0.Unknown2[].Unknown1` |
-| `Unknown0.Unknown2[].Unknown1` | | union, selected by `Unknown0.Unknown2[].Unknown0` |
-| `Unknown0.Unknown2[].Unknown1(0)` | | when `Unknown0.Unknown2[].Unknown0` is 0 |
-| `Unknown0.Unknown2[].Unknown1(0).Unknown0` | 18 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(0).Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(0).Unknown2` | varies | narrow string |
-| `Unknown0.Unknown2[].Unknown1(1)` | | when `Unknown0.Unknown2[].Unknown0` is 1 |
-| `Unknown0.Unknown2[].Unknown1(1).Unknown0` | varies | wide string |
-| `Unknown0.Unknown2[].Unknown1(1).Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(1).Unknown2` | varies | narrow string |
-| `Unknown0.Unknown2[].Unknown1(2)` | | when `Unknown0.Unknown2[].Unknown0` is 2 |
-| `Unknown0.Unknown2[].Unknown1(2).Unknown0` | 21 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(2).Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(2).Unknown2` | varies | narrow string |
-| `Unknown0.Unknown2[].Unknown1(3)` | | when `Unknown0.Unknown2[].Unknown0` is 3 |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown0` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown1` | varies | wide string |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown2` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown3` | 2 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown4` | 5 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown5` | 5 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown6` | 14 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown7` | 3 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown8` | 14 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown9` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown10` | varies | narrow string |
-| `Unknown0.Unknown2[].Unknown1(4)` | | when `Unknown0.Unknown2[].Unknown0` is 4 |
-| `Unknown0.Unknown2[].Unknown1(4).Unknown0` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(4).Unknown1` | 18 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(4).Unknown2` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(4).Unknown3` | varies | narrow string |
-| `Unknown0.Unknown2[].Unknown1(5)` | | when `Unknown0.Unknown2[].Unknown0` is 5 |
-| `Unknown0.Unknown2[].Unknown1(5).Unknown0` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(5).Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(5).Unknown2` | varies | narrow string |
-| `Unknown1` | 32 | unsigned |
+| `Text` | | the fields below |
+| `Text.Unknown0` | 32 | unsigned |
+| `Text.Unknown1` | 32 | unsigned |
+| `Text.Unknown2 count` | 8 | unsigned |
+| `Text.Unknown2` | | array, counted by `Text.Unknown2 count` |
+| `Text.Unknown2[].Unknown0` | 3 | unsigned; selects `Text.Unknown2[].Unknown1` |
+| `Text.Unknown2[].Unknown1` | | union, selected by `Text.Unknown2[].Unknown0` |
+| `Text.Unknown2[].Unknown1(0)` | | when `Text.Unknown2[].Unknown0` is 0 |
+| `Text.Unknown2[].Unknown1(0).Unknown0` | 18 | unsigned |
+| `Text.Unknown2[].Unknown1(0).Unknown1` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(0).Unknown2` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(1)` | | when `Text.Unknown2[].Unknown0` is 1 |
+| `Text.Unknown2[].Unknown1(1).Unknown0` | varies | wide string |
+| `Text.Unknown2[].Unknown1(1).Unknown1` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(1).Unknown2` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(2)` | | when `Text.Unknown2[].Unknown0` is 2 |
+| `Text.Unknown2[].Unknown1(2).Unknown0` | 21 | unsigned |
+| `Text.Unknown2[].Unknown1(2).Unknown1` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(2).Unknown2` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(3)` | | when `Text.Unknown2[].Unknown0` is 3 |
+| `Text.Unknown2[].Unknown1(3).Unknown0` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown1` | varies | wide string |
+| `Text.Unknown2[].Unknown1(3).Unknown2` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown3` | 2 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown4` | 5 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown5` | 5 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown6` | 14 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown7` | 3 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown8` | 14 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown9` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown10` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(4)` | | when `Text.Unknown2[].Unknown0` is 4 |
+| `Text.Unknown2[].Unknown1(4).Unknown0` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(4).Unknown1` | 18 | unsigned |
+| `Text.Unknown2[].Unknown1(4).Unknown2` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(4).Unknown3` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(5)` | | when `Text.Unknown2[].Unknown0` is 5 |
+| `Text.Unknown2[].Unknown1(5).Unknown0` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(5).Unknown1` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(5).Unknown2` | varies | narrow string |
+| `UnitId` | 32 | unsigned |
 | `Unknown2` | 1 | unsigned |
 | `Unknown3` | 1 | unsigned |
-| `Unknown4` | 32 | float |
+| `Range` | 32 | float |
 
-### `0x075C` Server075C
+The client shows the line in a speech bubble and posts it on the NPCSay channel, or posts it on the Emote channel alone.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x075C` | server to client | unverified |
+### `0x075C` UnitYell
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 32 | unsigned |
-| `Unknown0.Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown2 count` | 8 | unsigned |
-| `Unknown0.Unknown2` | | array, counted by `Unknown0.Unknown2 count` |
-| `Unknown0.Unknown2[].Unknown0` | 3 | unsigned; selects `Unknown0.Unknown2[].Unknown1` |
-| `Unknown0.Unknown2[].Unknown1` | | union, selected by `Unknown0.Unknown2[].Unknown0` |
-| `Unknown0.Unknown2[].Unknown1(0)` | | when `Unknown0.Unknown2[].Unknown0` is 0 |
-| `Unknown0.Unknown2[].Unknown1(0).Unknown0` | 18 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(0).Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(0).Unknown2` | varies | narrow string |
-| `Unknown0.Unknown2[].Unknown1(1)` | | when `Unknown0.Unknown2[].Unknown0` is 1 |
-| `Unknown0.Unknown2[].Unknown1(1).Unknown0` | varies | wide string |
-| `Unknown0.Unknown2[].Unknown1(1).Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(1).Unknown2` | varies | narrow string |
-| `Unknown0.Unknown2[].Unknown1(2)` | | when `Unknown0.Unknown2[].Unknown0` is 2 |
-| `Unknown0.Unknown2[].Unknown1(2).Unknown0` | 21 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(2).Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(2).Unknown2` | varies | narrow string |
-| `Unknown0.Unknown2[].Unknown1(3)` | | when `Unknown0.Unknown2[].Unknown0` is 3 |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown0` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown1` | varies | wide string |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown2` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown3` | 2 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown4` | 5 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown5` | 5 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown6` | 14 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown7` | 3 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown8` | 14 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown9` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(3).Unknown10` | varies | narrow string |
-| `Unknown0.Unknown2[].Unknown1(4)` | | when `Unknown0.Unknown2[].Unknown0` is 4 |
-| `Unknown0.Unknown2[].Unknown1(4).Unknown0` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(4).Unknown1` | 18 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(4).Unknown2` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(4).Unknown3` | varies | narrow string |
-| `Unknown0.Unknown2[].Unknown1(5)` | | when `Unknown0.Unknown2[].Unknown0` is 5 |
-| `Unknown0.Unknown2[].Unknown1(5).Unknown0` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(5).Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown2[].Unknown1(5).Unknown2` | varies | narrow string |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 18 | unsigned |
-| `Unknown3` | 32 | float |
-
-### `0x086F` Server086F
+A unit yells a line.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x086F` | server to client | unverified |
+| `0x075C` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `Text` | | the fields below |
+| `Text.Unknown0` | 32 | unsigned |
+| `Text.Unknown1` | 32 | unsigned |
+| `Text.Unknown2 count` | 8 | unsigned |
+| `Text.Unknown2` | | array, counted by `Text.Unknown2 count` |
+| `Text.Unknown2[].Unknown0` | 3 | unsigned; selects `Text.Unknown2[].Unknown1` |
+| `Text.Unknown2[].Unknown1` | | union, selected by `Text.Unknown2[].Unknown0` |
+| `Text.Unknown2[].Unknown1(0)` | | when `Text.Unknown2[].Unknown0` is 0 |
+| `Text.Unknown2[].Unknown1(0).Unknown0` | 18 | unsigned |
+| `Text.Unknown2[].Unknown1(0).Unknown1` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(0).Unknown2` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(1)` | | when `Text.Unknown2[].Unknown0` is 1 |
+| `Text.Unknown2[].Unknown1(1).Unknown0` | varies | wide string |
+| `Text.Unknown2[].Unknown1(1).Unknown1` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(1).Unknown2` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(2)` | | when `Text.Unknown2[].Unknown0` is 2 |
+| `Text.Unknown2[].Unknown1(2).Unknown0` | 21 | unsigned |
+| `Text.Unknown2[].Unknown1(2).Unknown1` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(2).Unknown2` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(3)` | | when `Text.Unknown2[].Unknown0` is 3 |
+| `Text.Unknown2[].Unknown1(3).Unknown0` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown1` | varies | wide string |
+| `Text.Unknown2[].Unknown1(3).Unknown2` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown3` | 2 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown4` | 5 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown5` | 5 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown6` | 14 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown7` | 3 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown8` | 14 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown9` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown10` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(4)` | | when `Text.Unknown2[].Unknown0` is 4 |
+| `Text.Unknown2[].Unknown1(4).Unknown0` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(4).Unknown1` | 18 | unsigned |
+| `Text.Unknown2[].Unknown1(4).Unknown2` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(4).Unknown3` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(5)` | | when `Text.Unknown2[].Unknown0` is 5 |
+| `Text.Unknown2[].Unknown1(5).Unknown0` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(5).Unknown1` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(5).Unknown2` | varies | narrow string |
+| `UnitId` | 32 | unsigned |
+| `CreatureId` | 18 | unsigned |
+| `Range` | 32 | float |
+
+The client posts the line on the NPCYell channel with a speech bubble, or under the creature's name when the unit is gone.
+
+### `0x086F` VehiclePassengerAdded
+
+Seats a passenger in a vehicle.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x086F` | server to client | purpose |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `VehicleId` | 32 | unsigned |
 | `Unknown1` | 2 | unsigned |
 | `Unknown2` | 3 | unsigned |
-| `Unknown3` | 32 | unsigned |
+| `PassengerUnitId` | 32 | unsigned |
 
 ### `0x0881` Server0881
 
@@ -791,29 +829,35 @@ The client ignores a create for an id it already has, and that unit keeps what i
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 
-### `0x089B` Server089B
+### `0x089B` UnitVehicleChanged
+
+Sets the vehicle a unit is in.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x089B` | server to client | unverified |
+| `0x089B` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `VehicleId` | 32 | unsigned |
 | `Unknown2` | 2 | unsigned |
 | `Unknown3` | 3 | unsigned |
 
-### `0x08A5` Server08A5
+The client raises Mount when the unit is the player.
+
+### `0x08A5` LootTaken
+
+A unit takes an item from loot.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x08A5` | server to client | unverified |
+| `0x08A5` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `SourceUnitId` | 32 | unsigned |
+| `LooterUnitId` | 32 | unsigned |
 | `Unknown2` | | the fields below |
 | `Unknown2.Unknown0` | 32 | unsigned |
 | `Unknown2.Unknown1` | 32 | unsigned |
@@ -832,52 +876,66 @@ The client ignores a create for an id it already has, and that unit keeps what i
 | `Unknown2.Unknown12[].RealmId` | 14 | unsigned |
 | `Unknown2.Unknown12[].Id` | 64 | unsigned |
 
-### `0x08A8` Server08A8
+The client raises LootTakenBy, and flies the item from the loot to the looter.
+
+### `0x08A8` UnitCreatureChanged
+
+Changes the creature a unit is, and its look.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x08A8` | server to client | unverified |
+| `0x08A8` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 18 | unsigned |
-| `Unknown2` | 17 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `CreatureId` | 18 | unsigned |
+| `DisplayInfoId` | 17 | unsigned |
 | `Unknown3` | 1 | unsigned |
 | `Unknown4` | 1 | unsigned |
 
-### `0x08B8` Server08B8
+### `0x08B8` UnitPathTypeChanged
+
+Sets a player unit's path.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x08B8` | server to client | unverified |
+| `0x08B8` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 3 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `PathType` | 3 | unsigned | The path: Soldier 0, Settler 1, Scientist 2, Explorer 3. |
 
-### `0x08C7` Server08C7
+### `0x08C7` VehiclePassengerRemoved
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08C7` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-
-### `0x08CC` Server08CC
+Takes a passenger out of a vehicle.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x08CC` | server to client | unverified |
+| `0x08C7` | server to client | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `VehicleUnitId` | 32 | unsigned | The vehicle, by unit id. |
+| `PassengerUnitId` | 32 | unsigned | The passenger, by unit id. |
+
+The client raises Mount for the passenger.
+
+### `0x08CC` UnitNameChanged
+
+Renames a unit.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | varies | wide string |
+| `0x08CC` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `Name` | varies | wide string | The unit's name; empty for its creature's name. |
+
+The client raises UnitNameChanged.
 
 ### `0x08CF` Server08CF
 
@@ -891,19 +949,21 @@ The client ignores a create for an id it already has, and that unit keeps what i
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 1 | unsigned |
 
-### `0x0905` Server0905
+### `0x0905` UnitVisualsChanged
+
+Changes a unit's look: its race, gender, creature and display.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0905` | server to client | unverified |
+| `0x0905` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 5 | unsigned |
-| `Unknown2` | 2 | unsigned |
-| `Unknown3` | 18 | unsigned |
-| `Unknown4` | 17 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `Race` | 5 | unsigned |
+| `Gender` | 2 | unsigned |
+| `CreatureId` | 18 | unsigned |
+| `DisplayInfoId` | 17 | unsigned |
 | `Unknown5` | 15 | unsigned |
 | `Unknown6` | 32 | unsigned |
 | `Unknown7` | 1 | unsigned |
@@ -914,17 +974,21 @@ The client ignores a create for an id it already has, and that unit keeps what i
 | `Unknown8[].Unknown2` | 14 | unsigned |
 | `Unknown8[].Unknown3` | 32 | unsigned |
 
-### `0x0908` Server0908
+### `0x0908` UnitTargetChanged
+
+Sets a unit's target.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0908` | server to client | unverified |
+| `0x0908` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `TargetUnitId` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
+
+The client raises TargetedByUnit or UnTargetedByUnit.
 
 ### `0x090A` Server090A
 
@@ -951,16 +1015,18 @@ The client ignores a create for an id it already has, and that unit keeps what i
 | `Unknown1` | | array, counted by `Unknown1 count` |
 | `Unknown1[]` | 32 | float |
 
-### `0x0934` Server0934
+### `0x0934` UnitFactionChanged
+
+Sets a unit's faction.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0934` | server to client | unverified |
+| `0x0934` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 14 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `FactionId` | 14 | unsigned | The faction, a Faction2 table id. |
 
 ### `0x0935` Server0935
 
@@ -988,18 +1054,20 @@ The client ignores a create for an id it already has, and that unit keeps what i
 | `Unknown1.Unknown0` | 5 | unsigned |
 | `Unknown1.Unknown1` | 32 | unsigned |
 
-### `0x0939` Server0939
+### `0x0939` UnitNameTitleChanged
+
+Sets a unit's name and title.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0939` | server to client | unverified |
+| `0x0939` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 14 | unsigned |
-| `Unknown2` | 18 | unsigned |
-| `Unknown3` | varies | wide string |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `TitleId` | 14 | unsigned | The title, a CharacterTitle table id. |
+| `CreatureId` | 18 | unsigned | A creature whose name the unit takes in place of `Name`, a Creature2 table id; 0 for none. |
+| `Name` | varies | wide string | The unit's name, unless a creature gives one. |
 
 ### `0x093A` Server093A
 
@@ -1027,43 +1095,51 @@ The client ignores a create for an id it already has, and that unit keeps what i
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
-### `0x093C` Server093C
+### `0x093C` UnitStandStateChanged
+
+Sets a unit's stand state.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x093C` | server to client | unverified |
+| `0x093C` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 4 | unsigned |
-| `Unknown2` | 14 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `StandState` | 4 | unsigned | The stand state. |
+| `EmoteId` | 14 | unsigned | The emote the stand state comes from, an Emotes table id. |
 
-### `0x093D` Server093D
+### `0x093D` UnitVitalMaxChanged
+
+Sets the maximum of one of a unit's vitals.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x093D` | server to client | unverified |
+| `0x093D` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `UnitId` | 32 | unsigned |
 | `Unknown1` | 5 | unsigned |
 | `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
+| `Max` | 32 | float |
 
 ## Client to server
 
-### `0x00C3` Client00C3
+### `0x00C3` StunBreakoutInput
+
+Reports the direction keys pressed and held while the player breaks out of a stun.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00C3` | client to server | unverified |
+| `0x00C3` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 8 | unsigned |
-| `Unknown1` | 8 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Pressed` | 8 | unsigned | The direction keys pressed since the last report. |
+| `Held` | 8 | unsigned | The direction keys held now. |
+
+The client sends it when the keys held change or a key was pressed, and counts the input toward breaking out when it matches the direction `StunBreakoutDirection` gave.
 
 ### `0x014E` Client014E
 
@@ -1076,16 +1152,19 @@ The client ignores a create for an id it already has, and that unit keeps what i
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 1 | unsigned |
 
-### `0x015A` Client015A
+### `0x015A` Resurrect
+
+Resurrects a unit, the player included, the way the player chose.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x015A` | client to server | unverified |
+| `0x015A` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `RezType` | 7 | unsigned | The resurrection type the player chose, 64 for waking where they fell. |
+| `RezData` | 32 | unsigned | The value the resurrection type takes; the client sends 0 with type 64. |
 
 ### `0x015C` Client015C
 
@@ -1097,47 +1176,81 @@ The client ignores a create for an id it already has, and that unit keeps what i
 |---|---|---|
 | `Unknown0` | 3 | unsigned |
 
-### `0x0185` Client0185
+### `0x0185` TargetSelect
+
+Sets the player's target.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0185` | client to server | unverified |
+| `0x0185` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The target, by unit id; 0 clears the target. |
 
-### `0x0432` Client0432
+The client sets the target itself before sending, and raises TargetUnitChanged.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0432` | client to server | unverified |
+### `0x037E` Emote
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-
-### `0x0552` Client0552
+Tells the server of an emote the player played.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0552` | client to server | unverified |
+| `0x037E` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `EmoteId` | 14 | unsigned |
+| `Seed` | 32 | unsigned |
+| `TargetUnitId` | 32 | unsigned |
+| `HasTarget` | 1 | unsigned |
+| `Unknown4` | 1 | unsigned |
 
-### `0x07EA` Client07EA
+The client plays the emote before sending it.
+
+### `0x0432` GroupMarkUnit
+
+Places one of the group's target markers on a unit, or takes one off.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x07EA` | client to server | unverified |
+| `0x0432` | client to server | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `MarkerId` | 32 | unsigned | The marker, a TargetMarker table id. |
+| `UnitId` | 32 | unsigned | The unit to mark, by unit id; 0 takes the marker off. |
+
+The client sends it only when the player may mark targets in the group.
+
+### `0x0552` InspectRequest
+
+Asks for a unit's equipped items.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 7 | unsigned |
+| `0x0552` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+
+The server answers with `InspectResponse`.
+
+### `0x07EA` UnitInteract
+
+Interacts with a unit, opening the window its interaction calls for, such as the bank, the taxi map or the barber.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x07EA` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `Interaction` | 7 | unsigned | The kind of interaction, which picks the window the client opens. |
+
+The client keeps the unit and the interaction, and closes the previous interaction's window.
 
 ## Where the code lives
 

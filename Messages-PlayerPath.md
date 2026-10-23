@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c08ca81](https://img.shields.io/badge/dev-c08ca81-6e7781)](https://github.com/NexusTomorrow/server/commit/c08ca81)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1931a18](https://img.shields.io/badge/dev-1931a18-6e7781)](https://github.com/NexusTomorrow/server/commit/1931a18)
 
 Every message in the PlayerPath area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `c08ca81` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `1931a18` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -662,20 +662,6 @@ Dropped until `PlayerUnit` has named the player. It replaces the client's path s
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 1 | unsigned |
-
-### `0x037E` Client037E
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x037E` | client to server | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 14 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 1 | unsigned |
-| `Unknown4` | 1 | unsigned |
 
 ### `0x066A` Client066A
 
