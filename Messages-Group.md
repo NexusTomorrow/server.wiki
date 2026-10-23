@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev b355a2e](https://img.shields.io/badge/dev-b355a2e-6e7781)](https://github.com/NexusTomorrow/server/commit/b355a2e)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 180174f](https://img.shields.io/badge/dev-180174f-6e7781)](https://github.com/NexusTomorrow/server/commit/180174f)
 
 Every message in the Group area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `b355a2e` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `180174f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -410,6 +410,20 @@ Sets a group's loot rules.
 | `HarvestRule` | 2 | unsigned | The rule GroupLib.GetLootRules reports as eHarvestRule. |
 
 For its current group the client then raises Group_LootRulesChanged.
+
+### `0x0431` Server0431
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0431` | server to client | unverified |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 64 | unsigned |
+| `Unknown1 count` | 32 | unsigned |
+| `Unknown1` | | array, counted by `Unknown1 count` |
+| `Unknown1[].Unknown0` | 32 | unsigned |
+| `Unknown1[].Unknown1` | 32 | unsigned |
 
 ### `0x0437` GroupMemberFlagsChanged
 

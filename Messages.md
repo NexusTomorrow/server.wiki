@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev b355a2e](https://img.shields.io/badge/dev-b355a2e-6e7781)](https://github.com/NexusTomorrow/server/commit/b355a2e)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 180174f](https://img.shields.io/badge/dev-180174f-6e7781)](https://github.com/NexusTomorrow/server/commit/180174f)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `b355a2e` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `180174f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -43,7 +43,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00B5` | [Client00B5](Messages-Loot#0x00b5-client00b5) | client to server | unverified | [Loot](Messages-Loot) |
 | `0x00B6` | [Client00B6](Messages-Unsettled#0x00b6-client00b6) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x00B7` | [Server00B7](Messages-Unsettled#0x00b7-server00b7) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x00B8` | [Client00B8](Messages-Friendship#0x00b8-client00b8) | client to server | unverified | [Friendship](Messages-Friendship) |
+| `0x00B8` | [FriendshipSetLock](Messages-Friendship#0x00b8-friendshipsetlock) | client to server | fields | [Friendship](Messages-Friendship) |
 | `0x00B9` | [Client00B9](Messages-Unsettled#0x00b9-client00b9) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x00BA` | [BuybackItemUpdated](Messages-Inventory#0x00ba-buybackitemupdated) | server to client | purpose | [Inventory](Messages-Inventory) |
 | `0x00BB` | [BuybackItemFromVendor](Messages-Inventory#0x00bb-buybackitemfromvendor) | client to server | fields | [Inventory](Messages-Inventory) |
@@ -414,52 +414,52 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x038B` | [Client038B](Messages-Costume#0x038b-client038b) | client to server | unverified | [Costume](Messages-Costume) |
 | `0x038C` | [TaggedMessage](Messages-Connection#0x038c-taggedmessage) | client to server | fields | [Connection](Messages-Connection) |
 | `0x038F` | [Message038F](Messages-Unsettled#0x038f-message038f) | both ways | unverified | [Unsettled](Messages-Unsettled) |
-| `0x0397` | [Client0397](Messages-Friendship#0x0397-client0397) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x0398` | [Client0398](Messages-Friendship#0x0398-client0398) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x0399` | [Server0399](Messages-Friendship#0x0399-server0399) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x039A` | [Server039A](Messages-Friendship#0x039a-server039a) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x039B` | [Client039B](Messages-Friendship#0x039b-client039b) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x039C` | [Server039C](Messages-Friendship#0x039c-server039c) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x039D` | [Client039D](Messages-Friendship#0x039d-client039d) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x039E` | [Client039E](Messages-Friendship#0x039e-client039e) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x039F` | [Server039F](Messages-Friendship#0x039f-server039f) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03A0` | [Server03A0](Messages-Friendship#0x03a0-server03a0) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03A1` | [Client03A1](Messages-Friendship#0x03a1-client03a1) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03A2` | [Client03A2](Messages-Friendship#0x03a2-client03a2) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03A3` | [Server03A3](Messages-Friendship#0x03a3-server03a3) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03A4` | [Server03A4](Messages-Friendship#0x03a4-server03a4) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03A5` | [Server03A5](Messages-Friendship#0x03a5-server03a5) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03A6` | [Server03A6](Messages-Friendship#0x03a6-server03a6) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03A7` | [Client03A7](Messages-Friendship#0x03a7-client03a7) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03AA` | [Server03AA](Messages-Friendship#0x03aa-server03aa) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03AC` | [Client03AC](Messages-Friendship#0x03ac-client03ac) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03AD` | [Server03AD](Messages-Friendship#0x03ad-server03ad) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03AE` | [Server03AE](Messages-Friendship#0x03ae-server03ae) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03AF` | [Client03AF](Messages-Friendship#0x03af-client03af) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03B0` | [Server03B0](Messages-Friendship#0x03b0-server03b0) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03B1` | [Server03B1](Messages-Friendship#0x03b1-server03b1) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03B2` | [Server03B2](Messages-Friendship#0x03b2-server03b2) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03B3` | [Client03B3](Messages-Friendship#0x03b3-client03b3) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03B4` | [Client03B4](Messages-Friendship#0x03b4-client03b4) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03B5` | [Server03B5](Messages-Friendship#0x03b5-server03b5) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03B7` | [Client03B7](Messages-Friendship#0x03b7-client03b7) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03BA` | [Server03BA](Messages-Friendship#0x03ba-server03ba) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03BB` | [Server03BB](Messages-Friendship#0x03bb-server03bb) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03BC` | [Client03BC](Messages-Friendship#0x03bc-client03bc) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03BD` | [Client03BD](Messages-Friendship#0x03bd-client03bd) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03BE` | [Server03BE](Messages-Friendship#0x03be-server03be) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03BF` | [Client03BF](Messages-Friendship#0x03bf-client03bf) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03C0` | [Server03C0](Messages-Friendship#0x03c0-server03c0) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03C1` | [Client03C1](Messages-Friendship#0x03c1-client03c1) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03C2` | [Client03C2](Messages-Friendship#0x03c2-client03c2) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03C3` | [Server03C3](Messages-Friendship#0x03c3-server03c3) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03C4` | [Server03C4](Messages-Friendship#0x03c4-server03c4) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03C6` | [Server03C6](Messages-Friendship#0x03c6-server03c6) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03C7` | [Client03C7](Messages-Friendship#0x03c7-client03c7) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03C8` | [Client03C8](Messages-Friendship#0x03c8-client03c8) | client to server | unverified | [Friendship](Messages-Friendship) |
-| `0x03C9` | [Server03C9](Messages-Friendship#0x03c9-server03c9) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03CA` | [Server03CA](Messages-Friendship#0x03ca-server03ca) | server to client | unverified | [Friendship](Messages-Friendship) |
-| `0x03CB` | [Server03CB](Messages-Friendship#0x03cb-server03cb) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x0397` | [FriendshipAccountAddByEmail](Messages-Friendship#0x0397-friendshipaccountaddbyemail) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x0398` | [FriendshipAccountUpgradeFromFriend](Messages-Friendship#0x0398-friendshipaccountupgradefromfriend) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x0399` | [FriendshipAccountUpdate](Messages-Friendship#0x0399-friendshipaccountupdate) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x039A` | [FriendshipAccountCharacterRemoved](Messages-Friendship#0x039a-friendshipaccountcharacterremoved) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x039B` | [FriendshipSetPublicDisplayName](Messages-Friendship#0x039b-friendshipsetpublicdisplayname) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x039C` | [FriendshipAccountDisplayName](Messages-Friendship#0x039c-friendshipaccountdisplayname) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x039D` | [FriendshipAccountSetPrivateData](Messages-Friendship#0x039d-friendshipaccountsetprivatedata) | client to server | purpose | [Friendship](Messages-Friendship) |
+| `0x039E` | [FriendshipSetIgnoreStrangers](Messages-Friendship#0x039e-friendshipsetignorestrangers) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x039F` | [FriendshipAccountInviteList](Messages-Friendship#0x039f-friendshipaccountinvitelist) | server to client | purpose | [Friendship](Messages-Friendship) |
+| `0x03A0` | [FriendshipAccountInviteRemove](Messages-Friendship#0x03a0-friendshipaccountinviteremove) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03A1` | [FriendshipAccountInviteResponse](Messages-Friendship#0x03a1-friendshipaccountinviteresponse) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03A2` | [FriendshipAccountInviteMarkSeen](Messages-Friendship#0x03a2-friendshipaccountinvitemarkseen) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03A3` | [FriendshipAccountList](Messages-Friendship#0x03a3-friendshipaccountlist) | server to client | purpose | [Friendship](Messages-Friendship) |
+| `0x03A4` | [FriendshipAccountCharacterZones](Messages-Friendship#0x03a4-friendshipaccountcharacterzones) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03A5` | [FriendshipIgnoreStrangersState](Messages-Friendship#0x03a5-friendshipignorestrangersstate) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03A6` | [FriendshipPersonalStatus](Messages-Friendship#0x03a6-friendshippersonalstatus) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03A7` | [FriendshipPresenceChange](Messages-Friendship#0x03a7-friendshippresencechange) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03AA` | [FriendshipAccountPresence](Messages-Friendship#0x03aa-friendshipaccountpresence) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03AC` | [FriendshipSetPublicNote](Messages-Friendship#0x03ac-friendshipsetpublicnote) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03AD` | [FriendshipAccountPublicNote](Messages-Friendship#0x03ad-friendshipaccountpublicnote) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03AE` | [FriendshipAccountPrivateNote](Messages-Friendship#0x03ae-friendshipaccountprivatenote) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03AF` | [FriendshipAccountRemove](Messages-Friendship#0x03af-friendshipaccountremove) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03B0` | [FriendshipAccountRemoved](Messages-Friendship#0x03b0-friendshipaccountremoved) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03B1` | [FriendshipAccountLastOnline](Messages-Friendship#0x03b1-friendshipaccountlastonline) | server to client | purpose | [Friendship](Messages-Friendship) |
+| `0x03B2` | [FriendshipAccountCharacterLevel](Messages-Friendship#0x03b2-friendshipaccountcharacterlevel) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03B3` | [FriendshipAddByIdentity](Messages-Friendship#0x03b3-friendshipaddbyidentity) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03B4` | [FriendshipAddByName](Messages-Friendship#0x03b4-friendshipaddbyname) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03B5` | [FriendshipAdd](Messages-Friendship#0x03b5-friendshipadd) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03B7` | [FriendshipSetAutoResponse](Messages-Friendship#0x03b7-friendshipsetautoresponse) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03BA` | [FriendshipInviteList](Messages-Friendship#0x03ba-friendshipinvitelist) | server to client | purpose | [Friendship](Messages-Friendship) |
+| `0x03BB` | [FriendshipInviteRemove](Messages-Friendship#0x03bb-friendshipinviteremove) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03BC` | [FriendshipInviteResponse](Messages-Friendship#0x03bc-friendshipinviteresponse) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03BD` | [FriendshipInviteMarkSeen](Messages-Friendship#0x03bd-friendshipinvitemarkseen) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03BE` | [FriendshipList](Messages-Friendship#0x03be-friendshiplist) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03BF` | [FriendshipGetLocations](Messages-Friendship#0x03bf-friendshipgetlocations) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03C0` | [FriendshipLocations](Messages-Friendship#0x03c0-friendshiplocations) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03C1` | [FriendshipRemoveByIdentity](Messages-Friendship#0x03c1-friendshipremovebyidentity) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03C2` | [FriendshipRemoveByName](Messages-Friendship#0x03c2-friendshipremovebyname) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03C3` | [FriendshipRemove](Messages-Friendship#0x03c3-friendshipremove) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03C4` | [FriendshipOperationResult](Messages-Friendship#0x03c4-friendshipoperationresult) | server to client | purpose | [Friendship](Messages-Friendship) |
+| `0x03C6` | [FriendshipLevelUpdate](Messages-Friendship#0x03c6-friendshiplevelupdate) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03C7` | [FriendshipSetNoteByIdentity](Messages-Friendship#0x03c7-friendshipsetnotebyidentity) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03C8` | [FriendshipSetNoteByName](Messages-Friendship#0x03c8-friendshipsetnotebyname) | client to server | fields | [Friendship](Messages-Friendship) |
+| `0x03C9` | [FriendshipNoteUpdate](Messages-Friendship#0x03c9-friendshipnoteupdate) | server to client | fields | [Friendship](Messages-Friendship) |
+| `0x03CA` | [FriendshipLastOnlineUpdate](Messages-Friendship#0x03ca-friendshiplastonlineupdate) | server to client | purpose | [Friendship](Messages-Friendship) |
+| `0x03CB` | [FriendshipTypeUpdate](Messages-Friendship#0x03cb-friendshiptypeupdate) | server to client | fields | [Friendship](Messages-Friendship) |
 | `0x03CD` | [Client03CD](Messages-Fortune#0x03cd-client03cd) | client to server | unverified | [Fortune](Messages-Fortune) |
 | `0x03CF` | [Server03CF](Messages-Fortune#0x03cf-server03cf) | server to client | unverified | [Fortune](Messages-Fortune) |
 | `0x03D0` | [Server03D0](Messages-Fortune#0x03d0-server03d0) | server to client | unverified | [Fortune](Messages-Fortune) |
@@ -502,7 +502,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x042D` | [GroupLeft](Messages-Group#0x042d-groupleft) | server to client | fields | [Group](Messages-Group) |
 | `0x042E` | [GroupSetLootRules](Messages-Group#0x042e-groupsetlootrules) | client to server | fields | [Group](Messages-Group) |
 | `0x042F` | [GroupLootRulesChanged](Messages-Group#0x042f-grouplootruleschanged) | server to client | fields | [Group](Messages-Group) |
-| `0x0431` | [Server0431](Messages-Friendship#0x0431-server0431) | server to client | unverified | [Friendship](Messages-Friendship) |
+| `0x0431` | [Server0431](Messages-Group#0x0431-server0431) | server to client | unverified | [Group](Messages-Group) |
 | `0x0432` | [GroupMarkUnit](Messages-Entity#0x0432-groupmarkunit) | client to server | fields | [Entity](Messages-Entity) |
 | `0x0436` | [GroupMemberMatchingPenalties](Messages-MatchingGame#0x0436-groupmembermatchingpenalties) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
 | `0x0437` | [GroupMemberFlagsChanged](Messages-Group#0x0437-groupmemberflagschanged) | server to client | fields | [Group](Messages-Group) |
@@ -1145,10 +1145,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Crafting](Messages-Crafting) | 29 | 0 |
 | [Entity](Messages-Entity) | 42 | 22 |
 | [Fortune](Messages-Fortune) | 8 | 0 |
-| [Friendship](Messages-Friendship) | 48 | 0 |
+| [Friendship](Messages-Friendship) | 47 | 40 |
 | [GalacticArchive](Messages-GalacticArchive) | 5 | 0 |
 | [GenericUnlock](Messages-GenericUnlock) | 10 | 0 |
-| [Group](Messages-Group) | 44 | 33 |
+| [Group](Messages-Group) | 45 | 33 |
 | [Guild](Messages-Guild) | 59 | 49 |
 | [Hazard](Messages-Hazard) | 4 | 0 |
 | [Housing](Messages-Housing) | 47 | 15 |
