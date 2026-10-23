@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 112e7b0](https://img.shields.io/badge/dev-112e7b0-6e7781)](https://github.com/NexusTomorrow/server/commit/112e7b0)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714)
 
 Every client message the gateway admits, with the owner it goes to and its limits.
 
 > [!NOTE]
-> Generated from the opcode table at dev `112e7b0` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the table and regenerate.
+> Generated from the opcode table at dev `8fd4714` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the table and regenerate.
 
 | Opcode | Message | Owner | Tag | Priority | Rate per second | Past the limit | Largest body | Admitted at |
 |---|---|---|---|---|---|---|---|---|
