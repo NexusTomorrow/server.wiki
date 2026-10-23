@@ -1,6 +1,6 @@
 ![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
 
-The design for how work moves through the repository: the branches it lives on, what each change records, and how often and on what evidence it reaches `main`. It replaces the `bootstrap` branch and the "merge when ready" cadence on [Branches and workflow](Branches-and-workflow), which describes the repository as it is today and takes this design on once the switch is made. The switch waits for step 3's second stage to merge.
+The design for how work moves through the repository: the branches it lives on, what each change records, and how often and on what evidence it reaches `main`. It replaces the `bootstrap` branch and the "merge when ready" cadence on [Branches and workflow](Branches-and-workflow), which describes the repository as it is today and takes this design on once the switch is made. The switch goes ahead without waiting for step 3's second stage, which merges into `dev` when it lands (decided 2026-10-23).
 
 ## The idea
 
