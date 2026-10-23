@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 23af745](https://img.shields.io/badge/dev-23af745-6e7781)](https://github.com/NexusTomorrow/server/commit/23af745)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0f80589](https://img.shields.io/badge/dev-0f80589-6e7781)](https://github.com/NexusTomorrow/server/commit/0f80589)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `23af745` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `0f80589` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -180,16 +180,16 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `TypeData(23).Unknown3` | 5 | unsigned |
 | `TypeData(23).Unknown4` | 5 | unsigned |
 | `TypeData(23).Unknown5` | 2 | unsigned |
-| `TypeData(23).Unknown6` | 64 | unsigned |
-| `TypeData(23).Unknown7` | varies | wide string |
-| `TypeData(23).Unknown8` | 4 | unsigned |
-| `TypeData(23).Unknown9 count` | 5 | unsigned |
-| `TypeData(23).Unknown9` | | array, counted by `TypeData(23).Unknown9 count` |
-| `TypeData(23).Unknown9[]` | 64 | unsigned |
-| `TypeData(23).Unknown10 count` | 6 | unsigned |
-| `TypeData(23).Unknown10` | | array, counted by `TypeData(23).Unknown10 count` |
-| `TypeData(23).Unknown10[]` | 32 | float |
-| `TypeData(23).Unknown11` | 14 | unsigned |
+| `TypeData(23).GroupId` | 64 | unsigned |
+| `TypeData(23).GuildName` | varies | wide string |
+| `TypeData(23).GuildType` | 4 | unsigned |
+| `TypeData(23).GuildIds count` | 5 | unsigned |
+| `TypeData(23).GuildIds` | | array, counted by `TypeData(23).GuildIds count` |
+| `TypeData(23).GuildIds[]` | 64 | unsigned |
+| `TypeData(23).ModelValues count` | 6 | unsigned |
+| `TypeData(23).ModelValues` | | array, counted by `TypeData(23).ModelValues count` |
+| `TypeData(23).ModelValues[]` | 32 | float |
+| `TypeData(23).TitleId` | 14 | unsigned |
 | `TypeData(24)` | | when `UnitType` is 24 |
 | `TypeData(24).Unknown0` | 18 | unsigned |
 | `TypeData(24).Unknown1` | 32 | unsigned |
@@ -828,6 +828,21 @@ Seats a passenger in a vehicle.
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
+
+### `0x088A` UnitMiniMapMarkerChanged
+
+Sets a unit's minimap marker.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x088A` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `MiniMapMarkerId` | 14 | unsigned | The unit's minimap marker, by id. Unit:GetMiniMapMarkers returns it, or else the minimap marker of the creature's TradeskillHarvestingInfo row for a tier the player knows. |
+
+The client keeps the marker where it keeps `MiniMapMarkerId` and raises UnitMiniMapMarkerChanged.
 
 ### `0x089B` UnitVehicleChanged
 

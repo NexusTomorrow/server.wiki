@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 23af745](https://img.shields.io/badge/dev-23af745-6e7781)](https://github.com/NexusTomorrow/server/commit/23af745)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0f80589](https://img.shields.io/badge/dev-0f80589-6e7781)](https://github.com/NexusTomorrow/server/commit/0f80589)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `23af745` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `0f80589` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -1006,7 +1006,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0881` | [Server0881](Messages-Entity#0x0881-server0881) | server to client | unverified | [Entity](Messages-Entity) |
 | `0x0885` | [Server0885](Messages-Reputation#0x0885-server0885) | server to client | unverified | [Reputation](Messages-Reputation) |
 | `0x0889` | [Server0889](Messages-Unsettled#0x0889-server0889) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x088A` | [Server088A](Messages-Unsettled#0x088a-server088a) | server to client | unverified | [Unsettled](Messages-Unsettled) |
+| `0x088A` | [UnitMiniMapMarkerChanged](Messages-Entity#0x088a-unitminimapmarkerchanged) | server to client | fields | [Entity](Messages-Entity) |
 | `0x088C` | [Server088C](Messages-Group#0x088c-server088c) | server to client | unverified | [Group](Messages-Group) |
 | `0x0892` | [Server0892](Messages-Unsettled#0x0892-server0892) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0893` | [Server0893](Messages-Pvp#0x0893-server0893) | server to client | unverified | [Pvp](Messages-Pvp) |
@@ -1027,10 +1027,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x08A8` | [UnitCreatureChanged](Messages-Entity#0x08a8-unitcreaturechanged) | server to client | purpose | [Entity](Messages-Entity) |
 | `0x08AC` | [Server08AC](Messages-Unsettled#0x08ac-server08ac) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x08B2` | [ScientistCreatureInfoAdded](Messages-PlayerPath#0x08b2-scientistcreatureinfoadded) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
-| `0x08B3` | [Server08B3](Messages-PlayerPath#0x08b3-server08b3) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x08B3` | [UnitScanRewardsChanged](Messages-PlayerPath#0x08b3-unitscanrewardschanged) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
 | `0x08B4` | [ScientistSpecimenSurveyAdded](Messages-PlayerPath#0x08b4-scientistspecimensurveyadded) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
 | `0x08B5` | [ScientistFieldStudyAdded](Messages-PlayerPath#0x08b5-scientistfieldstudyadded) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
-| `0x08B6` | [Server08B6](Messages-PlayerPath#0x08b6-server08b6) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x08B6` | [UnitSettlerImprovement](Messages-PlayerPath#0x08b6-unitsettlerimprovement) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
 | `0x08B7` | [SettlerHubUpdated](Messages-PlayerPath#0x08b7-settlerhubupdated) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
 | `0x08B8` | [UnitPathTypeChanged](Messages-Entity#0x08b8-unitpathtypechanged) | server to client | fields | [Entity](Messages-Entity) |
 | `0x08BB` | [Server08BB](Messages-PublicEvent#0x08bb-server08bb) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
@@ -1143,7 +1143,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Contract](Messages-Contract) | 2 | 0 |
 | [Costume](Messages-Costume) | 12 | 0 |
 | [Crafting](Messages-Crafting) | 29 | 0 |
-| [Entity](Messages-Entity) | 42 | 22 |
+| [Entity](Messages-Entity) | 43 | 23 |
 | [Fortune](Messages-Fortune) | 8 | 0 |
 | [Friendship](Messages-Friendship) | 47 | 40 |
 | [GalacticArchive](Messages-GalacticArchive) | 5 | 0 |
@@ -1165,7 +1165,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Movement](Messages-Movement) | 12 | 6 |
 | [Option](Messages-Option) | 7 | 0 |
 | [Pet](Messages-Pet) | 12 | 0 |
-| [PlayerPath](Messages-PlayerPath) | 59 | 43 |
+| [PlayerPath](Messages-PlayerPath) | 59 | 44 |
 | [Pregame](Messages-Pregame) | 43 | 41 |
 | [Progression](Messages-Progression) | 2 | 0 |
 | [PublicEvent](Messages-PublicEvent) | 27 | 0 |
@@ -1178,7 +1178,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Story](Messages-Story) | 10 | 0 |
 | [Support](Messages-Support) | 8 | 0 |
 | [Trade](Messages-Trade) | 14 | 0 |
-| [Unsettled](Messages-Unsettled) | 127 | 0 |
+| [Unsettled](Messages-Unsettled) | 126 | 0 |
 | [Utility](Messages-Utility) | 5 | 0 |
 | [Who](Messages-Who) | 2 | 0 |
 | [WorldEntry](Messages-WorldEntry) | 10 | 5 |

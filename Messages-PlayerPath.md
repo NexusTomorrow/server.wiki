@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 23af745](https://img.shields.io/badge/dev-23af745-6e7781)](https://github.com/NexusTomorrow/server/commit/23af745)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0f80589](https://img.shields.io/badge/dev-0f80589-6e7781)](https://github.com/NexusTomorrow/server/commit/0f80589)
 
 Every message in the PlayerPath area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `23af745` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `0f80589` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -661,17 +661,19 @@ Files a scientist creature info entry under a unit's creature.
 | `UnitId` | 32 | unsigned | The unit, by unit id; the client files the entry under the unit's creature. |
 | `CreatureInfoId` | 14 | unsigned | The entry, a PathScientistCreatureInfo table id. |
 
-### `0x08B3` Server08B3
+### `0x08B3` UnitScanRewardsChanged
+
+Sets whether a unit can be scanned and which of its scan rewards the player already has.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x08B3` | server to client | unverified |
+| `0x08B3` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `CompletedScanRewards` | 32 | unsigned | The unit's scan rewards the player already has, as a mask: bit 0 the scan mission of type 2 or 14, bit 1 the creature's own scan, bit 2 the progress reward, bit 3 the type-23 mission, bit 4 one further reward kind. A set bit withholds that kind from the unit's rewards, which Unit:GetRewardInfo reports. |
+| `CanBeScanned` | 1 | unsigned | Whether the unit can be scanned at all, which every scan reward requires. |
 
 ### `0x08B4` ScientistSpecimenSurveyAdded
 
@@ -700,16 +702,18 @@ Files a scientist field study under a unit's creature.
 | `UnitId` | 32 | unsigned | The unit, by unit id; the client files the study under the unit's creature. |
 | `FieldStudyId` | 14 | unsigned | The study, a PathScientistFieldStudy table id. |
 
-### `0x08B6` Server08B6
+### `0x08B6` UnitSettlerImprovement
+
+Sets which settler improvement a unit is.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x08B6` | server to client | unverified |
+| `0x08B6` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 14 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `ImprovementId` | 14 | unsigned |
 | `Unknown2` | 32 | unsigned |
 | `Unknown3 count` | 32 | unsigned |
 | `Unknown3` | | array, counted by `Unknown3 count` |

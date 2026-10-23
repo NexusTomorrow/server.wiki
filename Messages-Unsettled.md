@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 23af745](https://img.shields.io/badge/dev-23af745-6e7781)](https://github.com/NexusTomorrow/server/commit/23af745)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0f80589](https://img.shields.io/badge/dev-0f80589-6e7781)](https://github.com/NexusTomorrow/server/commit/0f80589)
 
 Every message in the Unsettled area: its opcode, direction, how far it is verified, and its fields.
 
 These messages wait here until the client feature they belong to is found. This page claims nothing about what they do.
 
 > [!NOTE]
-> Generated from the message declarations at dev `23af745` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `0f80589` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -732,17 +732,6 @@ These messages wait here until the client feature they belong to is found. This 
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
-
-### `0x088A` Server088A
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x088A` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 14 | unsigned |
 
 ### `0x0892` Server0892
 
