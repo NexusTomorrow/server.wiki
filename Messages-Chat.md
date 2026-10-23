@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 6ed4a19](https://img.shields.io/badge/dev-6ed4a19-6e7781)](https://github.com/NexusTomorrow/server/commit/6ed4a19)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1cb344f](https://img.shields.io/badge/dev-1cb344f-6e7781)](https://github.com/NexusTomorrow/server/commit/1cb344f)
 
 Every message in the Chat area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `6ed4a19` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `1cb344f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -118,38 +118,42 @@ Lists a chat channel's members: the answer to `ChatChannelRequestMembers`.
 
 The client raises ChatList.
 
-### `0x01C2` Server01C2
+### `0x01C2` ChatSendAccepted
+
+Accepts a chat line the player sent: the client posts its own copy, as `ChatMessageReceived` would.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x01C2` | server to client | unverified |
+| `0x01C2` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 16 | unsigned |
-| `Unknown1` | 1 | unsigned |
-| `Unknown2 count` | 5 | unsigned |
-| `Unknown2` | | array, counted by `Unknown2 count` |
-| `Unknown2[].Unknown0` | 64 | unsigned |
-| `Unknown2[].Unknown1` | 18 | unsigned |
-| `Unknown2[].Unknown2` | 64 | unsigned |
-| `Unknown2[].Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown4` | 32 | unsigned |
-| `Unknown2[].Unknown5` | 64 | unsigned |
-| `Unknown2[].Unknown6` | 32 | unsigned |
-| `Unknown2[].Unknown7` | 32 | unsigned |
-| `Unknown2[].Unknown8` | 8 | unsigned |
-| `Unknown2[].Unknown9` | 18 | unsigned |
-| `Unknown2[].Unknown10 count` | 3 | unsigned |
-| `Unknown2[].Unknown10` | | array, counted by `Unknown2[].Unknown10 count` |
-| `Unknown2[].Unknown10[]` | 32 | float |
-| `Unknown2[].Unknown11 count` | 4 | unsigned |
-| `Unknown2[].Unknown11` | | array, counted by `Unknown2[].Unknown11 count` |
-| `Unknown2[].Unknown11[]` | 32 | unsigned |
-| `Unknown3` | varies | wide string |
-| `Unknown4` | varies | wide string |
-| `Unknown5` | 32 | unsigned |
+| `ChatId` | 16 | unsigned |
+| `IsGm` | 1 | unsigned |
+| `Items count` | 5 | unsigned |
+| `Items` | | array, counted by `Items count` |
+| `Items[].Id` | 64 | unsigned |
+| `Items[].ItemId` | 18 | unsigned |
+| `Items[].Unknown2` | 64 | unsigned |
+| `Items[].Unknown3` | 64 | unsigned |
+| `Items[].Unknown4` | 32 | unsigned |
+| `Items[].Unknown5` | 64 | unsigned |
+| `Items[].Unknown6` | 32 | unsigned |
+| `Items[].Unknown7` | 32 | unsigned |
+| `Items[].Unknown8` | 8 | unsigned |
+| `Items[].Unknown9` | 18 | unsigned |
+| `Items[].Unknown10 count` | 3 | unsigned |
+| `Items[].Unknown10` | | array, counted by `Items[].Unknown10 count` |
+| `Items[].Unknown10[]` | 32 | unsigned |
+| `Items[].Unknown11 count` | 4 | unsigned |
+| `Items[].Unknown11` | | array, counted by `Items[].Unknown11 count` |
+| `Items[].Unknown11[]` | 32 | unsigned |
+| `SenderName` | varies | wide string |
+| `RealmName` | varies | wide string |
+| `UnitId` | 32 | unsigned |
 | `Unknown6` | 8 | unsigned |
+
+The client swaps in each item record for the inventory item link with the same id, and frees the line's slot.
 
 ### `0x01C6` ChatNpcSay
 
@@ -167,78 +171,83 @@ Posts a line of the game's own text on a chat channel.
 | `Unknown1` | 21 | unsigned |
 | `Unknown2` | 21 | unsigned |
 
-### `0x01C8` Server01C8
+### `0x01C8` ChatMessageReceived
+
+Delivers a chat line on a channel.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x01C8` | server to client | unverified |
+| `0x01C8` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Type` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 1 | unsigned |
-| `Unknown2` | 1 | unsigned |
-| `Unknown3` | 1 | unsigned |
-| `Unknown4` | | the fields below |
-| `Unknown4.RealmId` | 14 | unsigned |
-| `Unknown4.Id` | 64 | unsigned |
-| `Unknown5` | varies | wide string |
-| `Unknown6` | varies | wide string |
-| `Unknown7` | 3 | unsigned |
-| `Unknown8` | varies | wide string |
-| `Unknown9 count` | 5 | unsigned |
-| `Unknown9` | | array, counted by `Unknown9 count` |
-| `Unknown9[].Unknown0` | 4 | unsigned; selects `Unknown9[].Unknown3` |
-| `Unknown9[].Unknown1` | 16 | unsigned |
-| `Unknown9[].Unknown2` | 16 | unsigned |
-| `Unknown9[].Unknown3` | | union, selected by `Unknown9[].Unknown0` |
-| `Unknown9[].Unknown3(0)` | | when `Unknown9[].Unknown0` is 0 |
-| `Unknown9[].Unknown3(0).Unknown0` | 1 | unsigned |
-| `Unknown9[].Unknown3(1)` | | when `Unknown9[].Unknown0` is 1 |
-| `Unknown9[].Unknown3(1).Unknown0` | 14 | unsigned |
-| `Unknown9[].Unknown3(2)` | | when `Unknown9[].Unknown0` is 2 |
-| `Unknown9[].Unknown3(2).Unknown0` | 1 | unsigned |
-| `Unknown9[].Unknown3(3)` | | when `Unknown9[].Unknown0` is 3 |
-| `Unknown9[].Unknown3(3).Unknown0` | 1 | unsigned |
-| `Unknown9[].Unknown3(4)` | | when `Unknown9[].Unknown0` is 4 |
-| `Unknown9[].Unknown3(4).Unknown0` | 18 | unsigned |
-| `Unknown9[].Unknown3(5)` | | when `Unknown9[].Unknown0` is 5 |
-| `Unknown9[].Unknown3(5).Unknown0` | 15 | unsigned |
-| `Unknown9[].Unknown3(6)` | | when `Unknown9[].Unknown0` is 6 |
-| `Unknown9[].Unknown3(6).Unknown0` | 14 | unsigned |
-| `Unknown9[].Unknown3(7)` | | when `Unknown9[].Unknown0` is 7 |
-| `Unknown9[].Unknown3(7).Unknown0` | 14 | unsigned |
-| `Unknown9[].Unknown3(8)` | | when `Unknown9[].Unknown0` is 8 |
-| `Unknown9[].Unknown3(8).Unknown0` | 64 | unsigned |
-| `Unknown9[].Unknown3(8).Unknown1` | 18 | unsigned |
-| `Unknown9[].Unknown3(8).Unknown2` | 64 | unsigned |
-| `Unknown9[].Unknown3(8).Unknown3` | 64 | unsigned |
-| `Unknown9[].Unknown3(8).Unknown4` | 32 | unsigned |
-| `Unknown9[].Unknown3(8).Unknown5` | 64 | unsigned |
-| `Unknown9[].Unknown3(8).Unknown6` | 32 | unsigned |
-| `Unknown9[].Unknown3(8).Unknown7` | 32 | unsigned |
-| `Unknown9[].Unknown3(8).Unknown8` | 8 | unsigned |
-| `Unknown9[].Unknown3(8).Unknown9` | 18 | unsigned |
-| `Unknown9[].Unknown3(8).Unknown10 count` | 3 | unsigned |
-| `Unknown9[].Unknown3(8).Unknown10` | | array, counted by `Unknown9[].Unknown3(8).Unknown10 count` |
-| `Unknown9[].Unknown3(8).Unknown10[]` | 32 | float |
-| `Unknown9[].Unknown3(8).Unknown11 count` | 4 | unsigned |
-| `Unknown9[].Unknown3(8).Unknown11` | | array, counted by `Unknown9[].Unknown3(8).Unknown11 count` |
-| `Unknown9[].Unknown3(8).Unknown11[]` | 32 | unsigned |
-| `Unknown9[].Unknown3(9)` | | when `Unknown9[].Unknown0` is 9 |
-| `Unknown9[].Unknown3(9).Unknown0` | 64 | unsigned |
-| `Unknown9[].Unknown3(10)` | | when `Unknown9[].Unknown0` is 10 |
-| `Unknown9[].Unknown3(10).Unknown0` | 14 | unsigned |
-| `Unknown9[].Unknown3(10).Unknown1` | 32 | float |
-| `Unknown9[].Unknown3(10).Unknown2` | 32 | float |
-| `Unknown9[].Unknown3(11)` | | when `Unknown9[].Unknown0` is 11 |
-| `Unknown9[].Unknown3(11).Unknown0` | 32 | unsigned |
-| `Unknown10` | 1 | unsigned |
+| `Channel` | | the fields below |
+| `Channel.Type` | 14 | unsigned |
+| `Channel.Id` | 64 | unsigned |
+| `IsGm` | 1 | unsigned |
+| `IsSelf` | 1 | unsigned |
+| `IsAutoResponse` | 1 | unsigned |
+| `SenderId` | | the fields below |
+| `SenderId.RealmId` | 14 | unsigned |
+| `SenderId.Id` | 64 | unsigned |
+| `SenderName` | varies | wide string |
+| `RealmName` | varies | wide string |
+| `PresenceState` | 3 | unsigned |
+| `Text` | varies | wide string |
+| `Links count` | 5 | unsigned |
+| `Links` | | array, counted by `Links count` |
+| `Links[].Type` | 4 | unsigned; selects `Links[].Payload` |
+| `Links[].Start` | 16 | unsigned |
+| `Links[].End` | 16 | unsigned |
+| `Links[].Payload` | | union, selected by `Links[].Type` |
+| `Links[].Payload(0)` | | when `Links[].Type` is 0 |
+| `Links[].Payload(0).Unknown0` | 1 | unsigned |
+| `Links[].Payload(1)` | | when `Links[].Type` is 1 |
+| `Links[].Payload(1).Seed` | 32 | unsigned |
+| `Links[].Payload(2)` | | when `Links[].Type` is 2 |
+| `Links[].Payload(2).Unknown0` | 1 | unsigned |
+| `Links[].Payload(3)` | | when `Links[].Type` is 3 |
+| `Links[].Payload(3).Unknown0` | 1 | unsigned |
+| `Links[].Payload(4)` | | when `Links[].Type` is 4 |
+| `Links[].Payload(4).ItemId` | 18 | unsigned |
+| `Links[].Payload(5)` | | when `Links[].Type` is 5 |
+| `Links[].Payload(5).QuestId` | 15 | unsigned |
+| `Links[].Payload(6)` | | when `Links[].Type` is 6 |
+| `Links[].Payload(6).ArticleId` | 14 | unsigned |
+| `Links[].Payload(7)` | | when `Links[].Type` is 7 |
+| `Links[].Payload(7).Seed` | 32 | unsigned |
+| `Links[].Payload(8)` | | when `Links[].Type` is 8 |
+| `Links[].Payload(8).Item` | | the fields below |
+| `Links[].Payload(8).Item.Id` | 64 | unsigned |
+| `Links[].Payload(8).Item.ItemId` | 18 | unsigned |
+| `Links[].Payload(8).Item.Unknown2` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown3` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown4` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown5` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown6` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown7` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown8` | 8 | unsigned |
+| `Links[].Payload(8).Item.Unknown9` | 18 | unsigned |
+| `Links[].Payload(8).Item.Unknown10 count` | 3 | unsigned |
+| `Links[].Payload(8).Item.Unknown10` | | array, counted by `Links[].Payload(8).Item.Unknown10 count` |
+| `Links[].Payload(8).Item.Unknown10[]` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown11 count` | 4 | unsigned |
+| `Links[].Payload(8).Item.Unknown11` | | array, counted by `Links[].Payload(8).Item.Unknown11 count` |
+| `Links[].Payload(8).Item.Unknown11[]` | 32 | unsigned |
+| `Links[].Payload(9)` | | when `Links[].Type` is 9 |
+| `Links[].Payload(9).ItemId` | 64 | unsigned |
+| `Links[].Payload(10)` | | when `Links[].Type` is 10 |
+| `Links[].Payload(10).MapZoneId` | 14 | unsigned |
+| `Links[].Payload(10).X` | 32 | float |
+| `Links[].Payload(10).Y` | 32 | float |
+| `Links[].Payload(11)` | | when `Links[].Type` is 11 |
+| `Links[].Payload(11).LootId` | 32 | unsigned |
+| `CrossFaction` | 1 | unsigned |
 | `Unknown11` | 16 | unsigned |
-| `Unknown12` | 32 | unsigned |
+| `UnitId` | 32 | unsigned |
 | `Unknown13` | 8 | unsigned |
+
+The client drops a line from a sender it ignores, and an account whisper from someone not on its account friends list; it files the rest for reporting and raises ChatMessage.
 
 ### `0x01CA` ChatNpcSayCustom
 
@@ -352,66 +361,71 @@ Leaves a chat channel: the request a channel's Leave call sends, and its slash c
 | `Channel.Type` | 14 | unsigned | The channel's type, an id in the ChatChannel table. |
 | `Channel.Id` | 64 | unsigned | The channel's id among the channels of its type. |
 
-### `0x01C3` Client01C3
+### `0x01C3` ChatSend
+
+Sends a chat line on a channel: the request a channel's Send call and the chat input send, for every channel but whispers.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x01C3` | client to server | unverified |
+| `0x01C3` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Type` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | varies | wide string |
-| `Unknown2 count` | 5 | unsigned |
-| `Unknown2` | | array, counted by `Unknown2 count` |
-| `Unknown2[].Unknown0` | 4 | unsigned; selects `Unknown2[].Unknown3` |
-| `Unknown2[].Unknown1` | 16 | unsigned |
-| `Unknown2[].Unknown2` | 16 | unsigned |
-| `Unknown2[].Unknown3` | | union, selected by `Unknown2[].Unknown0` |
-| `Unknown2[].Unknown3(0)` | | when `Unknown2[].Unknown0` is 0 |
-| `Unknown2[].Unknown3(0).Unknown0` | 1 | unsigned |
-| `Unknown2[].Unknown3(1)` | | when `Unknown2[].Unknown0` is 1 |
-| `Unknown2[].Unknown3(1).Unknown0` | 14 | unsigned |
-| `Unknown2[].Unknown3(2)` | | when `Unknown2[].Unknown0` is 2 |
-| `Unknown2[].Unknown3(2).Unknown0` | 1 | unsigned |
-| `Unknown2[].Unknown3(3)` | | when `Unknown2[].Unknown0` is 3 |
-| `Unknown2[].Unknown3(3).Unknown0` | 1 | unsigned |
-| `Unknown2[].Unknown3(4)` | | when `Unknown2[].Unknown0` is 4 |
-| `Unknown2[].Unknown3(4).Unknown0` | 18 | unsigned |
-| `Unknown2[].Unknown3(5)` | | when `Unknown2[].Unknown0` is 5 |
-| `Unknown2[].Unknown3(5).Unknown0` | 15 | unsigned |
-| `Unknown2[].Unknown3(6)` | | when `Unknown2[].Unknown0` is 6 |
-| `Unknown2[].Unknown3(6).Unknown0` | 14 | unsigned |
-| `Unknown2[].Unknown3(7)` | | when `Unknown2[].Unknown0` is 7 |
-| `Unknown2[].Unknown3(7).Unknown0` | 14 | unsigned |
-| `Unknown2[].Unknown3(8)` | | when `Unknown2[].Unknown0` is 8 |
-| `Unknown2[].Unknown3(8).Unknown0` | 64 | unsigned |
-| `Unknown2[].Unknown3(8).Unknown1` | 18 | unsigned |
-| `Unknown2[].Unknown3(8).Unknown2` | 64 | unsigned |
-| `Unknown2[].Unknown3(8).Unknown3` | 64 | unsigned |
-| `Unknown2[].Unknown3(8).Unknown4` | 32 | unsigned |
-| `Unknown2[].Unknown3(8).Unknown5` | 64 | unsigned |
-| `Unknown2[].Unknown3(8).Unknown6` | 32 | unsigned |
-| `Unknown2[].Unknown3(8).Unknown7` | 32 | unsigned |
-| `Unknown2[].Unknown3(8).Unknown8` | 8 | unsigned |
-| `Unknown2[].Unknown3(8).Unknown9` | 18 | unsigned |
-| `Unknown2[].Unknown3(8).Unknown10 count` | 3 | unsigned |
-| `Unknown2[].Unknown3(8).Unknown10` | | array, counted by `Unknown2[].Unknown3(8).Unknown10 count` |
-| `Unknown2[].Unknown3(8).Unknown10[]` | 32 | float |
-| `Unknown2[].Unknown3(8).Unknown11 count` | 4 | unsigned |
-| `Unknown2[].Unknown3(8).Unknown11` | | array, counted by `Unknown2[].Unknown3(8).Unknown11 count` |
-| `Unknown2[].Unknown3(8).Unknown11[]` | 32 | unsigned |
-| `Unknown2[].Unknown3(9)` | | when `Unknown2[].Unknown0` is 9 |
-| `Unknown2[].Unknown3(9).Unknown0` | 64 | unsigned |
-| `Unknown2[].Unknown3(10)` | | when `Unknown2[].Unknown0` is 10 |
-| `Unknown2[].Unknown3(10).Unknown0` | 14 | unsigned |
-| `Unknown2[].Unknown3(10).Unknown1` | 32 | float |
-| `Unknown2[].Unknown3(10).Unknown2` | 32 | float |
-| `Unknown2[].Unknown3(11)` | | when `Unknown2[].Unknown0` is 11 |
-| `Unknown2[].Unknown3(11).Unknown0` | 32 | unsigned |
-| `Unknown3` | 16 | unsigned |
+| `Channel` | | the fields below |
+| `Channel.Type` | 14 | unsigned |
+| `Channel.Id` | 64 | unsigned |
+| `Text` | varies | wide string |
+| `Links count` | 5 | unsigned |
+| `Links` | | array, counted by `Links count` |
+| `Links[].Type` | 4 | unsigned; selects `Links[].Payload` |
+| `Links[].Start` | 16 | unsigned |
+| `Links[].End` | 16 | unsigned |
+| `Links[].Payload` | | union, selected by `Links[].Type` |
+| `Links[].Payload(0)` | | when `Links[].Type` is 0 |
+| `Links[].Payload(0).Unknown0` | 1 | unsigned |
+| `Links[].Payload(1)` | | when `Links[].Type` is 1 |
+| `Links[].Payload(1).Seed` | 32 | unsigned |
+| `Links[].Payload(2)` | | when `Links[].Type` is 2 |
+| `Links[].Payload(2).Unknown0` | 1 | unsigned |
+| `Links[].Payload(3)` | | when `Links[].Type` is 3 |
+| `Links[].Payload(3).Unknown0` | 1 | unsigned |
+| `Links[].Payload(4)` | | when `Links[].Type` is 4 |
+| `Links[].Payload(4).ItemId` | 18 | unsigned |
+| `Links[].Payload(5)` | | when `Links[].Type` is 5 |
+| `Links[].Payload(5).QuestId` | 15 | unsigned |
+| `Links[].Payload(6)` | | when `Links[].Type` is 6 |
+| `Links[].Payload(6).ArticleId` | 14 | unsigned |
+| `Links[].Payload(7)` | | when `Links[].Type` is 7 |
+| `Links[].Payload(7).Seed` | 32 | unsigned |
+| `Links[].Payload(8)` | | when `Links[].Type` is 8 |
+| `Links[].Payload(8).Item` | | the fields below |
+| `Links[].Payload(8).Item.Id` | 64 | unsigned |
+| `Links[].Payload(8).Item.ItemId` | 18 | unsigned |
+| `Links[].Payload(8).Item.Unknown2` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown3` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown4` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown5` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown6` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown7` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown8` | 8 | unsigned |
+| `Links[].Payload(8).Item.Unknown9` | 18 | unsigned |
+| `Links[].Payload(8).Item.Unknown10 count` | 3 | unsigned |
+| `Links[].Payload(8).Item.Unknown10` | | array, counted by `Links[].Payload(8).Item.Unknown10 count` |
+| `Links[].Payload(8).Item.Unknown10[]` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown11 count` | 4 | unsigned |
+| `Links[].Payload(8).Item.Unknown11` | | array, counted by `Links[].Payload(8).Item.Unknown11 count` |
+| `Links[].Payload(8).Item.Unknown11[]` | 32 | unsigned |
+| `Links[].Payload(9)` | | when `Links[].Type` is 9 |
+| `Links[].Payload(9).ItemId` | 64 | unsigned |
+| `Links[].Payload(10)` | | when `Links[].Type` is 10 |
+| `Links[].Payload(10).MapZoneId` | 14 | unsigned |
+| `Links[].Payload(10).X` | 32 | float |
+| `Links[].Payload(10).Y` | 32 | float |
+| `Links[].Payload(11)` | | when `Links[].Type` is 11 |
+| `Links[].Payload(11).LootId` | 32 | unsigned |
+| `ChatId` | 16 | unsigned |
+
+The server answers by the line's slot, with `ChatSendAccepted` or `ChatSendResult`.
 
 ### `0x01CD` ChatChannelSetModerator
 
@@ -491,250 +505,267 @@ Asks for a chat channel's members: the request a channel's RequestMembers call s
 
 The server answers with `ChatChannelMembers`.
 
-### `0x01D4` Client01D4
+### `0x01D4` ChatWhisper
+
+Whispers a chat line to a player or, by the account whisper channel, to an account friend.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x01D4` | client to server | unverified |
+| `0x01D4` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | varies | wide string |
+| `TargetName` | varies | wide string |
 | `Unknown1` | varies | wide string |
-| `Unknown2` | varies | wide string |
-| `Unknown3 count` | 5 | unsigned |
-| `Unknown3` | | array, counted by `Unknown3 count` |
-| `Unknown3[].Unknown0` | 4 | unsigned; selects `Unknown3[].Unknown3` |
-| `Unknown3[].Unknown1` | 16 | unsigned |
-| `Unknown3[].Unknown2` | 16 | unsigned |
-| `Unknown3[].Unknown3` | | union, selected by `Unknown3[].Unknown0` |
-| `Unknown3[].Unknown3(0)` | | when `Unknown3[].Unknown0` is 0 |
-| `Unknown3[].Unknown3(0).Unknown0` | 1 | unsigned |
-| `Unknown3[].Unknown3(1)` | | when `Unknown3[].Unknown0` is 1 |
-| `Unknown3[].Unknown3(1).Unknown0` | 14 | unsigned |
-| `Unknown3[].Unknown3(2)` | | when `Unknown3[].Unknown0` is 2 |
-| `Unknown3[].Unknown3(2).Unknown0` | 1 | unsigned |
-| `Unknown3[].Unknown3(3)` | | when `Unknown3[].Unknown0` is 3 |
-| `Unknown3[].Unknown3(3).Unknown0` | 1 | unsigned |
-| `Unknown3[].Unknown3(4)` | | when `Unknown3[].Unknown0` is 4 |
-| `Unknown3[].Unknown3(4).Unknown0` | 18 | unsigned |
-| `Unknown3[].Unknown3(5)` | | when `Unknown3[].Unknown0` is 5 |
-| `Unknown3[].Unknown3(5).Unknown0` | 15 | unsigned |
-| `Unknown3[].Unknown3(6)` | | when `Unknown3[].Unknown0` is 6 |
-| `Unknown3[].Unknown3(6).Unknown0` | 14 | unsigned |
-| `Unknown3[].Unknown3(7)` | | when `Unknown3[].Unknown0` is 7 |
-| `Unknown3[].Unknown3(7).Unknown0` | 14 | unsigned |
-| `Unknown3[].Unknown3(8)` | | when `Unknown3[].Unknown0` is 8 |
-| `Unknown3[].Unknown3(8).Unknown0` | 64 | unsigned |
-| `Unknown3[].Unknown3(8).Unknown1` | 18 | unsigned |
-| `Unknown3[].Unknown3(8).Unknown2` | 64 | unsigned |
-| `Unknown3[].Unknown3(8).Unknown3` | 64 | unsigned |
-| `Unknown3[].Unknown3(8).Unknown4` | 32 | unsigned |
-| `Unknown3[].Unknown3(8).Unknown5` | 64 | unsigned |
-| `Unknown3[].Unknown3(8).Unknown6` | 32 | unsigned |
-| `Unknown3[].Unknown3(8).Unknown7` | 32 | unsigned |
-| `Unknown3[].Unknown3(8).Unknown8` | 8 | unsigned |
-| `Unknown3[].Unknown3(8).Unknown9` | 18 | unsigned |
-| `Unknown3[].Unknown3(8).Unknown10 count` | 3 | unsigned |
-| `Unknown3[].Unknown3(8).Unknown10` | | array, counted by `Unknown3[].Unknown3(8).Unknown10 count` |
-| `Unknown3[].Unknown3(8).Unknown10[]` | 32 | float |
-| `Unknown3[].Unknown3(8).Unknown11 count` | 4 | unsigned |
-| `Unknown3[].Unknown3(8).Unknown11` | | array, counted by `Unknown3[].Unknown3(8).Unknown11 count` |
-| `Unknown3[].Unknown3(8).Unknown11[]` | 32 | unsigned |
-| `Unknown3[].Unknown3(9)` | | when `Unknown3[].Unknown0` is 9 |
-| `Unknown3[].Unknown3(9).Unknown0` | 64 | unsigned |
-| `Unknown3[].Unknown3(10)` | | when `Unknown3[].Unknown0` is 10 |
-| `Unknown3[].Unknown3(10).Unknown0` | 14 | unsigned |
-| `Unknown3[].Unknown3(10).Unknown1` | 32 | float |
-| `Unknown3[].Unknown3(10).Unknown2` | 32 | float |
-| `Unknown3[].Unknown3(11)` | | when `Unknown3[].Unknown0` is 11 |
-| `Unknown3[].Unknown3(11).Unknown0` | 32 | unsigned |
-| `Unknown4` | 16 | unsigned |
-| `Unknown5` | 1 | unsigned |
+| `Text` | varies | wide string |
+| `Links count` | 5 | unsigned |
+| `Links` | | array, counted by `Links count` |
+| `Links[].Type` | 4 | unsigned; selects `Links[].Payload` |
+| `Links[].Start` | 16 | unsigned |
+| `Links[].End` | 16 | unsigned |
+| `Links[].Payload` | | union, selected by `Links[].Type` |
+| `Links[].Payload(0)` | | when `Links[].Type` is 0 |
+| `Links[].Payload(0).Unknown0` | 1 | unsigned |
+| `Links[].Payload(1)` | | when `Links[].Type` is 1 |
+| `Links[].Payload(1).Seed` | 32 | unsigned |
+| `Links[].Payload(2)` | | when `Links[].Type` is 2 |
+| `Links[].Payload(2).Unknown0` | 1 | unsigned |
+| `Links[].Payload(3)` | | when `Links[].Type` is 3 |
+| `Links[].Payload(3).Unknown0` | 1 | unsigned |
+| `Links[].Payload(4)` | | when `Links[].Type` is 4 |
+| `Links[].Payload(4).ItemId` | 18 | unsigned |
+| `Links[].Payload(5)` | | when `Links[].Type` is 5 |
+| `Links[].Payload(5).QuestId` | 15 | unsigned |
+| `Links[].Payload(6)` | | when `Links[].Type` is 6 |
+| `Links[].Payload(6).ArticleId` | 14 | unsigned |
+| `Links[].Payload(7)` | | when `Links[].Type` is 7 |
+| `Links[].Payload(7).Seed` | 32 | unsigned |
+| `Links[].Payload(8)` | | when `Links[].Type` is 8 |
+| `Links[].Payload(8).Item` | | the fields below |
+| `Links[].Payload(8).Item.Id` | 64 | unsigned |
+| `Links[].Payload(8).Item.ItemId` | 18 | unsigned |
+| `Links[].Payload(8).Item.Unknown2` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown3` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown4` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown5` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown6` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown7` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown8` | 8 | unsigned |
+| `Links[].Payload(8).Item.Unknown9` | 18 | unsigned |
+| `Links[].Payload(8).Item.Unknown10 count` | 3 | unsigned |
+| `Links[].Payload(8).Item.Unknown10` | | array, counted by `Links[].Payload(8).Item.Unknown10 count` |
+| `Links[].Payload(8).Item.Unknown10[]` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown11 count` | 4 | unsigned |
+| `Links[].Payload(8).Item.Unknown11` | | array, counted by `Links[].Payload(8).Item.Unknown11 count` |
+| `Links[].Payload(8).Item.Unknown11[]` | 32 | unsigned |
+| `Links[].Payload(9)` | | when `Links[].Type` is 9 |
+| `Links[].Payload(9).ItemId` | 64 | unsigned |
+| `Links[].Payload(10)` | | when `Links[].Type` is 10 |
+| `Links[].Payload(10).MapZoneId` | 14 | unsigned |
+| `Links[].Payload(10).X` | 32 | float |
+| `Links[].Payload(10).Y` | 32 | float |
+| `Links[].Payload(11)` | | when `Links[].Type` is 11 |
+| `Links[].Payload(11).LootId` | 32 | unsigned |
+| `ChatId` | 16 | unsigned |
+| `IsAccountWhisper` | 1 | unsigned |
+
+The server answers a failed whisper with `ChatWhisperFailed`, which returns the name and the bit.
 
 ## Both ways
 
-### `0x01B6` Message01B6
+### `0x01B6` ChatChannelKeyRecord
+
+A chat channel key, which the client registers as a message of its own; nothing sends it.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x01B6` | both ways | unverified |
+| `0x01B6` | both ways | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 14 | unsigned |
-| `Unknown1` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Type` | 14 | unsigned | The channel's type, an id in the ChatChannel table. |
+| `Id` | 64 | unsigned | The channel's id among the channels of its type. |
 
-### `0x01B8` Message01B8
+### `0x01B8` ChatLinkRecord
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x01B8` | both ways | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 4 | unsigned; selects `Unknown3` |
-| `Unknown1` | 16 | unsigned |
-| `Unknown2` | 16 | unsigned |
-| `Unknown3` | | union, selected by `Unknown0` |
-| `Unknown3(0)` | | when `Unknown0` is 0 |
-| `Unknown3(0).Unknown0` | 1 | unsigned |
-| `Unknown3(1)` | | when `Unknown0` is 1 |
-| `Unknown3(1).Unknown0` | 32 | unsigned |
-| `Unknown3(2)` | | when `Unknown0` is 2 |
-| `Unknown3(2).Unknown0` | 1 | unsigned |
-| `Unknown3(3)` | | when `Unknown0` is 3 |
-| `Unknown3(3).Unknown0` | 1 | unsigned |
-| `Unknown3(4)` | | when `Unknown0` is 4 |
-| `Unknown3(4).Unknown0` | 18 | unsigned |
-| `Unknown3(5)` | | when `Unknown0` is 5 |
-| `Unknown3(5).Unknown0` | 15 | unsigned |
-| `Unknown3(6)` | | when `Unknown0` is 6 |
-| `Unknown3(6).Unknown0` | 14 | unsigned |
-| `Unknown3(7)` | | when `Unknown0` is 7 |
-| `Unknown3(7).Unknown0` | 32 | unsigned |
-| `Unknown3(8)` | | when `Unknown0` is 8 |
-| `Unknown3(8).Unknown0` | 64 | unsigned |
-| `Unknown3(8).Unknown1` | 18 | unsigned |
-| `Unknown3(8).Unknown2` | 64 | unsigned |
-| `Unknown3(8).Unknown3` | 64 | unsigned |
-| `Unknown3(8).Unknown4` | 32 | unsigned |
-| `Unknown3(8).Unknown5` | 64 | unsigned |
-| `Unknown3(8).Unknown6` | 32 | unsigned |
-| `Unknown3(8).Unknown7` | 32 | unsigned |
-| `Unknown3(8).Unknown8` | 8 | unsigned |
-| `Unknown3(8).Unknown9` | 18 | unsigned |
-| `Unknown3(8).Unknown10 count` | 3 | unsigned |
-| `Unknown3(8).Unknown10` | | array, counted by `Unknown3(8).Unknown10 count` |
-| `Unknown3(8).Unknown10[]` | 32 | unsigned |
-| `Unknown3(8).Unknown11 count` | 4 | unsigned |
-| `Unknown3(8).Unknown11` | | array, counted by `Unknown3(8).Unknown11 count` |
-| `Unknown3(8).Unknown11[]` | 32 | unsigned |
-| `Unknown3(9)` | | when `Unknown0` is 9 |
-| `Unknown3(9).Unknown0` | 64 | unsigned |
-| `Unknown3(10)` | | when `Unknown0` is 10 |
-| `Unknown3(10).Unknown0` | 14 | unsigned |
-| `Unknown3(10).Unknown1` | 32 | unsigned |
-| `Unknown3(10).Unknown2` | 32 | unsigned |
-| `Unknown3(11)` | | when `Unknown0` is 11 |
-| `Unknown3(11).Unknown0` | 32 | unsigned |
-
-### `0x01C1` Message01C1
+A chat link, which the client registers as a message of its own; nothing sends it.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x01C1` | both ways | unverified |
+| `0x01B8` | both ways | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | varies | wide string |
-| `Unknown1 count` | 5 | unsigned |
-| `Unknown1` | | array, counted by `Unknown1 count` |
-| `Unknown1[].Unknown0` | 4 | unsigned; selects `Unknown1[].Unknown3` |
-| `Unknown1[].Unknown1` | 16 | unsigned |
-| `Unknown1[].Unknown2` | 16 | unsigned |
-| `Unknown1[].Unknown3` | | union, selected by `Unknown1[].Unknown0` |
-| `Unknown1[].Unknown3(0)` | | when `Unknown1[].Unknown0` is 0 |
-| `Unknown1[].Unknown3(0).Unknown0` | 1 | unsigned |
-| `Unknown1[].Unknown3(1)` | | when `Unknown1[].Unknown0` is 1 |
-| `Unknown1[].Unknown3(1).Unknown0` | 32 | unsigned |
-| `Unknown1[].Unknown3(2)` | | when `Unknown1[].Unknown0` is 2 |
-| `Unknown1[].Unknown3(2).Unknown0` | 1 | unsigned |
-| `Unknown1[].Unknown3(3)` | | when `Unknown1[].Unknown0` is 3 |
-| `Unknown1[].Unknown3(3).Unknown0` | 1 | unsigned |
-| `Unknown1[].Unknown3(4)` | | when `Unknown1[].Unknown0` is 4 |
-| `Unknown1[].Unknown3(4).Unknown0` | 18 | unsigned |
-| `Unknown1[].Unknown3(5)` | | when `Unknown1[].Unknown0` is 5 |
-| `Unknown1[].Unknown3(5).Unknown0` | 15 | unsigned |
-| `Unknown1[].Unknown3(6)` | | when `Unknown1[].Unknown0` is 6 |
-| `Unknown1[].Unknown3(6).Unknown0` | 14 | unsigned |
-| `Unknown1[].Unknown3(7)` | | when `Unknown1[].Unknown0` is 7 |
-| `Unknown1[].Unknown3(7).Unknown0` | 32 | unsigned |
-| `Unknown1[].Unknown3(8)` | | when `Unknown1[].Unknown0` is 8 |
-| `Unknown1[].Unknown3(8).Unknown0` | 64 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown1` | 18 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown2` | 64 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown3` | 64 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown4` | 32 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown5` | 64 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown6` | 32 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown7` | 32 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown8` | 8 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown9` | 18 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown10 count` | 3 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown10` | | array, counted by `Unknown1[].Unknown3(8).Unknown10 count` |
-| `Unknown1[].Unknown3(8).Unknown10[]` | 32 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown11 count` | 4 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown11` | | array, counted by `Unknown1[].Unknown3(8).Unknown11 count` |
-| `Unknown1[].Unknown3(8).Unknown11[]` | 32 | unsigned |
-| `Unknown1[].Unknown3(9)` | | when `Unknown1[].Unknown0` is 9 |
-| `Unknown1[].Unknown3(9).Unknown0` | 64 | unsigned |
-| `Unknown1[].Unknown3(10)` | | when `Unknown1[].Unknown0` is 10 |
-| `Unknown1[].Unknown3(10).Unknown0` | 14 | unsigned |
-| `Unknown1[].Unknown3(10).Unknown1` | 32 | unsigned |
-| `Unknown1[].Unknown3(10).Unknown2` | 32 | unsigned |
-| `Unknown1[].Unknown3(11)` | | when `Unknown1[].Unknown0` is 11 |
-| `Unknown1[].Unknown3(11).Unknown0` | 32 | unsigned |
-| `Unknown2` | 1 | unsigned |
+| `Link` | | the fields below |
+| `Link.Type` | 4 | unsigned; selects `Link.Payload` |
+| `Link.Start` | 16 | unsigned |
+| `Link.End` | 16 | unsigned |
+| `Link.Payload` | | union, selected by `Link.Type` |
+| `Link.Payload(0)` | | when `Link.Type` is 0 |
+| `Link.Payload(0).Unknown0` | 1 | unsigned |
+| `Link.Payload(1)` | | when `Link.Type` is 1 |
+| `Link.Payload(1).Seed` | 32 | unsigned |
+| `Link.Payload(2)` | | when `Link.Type` is 2 |
+| `Link.Payload(2).Unknown0` | 1 | unsigned |
+| `Link.Payload(3)` | | when `Link.Type` is 3 |
+| `Link.Payload(3).Unknown0` | 1 | unsigned |
+| `Link.Payload(4)` | | when `Link.Type` is 4 |
+| `Link.Payload(4).ItemId` | 18 | unsigned |
+| `Link.Payload(5)` | | when `Link.Type` is 5 |
+| `Link.Payload(5).QuestId` | 15 | unsigned |
+| `Link.Payload(6)` | | when `Link.Type` is 6 |
+| `Link.Payload(6).ArticleId` | 14 | unsigned |
+| `Link.Payload(7)` | | when `Link.Type` is 7 |
+| `Link.Payload(7).Seed` | 32 | unsigned |
+| `Link.Payload(8)` | | when `Link.Type` is 8 |
+| `Link.Payload(8).Item` | | the fields below |
+| `Link.Payload(8).Item.Id` | 64 | unsigned |
+| `Link.Payload(8).Item.ItemId` | 18 | unsigned |
+| `Link.Payload(8).Item.Unknown2` | 64 | unsigned |
+| `Link.Payload(8).Item.Unknown3` | 64 | unsigned |
+| `Link.Payload(8).Item.Unknown4` | 32 | unsigned |
+| `Link.Payload(8).Item.Unknown5` | 64 | unsigned |
+| `Link.Payload(8).Item.Unknown6` | 32 | unsigned |
+| `Link.Payload(8).Item.Unknown7` | 32 | unsigned |
+| `Link.Payload(8).Item.Unknown8` | 8 | unsigned |
+| `Link.Payload(8).Item.Unknown9` | 18 | unsigned |
+| `Link.Payload(8).Item.Unknown10 count` | 3 | unsigned |
+| `Link.Payload(8).Item.Unknown10` | | array, counted by `Link.Payload(8).Item.Unknown10 count` |
+| `Link.Payload(8).Item.Unknown10[]` | 32 | unsigned |
+| `Link.Payload(8).Item.Unknown11 count` | 4 | unsigned |
+| `Link.Payload(8).Item.Unknown11` | | array, counted by `Link.Payload(8).Item.Unknown11 count` |
+| `Link.Payload(8).Item.Unknown11[]` | 32 | unsigned |
+| `Link.Payload(9)` | | when `Link.Type` is 9 |
+| `Link.Payload(9).ItemId` | 64 | unsigned |
+| `Link.Payload(10)` | | when `Link.Type` is 10 |
+| `Link.Payload(10).MapZoneId` | 14 | unsigned |
+| `Link.Payload(10).X` | 32 | float |
+| `Link.Payload(10).Y` | 32 | float |
+| `Link.Payload(11)` | | when `Link.Type` is 11 |
+| `Link.Payload(11).LootId` | 32 | unsigned |
+
+### `0x01C1` ChatTextReceived
+
+The text block of a chat line the client receives, which it registers as a message of its own; nothing sends it alone.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x01C1` | both ways | purpose |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `Text` | varies | wide string |
+| `Links count` | 5 | unsigned |
+| `Links` | | array, counted by `Links count` |
+| `Links[].Type` | 4 | unsigned; selects `Links[].Payload` |
+| `Links[].Start` | 16 | unsigned |
+| `Links[].End` | 16 | unsigned |
+| `Links[].Payload` | | union, selected by `Links[].Type` |
+| `Links[].Payload(0)` | | when `Links[].Type` is 0 |
+| `Links[].Payload(0).Unknown0` | 1 | unsigned |
+| `Links[].Payload(1)` | | when `Links[].Type` is 1 |
+| `Links[].Payload(1).Seed` | 32 | unsigned |
+| `Links[].Payload(2)` | | when `Links[].Type` is 2 |
+| `Links[].Payload(2).Unknown0` | 1 | unsigned |
+| `Links[].Payload(3)` | | when `Links[].Type` is 3 |
+| `Links[].Payload(3).Unknown0` | 1 | unsigned |
+| `Links[].Payload(4)` | | when `Links[].Type` is 4 |
+| `Links[].Payload(4).ItemId` | 18 | unsigned |
+| `Links[].Payload(5)` | | when `Links[].Type` is 5 |
+| `Links[].Payload(5).QuestId` | 15 | unsigned |
+| `Links[].Payload(6)` | | when `Links[].Type` is 6 |
+| `Links[].Payload(6).ArticleId` | 14 | unsigned |
+| `Links[].Payload(7)` | | when `Links[].Type` is 7 |
+| `Links[].Payload(7).Seed` | 32 | unsigned |
+| `Links[].Payload(8)` | | when `Links[].Type` is 8 |
+| `Links[].Payload(8).Item` | | the fields below |
+| `Links[].Payload(8).Item.Id` | 64 | unsigned |
+| `Links[].Payload(8).Item.ItemId` | 18 | unsigned |
+| `Links[].Payload(8).Item.Unknown2` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown3` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown4` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown5` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown6` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown7` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown8` | 8 | unsigned |
+| `Links[].Payload(8).Item.Unknown9` | 18 | unsigned |
+| `Links[].Payload(8).Item.Unknown10 count` | 3 | unsigned |
+| `Links[].Payload(8).Item.Unknown10` | | array, counted by `Links[].Payload(8).Item.Unknown10 count` |
+| `Links[].Payload(8).Item.Unknown10[]` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown11 count` | 4 | unsigned |
+| `Links[].Payload(8).Item.Unknown11` | | array, counted by `Links[].Payload(8).Item.Unknown11 count` |
+| `Links[].Payload(8).Item.Unknown11[]` | 32 | unsigned |
+| `Links[].Payload(9)` | | when `Links[].Type` is 9 |
+| `Links[].Payload(9).ItemId` | 64 | unsigned |
+| `Links[].Payload(10)` | | when `Links[].Type` is 10 |
+| `Links[].Payload(10).MapZoneId` | 14 | unsigned |
+| `Links[].Payload(10).X` | 32 | float |
+| `Links[].Payload(10).Y` | 32 | float |
+| `Links[].Payload(11)` | | when `Links[].Type` is 11 |
+| `Links[].Payload(11).LootId` | 32 | unsigned |
+| `CrossFaction` | 1 | unsigned |
 | `Unknown3` | 16 | unsigned |
 
-### `0x01C4` Message01C4
+### `0x01C4` ChatTextSent
+
+The text block of a chat line the client sends, which it registers as a message of its own; nothing sends it alone.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x01C4` | both ways | unverified |
+| `0x01C4` | both ways | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | varies | wide string |
-| `Unknown1 count` | 5 | unsigned |
-| `Unknown1` | | array, counted by `Unknown1 count` |
-| `Unknown1[].Unknown0` | 4 | unsigned; selects `Unknown1[].Unknown3` |
-| `Unknown1[].Unknown1` | 16 | unsigned |
-| `Unknown1[].Unknown2` | 16 | unsigned |
-| `Unknown1[].Unknown3` | | union, selected by `Unknown1[].Unknown0` |
-| `Unknown1[].Unknown3(0)` | | when `Unknown1[].Unknown0` is 0 |
-| `Unknown1[].Unknown3(0).Unknown0` | 1 | unsigned |
-| `Unknown1[].Unknown3(1)` | | when `Unknown1[].Unknown0` is 1 |
-| `Unknown1[].Unknown3(1).Unknown0` | 32 | unsigned |
-| `Unknown1[].Unknown3(2)` | | when `Unknown1[].Unknown0` is 2 |
-| `Unknown1[].Unknown3(2).Unknown0` | 1 | unsigned |
-| `Unknown1[].Unknown3(3)` | | when `Unknown1[].Unknown0` is 3 |
-| `Unknown1[].Unknown3(3).Unknown0` | 1 | unsigned |
-| `Unknown1[].Unknown3(4)` | | when `Unknown1[].Unknown0` is 4 |
-| `Unknown1[].Unknown3(4).Unknown0` | 18 | unsigned |
-| `Unknown1[].Unknown3(5)` | | when `Unknown1[].Unknown0` is 5 |
-| `Unknown1[].Unknown3(5).Unknown0` | 15 | unsigned |
-| `Unknown1[].Unknown3(6)` | | when `Unknown1[].Unknown0` is 6 |
-| `Unknown1[].Unknown3(6).Unknown0` | 14 | unsigned |
-| `Unknown1[].Unknown3(7)` | | when `Unknown1[].Unknown0` is 7 |
-| `Unknown1[].Unknown3(7).Unknown0` | 32 | unsigned |
-| `Unknown1[].Unknown3(8)` | | when `Unknown1[].Unknown0` is 8 |
-| `Unknown1[].Unknown3(8).Unknown0` | 64 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown1` | 18 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown2` | 64 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown3` | 64 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown4` | 32 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown5` | 64 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown6` | 32 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown7` | 32 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown8` | 8 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown9` | 18 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown10 count` | 3 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown10` | | array, counted by `Unknown1[].Unknown3(8).Unknown10 count` |
-| `Unknown1[].Unknown3(8).Unknown10[]` | 32 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown11 count` | 4 | unsigned |
-| `Unknown1[].Unknown3(8).Unknown11` | | array, counted by `Unknown1[].Unknown3(8).Unknown11 count` |
-| `Unknown1[].Unknown3(8).Unknown11[]` | 32 | unsigned |
-| `Unknown1[].Unknown3(9)` | | when `Unknown1[].Unknown0` is 9 |
-| `Unknown1[].Unknown3(9).Unknown0` | 64 | unsigned |
-| `Unknown1[].Unknown3(10)` | | when `Unknown1[].Unknown0` is 10 |
-| `Unknown1[].Unknown3(10).Unknown0` | 14 | unsigned |
-| `Unknown1[].Unknown3(10).Unknown1` | 32 | unsigned |
-| `Unknown1[].Unknown3(10).Unknown2` | 32 | unsigned |
-| `Unknown1[].Unknown3(11)` | | when `Unknown1[].Unknown0` is 11 |
-| `Unknown1[].Unknown3(11).Unknown0` | 32 | unsigned |
-| `Unknown2` | 16 | unsigned |
+| `Text` | varies | wide string |
+| `Links count` | 5 | unsigned |
+| `Links` | | array, counted by `Links count` |
+| `Links[].Type` | 4 | unsigned; selects `Links[].Payload` |
+| `Links[].Start` | 16 | unsigned |
+| `Links[].End` | 16 | unsigned |
+| `Links[].Payload` | | union, selected by `Links[].Type` |
+| `Links[].Payload(0)` | | when `Links[].Type` is 0 |
+| `Links[].Payload(0).Unknown0` | 1 | unsigned |
+| `Links[].Payload(1)` | | when `Links[].Type` is 1 |
+| `Links[].Payload(1).Seed` | 32 | unsigned |
+| `Links[].Payload(2)` | | when `Links[].Type` is 2 |
+| `Links[].Payload(2).Unknown0` | 1 | unsigned |
+| `Links[].Payload(3)` | | when `Links[].Type` is 3 |
+| `Links[].Payload(3).Unknown0` | 1 | unsigned |
+| `Links[].Payload(4)` | | when `Links[].Type` is 4 |
+| `Links[].Payload(4).ItemId` | 18 | unsigned |
+| `Links[].Payload(5)` | | when `Links[].Type` is 5 |
+| `Links[].Payload(5).QuestId` | 15 | unsigned |
+| `Links[].Payload(6)` | | when `Links[].Type` is 6 |
+| `Links[].Payload(6).ArticleId` | 14 | unsigned |
+| `Links[].Payload(7)` | | when `Links[].Type` is 7 |
+| `Links[].Payload(7).Seed` | 32 | unsigned |
+| `Links[].Payload(8)` | | when `Links[].Type` is 8 |
+| `Links[].Payload(8).Item` | | the fields below |
+| `Links[].Payload(8).Item.Id` | 64 | unsigned |
+| `Links[].Payload(8).Item.ItemId` | 18 | unsigned |
+| `Links[].Payload(8).Item.Unknown2` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown3` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown4` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown5` | 64 | unsigned |
+| `Links[].Payload(8).Item.Unknown6` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown7` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown8` | 8 | unsigned |
+| `Links[].Payload(8).Item.Unknown9` | 18 | unsigned |
+| `Links[].Payload(8).Item.Unknown10 count` | 3 | unsigned |
+| `Links[].Payload(8).Item.Unknown10` | | array, counted by `Links[].Payload(8).Item.Unknown10 count` |
+| `Links[].Payload(8).Item.Unknown10[]` | 32 | unsigned |
+| `Links[].Payload(8).Item.Unknown11 count` | 4 | unsigned |
+| `Links[].Payload(8).Item.Unknown11` | | array, counted by `Links[].Payload(8).Item.Unknown11 count` |
+| `Links[].Payload(8).Item.Unknown11[]` | 32 | unsigned |
+| `Links[].Payload(9)` | | when `Links[].Type` is 9 |
+| `Links[].Payload(9).ItemId` | 64 | unsigned |
+| `Links[].Payload(10)` | | when `Links[].Type` is 10 |
+| `Links[].Payload(10).MapZoneId` | 14 | unsigned |
+| `Links[].Payload(10).X` | 32 | float |
+| `Links[].Payload(10).Y` | 32 | float |
+| `Links[].Payload(11)` | | when `Links[].Type` is 11 |
+| `Links[].Payload(11).LootId` | 32 | unsigned |
+| `ChatId` | 16 | unsigned |
 
 ## Where the code lives
 

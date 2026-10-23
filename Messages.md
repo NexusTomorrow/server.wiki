@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 6ed4a19](https://img.shields.io/badge/dev-6ed4a19-6e7781)](https://github.com/NexusTomorrow/server/commit/6ed4a19)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1cb344f](https://img.shields.io/badge/dev-1cb344f-6e7781)](https://github.com/NexusTomorrow/server/commit/1cb344f)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `6ed4a19` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `1cb344f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -273,9 +273,9 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x01B3` | [Server01B3](Messages-Spell#0x01b3-server01b3) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x01B4` | [Server01B4](Messages-Map#0x01b4-server01b4) | server to client | unverified | [Map](Messages-Map) |
 | `0x01B5` | [ChatChannelActionNotice](Messages-Chat#0x01b5-chatchannelactionnotice) | server to client | fields | [Chat](Messages-Chat) |
-| `0x01B6` | [Message01B6](Messages-Chat#0x01b6-message01b6) | both ways | unverified | [Chat](Messages-Chat) |
+| `0x01B6` | [ChatChannelKeyRecord](Messages-Chat#0x01b6-chatchannelkeyrecord) | both ways | fields | [Chat](Messages-Chat) |
 | `0x01B7` | [ChatChannelFlagsChanged](Messages-Chat#0x01b7-chatchannelflagschanged) | server to client | fields | [Chat](Messages-Chat) |
-| `0x01B8` | [Message01B8](Messages-Chat#0x01b8-message01b8) | both ways | unverified | [Chat](Messages-Chat) |
+| `0x01B8` | [ChatLinkRecord](Messages-Chat#0x01b8-chatlinkrecord) | both ways | purpose | [Chat](Messages-Chat) |
 | `0x01BA` | [ChatJoinChannel](Messages-Chat#0x01ba-chatjoinchannel) | client to server | fields | [Chat](Messages-Chat) |
 | `0x01BB` | [ChatJoinChannelResult](Messages-Chat#0x01bb-chatjoinchannelresult) | server to client | fields | [Chat](Messages-Chat) |
 | `0x01BC` | [ChatChannelJoined](Messages-Chat#0x01bc-chatchanneljoined) | server to client | fields | [Chat](Messages-Chat) |
@@ -283,12 +283,12 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x01BE` | [ChatLeaveChannel](Messages-Chat#0x01be-chatleavechannel) | client to server | fields | [Chat](Messages-Chat) |
 | `0x01BF` | [ChatChannelLeft](Messages-Chat#0x01bf-chatchannelleft) | server to client | fields | [Chat](Messages-Chat) |
 | `0x01C0` | [ChatChannelMembers](Messages-Chat#0x01c0-chatchannelmembers) | server to client | fields | [Chat](Messages-Chat) |
-| `0x01C1` | [Message01C1](Messages-Chat#0x01c1-message01c1) | both ways | unverified | [Chat](Messages-Chat) |
-| `0x01C2` | [Server01C2](Messages-Chat#0x01c2-server01c2) | server to client | unverified | [Chat](Messages-Chat) |
-| `0x01C3` | [Client01C3](Messages-Chat#0x01c3-client01c3) | client to server | unverified | [Chat](Messages-Chat) |
-| `0x01C4` | [Message01C4](Messages-Chat#0x01c4-message01c4) | both ways | unverified | [Chat](Messages-Chat) |
+| `0x01C1` | [ChatTextReceived](Messages-Chat#0x01c1-chattextreceived) | both ways | purpose | [Chat](Messages-Chat) |
+| `0x01C2` | [ChatSendAccepted](Messages-Chat#0x01c2-chatsendaccepted) | server to client | purpose | [Chat](Messages-Chat) |
+| `0x01C3` | [ChatSend](Messages-Chat#0x01c3-chatsend) | client to server | purpose | [Chat](Messages-Chat) |
+| `0x01C4` | [ChatTextSent](Messages-Chat#0x01c4-chattextsent) | both ways | purpose | [Chat](Messages-Chat) |
 | `0x01C6` | [ChatNpcSay](Messages-Chat#0x01c6-chatnpcsay) | server to client | purpose | [Chat](Messages-Chat) |
-| `0x01C8` | [Server01C8](Messages-Chat#0x01c8-server01c8) | server to client | unverified | [Chat](Messages-Chat) |
+| `0x01C8` | [ChatMessageReceived](Messages-Chat#0x01c8-chatmessagereceived) | server to client | purpose | [Chat](Messages-Chat) |
 | `0x01CA` | [ChatNpcSayCustom](Messages-Chat#0x01ca-chatnpcsaycustom) | server to client | purpose | [Chat](Messages-Chat) |
 | `0x01CD` | [ChatChannelSetModerator](Messages-Chat#0x01cd-chatchannelsetmoderator) | client to server | fields | [Chat](Messages-Chat) |
 | `0x01CE` | [ChatChannelSetMute](Messages-Chat#0x01ce-chatchannelsetmute) | client to server | fields | [Chat](Messages-Chat) |
@@ -296,7 +296,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x01D0` | [ChatChannelSetPassword](Messages-Chat#0x01d0-chatchannelsetpassword) | client to server | fields | [Chat](Messages-Chat) |
 | `0x01D2` | [ChatChannelRequestMembers](Messages-Chat#0x01d2-chatchannelrequestmembers) | client to server | fields | [Chat](Messages-Chat) |
 | `0x01D3` | [ChatSendResult](Messages-Chat#0x01d3-chatsendresult) | server to client | fields | [Chat](Messages-Chat) |
-| `0x01D4` | [Client01D4](Messages-Chat#0x01d4-client01d4) | client to server | unverified | [Chat](Messages-Chat) |
+| `0x01D4` | [ChatWhisper](Messages-Chat#0x01d4-chatwhisper) | client to server | purpose | [Chat](Messages-Chat) |
 | `0x01D9` | [ChatWhisperFailed](Messages-Chat#0x01d9-chatwhisperfailed) | server to client | fields | [Chat](Messages-Chat) |
 | `0x01DA` | [ChatZoneChanged](Messages-Chat#0x01da-chatzonechanged) | server to client | fields | [Chat](Messages-Chat) |
 | `0x01EF` | [Server01EF](Messages-Unsettled#0x01ef-server01ef) | server to client | unverified | [Unsettled](Messages-Unsettled) |
@@ -1137,7 +1137,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [AccountInventory](Messages-AccountInventory) | 32 | 0 |
 | [Achievement](Messages-Achievement) | 3 | 0 |
 | [Challenges](Messages-Challenges) | 5 | 0 |
-| [Chat](Messages-Chat) | 27 | 17 |
+| [Chat](Messages-Chat) | 27 | 18 |
 | [Cinematic](Messages-Cinematic) | 42 | 0 |
 | [Connection](Messages-Connection) | 6 | 1 |
 | [Contract](Messages-Contract) | 2 | 0 |

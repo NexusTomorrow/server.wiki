@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 6ed4a19](https://img.shields.io/badge/dev-6ed4a19-6e7781)](https://github.com/NexusTomorrow/server/commit/6ed4a19)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1cb344f](https://img.shields.io/badge/dev-1cb344f-6e7781)](https://github.com/NexusTomorrow/server/commit/1cb344f)
 
 Every admin command, the permission it needs, and whether it's console-only.
 
 > [!NOTE]
-> Generated from the command definitions at dev `6ed4a19` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the definition and regenerate.
+> Generated from the command definitions at dev `1cb344f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the definition and regenerate.
 
 | Command | Permission | Console only | Does |
 |---|---|---|---|
