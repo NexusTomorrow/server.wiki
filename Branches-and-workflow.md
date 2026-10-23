@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 737a7d0](https://img.shields.io/badge/dev-737a7d0-6e7781)](https://github.com/NexusTomorrow/server/commit/737a7d0)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 478796e](https://img.shields.io/badge/dev-478796e-6e7781)](https://github.com/NexusTomorrow/server/commit/478796e)
 
 How the repository's branches are laid out, how a change reaches `dev` and then `main`, and why the tests run only when someone asks for them. To run them yourself, see [Running the tests](Running-the-tests).
 
@@ -8,7 +8,7 @@ How the repository's branches are laid out, how a change reaches `dev` and then 
 
 | Branch | What it holds | Moves when |
 |---|---|---|
-| **`main`** | What's been seen working with the real client; releases are tagged here | Once a week, on the train |
+| **`main`** | What's been seen working with the real client; releases are tagged here | Every Tuesday, on the train |
 | **`dev`** | Reviewed work that passes CI, on its way to `main`; the default branch, where pull requests land | A reviewed piece of work merges into it, as often as one is ready |
 | **A work branch**, named below | One piece of work, cut from `dev` | Merged back into `dev`, then deleted |
 
@@ -37,7 +37,7 @@ A work branch is named for the kind of work it holds, never for the branch it ca
 
 ### The weekly train
 
-Once a week, `main` fast-forwards to the newest `dev` commit that clears the bar below. A commit that misses it waits for the next week, and if nothing new clears it, `main` stays where it is. When a play session finds a problem, `main` takes the last commit before it that clears the bar, so one bad change never holds back the rest.
+Every Tuesday, `main` fast-forwards to the newest `dev` commit that clears the bar below. A commit that misses it waits for the next week, and if nothing new clears it, `main` stays where it is. When a play session finds a problem, `main` takes the last commit before it that clears the bar, so one bad change never holds back the rest.
 
 | # | The bar | Shown by |
 |---|---|---|

@@ -6,7 +6,7 @@ The design for how work moves through the repository: the branches it lives on, 
 
 ### In short
 
-Reviewed work merges into `dev` as often as it's ready, and every merge notes what it changed in the changelog. Once a week, `main` moves to the newest `dev` commit that clears a fixed bar, seen working with the real client among it. Releases are tags on `main` at each milestone.
+Reviewed work merges into `dev` as often as it's ready, and every merge notes what it changed in the changelog. Every Tuesday, `main` moves to the newest `dev` commit that clears a fixed bar, seen working with the real client among it. Releases are tags on `main` at each milestone.
 
 ### Why
 
@@ -31,7 +31,7 @@ This is Git Flow's pair of long-lived branches, `dev` beside `main`, without its
 
 | Branch | Holds | Moves when |
 |---|---|---|
-| **`main`** | What's been seen working with the real client; releases are tagged here | Once a week, on the train, and only the maintainer moves it |
+| **`main`** | What's been seen working with the real client; releases are tagged here | Every Tuesday, on the train, and only the maintainer moves it |
 | **`dev`** | Reviewed work that passes CI, on its way to `main`; the default branch, so a pull request lands there | A reviewed piece of work merges into it, as often as one is ready |
 
 Neither is rewritten once pushed: a ruleset on each refuses force pushes and deletion.
@@ -50,7 +50,7 @@ Neither is rewritten once pushed: a ruleset on each refuses force pushes and del
 
 **Every merge into `dev` notes what it changed** in `CHANGELOG.md`, under Unreleased, grouped as Added, Changed and Fixed, in words a player or an operator would use. The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-**Once a week, the train moves `main`** to the newest `dev` commit that clears the bar, and the changelog's Unreleased section takes that day's date as its heading. A commit that misses the bar waits for the next week, and if nothing new clears it, `main` stays where it is. When a play session finds a problem, `main` takes the last commit before it that clears the bar.
+**Every Tuesday, the train moves `main`** to the newest `dev` commit that clears the bar, and the changelog's Unreleased section takes that day's date as its heading. A commit that misses the bar waits for the next week, and if nothing new clears it, `main` stays where it is. When a play session finds a problem, `main` takes the last commit before it that clears the bar.
 
 | # | The bar | Shown by |
 |---|---|---|
@@ -66,11 +66,10 @@ Neither is rewritten once pushed: a ruleset on each refuses force pushes and del
 
 | Knob | Default | Sets |
 |---|---|---|
-| **The train's day** | not set yet | The day of the week `main` moves |
+| **The train's day** | Tuesday (decided 2026-10-23) | The day of the week `main` moves |
 
 ### Open
 
-- **The train's day.**
 - **A fix for a released server** would take the standard route, a `hotfix/` branch from the release's tag merged into both `main` and `dev`; it's added to the rules when a server first needs one.
 - **Content work** gets a `content/` prefix once the content pipeline exists, since authoring a zone's data in `Content/` is a lane of its own.
 
