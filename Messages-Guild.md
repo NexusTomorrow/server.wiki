@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 37fccf5](https://img.shields.io/badge/dev-37fccf5-6e7781)](https://github.com/NexusTomorrow/server/commit/37fccf5)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev f125b46](https://img.shields.io/badge/dev-f125b46-6e7781)](https://github.com/NexusTomorrow/server/commit/f125b46)
 
 Every message in the Guild area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `37fccf5` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `f125b46` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -397,21 +397,21 @@ The client raises GuildInfluenceAndMoney with the guild, the influence, the mone
 | `Unknown0.Unknown4[9].Unknown3` | 64 | unsigned |
 | `Unknown0.Unknown4[9].Unknown4` | 64 | unsigned |
 | `Unknown0.Unknown5` | | the fields below |
-| `Unknown0.Unknown5.Unknown0` | | the fields below |
-| `Unknown0.Unknown5.Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown5.Unknown0.Unknown1` | 14 | unsigned |
-| `Unknown0.Unknown5.Unknown0.Unknown2` | 14 | unsigned |
-| `Unknown0.Unknown5.Unknown0.Unknown3` | 14 | unsigned |
-| `Unknown0.Unknown5.Unknown1` | | the fields below |
-| `Unknown0.Unknown5.Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown5.Unknown1.Unknown1` | 14 | unsigned |
-| `Unknown0.Unknown5.Unknown1.Unknown2` | 14 | unsigned |
-| `Unknown0.Unknown5.Unknown1.Unknown3` | 14 | unsigned |
-| `Unknown0.Unknown5.Unknown2` | | the fields below |
-| `Unknown0.Unknown5.Unknown2.Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown5.Unknown2.Unknown1` | 14 | unsigned |
-| `Unknown0.Unknown5.Unknown2.Unknown2` | 14 | unsigned |
-| `Unknown0.Unknown5.Unknown2.Unknown3` | 14 | unsigned |
+| `Unknown0.Unknown5.Background` | | the fields below |
+| `Unknown0.Unknown5.Background.PartId` | 14 | unsigned |
+| `Unknown0.Unknown5.Background.Color1` | 14 | unsigned |
+| `Unknown0.Unknown5.Background.Color2` | 14 | unsigned |
+| `Unknown0.Unknown5.Background.Color3` | 14 | unsigned |
+| `Unknown0.Unknown5.Foreground` | | the fields below |
+| `Unknown0.Unknown5.Foreground.PartId` | 14 | unsigned |
+| `Unknown0.Unknown5.Foreground.Color1` | 14 | unsigned |
+| `Unknown0.Unknown5.Foreground.Color2` | 14 | unsigned |
+| `Unknown0.Unknown5.Foreground.Color3` | 14 | unsigned |
+| `Unknown0.Unknown5.ScanLines` | | the fields below |
+| `Unknown0.Unknown5.ScanLines.PartId` | 14 | unsigned |
+| `Unknown0.Unknown5.ScanLines.Color1` | 14 | unsigned |
+| `Unknown0.Unknown5.ScanLines.Color2` | 14 | unsigned |
+| `Unknown0.Unknown5.ScanLines.Color3` | 14 | unsigned |
 | `Unknown0.Unknown6` | 32 | unsigned |
 | `Unknown0.Unknown7` | 32 | unsigned |
 | `Unknown0.Unknown8` | 32 | unsigned |
@@ -583,21 +583,21 @@ The client raises GuildInfluenceAndMoney with the guild, the influence, the mone
 | `Unknown2[].Unknown4[9].Unknown3` | 64 | unsigned |
 | `Unknown2[].Unknown4[9].Unknown4` | 64 | unsigned |
 | `Unknown2[].Unknown5` | | the fields below |
-| `Unknown2[].Unknown5.Unknown0` | | the fields below |
-| `Unknown2[].Unknown5.Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown2[].Unknown5.Unknown0.Unknown1` | 14 | unsigned |
-| `Unknown2[].Unknown5.Unknown0.Unknown2` | 14 | unsigned |
-| `Unknown2[].Unknown5.Unknown0.Unknown3` | 14 | unsigned |
-| `Unknown2[].Unknown5.Unknown1` | | the fields below |
-| `Unknown2[].Unknown5.Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown2[].Unknown5.Unknown1.Unknown1` | 14 | unsigned |
-| `Unknown2[].Unknown5.Unknown1.Unknown2` | 14 | unsigned |
-| `Unknown2[].Unknown5.Unknown1.Unknown3` | 14 | unsigned |
-| `Unknown2[].Unknown5.Unknown2` | | the fields below |
-| `Unknown2[].Unknown5.Unknown2.Unknown0` | 14 | unsigned |
-| `Unknown2[].Unknown5.Unknown2.Unknown1` | 14 | unsigned |
-| `Unknown2[].Unknown5.Unknown2.Unknown2` | 14 | unsigned |
-| `Unknown2[].Unknown5.Unknown2.Unknown3` | 14 | unsigned |
+| `Unknown2[].Unknown5.Background` | | the fields below |
+| `Unknown2[].Unknown5.Background.PartId` | 14 | unsigned |
+| `Unknown2[].Unknown5.Background.Color1` | 14 | unsigned |
+| `Unknown2[].Unknown5.Background.Color2` | 14 | unsigned |
+| `Unknown2[].Unknown5.Background.Color3` | 14 | unsigned |
+| `Unknown2[].Unknown5.Foreground` | | the fields below |
+| `Unknown2[].Unknown5.Foreground.PartId` | 14 | unsigned |
+| `Unknown2[].Unknown5.Foreground.Color1` | 14 | unsigned |
+| `Unknown2[].Unknown5.Foreground.Color2` | 14 | unsigned |
+| `Unknown2[].Unknown5.Foreground.Color3` | 14 | unsigned |
+| `Unknown2[].Unknown5.ScanLines` | | the fields below |
+| `Unknown2[].Unknown5.ScanLines.PartId` | 14 | unsigned |
+| `Unknown2[].Unknown5.ScanLines.Color1` | 14 | unsigned |
+| `Unknown2[].Unknown5.ScanLines.Color2` | 14 | unsigned |
+| `Unknown2[].Unknown5.ScanLines.Color3` | 14 | unsigned |
 | `Unknown2[].Unknown6` | 32 | unsigned |
 | `Unknown2[].Unknown7` | 32 | unsigned |
 | `Unknown2[].Unknown8` | 32 | unsigned |
@@ -1033,21 +1033,21 @@ The client raises GuildResult with the guild it holds under `GuildId`, if any, a
 | `Unknown0.RealmId` | 14 | unsigned |
 | `Unknown0.Id` | 64 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | | the fields below |
-| `Unknown1.Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown0.Unknown1` | 14 | unsigned |
-| `Unknown1.Unknown0.Unknown2` | 14 | unsigned |
-| `Unknown1.Unknown0.Unknown3` | 14 | unsigned |
-| `Unknown1.Unknown1` | | the fields below |
-| `Unknown1.Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1.Unknown1` | 14 | unsigned |
-| `Unknown1.Unknown1.Unknown2` | 14 | unsigned |
-| `Unknown1.Unknown1.Unknown3` | 14 | unsigned |
-| `Unknown1.Unknown2` | | the fields below |
-| `Unknown1.Unknown2.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown2.Unknown1` | 14 | unsigned |
-| `Unknown1.Unknown2.Unknown2` | 14 | unsigned |
-| `Unknown1.Unknown2.Unknown3` | 14 | unsigned |
+| `Unknown1.Background` | | the fields below |
+| `Unknown1.Background.PartId` | 14 | unsigned |
+| `Unknown1.Background.Color1` | 14 | unsigned |
+| `Unknown1.Background.Color2` | 14 | unsigned |
+| `Unknown1.Background.Color3` | 14 | unsigned |
+| `Unknown1.Foreground` | | the fields below |
+| `Unknown1.Foreground.PartId` | 14 | unsigned |
+| `Unknown1.Foreground.Color1` | 14 | unsigned |
+| `Unknown1.Foreground.Color2` | 14 | unsigned |
+| `Unknown1.Foreground.Color3` | 14 | unsigned |
+| `Unknown1.ScanLines` | | the fields below |
+| `Unknown1.ScanLines.PartId` | 14 | unsigned |
+| `Unknown1.ScanLines.Color1` | 14 | unsigned |
+| `Unknown1.ScanLines.Color2` | 14 | unsigned |
+| `Unknown1.ScanLines.Color3` | 14 | unsigned |
 
 ### `0x0767` Server0767
 
@@ -1234,106 +1234,108 @@ Sets how the player's guild holomark shows: the request GameLib.ShowGuildHolomar
 
 The shipped add-ons call it as GameLib.ShowGuildHolomark(bVisibleLeft, bVisibleRight, bVisibleBack, bDisplayNear); the client sends it only when the setting changes.
 
-### `0x014C` Client014C
+### `0x0471` GuildBankMoveItem
+
+Moves an item within the guild bank: the request GuildTypeLib's EndBankItemTransfer sends when both slots are in the bank.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x014C` | client to server | unverified |
+| `0x0471` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1` | 64 | unsigned |
-| `Unknown2` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `ItemId` | 64 | unsigned | The item to move, by id. |
+| `DestinationItemId` | 64 | unsigned | The item in the destination slot, by id; 0 for an empty slot. |
+| `Source` | | the fields below | Where the item is. |
+| `Source.Location` | 9 | unsigned | Which inventory holds the item, the public interface's EInventoryLocation: 0 the equipped items, 1 the bags. 300, with a slot of 0xFFFFFFFF, means no location. |
+| `Source.Slot` | 32 | unsigned | The slot in that inventory. |
+| `Destination` | | the fields below | Where it goes. |
+| `Destination.Location` | 9 | unsigned | Which inventory holds the item, the public interface's EInventoryLocation: 0 the equipped items, 1 the bags. 300, with a slot of 0xFFFFFFFF, means no location. |
+| `Destination.Slot` | 32 | unsigned | The slot in that inventory. |
+| `Quantity` | 32 | unsigned | How many to move. |
 
-### `0x0471` Client0471
+GuildTypeLib's BeginBankItemTransfer picks the item and the count.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0471` | client to server | unverified |
+### `0x0473` GuildBankTransferItem
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 64 | unsigned |
-| `Unknown2` | 64 | unsigned |
-| `Unknown3` | | the fields below |
-| `Unknown3.Location` | 9 | unsigned |
-| `Unknown3.Slot` | 32 | unsigned |
-| `Unknown4` | | the fields below |
-| `Unknown4.Location` | 9 | unsigned |
-| `Unknown4.Slot` | 32 | unsigned |
-| `Unknown5` | 32 | unsigned |
-
-### `0x0473` Client0473
+Moves an item between the guild bank and the player's bags: the request GuildTypeLib's MoveBankItemToInventory and EndBankItemTransfer send.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0473` | client to server | unverified |
+| `0x0473` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 64 | unsigned |
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `BankItemId` | 64 | unsigned |
 | `Unknown2` | 64 | unsigned |
 | `Unknown3` | 18 | unsigned |
-| `Unknown4` | | the fields below |
-| `Unknown4.Location` | 9 | unsigned |
-| `Unknown4.Slot` | 32 | unsigned |
-| `Unknown5` | | the fields below |
-| `Unknown5.Location` | 9 | unsigned |
-| `Unknown5.Slot` | 32 | unsigned |
+| `Destination` | | the fields below |
+| `Destination.Location` | 9 | unsigned |
+| `Destination.Slot` | 32 | unsigned |
+| `Source` | | the fields below |
+| `Source.Location` | 9 | unsigned |
+| `Source.Slot` | 32 | unsigned |
 | `Unknown6` | 1 | unsigned |
-| `Unknown7` | 32 | unsigned |
+| `Quantity` | 32 | unsigned |
 
-### `0x0477` Client0477
+### `0x0477` GuildOpenBankTab
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0477` | client to server | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 9 | unsigned |
-
-### `0x0481` Client0481
+Opens a guild bank tab: the request GuildTypeLib's OpenBankTab sends, among others.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0481` | client to server | unverified |
+| `0x0477` | client to server | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Location` | 9 | unsigned | The tab, as an inventory location: 100 to 109 a guild's tabs, 200 to 209 a war party's. |
+
+The client sends it only for a tab it does not hold already.
+
+### `0x0481` GuildCreate
+
+Creates a guild: the request GuildLib.Create sends, among others.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 4 | unsigned |
-| `Unknown2` | varies | wide string |
-| `Unknown3` | varies | wide string |
-| `Unknown4` | varies | wide string |
-| `Unknown5` | varies | wide string |
-| `Unknown6` | | the fields below |
-| `Unknown6.Unknown0` | | the fields below |
-| `Unknown6.Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown6.Unknown0.Unknown1` | 14 | unsigned |
-| `Unknown6.Unknown0.Unknown2` | 14 | unsigned |
-| `Unknown6.Unknown0.Unknown3` | 14 | unsigned |
-| `Unknown6.Unknown1` | | the fields below |
-| `Unknown6.Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown6.Unknown1.Unknown1` | 14 | unsigned |
-| `Unknown6.Unknown1.Unknown2` | 14 | unsigned |
-| `Unknown6.Unknown1.Unknown3` | 14 | unsigned |
-| `Unknown6.Unknown2` | | the fields below |
-| `Unknown6.Unknown2.Unknown0` | 14 | unsigned |
-| `Unknown6.Unknown2.Unknown1` | 14 | unsigned |
-| `Unknown6.Unknown2.Unknown2` | 14 | unsigned |
-| `Unknown6.Unknown2.Unknown3` | 14 | unsigned |
-| `Unknown7` | 1 | unsigned |
+| `0x0481` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `RegistrarUnitId` | 32 | unsigned | The registrar the player is talking to, by unit id; 0 when the player is not at the registrar for this kind of guild. |
+| `Type` | 4 | unsigned | The kind of guild, a GuildType value. |
+| `Name` | varies | wide string | The guild's name. |
+| `MasterRankName` | varies | wide string | The name of the guild master's rank. |
+| `CouncilRankName` | varies | wide string | The name of the council's rank. |
+| `MemberRankName` | varies | wide string | The name of the members' rank. |
+| `Holomark` | | the fields below | The guild's holomark; empty when the sender gives none. |
+| `Holomark.Background` | | the fields below | The background layer. |
+| `Holomark.Background.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
+| `Holomark.Background.Color1` | 14 | unsigned | The part's first color, by id. |
+| `Holomark.Background.Color2` | 14 | unsigned | The part's second color, by id. |
+| `Holomark.Background.Color3` | 14 | unsigned | The part's third color, by id. |
+| `Holomark.Foreground` | | the fields below | The foreground layer. |
+| `Holomark.Foreground.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
+| `Holomark.Foreground.Color1` | 14 | unsigned | The part's first color, by id. |
+| `Holomark.Foreground.Color2` | 14 | unsigned | The part's second color, by id. |
+| `Holomark.Foreground.Color3` | 14 | unsigned | The part's third color, by id. |
+| `Holomark.ScanLines` | | the fields below | The scan lines layer. |
+| `Holomark.ScanLines.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
+| `Holomark.ScanLines.Color1` | 14 | unsigned | The part's first color, by id. |
+| `Holomark.ScanLines.Color2` | 14 | unsigned | The part's second color, by id. |
+| `Holomark.ScanLines.Color3` | 14 | unsigned | The part's third color, by id. |
+| `UseAlternateCost` | 1 | unsigned | True to pay the alternate cost: buying a community with service tokens. |
+
+Buying a community sends type 7 with the default rank names and no holomark.
 
 ### `0x0490` GuildInviteAnswer
 
@@ -1347,137 +1349,156 @@ Answers a guild invitation: the request GuildLib.Accept and GuildLib.Decline sen
 |---|---|---|---|
 | `Accepted` | 1 | unsigned | True from GuildLib.Accept, false from GuildLib.Decline. |
 
-### `0x04A6` Client04A6
+### `0x04A6` GuildModifyHolomark
+
+Changes the guild's holomark: the request GuildTypeLib's Modify sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04A6` | client to server | unverified |
+| `0x04A6` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | | the fields below |
-| `Unknown1.Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown0.Unknown1` | 14 | unsigned |
-| `Unknown1.Unknown0.Unknown2` | 14 | unsigned |
-| `Unknown1.Unknown0.Unknown3` | 14 | unsigned |
-| `Unknown1.Unknown1` | | the fields below |
-| `Unknown1.Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1.Unknown1` | 14 | unsigned |
-| `Unknown1.Unknown1.Unknown2` | 14 | unsigned |
-| `Unknown1.Unknown1.Unknown3` | 14 | unsigned |
-| `Unknown1.Unknown2` | | the fields below |
-| `Unknown1.Unknown2.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown2.Unknown1` | 14 | unsigned |
-| `Unknown1.Unknown2.Unknown2` | 14 | unsigned |
-| `Unknown1.Unknown2.Unknown3` | 14 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Holomark` | | the fields below | The new holomark. |
+| `Holomark.Background` | | the fields below | The background layer. |
+| `Holomark.Background.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
+| `Holomark.Background.Color1` | 14 | unsigned | The part's first color, by id. |
+| `Holomark.Background.Color2` | 14 | unsigned | The part's second color, by id. |
+| `Holomark.Background.Color3` | 14 | unsigned | The part's third color, by id. |
+| `Holomark.Foreground` | | the fields below | The foreground layer. |
+| `Holomark.Foreground.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
+| `Holomark.Foreground.Color1` | 14 | unsigned | The part's first color, by id. |
+| `Holomark.Foreground.Color2` | 14 | unsigned | The part's second color, by id. |
+| `Holomark.Foreground.Color3` | 14 | unsigned | The part's third color, by id. |
+| `Holomark.ScanLines` | | the fields below | The scan lines layer. |
+| `Holomark.ScanLines.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
+| `Holomark.ScanLines.Color1` | 14 | unsigned | The part's first color, by id. |
+| `Holomark.ScanLines.Color2` | 14 | unsigned | The part's second color, by id. |
+| `Holomark.ScanLines.Color3` | 14 | unsigned | The part's third color, by id. |
 
-### `0x04A8` Client04A8
+### `0x04A8` GuildBankMoneyTransfer
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04A8` | client to server | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 64 | unsigned |
-
-### `0x04B1` Client04B1
+Moves money into or out of the guild bank: the request GuildTypeLib's DepositMoney and WithdrawMoney send.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04B1` | client to server | unverified |
+| `0x04A8` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | | the fields below |
-| `Unknown2.Unknown0` | 64 | unsigned |
-| `Unknown3` | varies | wide string |
-| `Unknown4` | 6 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Amount` | 64 | signed | The amount: positive withdraws it, negative deposits it. |
 
-### `0x04B2` Client04B2
+### `0x04B1` GuildOperationRequest
+
+Asks for an operation on a guild: the request most GuildLib and GuildTypeLib calls send, each with its own operation.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04B2` | client to server | unverified |
+| `0x04B1` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | | the fields below |
-| `Unknown2.Unknown0` | 64 | unsigned |
-| `Unknown3` | varies | wide string |
-| `Unknown4` | 6 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Rank` | 32 | unsigned | A rank, from 0: the script call's rank less one, for the rank operations and the bank limits. |
+| `Value` | 64 | unsigned | A value whose meaning depends on the operation: a perk's id, a bank limit, the bits of a rank's permissions or of the guild's flags, among others. |
+| `Text` | varies | wide string | A member's name for the operations on a member, or a text: a message, a note or a name. |
+| `Operation` | 6 | unsigned | The operation, a GuildOperation value. |
 
-### `0x04B3` Client04B3
+Each operation fills the rank, the value and the text it needs and leaves the others 0 or empty.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04B3` | client to server | unverified |
+### `0x04B2` GuildActivatePerk
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | | the fields below |
-| `Unknown2.Unknown0` | 64 | unsigned |
-| `Unknown3` | varies | wide string |
-| `Unknown4` | 6 | unsigned |
-
-### `0x04CF` Client04CF
+Activates a guild perk: the request GuildTypeLib's ActivatePerk sends, laid out as `GuildOperationRequest`.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x04CF` | client to server | unverified |
+| `0x04B2` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | | the fields below |
-| `Unknown1.Unknown0.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown0.Unknown1` | 14 | unsigned |
-| `Unknown1.Unknown0.Unknown2` | 14 | unsigned |
-| `Unknown1.Unknown0.Unknown3` | 14 | unsigned |
-| `Unknown1.Unknown1` | | the fields below |
-| `Unknown1.Unknown1.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown1.Unknown1` | 14 | unsigned |
-| `Unknown1.Unknown1.Unknown2` | 14 | unsigned |
-| `Unknown1.Unknown1.Unknown3` | 14 | unsigned |
-| `Unknown1.Unknown2` | | the fields below |
-| `Unknown1.Unknown2.Unknown0` | 14 | unsigned |
-| `Unknown1.Unknown2.Unknown1` | 14 | unsigned |
-| `Unknown1.Unknown2.Unknown2` | 14 | unsigned |
-| `Unknown1.Unknown2.Unknown3` | 14 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Rank` | 32 | unsigned | A rank, from 0: the script call's rank less one, for the rank operations and the bank limits. |
+| `Value` | 64 | unsigned | A value whose meaning depends on the operation: a perk's id, a bank limit, the bits of a rank's permissions or of the guild's flags, among others. |
+| `Text` | varies | wide string | A member's name for the operations on a member, or a text: a message, a note or a name. |
+| `Operation` | 6 | unsigned | The operation, a GuildOperation value. |
 
-### `0x076E` Client076E
+`Value` is the perk's id and `Operation` is 26; the rank and the text are left empty.
+
+### `0x04B3` GuildRenameBankTab
+
+Renames a guild bank tab: the request GuildTypeLib's RenameBankTab sends, laid out as `GuildOperationRequest`.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x076E` | client to server | unverified |
+| `0x04B3` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The guild, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Rank` | 32 | unsigned | A rank, from 0: the script call's rank less one, for the rank operations and the bank limits. |
+| `Value` | 64 | unsigned | A value whose meaning depends on the operation: a perk's id, a bank limit, the bits of a rank's permissions or of the guild's flags, among others. |
+| `Text` | varies | wide string | A member's name for the operations on a member, or a text: a message, a note or a name. |
+| `Operation` | 6 | unsigned | The operation, a GuildOperation value. |
+
+`Value` is the tab's inventory location, `Text` the new name and `Operation` 22; the rank is left empty.
+
+### `0x04CF` GuildSetStandard
+
+Sets the guild's standard: the request GuildTypeLib's SetStandard sends.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x04CF` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `Holomark` | | the fields below |
+| `Holomark.Background` | | the fields below |
+| `Holomark.Background.PartId` | 14 | unsigned |
+| `Holomark.Background.Color1` | 14 | unsigned |
+| `Holomark.Background.Color2` | 14 | unsigned |
+| `Holomark.Background.Color3` | 14 | unsigned |
+| `Holomark.Foreground` | | the fields below |
+| `Holomark.Foreground.PartId` | 14 | unsigned |
+| `Holomark.Foreground.Color1` | 14 | unsigned |
+| `Holomark.Foreground.Color2` | 14 | unsigned |
+| `Holomark.Foreground.Color3` | 14 | unsigned |
+| `Holomark.ScanLines` | | the fields below |
+| `Holomark.ScanLines.PartId` | 14 | unsigned |
+| `Holomark.ScanLines.Color1` | 14 | unsigned |
+| `Holomark.ScanLines.Color2` | 14 | unsigned |
+| `Holomark.ScanLines.Color3` | 14 | unsigned |
+
+### `0x076E` GuildRecruitmentRequestDetails
+
+Asks for a recruiting guild's details.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x076E` | client to server | purpose |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+
+The client sends it at most once a second.
 
 ### `0x076F` GuildRecruitmentSubscribe
 
@@ -1493,17 +1514,21 @@ Subscribes to guild recruitment, or unsubscribes: the request GuildLib.Recruitme
 
 Subscribing also starts a 120000 ms timer.
 
-### `0x0956` Client0956
+### `0x0956` GuildListBossTokens
+
+Asks for a war party's boss tokens: the request GuildTypeLib's ListBossTokens sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0956` | client to server | unverified |
+| `0x0956` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GuildId` | | the fields below | The war party, by id. |
+| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+
+The client sends it only for a war party whose tokens it does not hold already.
 
 ## Where the code lives
 

@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 37fccf5](https://img.shields.io/badge/dev-37fccf5-6e7781)](https://github.com/NexusTomorrow/server/commit/37fccf5)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev f125b46](https://img.shields.io/badge/dev-f125b46-6e7781)](https://github.com/NexusTomorrow/server/commit/f125b46)
 
 Every message in the Inventory area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `37fccf5` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `f125b46` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -491,6 +491,22 @@ Deletes an item: the request the client sends when the player confirms deleting 
 | `Location.Slot` | 32 | unsigned | The slot in that inventory. |
 
 The client sends it only for a location that holds an item, never for an item its Item2 row marks undeletable, and not for an equipped item the row forbids deleting while equipped.
+
+### `0x014C` VendorRepair
+
+Repairs items at a vendor: the request RepairItemVendor and RepairAllItemsVendor send, and their GuildTypeLib counterparts when the guild pays.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x014C` | client to server | purpose |
+
+| Field | Bits | Encoding |
+|---|---|---|
+| `ItemId` | 64 | unsigned |
+| `GuildId` | 64 | unsigned |
+| `Unknown2` | 64 | unsigned |
+
+The client sends it only while the player is at a vendor.
 
 ### `0x015E` ItemSalvage
 
