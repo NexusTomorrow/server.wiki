@@ -1,4 +1,4 @@
-![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c08ca81](https://img.shields.io/badge/dev-c08ca81-6e7781)](https://github.com/NexusTomorrow/server/commit/c08ca81) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39977441086)
+![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1931a18](https://img.shields.io/badge/dev-1931a18-6e7781)](https://github.com/NexusTomorrow/server/commit/1931a18) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39980094104)
 
 The design the codec was built to, build step 2 on the [Roadmap](Roadmap), and the record of how it was built: the conversion from the old message models, the order of the work, and the facts check's counts along the way. What's built is on [Codec](Codec) and its reference pages.
 
@@ -61,6 +61,7 @@ The check began on the empty path alone, and compared whole trees from `d3aa2dd`
 | **`7c40919`** | [39966867289](https://github.com/NexusTomorrow/server/actions/runs/39966867289) | 1,090 | 40 | Reading the guild's state messages declared `0x0954`'s two sides in full and `0x0489`'s entries without a guild id each, settling both pins |
 | **`6485f50`** | [39968000618](https://github.com/NexusTomorrow/server/actions/runs/39968000618) | 1,092 | 38 | `0x046F` and `0x047A` carry the bare item record, without the six bits only `0x0111` adds, settling both pins |
 | **`1cb344f`** | [39976128053](https://github.com/NexusTomorrow/server/actions/runs/39976128053) | 1,095 | 32 | Reading chat's line and its links settled six pins; one copy of two links had declared 14 bits where the client reads 32 |
+| **`1931a18`** | [39980094104](https://github.com/NexusTomorrow/server/actions/runs/39980094104) | 1,096 | 31 | `0x015A`, the resurrection request, declared as the client reads it, 32, 7 and 32 bits, settling its pin |
 
 Most of the tree comparison's pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked.
 
