@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 6485f50](https://img.shields.io/badge/dev-6485f50-6e7781)](https://github.com/NexusTomorrow/server/commit/6485f50)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79e6347](https://img.shields.io/badge/dev-79e6347-6e7781)](https://github.com/NexusTomorrow/server/commit/79e6347)
 
 Every message in the Group area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `6485f50` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `79e6347` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -699,22 +699,6 @@ Updates where a group member is.
 | `Unknown6` | 1 | unsigned |
 
 The client stores the other fields on the member, for whichever of its current and previous groups has the id; one of them is a World table id, which decides whether GroupLib.GotoGroupInstance may be sent.
-
-### `0x049F` Server049F
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x049F` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.RealmId` | 14 | unsigned |
-| `Unknown1.Id` | 64 | unsigned |
-| `Unknown2` | 32 | unsigned |
 
 ### `0x0600` Server0600
 
