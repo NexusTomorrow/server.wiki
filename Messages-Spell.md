@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev fa4824d](https://img.shields.io/badge/dev-fa4824d-6e7781)](https://github.com/NexusTomorrow/server/commit/fa4824d)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 7297572](https://img.shields.io/badge/dev-7297572-6e7781)](https://github.com/NexusTomorrow/server/commit/7297572)
 
 Every message in the Spell area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `fa4824d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `7297572` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -463,98 +463,108 @@ The client ends the interaction only when it is with that unit, as UnitInteract 
 | `Unknown1(35)` | | when `Unknown0` is 35 |
 | `Unknown1(35).Unknown0` | 32 | unsigned |
 
-### `0x025F` Server025F
+### `0x025F` MissileAdded
+
+Launches a missile from one unit to another.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x025F` | server to client | unverified |
+| `0x025F` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 16 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `Spell4ClientMissileId` | 16 | unsigned |
+| `SourceUnitId` | 32 | unsigned |
 | `Unknown2.X` | 32 | float |
 | `Unknown2.Y` | 32 | float |
 | `Unknown2.Z` | 32 | float |
-| `Unknown3` | 32 | unsigned |
+| `TargetUnitId` | 32 | unsigned |
 | `Unknown4.X` | 32 | float |
 | `Unknown4.Y` | 32 | float |
 | `Unknown4.Z` | 32 | float |
-| `Unknown5` | 32 | unsigned |
+| `MissileId` | 32 | unsigned |
 | `Unknown6` | 32 | unsigned |
 
-### `0x0260` Server0260
+### `0x0260` MissilesAdded
+
+Launches missiles.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0260` | server to client | unverified |
+| `0x0260` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | 16 | unsigned |
-| `Unknown0[].Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown2.X` | 32 | float |
-| `Unknown0[].Unknown2.Y` | 32 | float |
-| `Unknown0[].Unknown2.Z` | 32 | float |
-| `Unknown0[].Unknown3` | 32 | unsigned |
-| `Unknown0[].Unknown4.X` | 32 | float |
-| `Unknown0[].Unknown4.Y` | 32 | float |
-| `Unknown0[].Unknown4.Z` | 32 | float |
-| `Unknown0[].Unknown5` | 32 | unsigned |
-| `Unknown0[].Unknown6` | 32 | unsigned |
+| `Missiles count` | 32 | unsigned |
+| `Missiles` | | array, counted by `Missiles count` |
+| `Missiles[].Spell4ClientMissileId` | 16 | unsigned |
+| `Missiles[].SourceUnitId` | 32 | unsigned |
+| `Missiles[].Unknown2.X` | 32 | float |
+| `Missiles[].Unknown2.Y` | 32 | float |
+| `Missiles[].Unknown2.Z` | 32 | float |
+| `Missiles[].TargetUnitId` | 32 | unsigned |
+| `Missiles[].Unknown4.X` | 32 | float |
+| `Missiles[].Unknown4.Y` | 32 | float |
+| `Missiles[].Unknown4.Z` | 32 | float |
+| `Missiles[].MissileId` | 32 | unsigned |
+| `Missiles[].Unknown6` | 32 | unsigned |
 
-### `0x0261` Server0261
+### `0x0261` SpellVisualsAdded
+
+Adds spell visuals.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0261` | server to client | unverified |
+| `0x0261` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | 32 | unsigned |
-| `Unknown0[].Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown2` | 17 | unsigned |
-| `Unknown0[].Unknown3` | 17 | unsigned |
-| `Unknown0[].Unknown4` | 17 | unsigned |
-| `Unknown0[].Unknown5` | 32 | unsigned |
-| `Unknown0[].Unknown6` | | the fields below |
-| `Unknown0[].Unknown6.Unknown0.X` | 32 | float |
-| `Unknown0[].Unknown6.Unknown0.Y` | 32 | float |
-| `Unknown0[].Unknown6.Unknown0.Z` | 32 | float |
+| `Visuals count` | 32 | unsigned |
+| `Visuals` | | array, counted by `Visuals count` |
+| `Visuals[].VisualId` | 32 | unsigned |
+| `Visuals[].UnitId` | 32 | unsigned |
+| `Visuals[].VisualEffectId` | 17 | unsigned |
+| `Visuals[].Unknown3` | 17 | unsigned |
+| `Visuals[].Spell4VisualId` | 17 | unsigned |
+| `Visuals[].Unknown5` | 32 | unsigned |
+| `Visuals[].Unknown6` | | the fields below |
+| `Visuals[].Unknown6.Unknown0.X` | 32 | float |
+| `Visuals[].Unknown6.Unknown0.Y` | 32 | float |
+| `Visuals[].Unknown6.Unknown0.Z` | 32 | float |
 
-### `0x0263` Server0263
+### `0x0263` SpellVisualAdded
+
+Adds a spell visual to a unit.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0263` | server to client | unverified |
+| `0x0263` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 17 | unsigned |
+| `VisualId` | 32 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `VisualEffectId` | 17 | unsigned |
 | `Unknown3` | 17 | unsigned |
-| `Unknown4` | 17 | unsigned |
+| `Spell4VisualId` | 17 | unsigned |
 | `Unknown5` | 32 | unsigned |
 | `Unknown6` | | the fields below |
 | `Unknown6.Unknown0.X` | 32 | float |
 | `Unknown6.Unknown0.Y` | 32 | float |
 | `Unknown6.Unknown0.Z` | 32 | float |
 
-### `0x0264` Server0264
+### `0x0264` SpellVisualGroupAdded
+
+Adds a spell visual group to a unit.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0264` | server to client | unverified |
+| `0x0264` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 16 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `Spell4VisualGroupId` | 16 | unsigned |
 | `Unknown2` | 32 | unsigned |
 | `Unknown3 count` | 32 | unsigned |
 | `Unknown3` | | array, counted by `Unknown3 count` |
@@ -703,57 +713,67 @@ Shows a floater with formatted text.
 
 The client formats the text as it does a unit's speech, and raises GenericFloater.
 
-### `0x077D` Server077D
+### `0x077D` MissileRemoved
+
+Removes a missile.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x077D` | server to client | unverified |
+| `0x077D` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `MissileId` | 32 | unsigned | The missile, by the id `MissileAdded` gave it. |
 
-### `0x077E` Server077E
+### `0x077E` SpellVisualsRemoved
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x077E` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[]` | 32 | unsigned |
-
-### `0x0784` Server0784
+Removes spell visuals.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0784` | server to client | unverified |
+| `0x077E` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `VisualIds count` | 32 | unsigned | |
+| `VisualIds` | | array, counted by `VisualIds count` | The visuals, by the ids `SpellVisualAdded` gave them. |
+| `VisualIds[]` | 32 | unsigned | |
 
-### `0x0785` Server0785
+### `0x0784` SpellVisualRemoved
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0785` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-
-### `0x07F4` Server07F4
+Removes a spell visual.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x07F4` | server to client | unverified |
+| `0x0784` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `VisualId` | 32 | unsigned | The visual, by the id `SpellVisualAdded` gave it. |
+
+### `0x0785` UnitSpellVisualsRemoved
+
+Removes every spell visual on a unit.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0785` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+
+### `0x07F4` SpellGo
+
+Fires a cast.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x07F4` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `CastId` | 32 | unsigned |
 | `Unknown1` | 1 | unsigned |
 | `Unknown2` | | the fields below |
 | `Unknown2.Unknown0.X` | 32 | float |
@@ -834,27 +854,31 @@ The client formats the text as it does a unit's speech, and raises GenericFloate
 | `Unknown6[].Unknown4` | 1 | unsigned |
 | `Unknown7` | 8 | signed |
 
-### `0x07F5` Server07F5
+### `0x07F5` SpellEffectExecute
+
+Runs one of a cast's effects on a target.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x07F5` | server to client | unverified |
+| `0x07F5` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `CastId` | 32 | unsigned | The cast, by the server's id for it. |
+| `TargetUnitId` | 32 | unsigned | The target, by unit id. |
+| `EffectId` | 32 | unsigned | The effect, by id. |
 
-### `0x07F6` Server07F6
+### `0x07F6` SpellReflect
+
+Reflects a cast.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x07F6` | server to client | unverified |
+| `0x07F6` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `CastId` | 32 | unsigned |
 | `Unknown1` | 19 | unsigned |
 | `Unknown2` | 32 | unsigned |
 | `Unknown3` | 32 | unsigned |
@@ -892,17 +916,19 @@ The client formats the text as it does a unit's speech, and raises GenericFloate
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
 
-### `0x07F8` Server07F8
+### `0x07F8` SpellEffectResults
+
+Reports the results of a cast's effects on a target.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x07F8` | server to client | unverified |
+| `0x07F8` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `CastId` | 32 | unsigned |
 | `Unknown1` | 19 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| `TargetUnitId` | 32 | unsigned |
 | `Unknown3 count` | 8 | unsigned |
 | `Unknown3` | | array, counted by `Unknown3 count` |
 | `Unknown3[].Unknown0` | 32 | unsigned |
@@ -926,44 +952,54 @@ The client formats the text as it does a unit's speech, and raises GenericFloate
 | `Unknown3[].Unknown10[].Unknown6` | 32 | unsigned |
 | `Unknown3[].Unknown10[].Unknown7` | 3 | unsigned |
 
-### `0x07FB` Server07FB
+### `0x07FB` SpellTargetResults
+
+Ends a cast with a result for each target.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x07FB` | server to client | unverified |
+| `0x07FB` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `CastId` | 32 | unsigned |
 | `Unknown1 count` | 32 | unsigned |
 | `Unknown1` | | array, counted by `Unknown1 count` |
 | `Unknown1[].Unknown0` | 32 | unsigned |
 | `Unknown1[].Unknown1` | 4 | unsigned |
 | `Unknown1[].Unknown2` | 32 | unsigned |
 
-### `0x07FC` Server07FC
+The client marks the cast removed.
+
+### `0x07FC` SpellCastResult
+
+Reports why a cast the client started failed.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x07FC` | server to client | unverified |
+| `0x07FC` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 18 | unsigned |
-| `Unknown2` | 9 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ClientCastId` | 32 | unsigned | The cast, by the client's own id for it. |
+| `SpellId` | 18 | unsigned | The spell, a Spell4 table id. |
+| `Result` | 9 | unsigned | The result, a Spell4CastResult table id. |
 
-### `0x07FD` Server07FD
+The client reports the failure as it does its own refusals, and raises SprintStateUpdated.
+
+### `0x07FD` SpellConfirmCast
+
+Confirms a cast the client started, and gives it the server's id.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x07FD` | server to client | unverified |
+| `0x07FD` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| `ClientCastId` | 32 | unsigned |
+| `CastId` | 32 | unsigned |
+| `TargetUnitId` | 32 | unsigned |
 | `Unknown3` | | the fields below |
 | `Unknown3.Unknown0.X` | 32 | float |
 | `Unknown3.Unknown0.Y` | 32 | float |
@@ -991,31 +1027,37 @@ The client formats the text as it does a unit's speech, and raises GenericFloate
 | `Unknown6[].Unknown4` | 32 | float |
 | `Unknown6[].Unknown5` | 32 | float |
 
-### `0x07FE` Server07FE
+### `0x07FE` SpellFinish
+
+Finishes a cast.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x07FE` | server to client | unverified |
+| `0x07FE` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `CastId` | 32 | unsigned | The cast, by the server's id for it. |
 
-### `0x07FF` Server07FF
+The client raises SprintStateUpdated.
+
+### `0x07FF` SpellStart
+
+Starts a cast the client did not ask for.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x07FF` | server to client | unverified |
+| `0x07FF` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 18 | unsigned |
+| `CastId` | 32 | unsigned |
+| `SpellId` | 18 | unsigned |
 | `Unknown2` | 18 | unsigned |
 | `Unknown3` | 18 | unsigned |
-| `Unknown4` | 32 | unsigned |
+| `CasterUnitId` | 32 | unsigned |
 | `Unknown5` | 16 | unsigned |
-| `Unknown6` | 32 | unsigned |
+| `TargetUnitId` | 32 | unsigned |
 | `Unknown7` | | the fields below |
 | `Unknown7.Unknown0.X` | 32 | float |
 | `Unknown7.Unknown0.Y` | 32 | float |
@@ -1044,6 +1086,8 @@ The client formats the text as it does a unit's speech, and raises GenericFloate
 | `Unknown10[].Unknown5` | 32 | float |
 | `Unknown11` | 1 | unsigned |
 | `Unknown12` | 1 | unsigned |
+
+The client creates the cast under the server's id; a cast it asked for arrives with `SpellConfirmCast`.
 
 ### `0x0804` SpellCooldownStart
 
@@ -1075,70 +1119,82 @@ Turns the player's spell cooldowns off or on.
 
 The client clears the player's cooldowns.
 
-### `0x080F` Server080F
+### `0x080F` SpellTargetsAdded
+
+Adds targets to casts.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x080F` | server to client | unverified |
+| `0x080F` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | 32 | unsigned |
-| `Unknown0[].Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown2` | 32 | unsigned |
+| `Targets count` | 32 | unsigned |
+| `Targets` | | array, counted by `Targets count` |
+| `Targets[].Unknown0` | 32 | unsigned |
+| `Targets[].Unknown1` | 32 | unsigned |
+| `Targets[].Unknown2` | 32 | unsigned |
 
-### `0x0810` Server0810
+### `0x0810` SpellTargetsUpdated
+
+Updates casts' targets.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0810` | server to client | unverified |
+| `0x0810` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | 32 | unsigned |
-| `Unknown0[].Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown2` | 32 | unsigned |
+| `Targets count` | 32 | unsigned |
+| `Targets` | | array, counted by `Targets count` |
+| `Targets[].Unknown0` | 32 | unsigned |
+| `Targets[].Unknown1` | 32 | unsigned |
+| `Targets[].Unknown2` | 32 | unsigned |
 
-### `0x0811` Server0811
+### `0x0811` SpellTargetsRemoved
+
+Removes targets from a cast.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0811` | server to client | unverified |
+| `0x0811` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1 count` | 32 | unsigned |
-| `Unknown1` | | array, counted by `Unknown1 count` |
-| `Unknown1[]` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `CastId` | 32 | unsigned | The cast, by the server's id for it. |
+| `TargetUnitIds count` | 32 | unsigned | |
+| `TargetUnitIds` | | array, counted by `TargetUnitIds count` | The targets removed, by unit id. |
+| `TargetUnitIds[]` | 32 | unsigned | |
 
-### `0x0812` Server0812
+With no targets left, the client raises SprintStateUpdated.
+
+### `0x0812` SpellEffectDurationChanged
+
+Changes how long one of a cast's effects lasts on a target.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0812` | server to client | unverified |
+| `0x0812` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `CastId` | 32 | unsigned |
+| `EffectId` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
+| `TargetUnitId` | 32 | unsigned |
 
-### `0x0813` Server0813
+### `0x0813` SpellTargetStackRemoved
+
+Takes one stack off a cast's target.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0813` | server to client | unverified |
+| `0x0813` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `CastId` | 32 | unsigned | The cast, by the server's id for it. |
+| `TargetUnitId` | 32 | unsigned | The target, by unit id. |
 
 ### `0x0814` SpellThresholdClear
 
@@ -1247,16 +1303,18 @@ The client raises UpdateSpellThreshold with the tier plus one.
 | `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown6` | 32 | unsigned |
 | `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown7` | 3 | unsigned |
 
-### `0x0819` Server0819
+### `0x0819` SpellAuraCanceled
+
+Cancels a cast's aura on a target.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0819` | server to client | unverified |
+| `0x0819` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `TargetUnitId` | 32 | unsigned | The target, by unit id. |
+| `CastId` | 32 | unsigned | The cast, by the server's id for it. |
 
 ### `0x0832` Server0832
 
@@ -1485,44 +1543,56 @@ The client raises RefreshHealthFloor.
 
 ## Client to server
 
-### `0x0096` Client0096
+### `0x0096` SpellCast
+
+Casts a spell on a target or at a point.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0096` | client to server | unverified |
+| `0x0096` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `ClientCastId` | 32 | unsigned |
 | `Unknown1` | 4 | unsigned |
 | `Unknown2` | 4 | unsigned |
-| `Unknown3` | 32 | unsigned |
-| `Unknown4` | | the fields below |
-| `Unknown4.Unknown0.X` | 32 | float |
-| `Unknown4.Unknown0.Y` | 32 | float |
-| `Unknown4.Unknown0.Z` | 32 | float |
+| `TargetUnitId` | 32 | unsigned |
+| `Position` | | the fields below |
+| `Position.Unknown0.X` | 32 | float |
+| `Position.Unknown0.Y` | 32 | float |
+| `Position.Unknown0.Z` | 32 | float |
 
-### `0x0097` Client0097
+The client starts the cast itself; the server answers by its id with `SpellConfirmCast` or `SpellCastResult`.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0097` | client to server | unverified |
+### `0x0097` UnitActivationCast
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-
-### `0x0098` Client0098
+Casts the activation spell of a unit the player activates.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0098` | client to server | unverified |
+| `0x0097` | client to server | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ClientCastId` | 32 | unsigned | The cast, by the client's own id for it. |
+| `TargetUnitId` | 32 | unsigned | The unit activated, by unit id. |
+
+The client starts the cast itself; the server answers by its id with `SpellConfirmCast` or `SpellCastResult`.
+
+### `0x0098` BindPointCast
+
+Casts the bind spell on a unit that is a bind point.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `0x0098` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ClientCastId` | 32 | unsigned | The cast, by the client's own id for it. |
+| `TargetUnitId` | 32 | unsigned | The bind point, by unit id. |
+
+The client starts the cast itself; the server answers by its id with `SpellConfirmCast` or `SpellCastResult`.
 
 ### `0x009B` Client009B
 
@@ -1539,42 +1609,54 @@ The client raises RefreshHealthFloor.
 | `Unknown2.Unknown0.Y` | 32 | float |
 | `Unknown2.Unknown0.Z` | 32 | float |
 
-### `0x009D` Client009D
+### `0x009D` ObjectiveAbilityCast
+
+Casts an objective's ability.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x009D` | client to server | unverified |
+| `0x009D` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `ClientCastId` | 32 | unsigned |
 | `Unknown1` | 18 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | | the fields below |
-| `Unknown3.Unknown0.X` | 32 | float |
-| `Unknown3.Unknown0.Y` | 32 | float |
-| `Unknown3.Unknown0.Z` | 32 | float |
+| `TargetUnitId` | 32 | unsigned |
+| `Position` | | the fields below |
+| `Position.Unknown0.X` | 32 | float |
+| `Position.Unknown0.Y` | 32 | float |
+| `Position.Unknown0.Z` | 32 | float |
 
-### `0x00B3` Client00B3
+The client starts the cast itself; the server answers by its id with `SpellConfirmCast` or `SpellCastResult`.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00B3` | client to server | unverified |
+### `0x00B3` UnitActivate
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-
-### `0x00C2` Client00C2
+Activates a unit that has no activation spell.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00C2` | client to server | unverified |
+| `0x00B3` | client to server | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+
+For a unit that has one, the client sends `UnitActivationCast` instead.
+
+### `0x00C2` ServiceTokenCast
+
+Casts a spell paid for with service tokens.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 18 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `0x00C2` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `SpellId` | 18 | unsigned | The spell, a Spell4 table id. |
+| `ClientCastId` | 32 | unsigned | The cast, by the client's own id for it. |
+
+The client refuses it when the player has too few tokens.
 
 ### `0x00E3` Client00E3
 
@@ -1624,53 +1706,65 @@ Sheathes or draws the player's weapons.
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 1 | unsigned |
 
-### `0x0801` Client0801
+### `0x0801` SpellCastStop
+
+Stops one of the player's casts, with a reason.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0801` | client to server | unverified |
+| `0x0801` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
-| `Unknown1` | 9 | unsigned |
+| `Result` | 9 | unsigned |
 | `Unknown2` | 1 | unsigned |
 
-### `0x0802` Client0802
+### `0x0802` SpellCancel
+
+Cancels an aura the player owns.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0802` | client to server | unverified |
+| `0x0802` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `CastId` | 32 | unsigned | The aura's cast, by the server's id for it. |
 
-### `0x0805` Client0805
+The client sends it only for an aura that can be canceled.
+
+### `0x0805` SpellClientSideInteraction
+
+Reports the player's side of an interaction a cast asks for.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0805` | client to server | unverified |
+| `0x0805` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `CastId` | 32 | unsigned |
 | `Unknown1` | 3 | unsigned |
 | `Unknown2` | 32 | unsigned |
 
-### `0x094F` Client094F
+### `0x094F` GuildBossTokenCast
+
+Casts a guild boss token.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x094F` | client to server | unverified |
+| `0x094F` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
 | `Unknown1` | 18 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| `ClientCastId` | 32 | unsigned |
+
+The client starts the cast itself; the server answers by its id with `SpellConfirmCast` or `SpellCastResult`.
 
 ## Where the code lives
 
