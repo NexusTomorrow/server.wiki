@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 7297572](https://img.shields.io/badge/dev-7297572-6e7781)](https://github.com/NexusTomorrow/server/commit/7297572)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `7297572` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `1a27ee7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -1028,31 +1028,39 @@ Sets a unit's faction.
 | `UnitId` | 32 | unsigned | The unit, by unit id. |
 | `FactionId` | 14 | unsigned | The faction, a Faction2 table id. |
 
-### `0x0935` Server0935
+### `0x0935` UnitFloatStat
+
+Sets one float stat on a unit, replacing its value.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0935` | server to client | unverified |
+| `0x0935` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 5 | unsigned |
-| `Unknown1.Unknown1` | 32 | float |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit's id. The client drops the message when it has no unit with this id. |
+| `Stat` | | the fields below | The stat and its new value. |
+| `Stat.Id` | 5 | unsigned | The stat, 0 to 31. The client keeps stats 1 to 9, 19 and 23 to 25 as floats (9 is dash energy, 2 endurance), and an integer stat sent here is set to 0. |
+| `Stat.Value` | 32 | float | The stat's new value, which replaces the old one. |
 
-### `0x0938` Server0938
+For the player's dash energy (stat 9) or endurance (stat 2) the client also tells the add-ons. `UnitIntegerStat` is the same message with an integer value.
+
+### `0x0938` UnitIntegerStat
+
+Sets one integer stat on a unit, replacing its value.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0938` | server to client | unverified |
+| `0x0938` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 5 | unsigned |
-| `Unknown1.Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit's id. The client drops the message when it has no unit with this id. |
+| `Stat` | | the fields below | The stat and its new value. |
+| `Stat.Id` | 5 | unsigned | The stat, 0 to 31. The client keeps stats 10, 11, 15, 17, 20, 21, 22 and 26 as integers, and a float stat sent here is set to 0. |
+| `Stat.Value` | 32 | unsigned | The stat's new value, which replaces the old one. |
+
+A float stat sent here is set to 0. `UnitFloatStat` is the same message with a float value.
 
 ### `0x0939` UnitNameTitleChanged
 
@@ -1165,16 +1173,6 @@ Resurrects a unit, the player included, the way the player chose.
 | `UnitId` | 32 | unsigned | The unit, by unit id. |
 | `RezType` | 7 | unsigned | The way the player chose to resurrect. |
 | `RezData` | 32 | unsigned | The value the resurrection takes; the client sends 0 with `WakeHereServiceToken`. |
-
-### `0x015C` Client015C
-
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x015C` | client to server | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 3 | unsigned |
 
 ### `0x0185` TargetSelect
 

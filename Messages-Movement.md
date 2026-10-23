@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 7297572](https://img.shields.io/badge/dev-7297572-6e7781)](https://github.com/NexusTomorrow/server/commit/7297572)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7)
 
 Every message in the Movement area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `7297572` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `1a27ee7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -270,11 +270,13 @@ Tells the server the player has dashed.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00DE` | client to server | purpose |
+| `0x00DE` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 3 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Direction` | 3 | unsigned | The direction of the dash: 1 forward, 2 backward, 3 left, 4 right. |
+
+The client sends it once, when the dash starts, and moves the unit itself. It sends nothing when it refuses the dash for want of energy. While the unit is knocked down it sends `KnockdownDash` instead.
 
 ### `0x00FB` Client00FB
 
@@ -296,6 +298,20 @@ Tells the server the player has dashed.
 |---|---|---|
 | `Unknown0` | 14 | unsigned |
 | `Unknown1` | 32 | unsigned |
+
+### `0x015C` KnockdownDash
+
+Tells the server the player has dashed while knocked down.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x015C` | client to server | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Direction` | 3 | unsigned | The direction of the dash: 1 forward, 2 backward, 3 left, 4 right. |
+
+The client sends it instead of `Dash` while the unit is knocked down, and the dash costs the same.
 
 ### `0x01AF` Client01AF
 
