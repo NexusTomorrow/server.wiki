@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0a9d0de](https://img.shields.io/badge/dev-0a9d0de-6e7781)](https://github.com/NexusTomorrow/server/commit/0a9d0de) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40030879739)
 
 How to run the server on your own machine and log in with your own client. Today it takes the client from the login screen into the world, where your character stands and moves alone; other players come with the next stage.
 

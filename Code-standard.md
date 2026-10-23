@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e77816e7781) [![dev 112e7b0](https://img.shields.io/badge/dev-112e7b0-6e7781)](https://github.com/NexusTomorrow/server/commit/112e7b0) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40022180021)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e77816e7781) [![dev 0a9d0de](https://img.shields.io/badge/dev-0a9d0de-6e7781)](https://github.com/NexusTomorrow/server/commit/0a9d0de) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40030879739)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/main/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -74,6 +74,7 @@ A rule that genuinely doesn't fit some code is switched off for that code, in `.
 | **`GameTable/Model`** | CA1051 | Table row models are field records the loader fills by position, so their fields stay public fields |
 | **`ClientConnector/Native`** | CA1051, CA1707 | Win32 interop structs keep the API's names and field layout, which the marshaller reads |
 | **`Network.Codec.Generator`** | RS2008 | Release tracking serves analysers published as packages; this generator ships only inside the repository, built with the projects that use it |
+| **`Network.Codec.Generator`** | RS1033 | A diagnostic's description is one fragment with no closing full stop, because [Codec diagnostics](Codec-diagnostics) shows it as a table cell |
 | **`Network.World`**, **`Network.Auth`** with `<NoWarn>`; `Network`'s message models and opcode list in `.editorconfig` | CS1591 | Wire declarations carry the summaries their verification rung requires, which the registry verification tests enforce. The opcode list is a data declaration |
 
 ## The hot-path tier
