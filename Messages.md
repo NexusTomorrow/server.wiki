@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev af27964](https://img.shields.io/badge/dev-af27964-6e7781)](https://github.com/NexusTomorrow/server/commit/af27964)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `56352a6` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `af27964` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -27,7 +27,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0096` | [SpellCast](Messages-Spell#0x0096-spellcast) | client to server | purpose | [Spell](Messages-Spell) |
 | `0x0097` | [UnitActivationCast](Messages-Spell#0x0097-unitactivationcast) | client to server | fields | [Spell](Messages-Spell) |
 | `0x0098` | [BindPointCast](Messages-Spell#0x0098-bindpointcast) | client to server | fields | [Spell](Messages-Spell) |
-| `0x0099` | [Client0099](Messages-PlayerPath#0x0099-client0099) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x0099` | [ExplorerSearchCast](Messages-PlayerPath#0x0099-explorersearchcast) | client to server | purpose | [PlayerPath](Messages-PlayerPath) |
 | `0x009A` | [SpellCastAtUnit](Messages-Spell#0x009a-spellcastatunit) | client to server | purpose | [Spell](Messages-Spell) |
 | `0x009B` | [SpellCastAtPosition](Messages-Spell#0x009b-spellcastatposition) | client to server | purpose | [Spell](Messages-Spell) |
 | `0x009D` | [ObjectiveAbilityCast](Messages-Spell#0x009d-objectiveabilitycast) | client to server | purpose | [Spell](Messages-Spell) |
@@ -93,17 +93,17 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00EC` | [Client00EC](Messages-Pvp#0x00ec-client00ec) | client to server | unverified | [Pvp](Messages-Pvp) |
 | `0x00ED` | [Client00ED](Messages-Unsettled#0x00ed-client00ed) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x00EE` | [Server00EE](Messages-Trade#0x00ee-server00ee) | server to client | unverified | [Trade](Messages-Trade) |
-| `0x00F0` | [Client00F0](Messages-PlayerPath#0x00f0-client00f0) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x00F0` | [ScanbotDismiss](Messages-PlayerPath#0x00f0-scanbotdismiss) | client to server | fields | [PlayerPath](Messages-PlayerPath) |
 | `0x00F1` | [WorldSettings](Messages-WorldEntry#0x00f1-worldsettings) | server to client | fields | [WorldEntry](Messages-WorldEntry) |
 | `0x00F2` | [WorldReady](Messages-WorldEntry#0x00f2-worldready) | client to server | fields | [WorldEntry](Messages-WorldEntry) |
-| `0x00F3` | [Client00F3](Messages-PlayerPath#0x00f3-client00f3) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x00F4` | [Server00F4](Messages-PlayerPath#0x00f4-server00f4) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x00F5` | [Server00F5](Messages-PlayerPath#0x00f5-server00f5) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x00F6` | [Server00F6](Messages-PlayerPath#0x00f6-server00f6) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x00F7` | [Server00F7](Messages-PlayerPath#0x00f7-server00f7) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x00F8` | [Server00F8](Messages-PlayerPath#0x00f8-server00f8) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x00F9` | [Client00F9](Messages-PlayerPath#0x00f9-client00f9) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x00FA` | [Server00FA](Messages-PlayerPath#0x00fa-server00fa) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x00F3` | [ExplorerProgressReport](Messages-PlayerPath#0x00f3-explorerprogressreport) | client to server | purpose | [PlayerPath](Messages-PlayerPath) |
+| `0x00F4` | [ExplorerPowerMapAdvanced](Messages-PlayerPath#0x00f4-explorerpowermapadvanced) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x00F5` | [ExplorerPowerMapStarted](Messages-PlayerPath#0x00f5-explorerpowermapstarted) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x00F6` | [ExplorerPowerMapEntered](Messages-PlayerPath#0x00f6-explorerpowermapentered) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x00F7` | [ExplorerPowerMapExited](Messages-PlayerPath#0x00f7-explorerpowermapexited) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x00F8` | [ExplorerPowerMapFailed](Messages-PlayerPath#0x00f8-explorerpowermapfailed) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x00F9` | [ExplorerPowerMapProgress](Messages-PlayerPath#0x00f9-explorerpowermapprogress) | client to server | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x00FA` | [ExplorerPowerMapWaiting](Messages-PlayerPath#0x00fa-explorerpowermapwaiting) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
 | `0x00FB` | [Client00FB](Messages-Movement#0x00fb-client00fb) | client to server | unverified | [Movement](Messages-Movement) |
 | `0x00FC` | [Client00FC](Messages-Unsettled#0x00fc-client00fc) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x00FD` | [Client00FD](Messages-Unsettled#0x00fd-client00fd) | client to server | unverified | [Unsettled](Messages-Unsettled) |
@@ -189,7 +189,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x015C` | [KnockdownDash](Messages-Movement#0x015c-knockdowndash) | client to server | fields | [Movement](Messages-Movement) |
 | `0x015D` | [Client015D](Messages-Loot#0x015d-client015d) | client to server | unverified | [Loot](Messages-Loot) |
 | `0x015E` | [ItemSalvage](Messages-Inventory#0x015e-itemsalvage) | client to server | fields | [Inventory](Messages-Inventory) |
-| `0x015F` | [Client015F](Messages-PlayerPath#0x015f-client015f) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x015F` | [ScanbotDismissFromAction](Messages-PlayerPath#0x015f-scanbotdismissfromaction) | client to server | fields | [PlayerPath](Messages-PlayerPath) |
 | `0x0160` | [ScriptResurrect](Messages-Spell#0x0160-scriptresurrect) | server to client | fields | [Spell](Messages-Spell) |
 | `0x0162` | [CharacterSelectFailed](Messages-Pregame#0x0162-characterselectfailed) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x0163` | [Client0163](Messages-Instance#0x0163-client0163) | client to server | unverified | [Instance](Messages-Instance) |
@@ -220,7 +220,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x017D` | [Client017D](Messages-Inventory#0x017d-client017d) | client to server | unverified | [Inventory](Messages-Inventory) |
 | `0x017E` | [Client017E](Messages-Unsettled#0x017e-client017e) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x017F` | [ItemStackCountChanged](Messages-Inventory#0x017f-itemstackcountchanged) | server to client | fields | [Inventory](Messages-Inventory) |
-| `0x0180` | [Client0180](Messages-PlayerPath#0x0180-client0180) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x0180` | [ScanbotSummon](Messages-PlayerPath#0x0180-scanbotsummon) | client to server | purpose | [PlayerPath](Messages-PlayerPath) |
 | `0x0181` | [Server0181](Messages-Unsettled#0x0181-server0181) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0182` | [ItemMove](Messages-Inventory#0x0182-itemmove) | client to server | fields | [Inventory](Messages-Inventory) |
 | `0x0183` | [Server0183](Messages-Unsettled#0x0183-server0183) | server to client | unverified | [Unsettled](Messages-Unsettled) |
@@ -262,7 +262,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x01A7` | [ItemDurabilityUpdate](Messages-Inventory#0x01a7-itemdurabilityupdate) | server to client | fields | [Inventory](Messages-Inventory) |
 | `0x01A8` | [Server01A8](Messages-Unsettled#0x01a8-server01a8) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x01A9` | [Server01A9](Messages-Unsettled#0x01a9-server01a9) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x01AA` | [Server01AA](Messages-PlayerPath#0x01aa-server01aa) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x01AA` | [PathXpChanged](Messages-PlayerPath#0x01aa-pathxpchanged) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
 | `0x01AB` | [ResurrectDialogUpdate](Messages-Spell#0x01ab-resurrectdialogupdate) | server to client | fields | [Spell](Messages-Spell) |
 | `0x01AC` | [Server01AC](Messages-Progression#0x01ac-server01ac) | server to client | unverified | [Progression](Messages-Progression) |
 | `0x01AD` | [Client01AD](Messages-Loot#0x01ad-client01ad) | client to server | unverified | [Loot](Messages-Loot) |
@@ -759,56 +759,56 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0642` | [Server0642](Messages-Crafting#0x0642-server0642) | server to client | unverified | [Crafting](Messages-Crafting) |
 | `0x064C` | [Server064C](Messages-Marketplace#0x064c-server064c) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x064D` | [Server064D](Messages-Marketplace#0x064d-server064d) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x0667` | [Server0667](Messages-PlayerPath#0x0667-server0667) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0669` | [Server0669](Messages-PlayerPath#0x0669-server0669) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x066A` | [Client066A](Messages-PlayerPath#0x066a-client066a) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x066C` | [Server066C](Messages-PlayerPath#0x066c-server066c) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x066D` | [Server066D](Messages-PlayerPath#0x066d-server066d) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x066E` | [Server066E](Messages-PlayerPath#0x066e-server066e) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x066F` | [Server066F](Messages-PlayerPath#0x066f-server066f) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0670` | [Client0670](Messages-PlayerPath#0x0670-client0670) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0671` | [Server0671](Messages-PlayerPath#0x0671-server0671) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0672` | [Server0672](Messages-PlayerPath#0x0672-server0672) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0673` | [Server0673](Messages-PlayerPath#0x0673-server0673) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0674` | [Server0674](Messages-PlayerPath#0x0674-server0674) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0675` | [Server0675](Messages-PlayerPath#0x0675-server0675) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0676` | [Server0676](Messages-PlayerPath#0x0676-server0676) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0677` | [Server0677](Messages-PlayerPath#0x0677-server0677) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0678` | [Server0678](Messages-PlayerPath#0x0678-server0678) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0679` | [Server0679](Messages-PlayerPath#0x0679-server0679) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x067A` | [Server067A](Messages-PlayerPath#0x067a-server067a) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x067B` | [Server067B](Messages-PlayerPath#0x067b-server067b) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x067C` | [Server067C](Messages-PlayerPath#0x067c-server067c) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x067D` | [Client067D](Messages-PlayerPath#0x067d-client067d) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x067E` | [Server067E](Messages-PlayerPath#0x067e-server067e) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x067F` | [Server067F](Messages-PlayerPath#0x067f-server067f) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0680` | [Server0680](Messages-PlayerPath#0x0680-server0680) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x0681` | [Server0681](Messages-PlayerPath#0x0681-server0681) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x0667` | [ScientistExperimentationStarted](Messages-PlayerPath#0x0667-scientistexperimentationstarted) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x0669` | [ScanbotState](Messages-PlayerPath#0x0669-scanbotstate) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
+| `0x066A` | [ScientistExperimentationAttempt](Messages-PlayerPath#0x066a-scientistexperimentationattempt) | client to server | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x066C` | [SettlerBuildResult](Messages-PlayerPath#0x066c-settlerbuildresult) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
+| `0x066D` | [SettlerBuildInvoke](Messages-PlayerPath#0x066d-settlerbuildinvoke) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x066E` | [SettlerBuildStatusList](Messages-PlayerPath#0x066e-settlerbuildstatuslist) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
+| `0x066F` | [SettlerHubReward](Messages-PlayerPath#0x066f-settlerhubreward) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x0670` | [SettlerImprovementBuildTier](Messages-PlayerPath#0x0670-settlerimprovementbuildtier) | client to server | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x0671` | [SettlerBuildStatus](Messages-PlayerPath#0x0671-settlerbuildstatus) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
+| `0x0672` | [SettlerNotifyUse](Messages-PlayerPath#0x0672-settlernotifyuse) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
+| `0x0673` | [SettlerInfrastructureComplete](Messages-PlayerPath#0x0673-settlerinfrastructurecomplete) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x0674` | [SettlerInfrastructureUpdated](Messages-PlayerPath#0x0674-settlerinfrastructureupdated) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x0675` | [SettlerInfrastructureStarted](Messages-PlayerPath#0x0675-settlerinfrastructurestarted) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x0676` | [SoldierBuildInvoke](Messages-PlayerPath#0x0676-soldierbuildinvoke) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x0677` | [SoldierOrdersText](Messages-PlayerPath#0x0677-soldierorderstext) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x0678` | [SoldierEventUnitUpdate](Messages-PlayerPath#0x0678-soldiereventunitupdate) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x0679` | [SoldierHoldoutNextWave](Messages-PlayerPath#0x0679-soldierholdoutnextwave) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x067A` | [SoldierEventUnitRemove](Messages-PlayerPath#0x067a-soldiereventunitremove) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x067B` | [SoldierHoldoutStatus](Messages-PlayerPath#0x067b-soldierholdoutstatus) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x067C` | [SoldierHoldoutEnd](Messages-PlayerPath#0x067c-soldierholdoutend) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x067D` | [SoldierImprovementBuild](Messages-PlayerPath#0x067d-soldierimprovementbuild) | client to server | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x067E` | [SoldierWhackAMoleBurrows](Messages-PlayerPath#0x067e-soldierwhackamoleburrows) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x067F` | [SoldierHoldoutDeath](Messages-PlayerPath#0x067f-soldierholdoutdeath) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x0680` | [SoldierBuildCredits](Messages-PlayerPath#0x0680-soldierbuildcredits) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x0681` | [SoldierImprovementBuilt](Messages-PlayerPath#0x0681-soldierimprovementbuilt) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
 | `0x0687` | [Server0687](Messages-Marketplace#0x0687-server0687) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x0688` | [Server0688](Messages-Marketplace#0x0688-server0688) | server to client | unverified | [Marketplace](Messages-Marketplace) |
 | `0x0689` | [Server0689](Messages-WorldEntry#0x0689-server0689) | server to client | unverified | [WorldEntry](Messages-WorldEntry) |
 | `0x068A` | [Client068A](Messages-Unsettled#0x068a-client068a) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x068B` | [Server068B](Messages-Pet#0x068b-server068b) | server to client | unverified | [Pet](Messages-Pet) |
-| `0x068C` | [Client068C](Messages-PlayerPath#0x068c-client068c) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x068C` | [ScanbotRename](Messages-PlayerPath#0x068c-scanbotrename) | client to server | purpose | [PlayerPath](Messages-PlayerPath) |
 | `0x068D` | [Server068D](Messages-Pet#0x068d-server068d) | server to client | unverified | [Pet](Messages-Pet) |
 | `0x068E` | [Client068E](Messages-Pet#0x068e-client068e) | client to server | unverified | [Pet](Messages-Pet) |
 | `0x068F` | [Server068F](Messages-Pet#0x068f-server068f) | server to client | unverified | [Pet](Messages-Pet) |
 | `0x0693` | [Client0693](Messages-Utility#0x0693-client0693) | client to server | unverified | [Utility](Messages-Utility) |
 | `0x0694` | [Server0694](Messages-Utility#0x0694-server0694) | server to client | unverified | [Utility](Messages-Utility) |
-| `0x06B2` | [Client06B2](Messages-PlayerPath#0x06b2-client06b2) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x06B3` | [Server06B3](Messages-PlayerPath#0x06b3-server06b3) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x06B4` | [Server06B4](Messages-PlayerPath#0x06b4-server06b4) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x06B5` | [Server06B5](Messages-PlayerPath#0x06b5-server06b5) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x06B6` | [Server06B6](Messages-PlayerPath#0x06b6-server06b6) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x06B7` | [Server06B7](Messages-PlayerPath#0x06b7-server06b7) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x06B8` | [Server06B8](Messages-PlayerPath#0x06b8-server06b8) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x06B9` | [Server06B9](Messages-PlayerPath#0x06b9-server06b9) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x06BA` | [Server06BA](Messages-PlayerPath#0x06ba-server06ba) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x06BB` | [Server06BB](Messages-PlayerPath#0x06bb-server06bb) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x06B2` | [PathChangeRequest](Messages-PlayerPath#0x06b2-pathchangerequest) | client to server | purpose | [PlayerPath](Messages-PlayerPath) |
+| `0x06B3` | [PathChangeResult](Messages-PlayerPath#0x06b3-pathchangeresult) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x06B4` | [PathRefresh](Messages-PlayerPath#0x06b4-pathrefresh) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x06B5` | [PathEpisodeProgress](Messages-PlayerPath#0x06b5-pathepisodeprogress) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x06B6` | [ExplorerClueUnitRemoved](Messages-PlayerPath#0x06b6-explorerclueunitremoved) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x06B7` | [ExplorerClueRemoved](Messages-PlayerPath#0x06b7-explorerclueremoved) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x06B8` | [ExplorerClueLocationSet](Messages-PlayerPath#0x06b8-explorercluelocationset) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x06B9` | [ExplorerClueUnitsAdded](Messages-PlayerPath#0x06b9-explorerclueunitsadded) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x06BA` | [PathMissionsActivated](Messages-PlayerPath#0x06ba-pathmissionsactivated) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
+| `0x06BB` | [PathMissionUpdate](Messages-PlayerPath#0x06bb-pathmissionupdate) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
 | `0x06BC` | [PathState](Messages-PlayerPath#0x06bc-pathstate) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
-| `0x06BD` | [Client06BD](Messages-PlayerPath#0x06bd-client06bd) | client to server | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x06BE` | [Server06BE](Messages-PlayerPath#0x06be-server06be) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x06BF` | [Server06BF](Messages-PlayerPath#0x06bf-server06bf) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x06BD` | [PathUnlockRequest](Messages-PlayerPath#0x06bd-pathunlockrequest) | client to server | fields | [PlayerPath](Messages-PlayerPath) |
+| `0x06BE` | [PathUnlockResult](Messages-PlayerPath#0x06be-pathunlockresult) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
+| `0x06BF` | [PathCurrentEpisodeSet](Messages-PlayerPath#0x06bf-pathcurrentepisodeset) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
 | `0x06C5` | [Client06C5](Messages-Support#0x06c5-client06c5) | client to server | unverified | [Support](Messages-Support) |
 | `0x06D1` | [Client06D1](Messages-Support#0x06d1-client06d1) | client to server | unverified | [Support](Messages-Support) |
 | `0x06DA` | [Client06DA](Messages-Marketplace#0x06da-client06da) | client to server | unverified | [Marketplace](Messages-Marketplace) |
@@ -1026,12 +1026,12 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x08A6` | [Server08A6](Messages-Loot#0x08a6-server08a6) | server to client | unverified | [Loot](Messages-Loot) |
 | `0x08A8` | [UnitCreatureChanged](Messages-Entity#0x08a8-unitcreaturechanged) | server to client | purpose | [Entity](Messages-Entity) |
 | `0x08AC` | [Server08AC](Messages-Unsettled#0x08ac-server08ac) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x08B2` | [Server08B2](Messages-PlayerPath#0x08b2-server08b2) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x08B2` | [ScientistCreatureInfoAdded](Messages-PlayerPath#0x08b2-scientistcreatureinfoadded) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
 | `0x08B3` | [Server08B3](Messages-PlayerPath#0x08b3-server08b3) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x08B4` | [Server08B4](Messages-PlayerPath#0x08b4-server08b4) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x08B5` | [Server08B5](Messages-PlayerPath#0x08b5-server08b5) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x08B4` | [ScientistSpecimenSurveyAdded](Messages-PlayerPath#0x08b4-scientistspecimensurveyadded) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
+| `0x08B5` | [ScientistFieldStudyAdded](Messages-PlayerPath#0x08b5-scientistfieldstudyadded) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
 | `0x08B6` | [Server08B6](Messages-PlayerPath#0x08b6-server08b6) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
-| `0x08B7` | [Server08B7](Messages-PlayerPath#0x08b7-server08b7) | server to client | unverified | [PlayerPath](Messages-PlayerPath) |
+| `0x08B7` | [SettlerHubUpdated](Messages-PlayerPath#0x08b7-settlerhubupdated) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
 | `0x08B8` | [UnitPathTypeChanged](Messages-Entity#0x08b8-unitpathtypechanged) | server to client | fields | [Entity](Messages-Entity) |
 | `0x08BB` | [Server08BB](Messages-PublicEvent#0x08bb-server08bb) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
 | `0x08BC` | [Server08BC](Messages-PublicEvent#0x08bc-server08bc) | server to client | unverified | [PublicEvent](Messages-PublicEvent) |
@@ -1165,7 +1165,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Movement](Messages-Movement) | 12 | 6 |
 | [Option](Messages-Option) | 7 | 0 |
 | [Pet](Messages-Pet) | 12 | 0 |
-| [PlayerPath](Messages-PlayerPath) | 59 | 1 |
+| [PlayerPath](Messages-PlayerPath) | 59 | 43 |
 | [Pregame](Messages-Pregame) | 43 | 41 |
 | [Progression](Messages-Progression) | 2 | 0 |
 | [PublicEvent](Messages-PublicEvent) | 27 | 0 |
