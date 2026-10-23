@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev fb871d2](https://img.shields.io/badge/dev-fb871d2-6e7781)](https://github.com/NexusTomorrow/server/commit/fb871d2)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 7786c4e](https://img.shields.io/badge/dev-7786c4e-6e7781)](https://github.com/NexusTomorrow/server/commit/7786c4e)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `fb871d2` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `7786c4e` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -603,32 +603,32 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x050A` | [Client050A](Messages-Housing#0x050a-client050a) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x050B` | [Client050B](Messages-Housing#0x050b-client050b) | client to server | unverified | [Housing](Messages-Housing) |
 | `0x050D` | [Client050D](Messages-Housing#0x050d-client050d) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x050E` | [Client050E](Messages-Housing#0x050e-client050e) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x050E` | [HousingSetResidenceOptions](Messages-Housing#0x050e-housingsetresidenceoptions) | client to server | fields | [Housing](Messages-Housing) |
 | `0x0510` | [Client0510](Messages-Housing#0x0510-client0510) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x0512` | [HousingNeighborInvite](Messages-Housing#0x0512-housingneighborinvite) | client to server | purpose | [Housing](Messages-Housing) |
+| `0x0512` | [HousingNeighborInvite](Messages-Housing#0x0512-housingneighborinvite) | client to server | fields | [Housing](Messages-Housing) |
 | `0x0513` | [HousingNeighborInviteAnswer](Messages-Housing#0x0513-housingneighborinviteanswer) | client to server | fields | [Housing](Messages-Housing) |
 | `0x0514` | [Server0514](Messages-Housing#0x0514-server0514) | server to client | unverified | [Housing](Messages-Housing) |
-| `0x0515` | [Client0515](Messages-Housing#0x0515-client0515) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x0515` | [HousingNeighborEvict](Messages-Housing#0x0515-housingneighborevict) | client to server | purpose | [Housing](Messages-Housing) |
 | `0x0516` | [Server0516](Messages-Unsettled#0x0516-server0516) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x0518` | [Client0518](Messages-Housing#0x0518-client0518) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x0518` | [HousingNeighborSetPermissionLevel](Messages-Housing#0x0518-housingneighborsetpermissionlevel) | client to server | purpose | [Housing](Messages-Housing) |
 | `0x0519` | [Server0519](Messages-Housing#0x0519-server0519) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x051F` | [Server051F](Messages-Housing#0x051f-server051f) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x0522` | [Client0522](Messages-Unsettled#0x0522-client0522) | client to server | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0523` | [Client0523](Messages-Unsettled#0x0523-client0523) | client to server | unverified | [Unsettled](Messages-Unsettled) |
-| `0x0525` | [Client0525](Messages-Housing#0x0525-client0525) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x0525` | [HousingRequestVendorList](Messages-Housing#0x0525-housingrequestvendorlist) | client to server | purpose | [Housing](Messages-Housing) |
 | `0x0526` | [Server0526](Messages-Housing#0x0526-server0526) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x0527` | [Server0527](Messages-Housing#0x0527-server0527) | server to client | unverified | [Housing](Messages-Housing) |
-| `0x0529` | [Client0529](Messages-Housing#0x0529-client0529) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x0529` | [HousingRenameProperty](Messages-Housing#0x0529-housingrenameproperty) | client to server | purpose | [Housing](Messages-Housing) |
 | `0x052A` | [HousingRequestCommunityPlacedResidencesList](Messages-Housing#0x052a-housingrequestcommunityplacedresidenceslist) | client to server | fields | [Housing](Messages-Housing) |
-| `0x052B` | [Client052B](Messages-Housing#0x052b-client052b) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x052B` | [HousingRequestCommunityPlacement](Messages-Housing#0x052b-housingrequestcommunityplacement) | client to server | purpose | [Housing](Messages-Housing) |
 | `0x052C` | [HousingRequestRandomCommunityList](Messages-Housing#0x052c-housingrequestrandomcommunitylist) | client to server | fields | [Housing](Messages-Housing) |
 | `0x052D` | [HousingRequestRandomResidenceList](Messages-Housing#0x052d-housingrequestrandomresidencelist) | client to server | fields | [Housing](Messages-Housing) |
 | `0x052E` | [HousingRequestTakeMeHome](Messages-Housing#0x052e-housingrequesttakemehome) | client to server | fields | [Housing](Messages-Housing) |
 | `0x052F` | [Client052F](Messages-Housing#0x052f-client052f) | client to server | unverified | [Housing](Messages-Housing) |
-| `0x0531` | [Client0531](Messages-Housing#0x0531-client0531) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x0531` | [HousingVisit](Messages-Housing#0x0531-housingvisit) | client to server | purpose | [Housing](Messages-Housing) |
 | `0x0533` | [Server0533](Messages-Housing#0x0533-server0533) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x0536` | [Server0536](Messages-Housing#0x0536-server0536) | server to client | unverified | [Housing](Messages-Housing) |
-| `0x0538` | [Client0538](Messages-Housing#0x0538-client0538) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x0538` | [HousingSetCommunityPrivacyLevel](Messages-Housing#0x0538-housingsetcommunityprivacylevel) | client to server | purpose | [Housing](Messages-Housing) |
 | `0x053A` | [Server053A](Messages-Housing#0x053a-server053a) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x053B` | [Server053B](Messages-Housing#0x053b-server053b) | server to client | unverified | [Housing](Messages-Housing) |
 | `0x053C` | [HousingSetEditMode](Messages-Housing#0x053c-housingseteditmode) | client to server | fields | [Housing](Messages-Housing) |
@@ -883,7 +883,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0784` | [Server0784](Messages-Spell#0x0784-server0784) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0785` | [Server0785](Messages-Spell#0x0785-server0785) | server to client | unverified | [Spell](Messages-Spell) |
 | `0x0786` | [CharacterRename](Messages-Pregame#0x0786-characterrename) | client to server | fields | [Pregame](Messages-Pregame) |
-| `0x0788` | [Client0788](Messages-Housing#0x0788-client0788) | client to server | unverified | [Housing](Messages-Housing) |
+| `0x0788` | [HousingRenameCommunity](Messages-Housing#0x0788-housingrenamecommunity) | client to server | purpose | [Housing](Messages-Housing) |
 | `0x078C` | [Server078C](Messages-Unsettled#0x078c-server078c) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x078E` | [Client078E](Messages-GenericUnlock#0x078e-client078e) | client to server | unverified | [GenericUnlock](Messages-GenericUnlock) |
 | `0x078F` | [Client078F](Messages-AccountInventory#0x078f-client078f) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
@@ -1151,7 +1151,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Group](Messages-Group) | 45 | 33 |
 | [Guild](Messages-Guild) | 60 | 5 |
 | [Hazard](Messages-Hazard) | 4 | 0 |
-| [Housing](Messages-Housing) | 46 | 10 |
+| [Housing](Messages-Housing) | 46 | 12 |
 | [ICComm](Messages-ICComm) | 9 | 0 |
 | [Info](Messages-Info) | 9 | 0 |
 | [Instance](Messages-Instance) | 12 | 0 |

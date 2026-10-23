@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev fb871d2](https://img.shields.io/badge/dev-fb871d2-6e7781)](https://github.com/NexusTomorrow/server/commit/fb871d2)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 7786c4e](https://img.shields.io/badge/dev-7786c4e-6e7781)](https://github.com/NexusTomorrow/server/commit/7786c4e)
 
 Every message in the Housing area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `fb871d2` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `7786c4e` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -687,20 +687,24 @@ Puts all decor of the player's current residence into the crate: the request Hou
 | `Unknown1[5].Unknown13` | 64 | unsigned |
 | `Unknown1[5].Unknown14` | 14 | unsigned |
 
-### `0x050E` Client050E
+### `0x050E` HousingSetResidenceOptions
+
+Sets the residence's options: the request Residence:SetGroundClutterHidden, Residence:SetSkyplotsHidden, Residence:SetNeighborHarvestSplit and Residence:SetNeighborGardenSplit send.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x050E` | client to server | unverified |
+| `0x050E` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 3 | unsigned |
-| `Unknown3` | 3 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ResidenceId` | | the fields below | The player's current residence. |
+| `ResidenceId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `ResidenceId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `Flags` | 32 | unsigned | The residence's flags as the client asks for them: bit 0 hides the ground clutter, bit 1 the skyplots. |
+| `HarvestSplit` | 3 | unsigned | How the residence's harvest is split with neighbors: Residence:SetNeighborHarvestSplit's argument, below 6. |
+| `GardenSplit` | 3 | unsigned | How the residence's garden is split with neighbors: Residence:SetNeighborGardenSplit's argument, below 6. |
+
+Each sends all four fields as the client holds them, with only its own option changed.
 
 ### `0x0510` Client0510
 
@@ -755,15 +759,16 @@ Invites a player to be a neighbor: the request HousingLib.NeighborInviteByName s
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0512` | client to server | purpose |
+| `0x0512` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 14 | unsigned |
-| `Unknown1` | 64 | unsigned |
-| `PlayerName` | varies | wide string |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `PlayerId` | | the fields below | The player, by character id; zeros when the client names the player instead. |
+| `PlayerId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `PlayerId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `PlayerName` | varies | wide string | The player, by name: HousingLib.NeighborInviteByName's argument; empty when the client sends an id instead. |
 
-By name the client sends the first two fields as 0; another sender sends a pair from the targeted unit and an empty name.
+The client names the player by id or by name: FriendshipLib.NeighborInvite sends a friend's id and no name, HousingLib.NeighborInviteByName zeros and the name.
 
 ### `0x0513` HousingNeighborInviteAnswer
 
@@ -777,51 +782,59 @@ Answers a neighbor invitation: the request HousingLib.NeighborInviteAccept and H
 |---|---|---|---|
 | `Accepted` | 1 | unsigned | True from HousingLib.NeighborInviteAccept, false from HousingLib.NeighborInviteDecline. |
 
-### `0x0515` Client0515
+### `0x0515` HousingNeighborEvict
+
+Evicts a neighbor: the request HousingLib.NeighborEvict sends, among others.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0515` | client to server | unverified |
+| `0x0515` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| `PlayerId` | | the fields below |
+| `PlayerId.RealmId` | 14 | unsigned |
+| `PlayerId.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 
-### `0x0518` Client0518
+### `0x0518` HousingNeighborSetPermissionLevel
+
+Sets a neighbor's permission: the request HousingLib.NeighborSetPermission sends, among others.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0518` | client to server | unverified |
+| `0x0518` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| `PlayerId` | | the fields below |
+| `PlayerId.RealmId` | 14 | unsigned |
+| `PlayerId.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
-| `Unknown2` | 32 | unsigned |
+| `Permission` | 32 | unsigned |
 
-### `0x0525` Client0525
+### `0x0525` HousingRequestVendorList
+
+Asks for a residence's vendor list: the request HousingLib.RequestVendorList sends, among others.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0525` | client to server | unverified |
+| `0x0525` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| `ResidenceId` | | the fields below |
+| `ResidenceId.RealmId` | 14 | unsigned |
+| `ResidenceId.Id` | 64 | unsigned |
 | `Unknown1` | 2 | unsigned |
 
-### `0x0529` Client0529
+### `0x0529` HousingRenameProperty
+
+Renames a residence: the request Residence:RenameProperty sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0529` | client to server | unverified |
+| `0x0529` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -842,11 +855,13 @@ The request HousingLib.RequestCommunityPlacedResidencesList sends.
 |---|---|---|---|
 | (none) | 0 | | |
 
-### `0x052B` Client052B
+### `0x052B` HousingRequestCommunityPlacement
+
+Asks to place a residence in a community: the request HousingLib.RequestCommunityPlacement sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x052B` | client to server | unverified |
+| `0x052B` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -903,35 +918,39 @@ The request HousingLib.RequestTakeMeHome sends.
 | `Unknown0.RealmId` | 14 | unsigned |
 | `Unknown0.Id` | 64 | unsigned |
 
-### `0x0531` Client0531
+### `0x0531` HousingVisit
+
+Asks to visit a residence or a community: the request FriendshipLib.VisitResidence, HousingLib.RequestRandomVisit, HousingLib.RequestCommunityVisit and the other visit calls send.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0531` | client to server | unverified |
+| `0x0531` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 64 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.RealmId` | 14 | unsigned |
-| `Unknown1.Id` | 64 | unsigned |
+| `PlayerId` | | the fields below |
+| `PlayerId.RealmId` | 14 | unsigned |
+| `PlayerId.Id` | 64 | unsigned |
 | `Unknown2` | varies | wide string |
-| `Unknown3` | | the fields below |
-| `Unknown3.RealmId` | 14 | unsigned |
-| `Unknown3.Id` | 64 | unsigned |
+| `CommunityId` | | the fields below |
+| `CommunityId.RealmId` | 14 | unsigned |
+| `CommunityId.Id` | 64 | unsigned |
 | `Unknown4` | varies | wide string |
 
-### `0x0538` Client0538
+### `0x0538` HousingSetCommunityPrivacyLevel
+
+Sets the community's privacy level: the request HousingLib.SetCommunityPrivacyLevel sends.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0538` | client to server | unverified |
+| `0x0538` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| `CommunityId` | | the fields below |
+| `CommunityId.RealmId` | 14 | unsigned |
+| `CommunityId.Id` | 64 | unsigned |
 | `Unknown1` | 1 | unsigned |
 
 ### `0x053C` HousingSetEditMode
@@ -951,17 +970,19 @@ Turns decor edit mode on or off on the player's current residence: the request H
 
 The client sends it only when the mode changes.
 
-### `0x0788` Client0788
+### `0x0788` HousingRenameCommunity
+
+Renames the community: the request the client sends when the player confirms the new name.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0788` | client to server | unverified |
+| `0x0788` | client to server | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
+| `CommunityId` | | the fields below |
+| `CommunityId.RealmId` | 14 | unsigned |
+| `CommunityId.Id` | 64 | unsigned |
 | `Unknown1` | varies | wide string |
 | `Unknown2` | 1 | unsigned |
 
