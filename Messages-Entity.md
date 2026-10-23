@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1931a18](https://img.shields.io/badge/dev-1931a18-6e7781)](https://github.com/NexusTomorrow/server/commit/1931a18)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev fa4824d](https://img.shields.io/badge/dev-fa4824d-6e7781)](https://github.com/NexusTomorrow/server/commit/fa4824d)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `1931a18` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `fa4824d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -814,7 +814,7 @@ Seats a passenger in a vehicle.
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `VehicleId` | 32 | unsigned |
+| `VehicleUnitId` | 32 | unsigned |
 | `Unknown1` | 2 | unsigned |
 | `Unknown2` | 3 | unsigned |
 | `PassengerUnitId` | 32 | unsigned |
@@ -840,7 +840,7 @@ Sets the vehicle a unit is in.
 | Field | Bits | Encoding |
 |---|---|---|
 | `UnitId` | 32 | unsigned |
-| `VehicleId` | 32 | unsigned |
+| `VehicleUnitId` | 32 | unsigned |
 | `Unknown2` | 2 | unsigned |
 | `Unknown3` | 3 | unsigned |
 
@@ -1163,8 +1163,8 @@ Resurrects a unit, the player included, the way the player chose.
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
 | `UnitId` | 32 | unsigned | The unit, by unit id. |
-| `RezType` | 7 | unsigned | The resurrection type the player chose, 64 for waking where they fell. |
-| `RezData` | 32 | unsigned | The value the resurrection type takes; the client sends 0 with type 64. |
+| `RezType` | 7 | unsigned | The way the player chose to resurrect. |
+| `RezData` | 32 | unsigned | The value the resurrection takes; the client sends 0 with `WakeHereServiceToken`. |
 
 ### `0x015C` Client015C
 

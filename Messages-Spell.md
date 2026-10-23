@@ -1,158 +1,202 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 1931a18](https://img.shields.io/badge/dev-1931a18-6e7781)](https://github.com/NexusTomorrow/server/commit/1931a18)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev fa4824d](https://img.shields.io/badge/dev-fa4824d-6e7781)](https://github.com/NexusTomorrow/server/commit/fa4824d)
 
 Every message in the Spell area: its opcode, direction, how far it is verified, and its fields.
 
-This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
-
 > [!NOTE]
-> Generated from the message declarations at dev `1931a18` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `fa4824d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
-### `0x00B0` Server00B0
+### `0x00B0` ItemCreatedFloater
+
+Shows a floater that names an item in a fixed sentence.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00B0` | server to client | unverified |
+| `0x00B0` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 18 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `ItemId` | 18 | unsigned | The item, an Item2 table id. |
 
-### `0x00DF` Server00DF
+The client raises GenericFloater.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00DF` | server to client | unverified |
+### `0x00DF` DatacubesCleared
 
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
-
-### `0x0100` Server0100
+Empties the player's datacube library.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0100` | server to client | unverified |
+| `0x00DF` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
+
+The client raises DatacubeUpdated.
+
+### `0x0100` ResurrectionState
+
+Sets the resurrect dialog's options.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x0100` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 1 | unsigned |
-| `Unknown1` | 8 | unsigned |
+| `Options` | 8 | unsigned |
 
-### `0x0101` Server0101
+### `0x0101` ForceResurrect
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0101` | server to client | unverified |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
-
-### `0x015B` Server015B
+Tells the client of a forced resurrection.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x015B` | server to client | unverified |
+| `0x0101` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 18 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | float |
-| `Unknown4` | 32 | float |
-| `Unknown5.X` | 32 | float |
-| `Unknown5.Y` | 32 | float |
-| `Unknown5.Z` | 32 | float |
-| `Unknown6` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
 
-### `0x0160` Server0160
+The client raises ForceResurrect.
+
+### `0x015B` CasterResurrectRequest
+
+Offers the dead player a resurrection from a caster.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0160` | server to client | unverified |
+| `0x015B` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `CasterUnitId` | 32 | unsigned | The caster, by unit id. |
+| `Unknown1` | 18 | unsigned | The client gives this value no meaning. |
+| `Unknown2` | 32 | unsigned | The client gives this value no meaning. |
+| `Unknown3` | 32 | float | The client gives this value no meaning. |
+| `Unknown4` | 32 | float | The client gives this value no meaning. |
+| `Unknown5.X` | 32 | float | The client gives this value no meaning. |
+| `Unknown5.Y` | 32 | float | |
+| `Unknown5.Z` | 32 | float | |
+| `Unknown6` | 1 | unsigned | The client gives this value no meaning. |
 
-### `0x016B` Server016B
+The client marks the offer in the player's death state and raises CasterResurrectedPlayer with the caster's name.
+
+### `0x0160` ScriptResurrect
+
+Tells the client of a scripted resurrection.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x016B` | server to client | unverified |
+| `0x0160` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
+
+The client raises ScriptResurrect.
+
+### `0x016B` ActionBarShortcutsSet
+
+Fills an action bar's shortcuts.
+
+| Opcode | Direction | Verified to |
+|---|---|---|
+| `0x016B` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 4 | unsigned |
+| `Bar` | 4 | unsigned |
 | `Unknown1` | 32 | unsigned |
-| `Unknown2` | 4 | unsigned; counts `Unknown3`, `Unknown4` |
-| `Unknown3` | | array, counted by `Unknown2` |
-| `Unknown3[]` | 32 | unsigned |
-| `Unknown4` | | array, counted by `Unknown2` |
-| `Unknown4[]` | 32 | unsigned |
+| `Count` | 4 | unsigned; counts `ObjectIds`, `ShortcutTypes` |
+| `ObjectIds` | | array, counted by `Count` |
+| `ObjectIds[]` | 32 | unsigned |
+| `ShortcutTypes` | | array, counted by `Count` |
+| `ShortcutTypes[]` | 32 | unsigned |
 
-### `0x016C` Server016C
+The client marks the bar visible when any slot is set, and raises ShowActionBarShortcut.
+
+### `0x016C` ActionBarShortcutSetShow
+
+Shows an action bar's shortcut set.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x016C` | server to client | unverified |
+| `0x016C` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 4 | unsigned |
-| `Unknown1` | 14 | unsigned |
+| `Bar` | 4 | unsigned |
+| `ShortcutSetId` | 14 | unsigned |
 | `Unknown2` | 32 | unsigned |
 
-### `0x019F` Server019F
+The client fills the bar from the set's twelve slots and raises ShowActionBarShortcut.
+
+### `0x019F` StanceChanged
+
+Sets the player's stance, the index of the class's innate ability.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x019F` | server to client | unverified |
+| `0x019F` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 2 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Stance` | 2 | unsigned | The innate ability's index. |
 
-### `0x01AB` Server01AB
+The client raises StanceChanged.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x01AB` | server to client | unverified |
+### `0x01AB` ResurrectDialogUpdate
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 8 | unsigned |
-| `Unknown1` | 1 | unsigned |
-
-### `0x01B3` Server01B3
+Updates the resurrect dialog's options.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x01B3` | server to client | unverified |
+| `0x01AB` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 1 | unsigned |
-| `Unknown4` | 8 | unsigned |
-| `Unknown5` | 1 | unsigned |
-| `Unknown6` | 32 | unsigned |
-| `Unknown7` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Options` | 8 | unsigned | The ways the player may resurrect. |
+| `HasCasterRezRequest` | 1 | unsigned | True when a caster has offered the player a resurrection. |
 
-### `0x0237` Server0237
+The client raises UpdateResurrectDialog while the player is dead.
+
+### `0x01B3` ResurrectDialogShow
+
+Sets the player's death state and shows the resurrect dialog.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0237` | server to client | unverified |
+| `0x01B3` | server to client | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit the client controls while the player is dead, by unit id. |
+| `RezCost` | 32 | unsigned | What a resurrection costs, in money. |
+| `DeathPenalty` | 32 | unsigned | The time left on the death penalty, in milliseconds. |
+| `IsDead` | 1 | unsigned | True when the player is dead. |
+| `Options` | 8 | unsigned | The ways the player may resurrect. |
+| `HasCasterRezRequest` | 1 | unsigned | True when a caster has offered the player a resurrection. |
+| `WakeHereCooldown` | 32 | unsigned | The time until the player may wake here, in milliseconds. |
+| `ForceRezTimer` | 32 | unsigned | The time until the player is released automatically, in milliseconds. |
+
+While the player is dead the client controls the unit given; alive, control returns to the player. Then it raises ShowResurrectDialog.
+
+### `0x0237` InteractionClosed
+
+Ends the player's interaction with a unit.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `0x0237` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+
+The client ends the interaction only when it is with that unit, as UnitInteract began it.
 
 ### `0x0247` Server0247
 
@@ -592,67 +636,72 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0[].Unknown7[].Unknown4` | 32 | float |
 | `Unknown0[].Unknown7[].Unknown5` | 32 | float |
 
-### `0x0723` Server0723
+### `0x0723` GenericFloaterText
+
+Shows a floater with a line of text.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0723` | server to client | unverified |
+| `0x0723` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `TextId` | 32 | unsigned | The text, a localized text id. |
 
-### `0x0738` Server0738
+The client raises GenericFloater.
+
+### `0x0738` GenericFloaterFormatted
+
+Shows a floater with formatted text.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0738` | server to client | unverified |
+| `0x0738` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2 count` | 8 | unsigned |
-| `Unknown2` | | array, counted by `Unknown2 count` |
-| `Unknown2[].Unknown0` | 32 | unsigned |
-| `Unknown2[].Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown2 count` | 8 | unsigned |
-| `Unknown2[].Unknown2` | | array, counted by `Unknown2[].Unknown2 count` |
-| `Unknown2[].Unknown2[].Unknown0` | 3 | unsigned; selects `Unknown2[].Unknown2[].Unknown1` |
-| `Unknown2[].Unknown2[].Unknown1` | | union, selected by `Unknown2[].Unknown2[].Unknown0` |
-| `Unknown2[].Unknown2[].Unknown1(0)` | | when `Unknown2[].Unknown2[].Unknown0` is 0 |
-| `Unknown2[].Unknown2[].Unknown1(0).Unknown0` | 18 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(0).Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(0).Unknown2` | varies | narrow string |
-| `Unknown2[].Unknown2[].Unknown1(1)` | | when `Unknown2[].Unknown2[].Unknown0` is 1 |
-| `Unknown2[].Unknown2[].Unknown1(1).Unknown0` | varies | wide string |
-| `Unknown2[].Unknown2[].Unknown1(1).Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(1).Unknown2` | varies | narrow string |
-| `Unknown2[].Unknown2[].Unknown1(2)` | | when `Unknown2[].Unknown2[].Unknown0` is 2 |
-| `Unknown2[].Unknown2[].Unknown1(2).Unknown0` | 21 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(2).Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(2).Unknown2` | varies | narrow string |
-| `Unknown2[].Unknown2[].Unknown1(3)` | | when `Unknown2[].Unknown2[].Unknown0` is 3 |
-| `Unknown2[].Unknown2[].Unknown1(3).Unknown0` | 32 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(3).Unknown1` | varies | wide string |
-| `Unknown2[].Unknown2[].Unknown1(3).Unknown2` | 32 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(3).Unknown3` | 2 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(3).Unknown4` | 5 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(3).Unknown5` | 5 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(3).Unknown6` | 14 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(3).Unknown7` | 3 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(3).Unknown8` | 14 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(3).Unknown9` | 32 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(3).Unknown10` | varies | narrow string |
-| `Unknown2[].Unknown2[].Unknown1(4)` | | when `Unknown2[].Unknown2[].Unknown0` is 4 |
-| `Unknown2[].Unknown2[].Unknown1(4).Unknown0` | 32 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(4).Unknown1` | 18 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(4).Unknown2` | 32 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(4).Unknown3` | varies | narrow string |
-| `Unknown2[].Unknown2[].Unknown1(5)` | | when `Unknown2[].Unknown2[].Unknown0` is 5 |
-| `Unknown2[].Unknown2[].Unknown1(5).Unknown0` | 32 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(5).Unknown1` | 32 | unsigned |
-| `Unknown2[].Unknown2[].Unknown1(5).Unknown2` | varies | narrow string |
+| `Text` | | the fields below |
+| `Text.Unknown0` | 32 | unsigned |
+| `Text.Unknown1` | 32 | unsigned |
+| `Text.Unknown2 count` | 8 | unsigned |
+| `Text.Unknown2` | | array, counted by `Text.Unknown2 count` |
+| `Text.Unknown2[].Unknown0` | 3 | unsigned; selects `Text.Unknown2[].Unknown1` |
+| `Text.Unknown2[].Unknown1` | | union, selected by `Text.Unknown2[].Unknown0` |
+| `Text.Unknown2[].Unknown1(0)` | | when `Text.Unknown2[].Unknown0` is 0 |
+| `Text.Unknown2[].Unknown1(0).Unknown0` | 18 | unsigned |
+| `Text.Unknown2[].Unknown1(0).Unknown1` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(0).Unknown2` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(1)` | | when `Text.Unknown2[].Unknown0` is 1 |
+| `Text.Unknown2[].Unknown1(1).Unknown0` | varies | wide string |
+| `Text.Unknown2[].Unknown1(1).Unknown1` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(1).Unknown2` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(2)` | | when `Text.Unknown2[].Unknown0` is 2 |
+| `Text.Unknown2[].Unknown1(2).Unknown0` | 21 | unsigned |
+| `Text.Unknown2[].Unknown1(2).Unknown1` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(2).Unknown2` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(3)` | | when `Text.Unknown2[].Unknown0` is 3 |
+| `Text.Unknown2[].Unknown1(3).Unknown0` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown1` | varies | wide string |
+| `Text.Unknown2[].Unknown1(3).Unknown2` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown3` | 2 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown4` | 5 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown5` | 5 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown6` | 14 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown7` | 3 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown8` | 14 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown9` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(3).Unknown10` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(4)` | | when `Text.Unknown2[].Unknown0` is 4 |
+| `Text.Unknown2[].Unknown1(4).Unknown0` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(4).Unknown1` | 18 | unsigned |
+| `Text.Unknown2[].Unknown1(4).Unknown2` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(4).Unknown3` | varies | narrow string |
+| `Text.Unknown2[].Unknown1(5)` | | when `Text.Unknown2[].Unknown0` is 5 |
+| `Text.Unknown2[].Unknown1(5).Unknown0` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(5).Unknown1` | 32 | unsigned |
+| `Text.Unknown2[].Unknown1(5).Unknown2` | varies | narrow string |
+
+The client formats the text as it does a unit's speech, and raises GenericFloater.
 
 ### `0x077D` Server077D
 
@@ -996,29 +1045,35 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown11` | 1 | unsigned |
 | `Unknown12` | 1 | unsigned |
 
-### `0x0804` Server0804
+### `0x0804` SpellCooldownStart
+
+Starts or updates one of the player's spell cooldowns.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0804` | server to client | unverified |
+| `0x0804` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | 3 | unsigned |
-| `Unknown0.Unknown1` | 18 | unsigned |
-| `Unknown0.Unknown2` | 32 | unsigned |
-| `Unknown0.Unknown3` | 32 | unsigned |
+| `Cooldown` | | the fields below |
+| `Cooldown.Kind` | 3 | unsigned |
+| `Cooldown.SpellId` | 18 | unsigned |
+| `Cooldown.Unknown2` | 32 | unsigned |
+| `Cooldown.Duration` | 32 | unsigned |
 
-### `0x080E` Server080E
+### `0x080E` CooldownsDisabled
+
+Turns the player's spell cooldowns off or on.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x080E` | server to client | unverified |
+| `0x080E` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Disabled` | 1 | unsigned | True when cooldowns are off. |
+
+The client clears the player's cooldowns.
 
 ### `0x080F` Server080F
 
@@ -1085,50 +1140,64 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
-### `0x0814` Server0814
+### `0x0814` SpellThresholdClear
+
+Closes a spell's threshold.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0814` | server to client | unverified |
+| `0x0814` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 18 | unsigned |
+| `SpellId` | 18 | unsigned |
 | `Unknown1` | 1 | unsigned |
 
-### `0x0815` Server0815
+The client raises ClearSpellThreshold.
+
+### `0x0815` SpellThresholdCancel
+
+Releases the threshold a spell opened with `SpellThresholdStart`.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0815` | server to client | unverified |
+| `0x0815` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 18 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `SpellId` | 18 | unsigned | The spell, a Spell4 table id. |
 
-### `0x0816` Server0816
+### `0x0816` SpellThresholdStart
+
+Opens a spell's threshold.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0816` | server to client | unverified |
+| `0x0816` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 18 | unsigned |
+| `SpellId` | 18 | unsigned |
 | `Unknown1` | 18 | unsigned |
-| `Unknown2` | 18 | unsigned |
+| `CooldownSpellId` | 18 | unsigned |
 | `Unknown3` | 32 | unsigned |
 
-### `0x0817` Server0817
+The client raises StartSpellThreshold.
+
+### `0x0817` SpellThresholdUpdate
+
+Moves a spell's threshold to a new tier.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0817` | server to client | unverified |
+| `0x0817` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 18 | unsigned |
-| `Unknown1` | 8 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `SpellId` | 18 | unsigned | The spell, a Spell4 table id. |
+| `Tier` | 8 | unsigned | The tier, from 0. |
+
+The client raises UpdateSpellThreshold with the tier plus one.
 
 ### `0x0818` Server0818
 
@@ -1210,42 +1279,54 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
-### `0x087F` Server087F
+### `0x087F` CCStateApplied
+
+Applies a CC state to a unit.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x087F` | server to client | unverified |
+| `0x087F` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 5 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `State` | 5 | unsigned | The CC state. |
+| `EffectId` | 32 | unsigned | The effect that carries the state, by id. |
 
-### `0x0880` Server0880
+When the unit already carries the effect the client applies the state and raises ApplyCCState; otherwise it files the effect under the state.
+
+### `0x0880` CCStateRemoved
+
+Removes a CC state from a unit.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0880` | server to client | unverified |
+| `0x0880` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 5 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `State` | 5 | unsigned |
 | `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
+| `EffectId` | 32 | unsigned |
 | `Unknown4` | 1 | unsigned |
 
-### `0x0897` Server0897
+The client raises RemoveCCState.
+
+### `0x0897` UnitEvaded
+
+Tells the player a unit evaded.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0897` | server to client | unverified |
+| `0x0897` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit that evaded, by unit id. |
+| `Reason` | 32 | unsigned | Why the unit evaded. |
+
+The client raises UnitEvaded for reason 4.
 
 ### `0x08F4` Server08F4
 
@@ -1259,110 +1340,138 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1` | 5 | unsigned |
 | `Unknown2` | 32 | unsigned |
 
-### `0x0909` Server0909
+### `0x0909` ThreatListChanged
+
+Sets a unit's threat list: up to five units and their threat.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0909` | server to client | unverified |
+| `0x0909` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1[0]` | 32 | unsigned |
-| `Unknown1[1]` | 32 | unsigned |
-| `Unknown1[2]` | 32 | unsigned |
-| `Unknown1[3]` | 32 | unsigned |
-| `Unknown1[4]` | 32 | unsigned |
-| `Unknown2[0]` | 32 | unsigned |
-| `Unknown2[1]` | 32 | unsigned |
-| `Unknown2[2]` | 32 | unsigned |
-| `Unknown2[3]` | 32 | unsigned |
-| `Unknown2[4]` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `UnitIds[0]` | 32 | unsigned | The units on the list, by unit id, the unit's own target first. |
+| `UnitIds[1]` | 32 | unsigned | |
+| `UnitIds[2]` | 32 | unsigned | |
+| `UnitIds[3]` | 32 | unsigned | |
+| `UnitIds[4]` | 32 | unsigned | |
+| `Threats[0]` | 32 | unsigned | Each listed unit's threat, in the same order. |
+| `Threats[1]` | 32 | unsigned | |
+| `Threats[2]` | 32 | unsigned | |
+| `Threats[3]` | 32 | unsigned | |
+| `Threats[4]` | 32 | unsigned | |
 
-### `0x0914` Server0914
+The client raises TargetThreatListUpdated.
+
+### `0x0914` SpellCharges
+
+Sets a spell's charges.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0914` | server to client | unverified |
+| `0x0914` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 18 | unsigned |
+| `SpellId` | 18 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
-### `0x0919` Server0919
+### `0x0919` PlayerValueChanged
+
+Sets one of the player's values, by kind: a currency, the item proficiencies, combat momentum or the wake-here cooldown.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0919` | server to client | unverified |
+| `0x0919` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 5 | unsigned |
-| `Unknown1` | 64 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| `Kind` | 5 | unsigned |
+| `Value` | 64 | unsigned |
+| `CombatRewardId` | 32 | unsigned |
 | `Unknown3` | 32 | unsigned |
 
-### `0x091B` Server091B
+### `0x091B` CooldownList
+
+Sets the player's spell cooldowns.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x091B` | server to client | unverified |
+| `0x091B` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0 count` | 32 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | 3 | unsigned |
-| `Unknown0[].Unknown1` | 18 | unsigned |
-| `Unknown0[].Unknown2` | 32 | unsigned |
-| `Unknown0[].Unknown3` | 32 | unsigned |
+| `Cooldowns count` | 32 | unsigned |
+| `Cooldowns` | | array, counted by `Cooldowns count` |
+| `Cooldowns[].Kind` | 3 | unsigned |
+| `Cooldowns[].SpellId` | 18 | unsigned |
+| `Cooldowns[].Unknown2` | 32 | unsigned |
+| `Cooldowns[].Duration` | 32 | unsigned |
 
-### `0x092F` Server092F
+The client stops at the first cooldown with no duration.
+
+### `0x092F` PlayerHealthChanged
+
+Sets the player's health.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x092F` | server to client | unverified |
+| `0x092F` | server to client | purpose |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `Health` | 32 | unsigned |
 | `Unknown2` | 18 | unsigned |
 
-### `0x0937` Server0937
+The client raises UI_HealthChanged.
+
+### `0x0937` UnitHealthChanged
+
+Sets the health of a unit other than the player.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0937` | server to client | unverified |
+| `0x0937` | server to client | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `Health` | 32 | unsigned | The unit's health. |
+| `IsDead` | 1 | unsigned | True when the unit is dead; the client reads it only when the health is 0. |
 
-### `0x093F` Server093F
+The client raises RefreshHealthShieldBar.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x093F` | server to client | unverified |
+### `0x093F` UnitHealthCeilingChanged
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-
-### `0x0940` Server0940
+Sets a unit's health ceiling.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0940` | server to client | unverified |
+| `0x093F` | server to client | fields |
 
-| Field | Bits | Encoding |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `HealthCeiling` | 32 | unsigned | The unit's health ceiling. |
+
+The client raises RefreshHealthCeiling.
+
+### `0x0940` UnitHealthFloorChanged
+
+Sets a unit's health floor.
+
+| Opcode | Direction | Verified to |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `0x0940` | server to client | fields |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `HealthFloor` | 32 | unsigned | The unit's health floor. |
+
+The client raises RefreshHealthFloor.
 
 ### `0x0985` Server0985
 
@@ -1477,25 +1586,31 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 1 | unsigned |
 
-### `0x00E4` Client00E4
+### `0x00E4` ResurrectAbilityCast
+
+Casts the player's class resurrection ability on the dead player targeted.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x00E4` | client to server | unverified |
+| `0x00E4` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
 
-### `0x0177` Client0177
+The ability is the Class table's spell4IdResAbility for the player's class.
+
+### `0x0177` WeaponsSheathe
+
+Sheathes or draws the player's weapons.
 
 | Opcode | Direction | Verified to |
 |---|---|---|
-| `0x0177` | client to server | unverified |
+| `0x0177` | client to server | fields |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Sheathe` | 1 | unsigned | True puts the weapons away, false draws them. |
 
 ### `0x04DB` Client04DB
 
