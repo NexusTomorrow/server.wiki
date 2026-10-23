@@ -65,12 +65,12 @@ Everything not yet verified gets a name built from its position, so nothing in t
 
 | Thing | Neutral name | Example |
 |---|---|---|
-| **Opcode, one way** | `Client` or `Server` and four hex digits | `Client0094`, `Server01C2` |
-| **Opcode, both ways** | `Message` and four hex digits | `Message0635` |
-| **Message type** | Its opcode's name | `Server01C2` |
-| **Nested struct** | Its first holder (the lowest opcode), `Part`, and its order of first appearance | `Server01C2Part0` |
-| **Union interface** | Its holder, `Union`, and its order | `Client01C3Union0` |
-| **Union arm** | Its union, `Arm`, and the selector value in hex | `Client01C3Union0Arm05` |
+| **Opcode, one way** | `Client` or `Server` and four hex digits | `Client0094`, `Server007E` |
+| **Opcode, both ways** | `Message` and four hex digits | `Message003D` |
+| **Message type** | Its opcode's name | `Server007E` |
+| **Nested struct** | Its first holder (the lowest opcode), `Part`, and its order of first appearance | `Server007EPart0` |
+| **Union interface** | `I`, its holder, `Union`, and its order | `IClient033FUnion0` |
+| **Union arm** | Its holder, `Union` and its order, `Arm`, and the selector value in hex | `Client033FUnion0Arm01` |
 | **Field** | `Unknown` and its position in the declaration, from 0 | `Unknown0`, `Unknown1` |
 | **Enum-typed field** | The smallest unsigned integer that holds its width | `[UInt(5)] public byte Unknown3` |
 | **Pad** | A field like any other, since a pad claims the client ignores those bits | `[UInt(32)] public uint Unknown4` |
