@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev af27964](https://img.shields.io/badge/dev-af27964-6e7781)](https://github.com/NexusTomorrow/server/commit/af27964)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev b355a2e](https://img.shields.io/badge/dev-b355a2e-6e7781)](https://github.com/NexusTomorrow/server/commit/b355a2e)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `af27964` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `b355a2e` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -504,7 +504,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x042F` | [GroupLootRulesChanged](Messages-Group#0x042f-grouplootruleschanged) | server to client | fields | [Group](Messages-Group) |
 | `0x0431` | [Server0431](Messages-Friendship#0x0431-server0431) | server to client | unverified | [Friendship](Messages-Friendship) |
 | `0x0432` | [GroupMarkUnit](Messages-Entity#0x0432-groupmarkunit) | client to server | fields | [Entity](Messages-Entity) |
-| `0x0436` | [Server0436](Messages-MatchingGame#0x0436-server0436) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0436` | [GroupMemberMatchingPenalties](Messages-MatchingGame#0x0436-groupmembermatchingpenalties) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
 | `0x0437` | [GroupMemberFlagsChanged](Messages-Group#0x0437-groupmemberflagschanged) | server to client | fields | [Group](Messages-Group) |
 | `0x0438` | [GroupMemberOrderChanged](Messages-Group#0x0438-groupmemberorderchanged) | server to client | fields | [Group](Messages-Group) |
 | `0x0439` | [GroupCloseMentoringRangeWarning](Messages-Group#0x0439-groupclosementoringrangewarning) | client to server | fields | [Group](Messages-Group) |
@@ -688,61 +688,61 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x05A3` | [AvailableMail](Messages-Mail#0x05a3-availablemail) | server to client | purpose | [Mail](Messages-Mail) |
 | `0x05A7` | [UnavailableMail](Messages-Mail#0x05a7-unavailablemail) | server to client | fields | [Mail](Messages-Mail) |
 | `0x05A8` | [MailAttachmentResult](Messages-Mail#0x05a8-mailattachmentresult) | server to client | fields | [Mail](Messages-Mail) |
-| `0x05B0` | [Server05B0](Messages-MatchingGame#0x05b0-server05b0) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05B2` | [Client05B2](Messages-MatchingGame#0x05b2-client05b2) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05B4` | [Client05B4](Messages-MatchingGame#0x05b4-client05b4) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05B5` | [Client05B5](Messages-MatchingGame#0x05b5-client05b5) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05B6` | [Client05B6](Messages-MatchingGame#0x05b6-client05b6) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05B8` | [Server05B8](Messages-MatchingGame#0x05b8-server05b8) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05BC` | [Server05BC](Messages-MatchingGame#0x05bc-server05bc) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05BE` | [Server05BE](Messages-MatchingGame#0x05be-server05be) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05BF` | [Server05BF](Messages-MatchingGame#0x05bf-server05bf) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05C0` | [Server05C0](Messages-MatchingGame#0x05c0-server05c0) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05C4` | [Server05C4](Messages-MatchingGame#0x05c4-server05c4) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05C6` | [Server05C6](Messages-MatchingGame#0x05c6-server05c6) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05C8` | [Client05C8](Messages-MatchingGame#0x05c8-client05c8) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05CA` | [Server05CA](Messages-MatchingGame#0x05ca-server05ca) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05CC` | [Server05CC](Messages-MatchingGame#0x05cc-server05cc) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05B0` | [MatchingPartialGroupAllowedChanged](Messages-MatchingGame#0x05b0-matchingpartialgroupallowedchanged) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05B2` | [MatchingRoleCheckResponse](Messages-MatchingGame#0x05b2-matchingrolecheckresponse) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05B4` | [MatchingQueueLeaveAll](Messages-MatchingGame#0x05b4-matchingqueueleaveall) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05B5` | [MatchingQueueLeave](Messages-MatchingGame#0x05b5-matchingqueueleave) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05B6` | [MatchingQueueLeaveAsGroup](Messages-MatchingGame#0x05b6-matchingqueueleaveasgroup) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05B8` | [MatchingEligibilityChanged](Messages-MatchingGame#0x05b8-matchingeligibilitychanged) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05BC` | [MatchPendingCancelled](Messages-MatchingGame#0x05bc-matchpendingcancelled) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05BE` | [MatchFinished](Messages-MatchingGame#0x05be-matchfinished) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05BF` | [MatchEntered](Messages-MatchingGame#0x05bf-matchentered) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05C0` | [MatchExited](Messages-MatchingGame#0x05c0-matchexited) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05C4` | [MatchReadyInProgress](Messages-MatchingGame#0x05c4-matchreadyinprogress) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05C6` | [MatchJoined](Messages-MatchingGame#0x05c6-matchjoined) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05C8` | [MatchReadyResponse](Messages-MatchingGame#0x05c8-matchreadyresponse) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05CA` | [MatchReady](Messages-MatchingGame#0x05ca-matchready) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05CC` | [MatchPendingAccepted](Messages-MatchingGame#0x05cc-matchpendingaccepted) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
 | `0x05CF` | [Server05CF](Messages-Unsettled#0x05cf-server05cf) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x05D1` | [Client05D1](Messages-MatchingGame#0x05d1-client05d1) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05D3` | [Client05D3](Messages-MatchingGame#0x05d3-client05d3) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05D5` | [Client05D5](Messages-MatchingGame#0x05d5-client05d5) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05D9` | [Server05D9](Messages-MatchingGame#0x05d9-server05d9) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05DA` | [Client05DA](Messages-MatchingGame#0x05da-client05da) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05DC` | [Server05DC](Messages-MatchingGame#0x05dc-server05dc) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05DF` | [Server05DF](Messages-MatchingGame#0x05df-server05df) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05E1` | [Server05E1](Messages-MatchingGame#0x05e1-server05e1) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05E3` | [Server05E3](Messages-MatchingGame#0x05e3-server05e3) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05D1` | [MatchVoteKickInitiate](Messages-MatchingGame#0x05d1-matchvotekickinitiate) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05D3` | [MatchVoteSurrenderInitiate](Messages-MatchingGame#0x05d3-matchvotesurrenderinitiate) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05D5` | [MatchLookForReplacements](Messages-MatchingGame#0x05d5-matchlookforreplacements) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05D9` | [MatchingPenalties](Messages-MatchingGame#0x05d9-matchingpenalties) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05DA` | [MatchLeave](Messages-MatchingGame#0x05da-matchleave) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05DC` | [MatchLeft](Messages-MatchingGame#0x05dc-matchleft) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05DF` | [MatchingQueueJoined](Messages-MatchingGame#0x05df-matchingqueuejoined) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05E1` | [MatchingQueueOperationResult](Messages-MatchingGame#0x05e1-matchingqueueoperationresult) | server to client | purpose | [MatchingGame](Messages-MatchingGame) |
+| `0x05E3` | [MatchingQueueStatusChanged](Messages-MatchingGame#0x05e3-matchingqueuestatuschanged) | server to client | purpose | [MatchingGame](Messages-MatchingGame) |
 | `0x05E5` | [Server05E5](Messages-Pvp#0x05e5-server05e5) | server to client | unverified | [Pvp](Messages-Pvp) |
-| `0x05E6` | [Server05E6](Messages-MatchingGame#0x05e6-server05e6) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05E7` | [Server05E7](Messages-MatchingGame#0x05e7-server05e7) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05E6` | [MatchPvpInactivityAlert](Messages-MatchingGame#0x05e6-matchpvpinactivityalert) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05E7` | [PvpKillNotification](Messages-MatchingGame#0x05e7-pvpkillnotification) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
 | `0x05E8` | [Server05E8](Messages-Pvp#0x05e8-server05e8) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x05E9` | [Server05E9](Messages-Pvp#0x05e9-server05e9) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x05EA` | [Server05EA](Messages-Pvp#0x05ea-server05ea) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x05ED` | [Server05ED](Messages-Pvp#0x05ed-server05ed) | server to client | unverified | [Pvp](Messages-Pvp) |
 | `0x05EE` | [Server05EE](Messages-Pvp#0x05ee-server05ee) | server to client | unverified | [Pvp](Messages-Pvp) |
-| `0x05EF` | [Client05EF](Messages-MatchingGame#0x05ef-client05ef) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05F1` | [Server05F1](Messages-MatchingGame#0x05f1-server05f1) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05F2` | [Server05F2](Messages-MatchingGame#0x05f2-server05f2) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05F3` | [Client05F3](Messages-MatchingGame#0x05f3-client05f3) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05F8` | [Client05F8](Messages-MatchingGame#0x05f8-client05f8) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x05F9` | [Client05F9](Messages-MatchingGame#0x05f9-client05f9) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x05EF` | [MatchingQueueJoin](Messages-MatchingGame#0x05ef-matchingqueuejoin) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05F1` | [MatchingRoleCheckStarted](Messages-MatchingGame#0x05f1-matchingrolecheckstarted) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05F2` | [MatchLookingForReplacements](Messages-MatchingGame#0x05f2-matchlookingforreplacements) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05F3` | [MatchingQueueJoinAsGroup](Messages-MatchingGame#0x05f3-matchingqueuejoinasgroup) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05F8` | [MatchingQueueRandom](Messages-MatchingGame#0x05f8-matchingqueuerandom) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x05F9` | [MatchingQueueRandomAsGroup](Messages-MatchingGame#0x05f9-matchingqueuerandomasgroup) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
 | `0x0600` | [Server0600](Messages-Group#0x0600-server0600) | server to client | unverified | [Group](Messages-Group) |
-| `0x0602` | [Client0602](Messages-MatchingGame#0x0602-client0602) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x0604` | [Server0604](Messages-MatchingGame#0x0604-server0604) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x0606` | [Client0606](Messages-MatchingGame#0x0606-client0606) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x060A` | [Server060A](Messages-MatchingGame#0x060a-server060a) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x060D` | [Server060D](Messages-MatchingGame#0x060d-server060d) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x0612` | [Server0612](Messages-MatchingGame#0x0612-server0612) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x0614` | [Server0614](Messages-MatchingGame#0x0614-server0614) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x0616` | [Server0616](Messages-MatchingGame#0x0616-server0616) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x0617` | [Client0617](Messages-MatchingGame#0x0617-client0617) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x061A` | [Server061A](Messages-MatchingGame#0x061a-server061a) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x061F` | [Server061F](Messages-MatchingGame#0x061f-server061f) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x0621` | [Server0621](Messages-MatchingGame#0x0621-server0621) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x0623` | [Server0623](Messages-MatchingGame#0x0623-server0623) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x0624` | [Client0624](Messages-MatchingGame#0x0624-client0624) | client to server | unverified | [MatchingGame](Messages-MatchingGame) |
-| `0x0628` | [Server0628](Messages-MatchingGame#0x0628-server0628) | server to client | unverified | [MatchingGame](Messages-MatchingGame) |
+| `0x0602` | [MatchStopLookingForReplacements](Messages-MatchingGame#0x0602-matchstoplookingforreplacements) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x0604` | [MatchStoppedLookingForReplacements](Messages-MatchingGame#0x0604-matchstoppedlookingforreplacements) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x0606` | [MatchTransferIn](Messages-MatchingGame#0x0606-matchtransferin) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x060A` | [MatchingQueuedPlayers](Messages-MatchingGame#0x060a-matchingqueuedplayers) | server to client | purpose | [MatchingGame](Messages-MatchingGame) |
+| `0x060D` | [MatchVoteKickCancelled](Messages-MatchingGame#0x060d-matchvotekickcancelled) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x0612` | [MatchVoteKickFailed](Messages-MatchingGame#0x0612-matchvotekickfailed) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x0614` | [MatchVoteKickBegin](Messages-MatchingGame#0x0614-matchvotekickbegin) | server to client | purpose | [MatchingGame](Messages-MatchingGame) |
+| `0x0616` | [MatchVoteKickCooldown](Messages-MatchingGame#0x0616-matchvotekickcooldown) | server to client | purpose | [MatchingGame](Messages-MatchingGame) |
+| `0x0617` | [MatchVoteKickCast](Messages-MatchingGame#0x0617-matchvotekickcast) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x061A` | [MatchVoteKickSucceeded](Messages-MatchingGame#0x061a-matchvotekicksucceeded) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x061F` | [MatchVoteSurrenderFailed](Messages-MatchingGame#0x061f-matchvotesurrenderfailed) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x0621` | [MatchVoteSurrenderBegin](Messages-MatchingGame#0x0621-matchvotesurrenderbegin) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x0623` | [MatchOperationResult](Messages-MatchingGame#0x0623-matchoperationresult) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x0624` | [MatchVoteSurrenderCast](Messages-MatchingGame#0x0624-matchvotesurrendercast) | client to server | fields | [MatchingGame](Messages-MatchingGame) |
+| `0x0628` | [MatchingAverageWaitTime](Messages-MatchingGame#0x0628-matchingaveragewaittime) | server to client | fields | [MatchingGame](Messages-MatchingGame) |
 | `0x062A` | [Message062A](Messages-Unsettled#0x062a-message062a) | both ways | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0634` | [Message0634](Messages-WorldEntry#0x0634-message0634) | both ways | unverified | [WorldEntry](Messages-WorldEntry) |
 | `0x0635` | [MovementControlReceipt](Messages-Movement#0x0635-movementcontrolreceipt) | client to server | fields | [Movement](Messages-Movement) |
@@ -1161,7 +1161,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Mail](Messages-Mail) | 14 | 10 |
 | [Map](Messages-Map) | 16 | 0 |
 | [Marketplace](Messages-Marketplace) | 32 | 0 |
-| [MatchingGame](Messages-MatchingGame) | 48 | 0 |
+| [MatchingGame](Messages-MatchingGame) | 48 | 43 |
 | [Movement](Messages-Movement) | 12 | 6 |
 | [Option](Messages-Option) | 7 | 0 |
 | [Pet](Messages-Pet) | 12 | 0 |
