@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40031401017)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 23af745](https://img.shields.io/badge/dev-23af745-6e7781)](https://github.com/NexusTomorrow/server/commit/23af745) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40034333388)
 
 How the host works as built, and why: the one process that composes the server, checks its settings and the database before it listens, and starts and stops everything in order. The steps are on [Host lifecycle](Host-lifecycle), running it is on [Running a server](Running-a-server), and how it was designed on [Host design](Host-design).
 
@@ -25,7 +25,7 @@ The harness builds this same host in-process, so the composition the tests drive
 
 ## Knobs
 
-Every setting the server reads, with its default and what the host checks at start-up, is on [Host settings](Host-settings), section by section; each system's own page explains what its settings do together. Logging sits outside them: Information by default, Warning for ASP.NET Core and EF Core.
+Every setting a Release build reads, with its default and what the host checks at start-up, is on [Host settings](Host-settings), section by section; each system's own page explains what its settings do together. Logging sits outside them: Information by default, Warning for ASP.NET Core and EF Core. A Debug build also reads `Tools:Oracle` for its developer tools ([Repository layout](Repository-layout)).
 
 ## Known edges
 
