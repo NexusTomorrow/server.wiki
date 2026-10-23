@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-20](https://img.shields.io/badge/verified-2026--10--20-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![main 3bdebd6](https://img.shields.io/badge/main-3bdebd6-6e7781)](https://github.com/NexusTomorrow/server/commit/3bdebd6)
 
 Running the test suite on your own machine, and running it in CI on GitHub's runners if you have write access to the repository. Why CI runs only when dispatched is on [Branches and workflow](Branches-and-workflow).
 
@@ -43,7 +43,7 @@ Every test application gets the filter, and one with no test that matches it exi
 
 ### The checks CI runs besides the tests
 
-CI also checks formatting and commit messages. To catch both before you push:
+CI also checks formatting, commit messages, em dashes and wording. To catch them before you push:
 
 1. Build, then format the tree, and commit what it changes. The formatter needs the build first, because it loads the codec's source generator from the build output; without it, every generated member looks missing:
 
@@ -57,6 +57,8 @@ CI also checks formatting and commit messages. To catch both before you push:
    ```powershell
    git log origin/main..HEAD --format="%h %s%n%b"
    ```
+
+3. Check that no `.cs` or `.md` file you changed holds an em dash, or a word that says how a client fact was found rather than stating it. The `Em dashes` and `Method words` steps in `.github/workflows/test.yml` hold the exact checks.
 
 ## Run them in CI
 
