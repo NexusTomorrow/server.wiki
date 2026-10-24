@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 2c979ec](https://img.shields.io/badge/dev-2c979ec-6e7781)](https://github.com/NexusTomorrow/server/commit/2c979ec)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 4f5f579](https://img.shields.io/badge/dev-4f5f579-6e7781)](https://github.com/NexusTomorrow/server/commit/4f5f579)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `2c979ec` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4f5f579` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -277,7 +277,7 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Commands[].Unknown1(3).Positions[].Y` | 32 | float |
 | `Commands[].Unknown1(3).Positions[].Z` | 32 | float |
 | `Commands[].Unknown1(3).Interpolation` | 2 | unsigned |
-| `Commands[].Unknown1(3).TimeOffset` | 32 | unsigned |
+| `Commands[].Unknown1(3).Offset` | 32 | unsigned |
 | `Commands[].Unknown1(3).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(4)` | | when `Commands[].Unknown0` is 4 |
 | `Commands[].Unknown1(4).Points count` | 10 | unsigned |
@@ -420,14 +420,14 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Commands[].Unknown1(21)` | | when `Commands[].Unknown0` is 21 |
 | `Commands[].Unknown1(21).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(22)` | | when `Commands[].Unknown0` is 22 |
-| `Commands[].Unknown1(22).Scale` | 16 | packed float |
+| `Commands[].Unknown1(22).Unknown0` | 16 | packed float |
 | `Commands[].Unknown1(22).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(23)` | | when `Commands[].Unknown0` is 23 |
-| `Commands[].Unknown1(23).Count` | 8 | unsigned; counts `Commands[].Unknown1(23).Unknown1`, `Commands[].Unknown1(23).Scales` |
+| `Commands[].Unknown1(23).Count` | 8 | unsigned; counts `Commands[].Unknown1(23).Unknown1`, `Commands[].Unknown1(23).Unknown2` |
 | `Commands[].Unknown1(23).Unknown1` | | array, counted by `Commands[].Unknown1(23).Count` |
 | `Commands[].Unknown1(23).Unknown1[]` | 32 | unsigned |
-| `Commands[].Unknown1(23).Scales` | | array, counted by `Commands[].Unknown1(23).Count` |
-| `Commands[].Unknown1(23).Scales[]` | 16 | packed float |
+| `Commands[].Unknown1(23).Unknown2` | | array, counted by `Commands[].Unknown1(23).Count` |
+| `Commands[].Unknown1(23).Unknown2[]` | 16 | packed float |
 | `Commands[].Unknown1(23).Unknown3` | 2 | unsigned |
 | `Commands[].Unknown1(23).Unknown4` | 32 | unsigned |
 | `Commands[].Unknown1(23).Blend` | 1 | unsigned |
