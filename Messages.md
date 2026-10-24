@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 9265797](https://img.shields.io/badge/dev-9265797-6e7781)](https://github.com/NexusTomorrow/server/commit/9265797)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 729e9f7](https://img.shields.io/badge/dev-729e9f7-6e7781)](https://github.com/NexusTomorrow/server/commit/729e9f7)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `9265797` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `729e9f7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -191,7 +191,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x015E` | [ItemSalvage](Messages-Inventory#0x015e-itemsalvage) | to server | fields | | [Inventory](Messages-Inventory) |
 | `0x015F` | [ScanbotDismissFromAction](Messages-PlayerPath#0x015f-scanbotdismissfromaction) | to server | fields | | [PlayerPath](Messages-PlayerPath) |
 | `0x0160` | [ScriptResurrect](Messages-Spell#0x0160-scriptresurrect) | to client | fields | | [Spell](Messages-Spell) |
-| `0x0162` | [CharacterSelectFailed](Messages-Pregame#0x0162-characterselectfailed) | to client | fields | | [Pregame](Messages-Pregame) |
+| `0x0162` | [CharacterSelectFailed](Messages-Pregame#0x0162-characterselectfailed) | to client | purpose | | [Pregame](Messages-Pregame) |
 | `0x0163` | [InstanceSettingsSet](Messages-Instance#0x0163-instancesettingsset) | to server | fields | | [Instance](Messages-Instance) |
 | `0x0164` | [InstanceGameModeDialogShow](Messages-Instance#0x0164-instancegamemodedialogshow) | to client | purpose | | [Instance](Messages-Instance) |
 | `0x0166` | [SellItemToVendor](Messages-Inventory#0x0166-sellitemtovendor) | to server | fields | | [Inventory](Messages-Inventory) |
@@ -675,7 +675,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x058F` | [WorldHello](Messages-Pregame#0x058f-worldhello) | to server | fields | | [Pregame](Messages-Pregame) |
 | `0x0591` | [LoginAccepted](Messages-Pregame#0x0591-loginaccepted) | to client | fields | | [Pregame](Messages-Pregame) |
 | `0x0592` | [LoginRequest](Messages-Pregame#0x0592-loginrequest) | to server | fields | | [Pregame](Messages-Pregame) |
-| `0x0594` | [WorldLogout](Messages-Pregame#0x0594-worldlogout) | to client | fields | | [Pregame](Messages-Pregame) |
+| `0x0594` | [WorldLogout](Messages-Pregame#0x0594-worldlogout) | to client | purpose | | [Pregame](Messages-Pregame) |
 | `0x0597` | [PlayerInfoRequest](Messages-Info#0x0597-playerinforequest) | to server | fields | | [Info](Messages-Info) |
 | `0x0598` | [PlayerInfoResponse](Messages-Info#0x0598-playerinforesponse) | to client | purpose | | [Info](Messages-Info) |
 | `0x0599` | [PlayerInfoDetailsResponse](Messages-Info#0x0599-playerinfodetailsresponse) | to client | purpose | | [Info](Messages-Info) |
@@ -1067,7 +1067,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0937` | [UnitHealthChanged](Messages-Spell#0x0937-unithealthchanged) | to client | fields | | [Spell](Messages-Spell) |
 | `0x0938` | [UnitIntegerStat](Messages-Entity#0x0938-unitintegerstat) | to client | fields | | [Entity](Messages-Entity) |
 | `0x0939` | [UnitNameTitleChanged](Messages-Entity#0x0939-unitnametitlechanged) | to client | fields | | [Entity](Messages-Entity) |
-| `0x093A` | [UnitPropertiesChanged](Messages-Entity#0x093a-unitpropertieschanged) | to client | fields | | [Entity](Messages-Entity) |
+| `0x093A` | [UnitPropertiesChanged](Messages-Entity#0x093a-unitpropertieschanged) | to client | purpose | | [Entity](Messages-Entity) |
 | `0x093B` | [Server093B](Messages-Entity#0x093b-server093b) | to client | unverified | layout confirmed | [Entity](Messages-Entity) |
 | `0x093C` | [UnitStandStateChanged](Messages-Entity#0x093c-unitstandstatechanged) | to client | fields | | [Entity](Messages-Entity) |
 | `0x093D` | [UnitVitalMaxChanged](Messages-Entity#0x093d-unitvitalmaxchanged) | to client | purpose | | [Entity](Messages-Entity) |
@@ -1147,7 +1147,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Contract](Messages-Contract) | 2 | 0 |
 | [Costume](Messages-Costume) | 12 | 9 |
 | [Crafting](Messages-Crafting) | 29 | 0 |
-| [Entity](Messages-Entity) | 43 | 24 |
+| [Entity](Messages-Entity) | 43 | 23 |
 | [Fortune](Messages-Fortune) | 8 | 0 |
 | [Friendship](Messages-Friendship) | 47 | 41 |
 | [GalacticArchive](Messages-GalacticArchive) | 5 | 0 |
@@ -1170,7 +1170,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Option](Messages-Option) | 7 | 7 |
 | [Pet](Messages-Pet) | 12 | 10 |
 | [PlayerPath](Messages-PlayerPath) | 59 | 44 |
-| [Pregame](Messages-Pregame) | 43 | 29 |
+| [Pregame](Messages-Pregame) | 43 | 27 |
 | [Progression](Messages-Progression) | 2 | 0 |
 | [PublicEvent](Messages-PublicEvent) | 27 | 0 |
 | [Pvp](Messages-Pvp) | 24 | 0 |

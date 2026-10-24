@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cbd245](https://img.shields.io/badge/dev-5cbd245-6e7781)](https://github.com/NexusTomorrow/server/commit/5cbd245) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40087954328)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 729e9f7](https://img.shields.io/badge/dev-729e9f7-6e7781)](https://github.com/NexusTomorrow/server/commit/729e9f7) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40094465213)
 
 The owner base every owner runs on, and the watchdog that reports a stalled one. How owners fit the server is on [Owners](Owners).
 

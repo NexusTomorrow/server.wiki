@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 9265797](https://img.shields.io/badge/dev-9265797-6e7781)](https://github.com/NexusTomorrow/server/commit/9265797)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 729e9f7](https://img.shields.io/badge/dev-729e9f7-6e7781)](https://github.com/NexusTomorrow/server/commit/729e9f7)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `9265797` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `729e9f7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -456,7 +456,7 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Properties count` | 8 | unsigned |
 | `Properties` | | array, counted by `Properties count` |
 | `Properties[].Id` | 8 | unsigned |
-| `Properties[].BaseValue` | 32 | float |
+| `Properties[].Unknown1` | 32 | float |
 | `Properties[].Value` | 32 | float |
 | `Items count` | 7 | unsigned |
 | `Items` | | array, counted by `Items count` |
@@ -1138,16 +1138,16 @@ Sets values on a unit, each a base and a current value under a property id.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x093A` | to client | fields | |
+| `0x093A` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `UnitId` | 32 | unsigned | The unit, by unit id. |
-| `Properties count` | 8 | unsigned | |
-| `Properties` | | array, counted by `Properties count` | The properties to set, each a base and a current value under its property id. |
-| `Properties[].Id` | 8 | unsigned | The property, as an id in the client's UnitProperty2 table, 0 to 196. |
-| `Properties[].BaseValue` | 32 | float | The property's base value. The client hands it to add-ons as the base and folds it into the property hash it reports; for property 38 the client's own rules read only the current value. |
-| `Properties[].Value` | 32 | float | The property's current value. For property 38 it is the dash maximum, so 200 gives two dashes. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `UnitId` | 32 | unsigned |
+| `Properties count` | 8 | unsigned |
+| `Properties` | | array, counted by `Properties count` |
+| `Properties[].Id` | 8 | unsigned |
+| `Properties[].Unknown1` | 32 | float |
+| `Properties[].Value` | 32 | float |
 
 The client sets each entry as it sets those of `Properties`, and for the player's unit it then recomputes its property hash. An id above 196 ends the message there: the client sets no later entry and skips the recompute.
 

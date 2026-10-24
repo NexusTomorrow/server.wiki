@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 9265797](https://img.shields.io/badge/dev-9265797-6e7781)](https://github.com/NexusTomorrow/server/commit/9265797)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 729e9f7](https://img.shields.io/badge/dev-729e9f7-6e7781)](https://github.com/NexusTomorrow/server/commit/729e9f7)
 
 Every message in the Pregame area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `9265797` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `729e9f7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Dormant**: the 16042 client never acts on the message. It never sends the message and does nothing with it when it arrives, so the server never sends or handles it either.
 
@@ -152,8 +152,8 @@ The account's characters and its character creation options, the answer to `Char
 | `Characters[].GenderId` | 2 | unsigned |
 | `Characters[].RaceId` | 5 | unsigned |
 | `Characters[].ClassId` | 5 | unsigned |
-| `Characters[].FactionId` | 32 | unsigned |
-| `Characters[].Level` | 32 | unsigned |
+| `Characters[].Unknown5` | 32 | unsigned |
+| `Characters[].Unknown6` | 32 | unsigned |
 | `Characters[].PlainItems count` | 32 | unsigned |
 | `Characters[].PlainItems` | | array, counted by `Characters[].PlainItems count` |
 | `Characters[].PlainItems[].Slot` | 7 | unsigned |
@@ -174,9 +174,9 @@ The account's characters and its character creation options, the answer to `Char
 | `Characters[].Position.Z` | 32 | float |
 | `Characters[].Unknown13` | 32 | float |
 | `Characters[].Unknown14` | 32 | float |
-| `Characters[].PathId` | 3 | unsigned |
-| `Characters[].Disabled` | 1 | unsigned |
-| `Characters[].RequiresRename` | 1 | unsigned |
+| `Characters[].Unknown15` | 3 | unsigned |
+| `Characters[].Unknown16` | 1 | unsigned |
+| `Characters[].Unknown17` | 1 | unsigned |
 | `Characters[].CostumeMask` | 32 | unsigned |
 | `Characters[].CostumeCount` | 4 | unsigned; counts `Characters[].CostumeItems`, `Characters[].CostumeColors` |
 | `Characters[].CostumeItems` | | array, counted by `Characters[].CostumeCount` |
@@ -228,11 +228,11 @@ Tells the client a `CharacterSelect` failed; the client returns to idle and pass
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0162` | to client | fields | |
+| `0x0162` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Reason` | 3 | unsigned | Why the selection failed. The interface has a message of its own for 1 (the character must be renamed first), 3 (the character is disabled) and 4 (another of the account's characters is still in the world), and a general message for 2 and any other value. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 3 | unsigned |
 
 Taken only while a selection is pending.
 
@@ -343,12 +343,12 @@ Ends the player's session in the world.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0594` | to client | fields | |
+| `0x0594` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `ToCharacterSelect` | 1 | unsigned | With an ordinary `Reason`, true returns the player to character select on the same connection and false shows a disconnect message. |
-| `Reason` | 5 | unsigned | Why the session ended. 6, 7, 8, 12, 15, 16, 19 and 20 always end in a disconnect message, whatever `ToCharacterSelect` says; with any other value `ToCharacterSelect` decides. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `ToCharacterSelect` | 1 | unsigned |
+| `Unknown1` | 5 | unsigned |
 
 Character select and realm select drop it.
 
