@@ -1,11 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev a23c11b](https://img.shields.io/badge/dev-a23c11b-6e7781)](https://github.com/NexusTomorrow/server/commit/a23c11b)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c0cf87f](https://img.shields.io/badge/dev-c0cf87f-6e7781)](https://github.com/NexusTomorrow/server/commit/c0cf87f)
 
 Every message in the Map area: its opcode, direction, how far it is verified, and its fields.
 
-This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
-
 > [!NOTE]
-> Generated from the message declarations at dev `a23c11b` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c0cf87f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -151,6 +149,18 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | (none) | 0 | |
+
+### `0x07E4` DestinationMarkerCleared
+
+Clears the destination marker that `Server07E5` sets.
+
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07E4` | server to client | fields | | |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
 
 ### `0x07E5` Server07E5
 

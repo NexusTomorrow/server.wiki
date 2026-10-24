@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev a23c11b](https://img.shields.io/badge/dev-a23c11b-6e7781)](https://github.com/NexusTomorrow/server/commit/a23c11b)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c0cf87f](https://img.shields.io/badge/dev-c0cf87f-6e7781)](https://github.com/NexusTomorrow/server/commit/c0cf87f)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `a23c11b` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c0cf87f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -20,7 +20,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0073` | [Client0073](Messages-Unsettled#0x0073-client0073) | client to server | unverified | | yes | [Unsettled](Messages-Unsettled) |
 | `0x0076` | [LoginEnvelope](Messages-Pregame#0x0076-loginenvelope) | server to client | fields | | | [Pregame](Messages-Pregame) |
 | `0x007E` | [Server007E](Messages-Abilities#0x007e-server007e) | server to client | unverified | | | [Abilities](Messages-Abilities) |
-| `0x0091` | [Server0091](Messages-Cinematic#0x0091-server0091) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
+| `0x0091` | [GameCameraRotation](Messages-Cinematic#0x0091-gamecamerarotation) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
 | `0x0092` | [LogoutCountdown](Messages-WorldEntry#0x0092-logoutcountdown) | server to client | purpose | | | [WorldEntry](Messages-WorldEntry) |
 | `0x0093` | [CommodityOrderCancel](Messages-Marketplace#0x0093-commodityordercancel) | client to server | fields | | | [Marketplace](Messages-Marketplace) |
 | `0x0094` | [ItemAuctionCancel](Messages-Marketplace#0x0094-itemauctioncancel) | client to server | fields | | | [Marketplace](Messages-Marketplace) |
@@ -300,41 +300,41 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x01D9` | [ChatWhisperFailed](Messages-Chat#0x01d9-chatwhisperfailed) | server to client | fields | | | [Chat](Messages-Chat) |
 | `0x01DA` | [ChatZoneChanged](Messages-Chat#0x01da-chatzonechanged) | server to client | fields | | | [Chat](Messages-Chat) |
 | `0x01EF` | [Server01EF](Messages-Unsettled#0x01ef-server01ef) | server to client | unverified | | | [Unsettled](Messages-Unsettled) |
-| `0x0210` | [Server0210](Messages-Cinematic#0x0210-server0210) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0211` | [Server0211](Messages-Cinematic#0x0211-server0211) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0212` | [Server0212](Messages-Cinematic#0x0212-server0212) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0213` | [Server0213](Messages-Cinematic#0x0213-server0213) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0214` | [Server0214](Messages-Cinematic#0x0214-server0214) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0215` | [Server0215](Messages-Cinematic#0x0215-server0215) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0216` | [Server0216](Messages-Cinematic#0x0216-server0216) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0217` | [Server0217](Messages-Cinematic#0x0217-server0217) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0218` | [Server0218](Messages-Cinematic#0x0218-server0218) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0219` | [Server0219](Messages-Cinematic#0x0219-server0219) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x021A` | [Server021A](Messages-Cinematic#0x021a-server021a) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x021B` | [Server021B](Messages-Cinematic#0x021b-server021b) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x021C` | [Server021C](Messages-Cinematic#0x021c-server021c) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x021D` | [Server021D](Messages-Cinematic#0x021d-server021d) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x021E` | [Server021E](Messages-Cinematic#0x021e-server021e) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x021F` | [Server021F](Messages-Cinematic#0x021f-server021f) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0220` | [Server0220](Messages-Cinematic#0x0220-server0220) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0221` | [Server0221](Messages-Cinematic#0x0221-server0221) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0222` | [Server0222](Messages-Cinematic#0x0222-server0222) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0223` | [Server0223](Messages-Cinematic#0x0223-server0223) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0224` | [Server0224](Messages-Cinematic#0x0224-server0224) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0225` | [Server0225](Messages-Cinematic#0x0225-server0225) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0226` | [Server0226](Messages-Cinematic#0x0226-server0226) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0227` | [Server0227](Messages-Cinematic#0x0227-server0227) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0228` | [Server0228](Messages-Cinematic#0x0228-server0228) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0229` | [Server0229](Messages-Cinematic#0x0229-server0229) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x022A` | [Server022A](Messages-Cinematic#0x022a-server022a) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x022B` | [Server022B](Messages-Cinematic#0x022b-server022b) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x022C` | [Server022C](Messages-Cinematic#0x022c-server022c) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x022D` | [Server022D](Messages-Cinematic#0x022d-server022d) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x022E` | [Server022E](Messages-Cinematic#0x022e-server022e) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x022F` | [Server022F](Messages-Cinematic#0x022f-server022f) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0230` | [Server0230](Messages-Cinematic#0x0230-server0230) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0231` | [Server0231](Messages-Cinematic#0x0231-server0231) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0232` | [Server0232](Messages-Cinematic#0x0232-server0232) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
+| `0x0210` | [CinematicPlay](Messages-Cinematic#0x0210-cinematicplay) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x0211` | [CinematicPlatformAttach](Messages-Cinematic#0x0211-cinematicplatformattach) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0212` | [CinematicCameraSubjectPin](Messages-Cinematic#0x0212-cinematiccamerasubjectpin) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0213` | [CinematicCameraAttach](Messages-Cinematic#0x0213-cinematiccameraattach) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0214` | [CinematicCameraPositionVelocity](Messages-Cinematic#0x0214-cinematiccamerapositionvelocity) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0215` | [CinematicCameraSpline](Messages-Cinematic#0x0215-cinematiccameraspline) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0216` | [CinematicCameraTransition](Messages-Cinematic#0x0216-cinematiccameratransition) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0217` | [CinematicCameraUnit](Messages-Cinematic#0x0217-cinematiccameraunit) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0218` | [CinematicCamera](Messages-Cinematic#0x0218-cinematiccamera) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0219` | [CinematicPlayerControl](Messages-Cinematic#0x0219-cinematicplayercontrol) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x021A` | [CinematicFullScreenEffectAdd](Messages-Cinematic#0x021a-cinematicfullscreeneffectadd) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x021B` | [CinematicMissileAdd](Messages-Cinematic#0x021b-cinematicmissileadd) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x021C` | [CinematicVisualEffectAdd](Messages-Cinematic#0x021c-cinematicvisualeffectadd) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x021D` | [CinematicActorRemove](Messages-Cinematic#0x021d-cinematicactorremove) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x021E` | [CinematicPlatformDetach](Messages-Cinematic#0x021e-cinematicplatformdetach) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x021F` | [CinematicContinue](Messages-Cinematic#0x021f-cinematiccontinue) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x0220` | [CinematicUnitVisibility](Messages-Cinematic#0x0220-cinematicunitvisibility) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x0221` | [CinematicCameraRotation](Messages-Cinematic#0x0221-cinematiccamerarotation) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0222` | [CinematicScreenFade](Messages-Cinematic#0x0222-cinematicscreenfade) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0223` | [CinematicFullScreenEffectRemove](Messages-Cinematic#0x0223-cinematicfullscreeneffectremove) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x0224` | [CinematicMissileRemove](Messages-Cinematic#0x0224-cinematicmissileremove) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x0225` | [CinematicVisualEffectRemove](Messages-Cinematic#0x0225-cinematicvisualeffectremove) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x0226` | [CinematicTimeRebase](Messages-Cinematic#0x0226-cinematictimerebase) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x0227` | [CinematicSceneVisibility](Messages-Cinematic#0x0227-cinematicscenevisibility) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0228` | [CinematicActorAdd](Messages-Cinematic#0x0228-cinematicactoradd) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0229` | [CinematicStoryPanelHide](Messages-Cinematic#0x0229-cinematicstorypanelhide) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x022A` | [CinematicSubtitle](Messages-Cinematic#0x022a-cinematicsubtitle) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x022B` | [CinematicTextBubbles](Messages-Cinematic#0x022b-cinematictextbubbles) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x022C` | [CinematicWhiteOutEnd](Messages-Cinematic#0x022c-cinematicwhiteoutend) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x022D` | [CinematicWhiteOut](Messages-Cinematic#0x022d-cinematicwhiteout) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x022E` | [CinematicInterfaceMode](Messages-Cinematic#0x022e-cinematicinterfacemode) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x022F` | [CinematicActorSpline](Messages-Cinematic#0x022f-cinematicactorspline) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0230` | [CinematicActorFacing](Messages-Cinematic#0x0230-cinematicactorfacing) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0231` | [CinematicActorMode](Messages-Cinematic#0x0231-cinematicactormode) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0232` | [CinematicNotify](Messages-Cinematic#0x0232-cinematicnotify) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
 | `0x0233` | [Client0233](Messages-AccountInventory#0x0233-client0233) | client to server | unverified | | | [AccountInventory](Messages-AccountInventory) |
 | `0x0237` | [InteractionClosed](Messages-Spell#0x0237-interactionclosed) | server to client | fields | | | [Spell](Messages-Spell) |
 | `0x023B` | [Server023B](Messages-Pet#0x023b-server023b) | server to client | unverified | | | [Pet](Messages-Pet) |
@@ -840,11 +840,11 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x071A` | [RaidLockouts](Messages-Group#0x071a-raidlockouts) | server to client | fields | | | [Group](Messages-Group) |
 | `0x071B` | [Client071B](Messages-Utility#0x071b-client071b) | client to server | unverified | | | [Utility](Messages-Utility) |
 | `0x071C` | [Message071C](Messages-Utility#0x071c-message071c) | server to client | unverified | | | [Utility](Messages-Utility) |
-| `0x071D` | [Client071D](Messages-Cinematic#0x071d-client071d) | client to server | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x071E` | [Client071E](Messages-Cinematic#0x071e-client071e) | client to server | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x071F` | [Client071F](Messages-Cinematic#0x071f-client071f) | client to server | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0720` | [Client0720](Messages-Cinematic#0x0720-client0720) | client to server | unverified | | | [Cinematic](Messages-Cinematic) |
-| `0x0721` | [Client0721](Messages-Cinematic#0x0721-client0721) | client to server | unverified | | | [Cinematic](Messages-Cinematic) |
+| `0x071D` | [CinematicCameraSubjectPositionVelocity](Messages-Cinematic#0x071d-cinematiccamerasubjectpositionvelocity) | client to server | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x071E` | [CinematicCameraSubjectSpline](Messages-Cinematic#0x071e-cinematiccamerasubjectspline) | client to server | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x071F` | [CinematicCameraSubjectUnit](Messages-Cinematic#0x071f-cinematiccamerasubjectunit) | client to server | fields | | | [Cinematic](Messages-Cinematic) |
+| `0x0720` | [CinematicProgress](Messages-Cinematic#0x0720-cinematicprogress) | client to server | purpose | | | [Cinematic](Messages-Cinematic) |
+| `0x0721` | [CinematicWhiteOutFinished](Messages-Cinematic#0x0721-cinematicwhiteoutfinished) | client to server | fields | | | [Cinematic](Messages-Cinematic) |
 | `0x0723` | [GenericFloaterText](Messages-Spell#0x0723-genericfloatertext) | server to client | fields | | | [Spell](Messages-Spell) |
 | `0x0724` | [Server0724](Messages-Story#0x0724-server0724) | server to client | unverified | | | [Story](Messages-Story) |
 | `0x0737` | [Server0737](Messages-Map#0x0737-server0737) | server to client | unverified | | | [Map](Messages-Map) |
@@ -916,7 +916,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x07DF` | [RealmChoice](Messages-Pregame#0x07df-realmchoice) | client to server | fields | | | [Pregame](Messages-Pregame) |
 | `0x07E0` | [CharacterListRequest](Messages-Pregame#0x07e0-characterlistrequest) | client to server | fields | | | [Pregame](Messages-Pregame) |
 | `0x07E3` | [Message07E3](Messages-Unsettled#0x07e3-message07e3) | both ways | unverified | | yes | [Unsettled](Messages-Unsettled) |
-| `0x07E4` | [Server07E4](Messages-Cinematic#0x07e4-server07e4) | server to client | unverified | | | [Cinematic](Messages-Cinematic) |
+| `0x07E4` | [DestinationMarkerCleared](Messages-Map#0x07e4-destinationmarkercleared) | server to client | fields | | | [Map](Messages-Map) |
 | `0x07E5` | [Server07E5](Messages-Map#0x07e5-server07e5) | server to client | unverified | | | [Map](Messages-Map) |
 | `0x07EA` | [UnitInteract](Messages-Entity#0x07ea-unitinteract) | client to server | fields | | | [Entity](Messages-Entity) |
 | `0x07ED` | [Client07ED](Messages-Pet#0x07ed-client07ed) | client to server | unverified | | | [Pet](Messages-Pet) |
@@ -1142,7 +1142,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Achievement](Messages-Achievement) | 3 | 0 |
 | [Challenges](Messages-Challenges) | 5 | 0 |
 | [Chat](Messages-Chat) | 27 | 18 |
-| [Cinematic](Messages-Cinematic) | 42 | 0 |
+| [Cinematic](Messages-Cinematic) | 41 | 19 |
 | [Connection](Messages-Connection) | 6 | 1 |
 | [Contract](Messages-Contract) | 2 | 0 |
 | [Costume](Messages-Costume) | 12 | 0 |
@@ -1163,7 +1163,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Leaderboard](Messages-Leaderboard) | 4 | 0 |
 | [Loot](Messages-Loot) | 15 | 0 |
 | [Mail](Messages-Mail) | 14 | 10 |
-| [Map](Messages-Map) | 16 | 0 |
+| [Map](Messages-Map) | 17 | 1 |
 | [Marketplace](Messages-Marketplace) | 32 | 11 |
 | [MatchingGame](Messages-MatchingGame) | 48 | 43 |
 | [Movement](Messages-Movement) | 12 | 6 |
