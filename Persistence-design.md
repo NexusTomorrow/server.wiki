@@ -1,6 +1,6 @@
 ![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781)
 
-The design for what's still to build in persistence: the `content` schema and the console's settings, loads on workers of their own, every owner's state saved as change sets, and transfers that are never half done. Step 3's first and second stages built the `account`, `realm` and `ops` schemas, the write-behind queue, a character's load and the save of where it stands, described on [Persistence](Persistence) and its references; this page holds the rest, and [Roadmap](Roadmap) says how far it has got.
+The design for what's still to build in persistence: the `content` schema and the runtime settings, loads on workers of their own, every owner's state saved as change sets, and transfers that are never half done. Step 3's first and second stages built the `account`, `realm` and `ops` schemas, the write-behind queue, a character's load and the save of where it stands, described on [Persistence](Persistence) and its references; this page holds the rest, and [Roadmap](Roadmap) says how far it has got.
 
 ## The idea
 
@@ -16,7 +16,7 @@ Trades, mail and the storefront move things between characters and between owner
 
 ### Locked
 
-**Two more schemas' worth of data:** `content`, rebuilt from files as [Server core design](Server-core-design#content-and-encounters) describes, and the console's settings in `ops`. `jsonb` holds only blobs the client owns, and unlock bitsets are `bytea`.
+**Two more schemas' worth of data:** `content`, rebuilt from files as [Server core design](Server-core-design#content-and-encounters) describes, and the runtime settings in `ops`. `jsonb` holds only blobs the client owns, and unlock bitsets are `bytea`.
 
 **Ids come from sequences in blocks** of `IdBlockSize`, handed out in memory and refilled off the tick, so an id exists before the save does. Each sequence steps by the block size, so one fetch is one block.
 
