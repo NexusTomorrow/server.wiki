@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 67253ba](https://img.shields.io/badge/dev-67253ba-6e7781)](https://github.com/NexusTomorrow/server/commit/67253ba)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 2c979ec](https://img.shields.io/badge/dev-2c979ec-6e7781)](https://github.com/NexusTomorrow/server/commit/2c979ec)
 
 How the repository's branches are laid out, how a change reaches `dev` and then `main`, and why the tests run only when someone asks for them. To run them yourself, see [Running the tests](Running-the-tests).
 
