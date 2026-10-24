@@ -26,7 +26,7 @@ Trades, mail and the storefront move things between characters and between owner
 
 **Transfers are all or nothing.** A trade is one change set holding both characters, committed before either client hears about it, and it never merges. Escrow and account spend commit both owners' rows in one transaction.
 
-The connection pool is sized to the workers plus the console. What survives a crash: everything committed. What's lost: anything since the last commit, bounded by the save interval. Transfers are never half done.
+The connection pool is sized to the workers plus the command layer. What survives a crash: everything committed. What's lost: anything since the last commit, bounded by the save interval. Transfers are never half done.
 
 ### Knobs
 
