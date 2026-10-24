@@ -1,17 +1,17 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898)
 
 Every message in the Quest area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `79d6838` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c1cc898` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
 ### `0x012C` Server012C
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x012C` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x012C` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -21,9 +21,9 @@ Every message in the Quest area: its opcode, direction, how far it is verified, 
 
 ### `0x0176` Server0176
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0176` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0176` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -34,9 +34,9 @@ Every message in the Quest area: its opcode, direction, how far it is verified, 
 
 ### `0x0359` Server0359
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0359` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0359` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -60,9 +60,9 @@ Every message in the Quest area: its opcode, direction, how far it is verified, 
 
 Sets a quest's state in the client's log.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x035C` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x035C` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -74,9 +74,9 @@ The client then raises QuestStateChanged, or ContractStateChanged when the quest
 
 ### `0x035F` Server035F
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x035F` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x035F` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -106,9 +106,9 @@ The client then raises QuestStateChanged, or ContractStateChanged when the quest
 
 Sets the progress of one objective of a quest the client holds as active.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0361` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0361` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -122,9 +122,9 @@ The client then raises QuestObjectiveUpdated, or ContractObjectiveUpdated when t
 
 The client's trigger for its QuestPeriodicReset event.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0362` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0362` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -137,9 +137,9 @@ Only when `Unknown0` differs from the value the client holds does it act: it sto
 
 Offers the player a quest another unit shares.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0363` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0363` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -154,9 +154,9 @@ For a quest it knows, the client raises Dialog_QuestShare with the quest and the
 
 Abandons a quest: the request the script call Quest:Abandon sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x035A` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x035A` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -166,9 +166,9 @@ Abandons a quest: the request the script call Quest:Abandon sends.
 
 Accepts a quest: the request the script call Contract:Accept sends, among others.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x035B` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x035B` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -183,9 +183,9 @@ For a quest the client's log holds in state 4 its senders send `QuestReaccept` i
 
 Sets whether a quest is ignored: the request the script call Quest:ToggleIgnored leads to.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x035E` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x035E` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -198,9 +198,9 @@ The client sends it only for a quest it knows, and only when the value differs f
 
 Sets whether a quest is tracked: the request the script calls Quest:SetTracked and Quest:ToggleTracked lead to.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0364` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0364` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -213,9 +213,9 @@ The client sends it only for a quest it holds as active. It sets its own tracked
 
 The accept request for a quest the client's log holds in state 4: sent in place of `QuestAccept` by each of its senders, the script call Contract:Accept among them.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0365` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0365` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -225,9 +225,9 @@ The accept request for a quest the client's log holds in state 4: sent in place 
 
 Answers a shared quest: the request the script calls Quest:AcceptShare and Quest:RejectShare send.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x045E` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x045E` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -240,9 +240,9 @@ Neither call names the quest.
 
 Shares a quest: the request the script call Quest:Share sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x045F` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x045F` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -250,9 +250,9 @@ Shares a quest: the request the script call Quest:Share sends.
 
 ### `0x07A5` Client07A5
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07A5` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07A5` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|

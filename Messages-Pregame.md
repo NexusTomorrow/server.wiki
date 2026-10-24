@@ -1,17 +1,19 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898)
 
 Every message in the Pregame area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `79d6838` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c1cc898` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+
+**Dormant**: the 16042 client never acts on the message. It never sends the message and does nothing with it when it arrives, so the server never sends or handles it either.
 
 ## Server to client
 
 ### `0x0015` Server0015
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0015` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0015` | server to client | unverified | | yes |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -22,9 +24,9 @@ Every message in the Pregame area: its opcode, direction, how far it is verified
 
 A level that limits the character creation options the client offers.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0036` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0036` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -34,9 +36,9 @@ A level that limits the character creation options the client offers.
 
 A server message encrypted with the login connection's key.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0076` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0076` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -48,9 +50,9 @@ The client picks the key by opcode, not by the connection the envelope arrives o
 
 Moves the player into a world: on character select, the answer to `CharacterSelect`; in the world, a change of world.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00AD` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00AD` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -67,9 +69,9 @@ On character select the client takes it only while a selection is pending, shows
 
 The answer to `CharacterCreate`. On success the client selects the new character.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00DC` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00DC` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -83,9 +85,9 @@ Taken only while a creation is pending.
 
 The answer to `CharacterDelete`.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00E6` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00E6` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -98,9 +100,9 @@ Taken only while a deletion is pending.
 
 Marks one listed character disabled or enabled on character select.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00E7` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00E7` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -113,9 +115,9 @@ Taken in any state; a character the list does not hold is ignored.
 
 The account's deleted characters, kept for the character-select interface to look up.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0116` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0116` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -140,9 +142,9 @@ Taken while character select is active; the client replaces the list it holds an
 
 The account's characters and its character creation options, the answer to `CharacterListRequest`. The client replaces its list with this one.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0117` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0117` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -212,9 +214,9 @@ Taken while character select is active.
 
 The answer to `CharacterRename`.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x014B` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x014B` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -228,9 +230,9 @@ Taken only while a rename is pending. The client also reports 15 itself, without
 
 Tells the client a `CharacterSelect` failed; the client returns to idle and passes the reason to its interface.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0162` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0162` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -242,9 +244,9 @@ Taken only while a selection is pending.
 
 The account's subscription state.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x033D` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x033D` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -256,9 +258,9 @@ The account's subscription state.
 
 The server ends the player's session.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x036A` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x036A` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -270,9 +272,9 @@ Taken on character select, realm select and in the world: the client drops its c
 
 The login server hands the client to a realm's world server: where to connect, the session key, and the realm's details.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03DB` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03DB` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -302,9 +304,9 @@ Taken only on the login connection after `LoginAccepted`. The client opens a con
 
 A server message encrypted with the world connection's key.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03DC` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03DC` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -316,9 +318,9 @@ The client picks the key by opcode, not by the connection the envelope arrives o
 
 A realm-wide announcement, taken on every screen.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03E1` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03E1` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -329,9 +331,9 @@ A realm-wide announcement, taken on every screen.
 
 The login server accepts the login.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0591` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0591` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -343,9 +345,9 @@ Taken only on the login connection while the client waits for an answer to `Logi
 
 Ends the player's session in the world.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0594` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0594` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -358,9 +360,9 @@ Character select and realm select drop it.
 
 The login server refuses the login.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x063D` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x063D` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -374,9 +376,9 @@ Taken on the login connection in any state until the client has greeted the worl
 
 Tells the client a copy of a character to the test realm was queued.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06EA` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06EA` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -388,9 +390,9 @@ On character select the client passes it to its interface.
 
 Tells character select the login queue is done.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0715` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0715` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -402,9 +404,9 @@ Taken in any state; the client passes it to its interface.
 
 The login queue's status, which the client passes to the character-select interface.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0717` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0717` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -418,9 +420,9 @@ Taken while character select is active; realm select drops it.
 
 The realm's current notices, each in several languages.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0763` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0763` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -437,9 +439,9 @@ Arrives inside an envelope; the client takes it in any state.
 
 The outcome of a realm transfer, which the client hands to the character-select screen's interface.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0765` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0765` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -449,9 +451,9 @@ The outcome of a realm transfer, which the client hands to the character-select 
 
 The server's answer to a `RealmChoice` of another realm: its world server, the session key and the realm's details.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07A1` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07A1` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -485,9 +487,9 @@ Taken on the realm-select connection. The client connects to `Gateway` and waits
 
 Keeps the connection alive on character and realm select.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0241` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0241` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -499,9 +501,9 @@ The client sends it at most about once a minute (the interval is a row of its ga
 
 A client message encrypted for the connection it is sent on. The client sends every message inside one.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0244` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0244` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -513,9 +515,9 @@ The message inside is either a `TaggedMessage` (0x038C), which carries another m
 
 Creates a character from a character creation option, a name and the player's choices.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x025B` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x025B` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -537,9 +539,9 @@ Sent inside a `NestedMessage`, itself inside a `ClientEnvelope`; the client then
 
 One already-encoded client message, unencrypted, sent only inside a `ClientEnvelope`.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x025C` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x025C` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -551,9 +553,9 @@ The client uses it only for character creation (0x025B).
 
 Deletes one listed character.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0352` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0352` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -565,9 +567,9 @@ The client then waits for the reply (`CharacterDeleteResult`).
 
 Asks for the realms a character could transfer to.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03EE` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03EE` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -579,9 +581,9 @@ The client sends it only while the account's subscription has not expired (`Subs
 
 The client's greeting on a world connection, its answer to `ServerHello` there.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x058F` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x058F` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -608,9 +610,9 @@ The client sends it under the connection's current key, and right after sending 
 
 The client's login request on the login connection, its answer to a valid `ServerHello`: its build, the account and the game token the STS issued, and a description of the client and its machine.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0592` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0592` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -675,9 +677,9 @@ The client sends it once per login connection, inside a `ClientEnvelope`, only o
 
 Asks to copy the current character to the test realm, from inside the world.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06E8` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06E8` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -689,9 +691,9 @@ Sent on the world connection, at most once every three seconds from the interfac
 
 Renames one listed character.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0786` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0786` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -704,9 +706,9 @@ The client then waits for the reply (`CharacterRenameResult`).
 
 Asks for the realm list when the player opens realm select from character select.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07A4` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07A4` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -718,9 +720,9 @@ Sent on the character-select connection, which realm select takes over.
 
 Enters the world with one listed character.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07DD` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07DD` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -732,9 +734,9 @@ The client takes the realm id from the character list (0x0117) as its current re
 
 The player's realm choice on the realm-select screen.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07DF` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07DF` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -746,9 +748,9 @@ For the realm the client is already on, it carries on in character select withou
 
 Asks for the character list.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07E0` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07E0` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -762,9 +764,9 @@ The client sends it each time it enters character select: after a world connecti
 
 The server's greeting, the first message on every connection.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0003` | both ways | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0003` | both ways | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -784,9 +786,9 @@ On the login connection the client checks `Build` and `ProtocolVersion` and answ
 
 ### `0x003D` Message003D
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x003D` | both ways | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x003D` | both ways | unverified | | yes |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -799,9 +801,9 @@ On the login connection the client checks `Build` and `ProtocolVersion` and answ
 
 The realm-select screen's list of realms, and the realm notices.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0761` | both ways | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0761` | both ways | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -854,9 +856,9 @@ The client registers a writer for it as well. When a client-side switch is set, 
 
 The realms a character may transfer to, the answer to `TransferDestinationsRequest`.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0862` | both ways | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0862` | both ways | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|

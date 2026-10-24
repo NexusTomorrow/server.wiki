@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40043259323)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40043910347)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It runs alongside the core skeleton on the [Roadmap](Roadmap), milestone one's messages first, and builds on the declarations and facts check described on [Codec](Codec). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -32,7 +32,7 @@ Each message climbs five rungs, and reaches one only with every rung below it.
 
 R0 and R1 are checked mechanically, for every message at once. R2 and R3 are established for every message, milestone one's first and each one before the core uses it, and each one also records the message's own side of the conversation: what state the client checks, and what it sends back. R4 needs the whole flow, so it's established flow by flow, milestone one's first; a message reaches it when every flow it takes part in is done.
 
-**Only what's established reaches a declaration.** A fact reaches a declaration only when two independent readings of the client agree on it, and a claim that isn't settled holds its message below the rung it would complete. A message whose values the client names only in its interface stays at `Purpose` until those names are checked too.
+**Only what's established reaches a declaration.** A fact reaches a declaration only when two independent readings of the client agree on it, or the client is seen confirming it on two separate occasions, and a claim that isn't settled holds its message below the rung it would complete. A message whose values the client names only in its interface stays at `Purpose` until those names are checked too.
 
 ### What a verified message looks like
 
@@ -44,17 +44,21 @@ A verified declaration carries the client's own names for the message, its neste
 | **Each member's `<summary>`** | The field's meaning, unit and range |
 | **`<remarks>`** | The conversation, where it's known |
 | **`[Verified(Rung.Fields)]`** | The highest rung reached: `Purpose`, `Fields` or `Conversation`. No attribute means R1 at most, since R0 and R1 come from the facts check |
+| **`[LayoutConfirmed]`** | The client takes the message's layout as declared, every member's width and order. It's independent of the rung, so a layout can be confirmed before its meaning is |
+| **`[Dormant]`** | The 16042 client never acts on the message: it never sends it and does nothing with it when it arrives. The server never sends or handles it either, whatever its rung |
 
 An enum-typed field gets its enum back only once its set of values is confirmed, and the enum's member names are checked against the values the client tells apart. A value may take the name the client ships for it in plain view, in a table or its public add-on interface, or one plain English word the client also uses, such as *offline* or *low*; never the interface's own text, nor a name found only inside the executable. Otherwise values are described in our own words.
 
 ### The test that holds it
 
-`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `79d6838`, with pregame, world entry, the tagged wrapper, movement, logout and the areas swept since merged, it reads "1119 declared messages: 395 read to fields; 724 unverified."
+`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `c1cc898`, with pregame, world entry, the tagged wrapper, movement, logout and the areas swept since merged, it reads "1119 declared messages: 395 read to fields; 63 dormant; 661 unverified."
 
-- **Every declared message is at `Fields` or above, or listed in a pinned `Unverified` set.** A listed message that reaches `Fields` fails as stale, so the list only ever shrinks. It starts as every declaration and ends empty.
+- **Every declared message is at `Fields` or above, marked `[Dormant]`, or listed in a pinned `Unverified` set.** A listed message that reaches `Fields` or is marked dormant fails as stale, so the list only ever shrinks. A dormant message below `Fields` counts apart, as dormant. It starts as every declaration and ends empty.
 - **A message at `Purpose` or above has a name of its own and a `<summary>`.** Its neutral `Client`, `Server` or `Message` number gives way to a name for what it does. At `Fields` or above, every wire member of every layout it reaches has a summary, whatever the member's accessibility and whichever model project holds the layout, and a member still named `Unknown<n>` begins its summary with "The client gives this value no meaning." One sentence covers both directions: a value the client ignores when it reads, and one it writes with no meaning.
-- **The core holds the gate at run time,** member by member ([Gateway gate](Gateway-gate)). A message may be sent once it's at `Fields`, or at `Purpose` with every member the server sets marked verified, the rest at their defaults; how a member is marked and judged is on [Codec declarations](Codec-declarations#verified-members). A client message is handled once it's at `Fields`, or at `Purpose` on an opcode table row marked to read only verified members; that row's list of members sits beside the code that reads them, and a test holds every one of them to its mark. Anything short of that is dropped unread, or, when sending, is an error in our own code.
+- **The core holds the gate at run time,** member by member ([Gateway gate](Gateway-gate)). A dormant message is never sent, whatever its rung. Any other message may be sent once it's at `Fields`, or at `Purpose` with every member the server sets marked verified, the rest at their defaults; how a member is marked and judged is on [Codec declarations](Codec-declarations#verified-members). A client message is handled once it's at `Fields`, or at `Purpose` on an opcode table row marked to read only verified members; that row's list of members sits beside the code that reads them, and a test holds every one of them to its mark. Anything short of that is dropped unread, or, when sending, is an error in our own code.
 - **Every marked member has a summary,** and the test fails a mark without one.
+- **A layout-confirmed message agrees with the client facts** on every side it travels, field for field, with no split and no pinned disagreement on it ([Codec facts check](Codec-facts-check#a-confirmed-layout)).
+- **A dormant message has no opcode table row,** isn't on the `Unverified` list, and is never also layout-confirmed, since the client never takes it as a message of its own.
 
 The build writes XML documentation for `Network`, `Network.Auth` and `Network.World`, and the test reads it. CS1591 is off for the wire declarations, because the test enforces documentation by rung instead, and a message nobody has checked shouldn't be made to describe itself.
 
@@ -158,9 +162,11 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 | **No message at `Fields` splits a value the client reads whole** | The split gate, in the CI run in the header badge: 395 messages at fields, 0 splits settled |
 | **The client's full layouts** hold for both the 64-bit and the 32-bit client on 1,145 of 1,154 sides | Established from the client. Of the 9 others, 6 are envelopes, 3 differ in two selector values far out of range, and `0x098B` also in one arm, left for its area |
 | **Names, field meanings, integer or float, value sets** | Not checked yet. The old code's guesses are out of the code since the rename at `86b7f28`. R2 and R3 |
-| **Every message is held to its rung** | `RegistryVerificationTests` in the CI run in the header badge: 1,119 declared, 395 read to fields, 724 pinned as unverified |
+| **Every message is held to its rung** | `RegistryVerificationTests` in the CI run in the header badge: 1,119 declared, 395 read to fields, 63 dormant, 661 pinned as unverified |
 | **The reference shows each message's full layout as declared** | The protocol reference's walk, in the CI run in the header badge: all 1,119 declared messages walked into page rows, none differing from its generated layout tree |
 | **The purposes of the 551 named messages, and the field meanings of the 395 at `Fields`** | Two independent readings of the client agreeing on every stated fact, and a review of the area. Their order in the game's own flow is R4, in the next row |
+| **The layouts of the 9 layout-confirmed messages** | The client seen taking each as declared on two separate occasions. The marker check, in the CI run in the header badge, holds each to the client facts |
+| **The 64 dormant messages** | Established from the client. The marker check, in the CI run in the header badge, keeps each off the opcode table |
 | **Order and preconditions** for milestone one's world entry and its other three flows | Established from the client. World entry and walking have been seen with the real client against our own server, as has logging out; seeing another player move and `/say` are seen once a server speaks them |
 | **The old code's errors** listed under Why | Each found against the client; the opcode errors and swapped pairs are already corrected |
 

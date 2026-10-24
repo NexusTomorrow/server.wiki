@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40031401017)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40043910347)
 
 The checks every client message passes before it reaches a handler, the rate limit among them, and the gate on every message the server sends. The opcode table the gate reads is generated on [Gateway opcode table](Gateway-opcode-table), and how the gate fits the gateway is on [Gateway](Gateway).
 
@@ -25,7 +25,7 @@ A dropped message is counted by opcode and reason, and logged at debug level; on
 
 ### The opcode table
 
-One row per client message the server admits, each naming the owner it goes to, its tag, its priority, its rate and what happens past it, its largest body, and the rung it's admitted at. The row, never the tag, names the owner, and the row's priority picks the map's queue. [Gateway opcode table](Gateway-opcode-table) lists every row.
+One row per client message the server admits, each naming the owner it goes to, its tag, its priority, its rate and what happens past it, its largest body, and the rung it's admitted at. No row admits a dormant message, one the client never sends, and a test holds that. The row, never the tag, names the owner, and the row's priority picks the map's queue. [Gateway opcode table](Gateway-opcode-table) lists every row.
 
 ### The rate limit
 
@@ -42,7 +42,7 @@ A row may be marked to read only verified members. A message under it is admitte
 
 ## Going out
 
-**Every message the server sends passes the send gate** before it's serialized. A message at `Fields` or beyond passes. One at `Purpose` passes only when every member it sets to anything but its default is marked verified, and the rest stay at their defaults; a marked union passes when its chosen arm's set members are verified, and may choose only its first arm while its selector isn't marked; an unmarked union has to hold its first arm at its defaults. Anything else is refused, and a refused send is an error in our own code: it throws, naming the member that isn't verified. A Debug build's developer tools can send below the gate for testing; a Release build carries none of them, and CI checks that no send there skips the gate.
+**Every message the server sends passes the send gate** before it's serialized. A dormant message never passes, whatever its rung, though a message that holds one as a member is judged on its own. Otherwise a message at `Fields` or beyond passes. One at `Purpose` passes only when every member it sets to anything but its default is marked verified, and the rest stay at their defaults; a marked union passes when its chosen arm's set members are verified, and may choose only its first arm while its selector isn't marked; an unmarked union has to hold its first arm at its defaults. Anything else is refused, and a refused send is an error in our own code: it throws, naming the member that isn't verified, or the message as dormant. A Debug build's developer tools can send below the gate for testing; a Release build carries none of them, and CI checks that no send there skips the gate.
 
 How a member is marked is on [Codec declarations](Codec-declarations#verified-members).
 

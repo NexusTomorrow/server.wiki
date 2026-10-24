@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898)
 
 Every message in the PlayerPath area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `79d6838` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c1cc898` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -11,9 +11,9 @@ Every message in the PlayerPath area: its opcode, direction, how far it is verif
 
 Advances an explorer power map mission by one step.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00F4` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00F4` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -25,9 +25,9 @@ The client adds one to the mission's step count and raises PlayerPathMissionAdva
 
 Starts an explorer power map mission, with the unit to follow.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00F5` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00F5` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -40,9 +40,9 @@ The client keeps the unit on the mission and raises PlayerPathExplorerPowerMapSt
 
 Sets an explorer power map mission's inside mark, which PathMission:IsExplorerPowerMapReady reads.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00F6` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00F6` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -54,9 +54,9 @@ While the mark is set the client sends `ExplorerPowerMapProgress`; `ExplorerPowe
 
 Clears an explorer power map mission's inside mark, which PathMission:IsExplorerPowerMapReady reads.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00F7` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00F7` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -66,9 +66,9 @@ Clears an explorer power map mission's inside mark, which PathMission:IsExplorer
 
 Clears an explorer power map mission's unit to follow and its wait, and resets its step count (`ExplorerPowerMapAdvanced`).
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00F8` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00F8` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -78,9 +78,9 @@ Clears an explorer power map mission's unit to follow and its wait, and resets i
 
 Puts an explorer power map mission into its wait.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00FA` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00FA` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -92,9 +92,9 @@ The client raises PlayerPathExplorerPowerMapWaiting with a delay it takes from t
 
 Sets the XP of the player's active path (`ActivePath`).
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x01AA` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x01AA` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -106,9 +106,9 @@ The client raises UpdatePathXp with the gain over the XP it held, and PathLevelU
 
 Starts a scientist experimentation at a unit, with the pattern to match.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0667` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0667` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -124,9 +124,9 @@ The client takes it only while the player is interacting as `ScientistActivate`.
 
 Reports the scientist's scanbot out or back, with its cooldown.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0669` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0669` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -139,9 +139,9 @@ The client takes it only on the Scientist path. A `ScanbotUnitId` other than 0 r
 
 Reports the result of a settler build.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x066C` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x066C` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -155,9 +155,9 @@ The client takes it only while the player is interacting as `SettlerImprovement`
 
 Invokes the settler build at a hub's unit, with its improvements.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x066D` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x066D` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -172,9 +172,9 @@ The client takes it only while the player is interacting as `SettlerImprovement`
 
 Updates the status of a settler hub's improvements.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x066E` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x066E` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -192,9 +192,9 @@ The client finds each improvement in the hub under its id, and raises SettlerBui
 
 Shows a settler hub's reward: the client raises SettlerHubReward with the hub's reward text.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x066F` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x066F` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -204,9 +204,9 @@ Shows a settler hub's reward: the client raises SettlerHubReward with the hub's 
 
 Updates the status of one of a settler hub's improvements.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0671` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0671` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -223,9 +223,9 @@ The client finds the improvement in the hub under its id, as it does for each of
 
 Tells the player of a use of a settler improvement.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0672` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0672` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -238,9 +238,9 @@ The client formats a line of its own text with the improvement's name and raises
 
 Reports a settler infrastructure complete: the client raises SettlerInfrastructureComplete, with no argument.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0673` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0673` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -250,9 +250,9 @@ Reports a settler infrastructure complete: the client raises SettlerInfrastructu
 
 Updates a settler infrastructure's status.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0674` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0674` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -266,9 +266,9 @@ The client finds the infrastructure's status, the one PlayerPathLib.GetInfrastru
 
 Reports a settler infrastructure started: the client raises SettlerInfrastructureStarted, with no argument.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0675` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0675` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -278,9 +278,9 @@ Reports a settler infrastructure started: the client raises SettlerInfrastructur
 
 Invokes the soldier build for an event at a unit, with the improvements already built.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0676` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0676` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -296,9 +296,9 @@ The client takes it only while the player is interacting as `SoldierBuild` and t
 
 Has a unit show a soldier mission's orders.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0677` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0677` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -311,9 +311,9 @@ The client acts only for a unit tied to that mission. It shows the mission's ord
 
 Adds a unit to a soldier event under its type, with that type's maximum health.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0678` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0678` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -328,9 +328,9 @@ The client adds the unit and type to the event's units, which SoldierEvent:GetDe
 
 Starts a soldier event's next wave.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0679` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0679` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -344,9 +344,9 @@ The client keeps the wave and the boss flag and restarts the event's phase clock
 
 Takes a unit of a type out of a soldier event.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x067A` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x067A` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -360,9 +360,9 @@ The client erases the unit and type pair `SoldierEventUnitUpdate` adds, and rais
 
 Sets a soldier event's state: its units, speaker, wave, boss flag, mode, maximum healths and clocks.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x067B` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x067B` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -386,9 +386,9 @@ The client replaces the event's units with `Units` and clears its built improvem
 
 Ends a soldier event with its result.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x067C` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x067C` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -401,9 +401,9 @@ The client drops the event from the player's active events, clears the sound zon
 
 Shows a soldier whack-a-mole event's new burrows.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x067E` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x067E` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -418,9 +418,9 @@ The client raises PlayerPathSoldierNewWhackAMoleBurrows with the delay in second
 
 Raises SoldierHoldoutDeath for a soldier event.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x067F` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x067F` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -432,9 +432,9 @@ The client also clears the sound zone kit the event's wave set.
 
 Sets a soldier event's build credits.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0680` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0680` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -447,9 +447,9 @@ The client takes it only while the event is in `Setup`, and raises UpdateSoldier
 
 Marks a tower defense improvement built in a soldier event.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0681` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0681` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -462,9 +462,9 @@ The client takes it only while the event is in `Setup`. It adds the id to the ev
 
 Answers the player's request to change paths (`PathChangeRequest`).
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06B3` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06B3` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -476,9 +476,9 @@ The client raises PathChangeResult with the result, which its add-ons compare wi
 
 Asks the client to refresh what it shows of the player's path: it raises PlayerPathRefresh when the player exists.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06B4` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06B4` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -488,9 +488,9 @@ Asks the client to refresh what it shows of the player's path: it raises PlayerP
 
 Files an episode with its missions' progress.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06B5` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06B5` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -508,9 +508,9 @@ The client keeps the episode under its id, where `PathCurrentEpisodeSet` and `Pa
 
 Takes a unit off a scavenger hunt clue: the client erases the clue and unit pair `ExplorerClueUnitsAdded` adds.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06B6` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06B6` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -521,9 +521,9 @@ Takes a unit off a scavenger hunt clue: the client erases the clue and unit pair
 
 Clears a scavenger hunt clue: the client drops every unit (`ExplorerClueUnitsAdded`) and the location (`ExplorerClueLocationSet`) it holds for the clue.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06B7` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06B7` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -533,9 +533,9 @@ Clears a scavenger hunt clue: the client drops every unit (`ExplorerClueUnitsAdd
 
 Sets a scavenger hunt clue's location.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06B8` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06B8` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -548,9 +548,9 @@ PathMission:GetExplorerClueRatio uses the location for a clue of type 0 or 2, an
 
 Adds units to a scavenger hunt clue.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06B9` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06B9` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -565,9 +565,9 @@ For a clue of type 1, PathMission:GetExplorerClueRatio averages the positions of
 
 Activates path missions.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06BA` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06BA` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -584,9 +584,9 @@ Activates path missions.
 
 Updates one mission's progress.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06BB` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06BB` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -602,9 +602,9 @@ The client finds the mission's episode under the PathMission row's pathEpisodeId
 
 The player's path state: the active path, each path's XP, which paths are unlocked, and the time the path-change cooldown is measured against.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06BC` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06BC` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -622,9 +622,9 @@ Dropped until `PlayerUnit` has named the player. It replaces the client's path s
 
 Reports a path unlock, with the paths unlocked.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06BE` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06BE` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -637,9 +637,9 @@ When `Unknown0` is 0 the client takes `UnlockedPaths` as the player's unlocked p
 
 Makes an episode the player's current one.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06BF` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06BF` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -652,9 +652,9 @@ For any id but 0 the client makes that episode current, creating it when it hold
 
 Files a scientist creature info entry under a unit's creature.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08B2` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08B2` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -665,9 +665,9 @@ Files a scientist creature info entry under a unit's creature.
 
 Sets whether a unit can be scanned and which of its scan rewards the player already has.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08B3` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08B3` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -679,9 +679,9 @@ Sets whether a unit can be scanned and which of its scan rewards the player alre
 
 Files a scientist specimen survey under a unit's creature.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08B4` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08B4` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -693,9 +693,9 @@ Files a scientist specimen survey under a unit's creature.
 
 Files a scientist field study under a unit's creature.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08B5` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08B5` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -706,9 +706,9 @@ Files a scientist field study under a unit's creature.
 
 Sets which settler improvement a unit is.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08B6` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08B6` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -727,9 +727,9 @@ Sets which settler improvement a unit is.
 
 Updates a settler hub's value on each of its three avenues.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08B7` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08B7` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -746,9 +746,9 @@ The client keeps the three values on the hub and raises SettlerHubUpdated. Playe
 
 Casts one of the explorer's search spells.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0099` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0099` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -762,9 +762,9 @@ PlayerPathLib.PathAction sends it, casting one of the three spells a GameFormula
 
 Dismisses the scientist's scanbot.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00F0` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00F0` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -776,9 +776,9 @@ The scanbot toggle (PlayerPathLib.ScientistToggleScanBot among its callers) send
 
 Reports a mission of type 3, 15 or 27 whose world location the player stands in.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00F3` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00F3` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -791,9 +791,9 @@ The client sends it for a PathMission row of one of those types while the player
 
 Reports the explorer power map the player is inside.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00F9` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00F9` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -805,9 +805,9 @@ The client sends it while the mission's inside mark is set (`ExplorerPowerMapEnt
 
 Dismisses the scientist's scanbot from the path action.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x015F` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x015F` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -819,9 +819,9 @@ PlayerPathLib.PathAction sends it in place of `ScanbotSummon` while the scanbot 
 
 Summons the scientist's scanbot with the profile chosen.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0180` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0180` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -834,9 +834,9 @@ The client sends it while the scanbot is not out (`ScanbotState`); while it is, 
 
 Makes a matching attempt at a scientist experimentation.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x066A` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x066A` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -851,9 +851,9 @@ PathMission:AttemptScientistExperimentation sends it only when all four values m
 
 Builds a settler improvement at a tier.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0670` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0670` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -866,9 +866,9 @@ SettlerImprovement:BuildTier sends it, never past the improvement's tier count.
 
 Builds a tower defense improvement in a soldier event.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x067D` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x067D` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -880,9 +880,9 @@ SoldierImprovement:Build sends it, only for an event of PathSoldierEvent type 4 
 
 Names the scientist's scanbot.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x068C` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x068C` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -896,9 +896,9 @@ PlayerPathLib.SetScannerName sends it.
 
 Asks to change the player's active path.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06B2` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06B2` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -911,9 +911,9 @@ ActionConfirmButton.ChangePath sends it, never for the active path or a path not
 
 Asks to unlock a path.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x06BD` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x06BD` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|

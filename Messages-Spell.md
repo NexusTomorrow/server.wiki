@@ -1,9 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898)
 
 Every message in the Spell area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `79d6838` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c1cc898` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+
+**Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
 ## Server to client
 
@@ -11,9 +13,9 @@ Every message in the Spell area: its opcode, direction, how far it is verified, 
 
 Shows a floater that names an item in a fixed sentence.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00B0` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00B0` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -25,9 +27,9 @@ The client raises GenericFloater.
 
 Empties the player's datacube library.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00DF` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00DF` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -39,9 +41,9 @@ The client raises DatacubeUpdated.
 
 Sets the resurrect dialog's options.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0100` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0100` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -52,9 +54,9 @@ Sets the resurrect dialog's options.
 
 Tells the client of a forced resurrection.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0101` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0101` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -66,9 +68,9 @@ The client raises ForceResurrect.
 
 Offers the dead player a resurrection from a caster.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x015B` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x015B` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -88,9 +90,9 @@ The client marks the offer in the player's death state and raises CasterResurrec
 
 Tells the client of a scripted resurrection.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0160` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0160` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -102,9 +104,9 @@ The client raises ScriptResurrect.
 
 Fills an action bar's shortcuts.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x016B` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x016B` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -122,9 +124,9 @@ The client marks the bar visible when any slot is set, and raises ShowActionBarS
 
 Shows an action bar's shortcut set.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x016C` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x016C` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -138,9 +140,9 @@ The client fills the bar from the set's twelve slots and raises ShowActionBarSho
 
 Sets the player's stance, the index of the class's innate ability.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x019F` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x019F` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -152,9 +154,9 @@ The client raises StanceChanged.
 
 Updates the resurrect dialog's options.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x01AB` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x01AB` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -167,9 +169,9 @@ The client raises UpdateResurrectDialog while the player is dead.
 
 Sets the player's death state and shows the resurrect dialog.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x01B3` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x01B3` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -188,9 +190,9 @@ While the player is dead the client controls the unit given; alive, control retu
 
 Ends the player's interaction with a unit.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0237` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0237` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -202,9 +204,9 @@ The client ends the interaction only when it is with that unit, as UnitInteract 
 
 Reports one combat event to the combat log and the floaters.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0247` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0247` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -488,9 +490,9 @@ The client drops a kind the player's combat log settings hide, except kinds 4 to
 
 Launches a missile from one unit to another.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x025F` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x025F` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -510,9 +512,9 @@ Launches a missile from one unit to another.
 
 Launches missiles.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0260` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0260` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -534,9 +536,9 @@ Launches missiles.
 
 Adds spell visuals.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0261` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0261` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -557,9 +559,9 @@ Adds spell visuals.
 
 Adds a spell visual to a unit.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0263` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0263` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -578,9 +580,9 @@ Adds a spell visual to a unit.
 
 Adds a spell visual group to a unit.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0264` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0264` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -595,9 +597,9 @@ Adds a spell visual group to a unit.
 
 Creates the player's spells.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0551` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0551` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -675,9 +677,9 @@ The client creates each spell on the player's unit and files it with the unit's 
 
 Shows a floater with a line of text.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0723` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0723` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -689,9 +691,9 @@ The client raises GenericFloater.
 
 Shows a floater with formatted text.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0738` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0738` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -742,9 +744,9 @@ The client formats the text as it does a unit's speech, and raises GenericFloate
 
 Removes a missile.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x077D` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x077D` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -754,9 +756,9 @@ Removes a missile.
 
 Removes spell visuals.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x077E` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x077E` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -768,9 +770,9 @@ Removes spell visuals.
 
 Removes a spell visual.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0784` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0784` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -780,9 +782,9 @@ Removes a spell visual.
 
 Removes every spell visual on a unit.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0785` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0785` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -792,9 +794,9 @@ Removes every spell visual on a unit.
 
 Fires a cast.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07F4` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07F4` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -883,9 +885,9 @@ Fires a cast.
 
 Runs one of a cast's effects on a target.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07F5` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07F5` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -897,9 +899,9 @@ Runs one of a cast's effects on a target.
 
 Reflects a cast.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07F6` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07F6` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -931,9 +933,9 @@ Reflects a cast.
 
 ### `0x07F7` Server07F7
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07F7` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07F7` | server to client | unverified | yes | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -945,9 +947,9 @@ Reflects a cast.
 
 Reports the results of a cast's effects on a target.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07F8` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07F8` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -981,9 +983,9 @@ Reports the results of a cast's effects on a target.
 
 Ends a cast with a result for each target.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07FB` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07FB` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1000,9 +1002,9 @@ The client marks the cast removed.
 
 Reports why a cast the client started failed.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07FC` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07FC` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1016,9 +1018,9 @@ The client reports the failure as it does its own refusals, and raises SprintSta
 
 Confirms a cast the client started, and gives it the server's id.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07FD` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07FD` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1056,9 +1058,9 @@ Confirms a cast the client started, and gives it the server's id.
 
 Finishes a cast.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07FE` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07FE` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1070,9 +1072,9 @@ The client raises SprintStateUpdated.
 
 Starts a cast the client did not ask for.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07FF` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07FF` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1118,9 +1120,9 @@ The client creates the cast under the server's id; a cast it asked for arrives w
 
 Starts or updates one of the player's spell cooldowns.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0804` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0804` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1134,9 +1136,9 @@ Starts or updates one of the player's spell cooldowns.
 
 Turns the player's spell cooldowns off or on.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x080E` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x080E` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1148,9 +1150,9 @@ The client clears the player's cooldowns.
 
 Adds targets to casts.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x080F` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x080F` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1164,9 +1166,9 @@ Adds targets to casts.
 
 Updates casts' targets.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0810` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0810` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1180,9 +1182,9 @@ Updates casts' targets.
 
 Removes targets from a cast.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0811` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0811` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1197,9 +1199,9 @@ With no targets left, the client raises SprintStateUpdated.
 
 Changes how long one of a cast's effects lasts on a target.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0812` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0812` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1212,9 +1214,9 @@ Changes how long one of a cast's effects lasts on a target.
 
 Takes one stack off a cast's target.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0813` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0813` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1225,9 +1227,9 @@ Takes one stack off a cast's target.
 
 Closes a spell's threshold.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0814` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0814` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1240,9 +1242,9 @@ The client raises ClearSpellThreshold.
 
 Releases the threshold a spell opened with `SpellThresholdStart`.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0815` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0815` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1252,9 +1254,9 @@ Releases the threshold a spell opened with `SpellThresholdStart`.
 
 Opens a spell's threshold.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0816` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0816` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1269,9 +1271,9 @@ The client raises StartSpellThreshold.
 
 Moves a spell's threshold to a new tier.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0817` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0817` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1282,9 +1284,9 @@ The client raises UpdateSpellThreshold with the tier plus one.
 
 ### `0x0818` Server0818
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0818` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0818` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1332,9 +1334,9 @@ The client raises UpdateSpellThreshold with the tier plus one.
 
 Cancels a cast's aura on a target.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0819` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0819` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1343,9 +1345,9 @@ Cancels a cast's aura on a target.
 
 ### `0x0832` Server0832
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0832` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0832` | server to client | unverified | yes | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1353,9 +1355,9 @@ Cancels a cast's aura on a target.
 
 ### `0x0876` Server0876
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0876` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0876` | server to client | unverified | yes | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1366,9 +1368,9 @@ Cancels a cast's aura on a target.
 
 Applies a CC state to a unit.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x087F` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x087F` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1382,9 +1384,9 @@ When the unit already carries the effect the client applies the state and raises
 
 Removes a CC state from a unit.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0880` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0880` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1400,9 +1402,9 @@ The client raises RemoveCCState.
 
 Tells the player a unit evaded.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0897` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0897` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1413,9 +1415,9 @@ The client raises UnitEvaded for reason 4.
 
 ### `0x08F4` Server08F4
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08F4` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08F4` | server to client | unverified | yes | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1427,9 +1429,9 @@ The client raises UnitEvaded for reason 4.
 
 Sets a unit's threat list: up to five units and their threat.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0909` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0909` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1451,9 +1453,9 @@ The client raises TargetThreatListUpdated.
 
 Sets a spell's charges.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0914` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0914` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1464,9 +1466,9 @@ Sets a spell's charges.
 
 Sets one of the player's values, by kind: a currency, the item proficiencies, combat momentum or the wake-here cooldown.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0919` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0919` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1479,9 +1481,9 @@ Sets one of the player's values, by kind: a currency, the item proficiencies, co
 
 Sets the player's spell cooldowns.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x091B` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x091B` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1498,9 +1500,9 @@ The client stops at the first cooldown with no duration.
 
 Sets the player's health.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x092F` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x092F` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1514,9 +1516,9 @@ The client raises UI_HealthChanged.
 
 Sets the health of a unit other than the player.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0937` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0937` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1530,9 +1532,9 @@ The client raises RefreshHealthShieldBar.
 
 Sets a unit's health ceiling.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x093F` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x093F` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1545,9 +1547,9 @@ The client raises RefreshHealthCeiling.
 
 Sets a unit's health floor.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0940` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0940` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1558,9 +1560,9 @@ The client raises RefreshHealthFloor.
 
 ### `0x0985` Server0985
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0985` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0985` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1572,9 +1574,9 @@ The client raises RefreshHealthFloor.
 
 Casts a spell on a target or at a point.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0096` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0096` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1593,9 +1595,9 @@ The client starts the cast itself; the server answers by its id with `SpellConfi
 
 Casts the activation spell of a unit the player activates.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0097` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0097` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1608,9 +1610,9 @@ The client starts the cast itself; the server answers by its id with `SpellConfi
 
 Casts the bind spell on a unit that is a bind point.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0098` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0098` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1623,9 +1625,9 @@ The client starts the cast itself; the server answers by its id with `SpellConfi
 
 Casts a spell on its primary target.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x009A` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x009A` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1640,9 +1642,9 @@ The client starts the cast itself; the server answers by its id with `SpellConfi
 
 Casts a spell at the ground point.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x009B` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x009B` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1659,9 +1661,9 @@ The client sends it in place of `SpellCastAtUnit` when the spell's data asks for
 
 Casts an objective's ability.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x009D` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x009D` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1679,9 +1681,9 @@ The client starts the cast itself; the server answers by its id with `SpellConfi
 
 Activates a unit that has no activation spell.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00B3` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00B3` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1693,9 +1695,9 @@ For a unit that has one, the client sends `UnitActivationCast` instead.
 
 Casts a spell paid for with service tokens.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00C2` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00C2` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1706,9 +1708,9 @@ The client refuses it when the player has too few tokens.
 
 ### `0x00E3` Client00E3
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00E3` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00E3` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1718,9 +1720,9 @@ The client refuses it when the player has too few tokens.
 
 Casts the player's class resurrection ability on the dead player targeted.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00E4` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00E4` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1732,9 +1734,9 @@ The ability is the Class table's spell4IdResAbility for the player's class.
 
 Sheathes or draws the player's weapons.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0177` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0177` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1742,9 +1744,9 @@ Sheathes or draws the player's weapons.
 
 ### `0x04DB` Client04DB
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04DB` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x04DB` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1756,9 +1758,9 @@ Sheathes or draws the player's weapons.
 
 Stops one of the player's casts, with a reason.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0801` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0801` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1770,9 +1772,9 @@ Stops one of the player's casts, with a reason.
 
 Cancels an aura the player owns.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0802` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0802` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1784,9 +1786,9 @@ The client sends it only for an aura that can be canceled.
 
 Reports the player's side of an interaction a cast asks for.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0805` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0805` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1798,9 +1800,9 @@ Reports the player's side of an interaction a cast asks for.
 
 Casts a guild boss token.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x094F` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x094F` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|

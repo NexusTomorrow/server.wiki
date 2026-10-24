@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898)
 
 Every message in the Housing area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `79d6838` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c1cc898` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -11,9 +11,9 @@ Every message in the Housing area: its opcode, direction, how far it is verified
 
 Tells the client which residence the player is in, and its privacy.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x010E` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x010E` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -27,9 +27,9 @@ The client raises HousingPrivacyUpdated with bit 0 of the privacy flags.
 
 Reports the result of renaming a community: the answer to `HousingRenameCommunity`.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x024D` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x024D` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -44,9 +44,9 @@ The client raises CommunityRenameResult with the result, for results 0, 1, 14, 4
 
 Lists the residences placed in the player's community.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04DD` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x04DD` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -62,9 +62,9 @@ The client raises HousingCommunityPlacedResidencesListRecieved with each residen
 
 ### `0x04DE` Server04DE
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04DE` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x04DE` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -97,9 +97,9 @@ The client raises HousingCommunityPlacedResidencesListRecieved with each residen
 
 Updates the residences the client holds: it adds or refreshes each residence listed, or removes it when the record says so.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04DF` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x04DF` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -138,9 +138,9 @@ Updates the residences the client holds: it adds or refreshes each residence lis
 
 ### `0x04E1` Server04E1
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04E1` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x04E1` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -172,9 +172,9 @@ Updates the residences the client holds: it adds or refreshes each residence lis
 
 ### `0x0501` Server0501
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0501` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0501` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -189,9 +189,9 @@ Updates the residences the client holds: it adds or refreshes each residence lis
 
 ### `0x0506` Server0506
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0506` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0506` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -211,9 +211,9 @@ Updates the residences the client holds: it adds or refreshes each residence lis
 
 Lists the player's neighbors.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0507` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0507` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -232,9 +232,9 @@ The client skips a record for the player's own character.
 
 Lists what a residence's vendor offers.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0508` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0508` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -250,9 +250,9 @@ Lists what a residence's vendor offers.
 
 Tells the player of an invitation to be someone's neighbor.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0514` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0514` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -267,9 +267,9 @@ The client keeps the invitation and raises HousingNeighborInviteRecieved with th
 
 Changes one of the player's neighbors.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0519` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0519` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -286,9 +286,9 @@ Changes one of the player's neighbors.
 
 Crates the decor on one of a residence's plots.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x051F` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x051F` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -301,9 +301,9 @@ Crates the decor on one of a residence's plots.
 
 Lists communities the player can visit at random.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0526` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0526` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -321,9 +321,9 @@ HousingLib.RequestRandomCommunityVisit sends a listed community's id back as `Co
 
 Lists residences the player can visit at random.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0527` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0527` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -341,9 +341,9 @@ HousingLib.RequestRandomVisit sends a listed owner's id back as `PlayerId`.
 
 Updates a residence's ownership state.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0533` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0533` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -358,9 +358,9 @@ For a value of 1 or 2 the client raises HousingOwnershipRecieved; for any other 
 
 Reports the result of a housing operation.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0536` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0536` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -376,9 +376,9 @@ The client raises HousingResult with the name and the result; for results 12, 13
 
 Attaches a unit to a piece of a residence's decor.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x053A` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x053A` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -392,9 +392,9 @@ Attaches a unit to a piece of a residence's decor.
 
 Updates the build on one of a residence's plots.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x053B` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x053B` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -409,9 +409,9 @@ When a build starts, the client raises HousingBuildStarted with the plot's index
 
 ### `0x0958` Server0958
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0958` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0958` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -431,9 +431,9 @@ When a build starts, the client raises HousingBuildStarted with the plot's index
 
 Sets the residence's privacy level: the request Residence:SetResidencePrivacyLevel sends, among others.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00C9` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00C9` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -443,9 +443,9 @@ It names no residence.
 
 ### `0x04E6` Client04E6
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04E6` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x04E6` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -467,9 +467,9 @@ It names no residence.
 
 Puts an inventory item into the housing crate: the request HousingLib.AddItemToCrate sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04E7` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x04E7` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -481,9 +481,9 @@ The client sends it only for an item with a HousingDecorInfo row.
 
 Asks to remove the player's residence from its community: the request HousingLib.RequestCommunityRemoveResidence sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04EA` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x04EA` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -497,9 +497,9 @@ The client sends it only while the player has a residence of its own and is in a
 
 Puts all decor of the player's current residence into the crate: the request HousingLib.CrateAllDecor sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04EC` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x04EC` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -509,9 +509,9 @@ Puts all decor of the player's current residence into the crate: the request Hou
 
 ### `0x04F5` Client04F5
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04F5` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x04F5` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -542,9 +542,9 @@ Puts all decor of the player's current residence into the crate: the request Hou
 
 ### `0x050A` Client050A
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x050A` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x050A` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -562,9 +562,9 @@ Puts all decor of the player's current residence into the crate: the request Hou
 
 ### `0x050B` Client050B
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x050B` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x050B` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -599,9 +599,9 @@ Puts all decor of the player's current residence into the crate: the request Hou
 
 ### `0x050D` Client050D
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x050D` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x050D` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -754,9 +754,9 @@ Puts all decor of the player's current residence into the crate: the request Hou
 
 Sets the residence's options: the request Residence:SetGroundClutterHidden, Residence:SetSkyplotsHidden, Residence:SetNeighborHarvestSplit and Residence:SetNeighborGardenSplit send.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x050E` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x050E` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -771,9 +771,9 @@ Each sends all four fields as the client holds them, with only its own option ch
 
 ### `0x0510` Client0510
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0510` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0510` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -820,9 +820,9 @@ Each sends all four fields as the client holds them, with only its own option ch
 
 Invites a player to be a neighbor: the request HousingLib.NeighborInviteByName sends, among others.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0512` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0512` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -837,9 +837,9 @@ The client names the player by id or by name: FriendshipLib.NeighborInvite sends
 
 Answers a neighbor invitation: the request HousingLib.NeighborInviteAccept and HousingLib.NeighborInviteDecline send.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0513` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0513` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -849,9 +849,9 @@ Answers a neighbor invitation: the request HousingLib.NeighborInviteAccept and H
 
 Evicts a neighbor: the request HousingLib.NeighborEvict sends, among others.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0515` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0515` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -864,9 +864,9 @@ Evicts a neighbor: the request HousingLib.NeighborEvict sends, among others.
 
 Sets a neighbor's permission: the request HousingLib.NeighborSetPermission sends, among others.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0518` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0518` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -880,9 +880,9 @@ Sets a neighbor's permission: the request HousingLib.NeighborSetPermission sends
 
 Asks for a residence's vendor list: the request HousingLib.RequestVendorList sends, among others.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0525` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0525` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -895,9 +895,9 @@ Asks for a residence's vendor list: the request HousingLib.RequestVendorList sen
 
 Renames a residence: the request Residence:RenameProperty sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0529` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0529` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -910,9 +910,9 @@ Renames a residence: the request Residence:RenameProperty sends.
 
 The request HousingLib.RequestCommunityPlacedResidencesList sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x052A` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x052A` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -922,9 +922,9 @@ The request HousingLib.RequestCommunityPlacedResidencesList sends.
 
 Asks to place a residence in a community: the request HousingLib.RequestCommunityPlacement sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x052B` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x052B` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -937,9 +937,9 @@ Asks to place a residence in a community: the request HousingLib.RequestCommunit
 
 The request HousingLib.RequestRandomCommunityList sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x052C` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x052C` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -949,9 +949,9 @@ The request HousingLib.RequestRandomCommunityList sends.
 
 The request HousingLib.RequestRandomResidenceList sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x052D` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x052D` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -961,9 +961,9 @@ The request HousingLib.RequestRandomResidenceList sends.
 
 The request HousingLib.RequestTakeMeHome sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x052E` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x052E` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -971,9 +971,9 @@ The request HousingLib.RequestTakeMeHome sends.
 
 ### `0x052F` Client052F
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x052F` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x052F` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -985,9 +985,9 @@ The request HousingLib.RequestTakeMeHome sends.
 
 Asks to visit a residence or a community: the request FriendshipLib.VisitResidence, HousingLib.RequestRandomVisit, HousingLib.RequestCommunityVisit and the other visit calls send.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0531` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0531` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1005,9 +1005,9 @@ Asks to visit a residence or a community: the request FriendshipLib.VisitResiden
 
 Sets the community's privacy level: the request HousingLib.SetCommunityPrivacyLevel sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0538` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0538` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1020,9 +1020,9 @@ Sets the community's privacy level: the request HousingLib.SetCommunityPrivacyLe
 
 Turns decor edit mode on or off on the player's current residence: the request HousingLib.SetEditMode sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x053C` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x053C` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1037,9 +1037,9 @@ The client sends it only when the mode changes.
 
 Renames the community: the request the client sends when the player confirms the new name.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0788` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0788` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|

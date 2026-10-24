@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40031401017)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40043910347)
 
 How to run the server on your own machine and log in with your own client. Today it takes the client from the login screen into the world, where your character stands and moves alone; other players come with the next stage.
 
@@ -30,7 +30,7 @@ The server is one process. Your client signs on, logs in, reaches character sele
 3. **Create the schemas:**
 
    ```powershell
-   dotnet run --project Source/NexusTomorrow.Server -- migrate
+   dotnet run -c Release --project Source/NexusTomorrow.Server -- migrate
    ```
 
    It exits 0, or 1 with the error. The server won't start while a migration is pending, so run it again after an update.
@@ -56,8 +56,10 @@ The server is one process. Your client signs on, logs in, reaches character sele
 6. **Start the server:**
 
    ```powershell
-   dotnet run --project Source/NexusTomorrow.Server
+   dotnet run -c Release --project Source/NexusTomorrow.Server
    ```
+
+   A Release build carries none of the developer tools, which only a Debug build compiles.
 
 7. **Create an account** at the server's console:
 
@@ -110,8 +112,8 @@ Every setting, with its default and what the host checks at start-up, is on [Hos
 
 | Command | Does |
 |---|---|
-| `dotnet run --project Source/NexusTomorrow.Server -- migrate` | Applies every schema's migrations |
-| `dotnet run --project Source/NexusTomorrow.Server` | Runs the server |
+| `dotnet run -c Release --project Source/NexusTomorrow.Server -- migrate` | Applies every schema's migrations |
+| `dotnet run -c Release --project Source/NexusTomorrow.Server` | Runs the server |
 | `account create <email> <password>` | Creates an account, at the console |
 | `server status` | Accounts online, owner queues, the save backlog, the database |
 | `help` | Lists the commands |

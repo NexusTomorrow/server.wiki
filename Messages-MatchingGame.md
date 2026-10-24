@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898)
 
 Every message in the MatchingGame area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `79d6838` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c1cc898` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -11,9 +11,9 @@ Every message in the MatchingGame area: its opcode, direction, how far it is ver
 
 Sets a group member's queue penalties, one per match type; the client raises MatchingPenaltyUpdated.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0436` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0436` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -43,9 +43,9 @@ Sets a group member's queue penalties, one per match type; the client raises Mat
 
 Sets whether the player may queue for the prime-level dungeon and adventure without a full group.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05B0` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05B0` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -55,9 +55,9 @@ Sets whether the player may queue for the prime-level dungeon and adventure with
 
 Sets the player's matching privileges, which decide the maps the player may queue for.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05B8` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05B8` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -67,9 +67,9 @@ Sets the player's matching privileges, which decide the maps the player may queu
 
 Cancels the pending match; the client raises MatchingCancelPendingGame.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05BC` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05BC` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -79,9 +79,9 @@ Cancels the pending match; the client raises MatchingCancelPendingGame.
 
 Marks the match finished; the client raises MatchFinished.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05BE` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05BE` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -91,9 +91,9 @@ Marks the match finished; the client raises MatchFinished.
 
 Tells the client the player is in the match's instance; the client raises MatchEntered.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05BF` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05BF` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -103,9 +103,9 @@ Tells the client the player is in the match's instance; the client raises MatchE
 
 Tells the client the player is out of the match's instance; the client raises MatchExited.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05C0` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05C0` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -115,9 +115,9 @@ Tells the client the player is out of the match's instance; the client raises Ma
 
 Offers the player a place in a match already under way, with the allies' answers so far.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05C4` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05C4` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -131,9 +131,9 @@ The client stores it as the pending match and raises MatchingGameReady for a mat
 
 Tells the client the player joined a match; the client clears the role check and the pending match and raises MatchJoined.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05C6` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05C6` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -143,9 +143,9 @@ Tells the client the player joined a match; the client clears the role check and
 
 Tells the player a match is ready for them to accept.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05CA` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05CA` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -159,9 +159,9 @@ The client stores it as the pending match, starts the time the player has to ans
 
 Counts one more player of the pending match as accepted; the client raises MatchingGamePendingUpdate.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05CC` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05CC` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -171,9 +171,9 @@ Counts one more player of the pending match as accepted; the client raises Match
 
 Sets the player's queue penalties, one per match type; the client raises MatchingPenaltyUpdated.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05D9` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05D9` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -198,9 +198,9 @@ Sets the player's queue penalties, one per match type; the client raises Matchin
 
 Tells the client the player left the match; the client resets its match state and raises MatchLeft.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05DC` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05DC` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -210,9 +210,9 @@ Tells the client the player left the match; the client resets its match state an
 
 Adds a matching queue entry, filed under `MatchType`.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05DF` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05DF` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -236,9 +236,9 @@ For an entry already in its match the client stores the fields and does nothing 
 
 Reports the result of a matching queue operation, with the queue state.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05E1` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05E1` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -251,9 +251,9 @@ The client prints the result's text. On `RemovedByServer` it raises MatchLeft, o
 
 Sets which matching queues the player is in, the match type of the match they are in, and that of the role check under way.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05E3` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05E3` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -283,9 +283,9 @@ The client applies `State` and `QueuedTypes` first, then stores `ActiveMatchType
 
 Warns the player of their inactivity in a PvP match; the client raises MatchingPvpInactivityAlert.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05E6` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05E6` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -295,9 +295,9 @@ Warns the player of their inactivity in a PvP match; the client raises MatchingP
 
 Reports a kill in PvP; the client raises PvpKillNotification with the victim's and the killer's names, the reason, the killer's class and the victim's team.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05E7` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05E7` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -332,9 +332,9 @@ Reports a kill in PvP; the client raises PvpKillNotification with the victim's a
 
 Starts a role check; the client marks a role check active and raises MatchingRoleCheckStarted.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05F1` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05F1` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -344,9 +344,9 @@ Starts a role check; the client marks a role check active and raises MatchingRol
 
 Tells the client the match is looking for replacements; the client marks it so and raises MatchLookingForReplacements.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05F2` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05F2` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -356,9 +356,9 @@ Tells the client the match is looking for replacements; the client marks it so a
 
 Tells the client the match stopped looking for replacements; the client raises MatchStoppedLookingForReplacements.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0604` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0604` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -368,9 +368,9 @@ Tells the client the match stopped looking for replacements; the client raises M
 
 Lists the players queued for a map; the client prints the list in chat.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x060A` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x060A` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -415,9 +415,9 @@ Lists the players queued for a map; the client prints the list in chat.
 
 Ends the vote to kick as cancelled; the client clears the vote's target and raises MatchVoteKickEnd.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x060D` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x060D` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -427,9 +427,9 @@ Ends the vote to kick as cancelled; the client clears the vote's target and rais
 
 Ends the vote to kick as failed; the client clears the vote's target and raises MatchVoteKickEnd.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0612` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0612` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -439,9 +439,9 @@ Ends the vote to kick as failed; the client clears the vote's target and raises 
 
 Starts a vote to kick a player from the match; unless the player started it, the client keeps the target and raises MatchVoteKickBegin with it.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0614` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0614` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -456,9 +456,9 @@ Starts a vote to kick a player from the match; unless the player started it, the
 
 Reports a vote to kick held back by a cooldown.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0616` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0616` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -471,9 +471,9 @@ On `PersonalKickCooldown` or `GlobalKickCooldown` the client keeps the result an
 
 Ends the vote to kick as passed; the client clears the vote's target and raises MatchVoteKickEnd.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x061A` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x061A` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -483,9 +483,9 @@ Ends the vote to kick as passed; the client clears the vote's target and raises 
 
 Ends the vote to surrender as failed; the client marks no surrender vote running and raises MatchVoteSurrenderEnd.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x061F` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x061F` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -495,9 +495,9 @@ Ends the vote to surrender as failed; the client marks no surrender vote running
 
 Starts a vote to surrender the match; the client marks a surrender vote running and raises MatchVoteSurrenderBegin.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0621` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0621` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -507,9 +507,9 @@ Starts a vote to surrender the match; the client marks a surrender vote running 
 
 Reports the result of a match operation.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0623` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0623` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -522,9 +522,9 @@ On `PersonalSurrenderCooldown` or `GlobalSurrenderCooldown` the client keeps the
 
 Sets the average wait of one matching queue; for an entry not in its match the client also raises MatchingAverageWaitTimeUpdated.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0628` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0628` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -537,9 +537,9 @@ Sets the average wait of one matching queue; for an entry not in its match the c
 
 The player's answer to a role check: the roles chosen, or a refusal.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05B2` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05B2` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -551,9 +551,9 @@ The player's answer to a role check: the roles chosen, or a refusal.
 
 Leaves every matching queue the player is in.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05B4` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05B4` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -563,9 +563,9 @@ Leaves every matching queue the player is in.
 
 Leaves one matching queue.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05B5` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05B5` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -575,9 +575,9 @@ Leaves one matching queue.
 
 Leaves one matching queue the player joined as a group.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05B6` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05B6` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -587,9 +587,9 @@ Leaves one matching queue the player joined as a group.
 
 The player's answer to a ready match.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05C8` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05C8` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -599,9 +599,9 @@ The player's answer to a ready match.
 
 Starts a vote to kick a player from the match; MatchingGameLib.InitiateVoteToKick sends it.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05D1` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05D1` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -613,9 +613,9 @@ Starts a vote to kick a player from the match; MatchingGameLib.InitiateVoteToKic
 
 Starts a vote to surrender the match.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05D3` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05D3` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -627,9 +627,9 @@ The client sends it while no surrender vote runs and the active match type is a 
 
 Asks the match to look for players to fill the places it has open.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05D5` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05D5` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -639,9 +639,9 @@ Asks the match to look for players to fill the places it has open.
 
 Leaves the match; MatchingGameLib.LeaveGame sends it while the player is in one.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05DA` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05DA` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -651,9 +651,9 @@ Leaves the match; MatchingGameLib.LeaveGame sends it while the player is in one.
 
 Joins a matching queue; MatchMakingLib.Queue sends it.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05EF` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05EF` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -671,9 +671,9 @@ Joins a matching queue; MatchMakingLib.Queue sends it.
 
 Joins a matching queue as a group; MatchMakingLib.QueueAsGroup sends it.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05F3` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05F3` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -691,9 +691,9 @@ Joins a matching queue as a group; MatchMakingLib.QueueAsGroup sends it.
 
 Joins the random matching queue of a match type.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05F8` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05F8` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -705,9 +705,9 @@ Joins the random matching queue of a match type.
 
 Joins the random matching queue of a match type as a group.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x05F9` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x05F9` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -719,9 +719,9 @@ Joins the random matching queue of a match type as a group.
 
 Asks the match to stop looking for replacements; the client sends it from the group leader while the match is looking.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0602` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0602` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -731,9 +731,9 @@ Asks the match to stop looking for replacements; the client sends it from the gr
 
 Asks to be moved into the current match; the client sends it only when the match's type allows it.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0606` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0606` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -743,9 +743,9 @@ Asks to be moved into the current match; the client sends it only when the match
 
 The player's vote on a vote to kick; the client clears the vote's target once it sends it.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0617` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0617` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -758,9 +758,9 @@ The player's vote on a vote to kick; the client clears the vote's target once it
 
 The player's vote on a vote to surrender; the client sends it while a surrender vote runs.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0624` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0624` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|

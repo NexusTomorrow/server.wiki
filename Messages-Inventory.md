@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898)
 
 Every message in the Inventory area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `79d6838` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c1cc898` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -11,9 +11,9 @@ Every message in the Inventory area: its opcode, direction, how far it is verifi
 
 Stores one record in the vendor buyback list.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00BA` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00BA` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -90,9 +90,9 @@ The client raises BuybackItemsUpdated once the record is stored.
 
 Replaces the vendor buyback list with these records.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00BC` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00BC` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -170,9 +170,9 @@ The client raises BuybackItemsUpdated once every record is stored.
 
 Removes one record from the vendor buyback list.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00BD` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00BD` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -184,9 +184,9 @@ The client then raises BuybackItemsUpdated; an id matching no record does nothin
 
 Adds an item to the client's inventory.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0111` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0111` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -237,9 +237,9 @@ Unless the item's location is 4, the client then raises ItemAdded.
 
 Removes an item from the client's inventory.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0148` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0148` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -252,9 +252,9 @@ The client raises ItemRemoved with the item, its whole stack and `Reason`, or It
 
 Raises the client's RepairItemCompleted event.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x014D` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x014D` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -264,9 +264,9 @@ Raises the client's RepairItemCompleted event.
 
 Sets an item's stack count.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x017F` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x017F` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -278,9 +278,9 @@ The client raises ItemAdded when the count rose and ItemRemoved (ItemSentToCrate
 
 ### `0x019E` Server019E
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x019E` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x019E` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -290,9 +290,9 @@ The client raises ItemAdded when the count rose and ItemRemoved (ItemSentToCrate
 
 Sets an item's durability.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x01A7` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x01A7` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -303,9 +303,9 @@ The client then raises ItemDurabilityUpdate with the item and its previous durab
 
 ### `0x056A` Server056A
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x056A` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x056A` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -314,9 +314,9 @@ The client then raises ItemDurabilityUpdate with the item and its previous durab
 
 ### `0x056B` Server056B
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x056B` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x056B` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -327,9 +327,9 @@ The client then raises ItemDurabilityUpdate with the item and its previous durab
 
 ### `0x056C` Server056C
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x056C` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x056C` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -343,9 +343,9 @@ The client then raises ItemDurabilityUpdate with the item and its previous durab
 
 ### `0x056D` Server056D
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x056D` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x056D` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -357,9 +357,9 @@ The client then raises ItemDurabilityUpdate with the item and its previous durab
 
 ### `0x089A` Server089A
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x089A` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x089A` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -368,9 +368,9 @@ The client then raises ItemDurabilityUpdate with the item and its previous durab
 
 ### `0x090B` Server090B
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x090B` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x090B` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -408,9 +408,9 @@ The client then raises ItemDurabilityUpdate with the item and its previous durab
 
 ### `0x0980` Server0980
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0980` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0980` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -422,9 +422,9 @@ The client then raises ItemDurabilityUpdate with the item and its previous durab
 
 Buys back an item sold to the vendor: the request the global script call BuybackItemFromVendor sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00BB` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00BB` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -436,9 +436,9 @@ The client sends it only while the player interacts with a vendor.
 
 Buys an item from the vendor: the request the global script call BuyItemFromVendor sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00BE` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00BE` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -451,9 +451,9 @@ The client sends it only while the player interacts with a vendor.
 
 Moves an item into the supply satchel: the request the script call Item:MoveToSupplySatchel sends, among others.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x012A` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x012A` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -464,9 +464,9 @@ Moves an item into the supply satchel: the request the script call Item:MoveToSu
 
 Deletes an item: the request the client sends when the player confirms deleting one.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0149` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0149` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -480,9 +480,9 @@ The client sends it only for a location that holds an item, never for an item it
 
 Repairs items at a vendor: the request RepairItemVendor and RepairAllItemsVendor send, and their GuildTypeLib counterparts when the guild pays.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x014C` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x014C` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -496,9 +496,9 @@ The client sends it only while the player is at a vendor.
 
 Salvages an item: the request the client sends when the player confirms salvaging one.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x015E` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x015E` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -513,9 +513,9 @@ The client sends it only for an item it judges salvageable.
 
 Sells an item to the vendor: the request the global script calls SellItemToVendor and SellItemToVendorById send, among others.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0166` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0166` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -528,9 +528,9 @@ The client sends it only while the player interacts with a vendor.
 
 ### `0x017D` Client017D
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x017D` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x017D` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -544,9 +544,9 @@ The client sends it only while the player interacts with a vendor.
 
 Moves an item from one location to another: the request the script call GameLib.SwapBagItems leads to, among others.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0182` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0182` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -563,9 +563,9 @@ The client refuses a destination at location 300 or more, at slot 0xFFFFFFFF, or
 
 Moves items out of the supply satchel: the request the script call Item:TakeFromSupplySatchel sends, among others.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0184` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0184` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -577,9 +577,9 @@ Moves items out of the supply satchel: the request the script call Item:TakeFrom
 
 ### `0x0943` Client0943
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0943` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0943` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|

@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40043259323)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40043910347)
 
 The client facts table and the check that holds every declaration to it: the table's format, how two layouts are compared, how a disagreement is pinned, and where the check stands. Why the codec is checked this way is on [Codec](Codec).
 
@@ -43,6 +43,10 @@ Every declared message's full tree is compared with the client's, node by node. 
 
 **A message at `Fields` may not split a value the client reads whole.** The check fails a verified declaration that draws one client field as several unless the split is listed as settled, and the list starts empty. One declared field over several the client reads doesn't trip it. It can't see a split past the first node of a sequence that doesn't line up, which is a reported disagreement anyway, on a side with no client tree, or in an arm only one side has.
 
+### A confirmed layout
+
+**A message marked `[LayoutConfirmed]` agrees with the client facts on every side it travels,** field for field, with no split of one field into several and no pinned disagreement on it, and the facts give a layout for each of those sides. The marker check fails otherwise, so a confirmed layout can't drift from the table. The marked messages are in the Layout confirmed column on [Messages](Messages).
+
 ### What's compared, and what isn't
 
 - For a selector wider than 8 bits, the client facts hold its arms only at 0, 1, 2, 3, `0xFF`, `0x100`, its top bit alone and all ones, so other values aren't compared.
@@ -79,3 +83,4 @@ Most pins read "the client's full layout differs; settled when its area is read"
 | The client facts table and its summary | `Source/NexusTomorrow.Network.Codec/Facts/` |
 | The facts check, the comparison and the pins | `Tests/NexusTomorrow.Network.Codec.Tests/Facts/` |
 | The split gate and its settled list | `Tests/NexusTomorrow.Network.Codec.Tests/Facts/FieldsSplits.cs` |
+| The marker check | `Tests/NexusTomorrow.Network.Codec.Tests/Verification/RegistryMarkersTests.cs` |

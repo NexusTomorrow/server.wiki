@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898)
 
 Every message in the Friendship area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `79d6838` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c1cc898` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -11,9 +11,9 @@ Every message in the Friendship area: its opcode, direction, how far it is verif
 
 Sets an account friend's presence and merges in its characters.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0399` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0399` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -38,9 +38,9 @@ The client merges `Characters` into the characters it holds for the friend: one 
 
 Removes a character from an account friend's characters.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x039A` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x039A` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -55,9 +55,9 @@ The client raises FriendshipAccountDataUpdate.
 
 Sets an account's display name.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x039C` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x039C` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -70,9 +70,9 @@ For the player's own account the client sets the player's own display name, whic
 
 Lists the account friend invites the player has received.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x039F` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x039F` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -92,9 +92,9 @@ The client files each invite and raises FriendshipAccountInvitesRecieved with th
 
 Removes an account friend invite.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03A0` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03A0` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -105,9 +105,9 @@ Removes an account friend invite.
 
 Lists the player's account friends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03A3` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03A3` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -139,9 +139,9 @@ The client files each account friend with its characters and raises FriendshipAc
 
 Sets the zones that characters on account friends' accounts are in.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03A4` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03A4` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -157,9 +157,9 @@ Sets the zones that characters on account friends' accounts are in.
 
 Sets whether the player ignores invites from strangers.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03A5` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03A5` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -171,9 +171,9 @@ A server sends 2 to turn it on and 0 to turn it off; a 1 leaves it off.
 
 Sets the player's own friendship status, which FriendshipLib.GetPersonalStatus returns.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03A6` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03A6` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -186,9 +186,9 @@ Sets the player's own friendship status, which FriendshipLib.GetPersonalStatus r
 
 Sets an account's presence.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03AA` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03AA` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -201,9 +201,9 @@ For an account friend the client sets the friend's presence. For the player's ow
 
 Sets an account's public note.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03AD` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03AD` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -216,9 +216,9 @@ For the player's own account the client sets the player's own public note, which
 
 Sets the private note on an account friend.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03AE` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03AE` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -229,9 +229,9 @@ Sets the private note on an account friend.
 
 Removes an account friend.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03B0` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03B0` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -243,9 +243,9 @@ The client raises FriendshipAccountFriendRemoved.
 
 Sets when an account friend was last online.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03B1` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03B1` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -258,9 +258,9 @@ A nonzero time marks the friend offline: the client clears its characters, sets 
 
 Sets the level of a character on an account friend's account.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03B2` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03B2` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -276,9 +276,9 @@ The client raises FriendshipAccountCharacterLevelUpdate only when the level chan
 
 Adds one friendship to the player's list.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03B5` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03B5` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -296,9 +296,9 @@ The client files it and requests its character's details as it does for each of 
 
 Lists the friend invites the player has received.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03BA` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03BA` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -322,9 +322,9 @@ The client files each invite and raises FriendshipInvitesRecieved with their tab
 
 Removes a friend invite.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03BB` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03BB` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -336,9 +336,9 @@ The client raises FriendshipInviteRemoved.
 
 Lists the player's friendships with characters.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03BE` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03BE` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -357,9 +357,9 @@ The client files each friendship and requests its character's details and realm,
 
 Sets the zones the player's friends are in.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03C0` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03C0` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -375,9 +375,9 @@ Each id is a friendship's `Id`, not one of the character ids `FriendshipGetLocat
 
 Removes a friendship from the player's list.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03C3` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03C3` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -389,9 +389,9 @@ The client raises FriendshipRemove and then FriendshipPostRemove.
 
 Reports the result of a friendship operation.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03C4` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03C4` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -404,9 +404,9 @@ FriendsList reads the result as eResult. For `ThrottledRequest` the client also 
 
 Sets the level of a friendship's character.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03C6` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03C6` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -421,9 +421,9 @@ The client raises FriendshipUpdate. Any answer to the client's player-info reque
 
 Replaces a friendship's note.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03C9` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03C9` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -436,9 +436,9 @@ The client raises FriendshipUpdate.
 
 Sets when a friendship's character was last online.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03CA` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03CA` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -453,9 +453,9 @@ The client stores the time and then asks for the character's player info (`Clien
 
 Changes a friendship's kind.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03CB` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03CB` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -470,9 +470,9 @@ The client requests the character's details again and raises FriendshipUpdate.
 
 Sets the player's friendship lock: the request FriendshipLib.SetLock sends, and its slash command.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00B8` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00B8` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -482,9 +482,9 @@ Sets the player's friendship lock: the request FriendshipLib.SetLock sends, and 
 
 Adds an account friend by email address.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0397` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0397` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -497,9 +497,9 @@ The client sends it only when both strings pass its checks.
 
 Asks to make a character friend an account friend.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0398` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0398` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -512,9 +512,9 @@ Asks to make a character friend an account friend.
 
 Sets the player's public display name.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x039B` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x039B` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -524,9 +524,9 @@ Sets the player's public display name.
 
 Sets the player's private data on an account friend.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x039D` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x039D` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -540,9 +540,9 @@ The client always writes 2 in `Unknown1`.
 
 Sets whether the player ignores invites from strangers.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x039E` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x039E` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -552,9 +552,9 @@ Sets whether the player ignores invites from strangers.
 
 Answers an account friend invite.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03A1` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03A1` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -565,9 +565,9 @@ Answers an account friend invite.
 
 Marks an account friend invite seen: the request AccountInviteMarkSeen sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03A2` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03A2` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -579,9 +579,9 @@ The client sets bit 0 of the invite's `Flags` itself.
 
 Sets the player's presence.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03A7` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03A7` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -591,9 +591,9 @@ Sets the player's presence.
 
 Sets the player's public note.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03AC` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03AC` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -603,9 +603,9 @@ Sets the player's public note.
 
 Removes an account friend.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03AF` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03AF` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -615,9 +615,9 @@ Removes an account friend.
 
 Adds a friendship with a character, by character id.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03B3` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03B3` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -633,9 +633,9 @@ The client sends it only with a note that passes its check, and otherwise report
 
 Adds a friendship with a character, by the character's name.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03B4` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03B4` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -650,9 +650,9 @@ The client sends it only with a note that passes its check, and otherwise report
 
 Sets the player's away and busy messages.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03B7` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03B7` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -663,9 +663,9 @@ Sets the player's away and busy messages.
 
 Answers a friend invite: the request RespondToInvite sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03BC` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03BC` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -676,9 +676,9 @@ Answers a friend invite: the request RespondToInvite sends.
 
 Marks friend invites seen: the request InviteMarkSeen sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03BD` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03BD` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -690,9 +690,9 @@ Marks friend invites seen: the request InviteMarkSeen sends.
 
 Asks for the zones the player's friends are in: the request FriendshipLib.GetLocations sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03BF` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03BF` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -708,9 +708,9 @@ Asks for the zones the player's friends are in: the request FriendshipLib.GetLoc
 
 Removes a friendship with a character, by character id: the request FriendshipLib.Remove sends.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03C1` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03C1` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -723,9 +723,9 @@ Removes a friendship with a character, by character id: the request FriendshipLi
 
 Removes a friendship with a character, by the character's name.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03C2` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03C2` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -737,9 +737,9 @@ Removes a friendship with a character, by the character's name.
 
 Sets a friendship's note, by the character's id.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03C7` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03C7` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -752,9 +752,9 @@ Sets a friendship's note, by the character's id.
 
 Sets a friendship's note, by the character's name.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x03C8` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x03C8` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|

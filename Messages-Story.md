@@ -1,19 +1,19 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898)
 
 Every message in the Story area: its opcode, direction, how far it is verified, and its fields.
 
 This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
 
 > [!NOTE]
-> Generated from the message declarations at dev `79d6838` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c1cc898` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
 ### `0x0357` Server0357
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0357` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0357` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -22,9 +22,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x0358` Server0358
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0358` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0358` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -32,9 +32,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x0724` Server0724
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0724` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0724` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -42,9 +42,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x073A` Server073A
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x073A` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x073A` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -96,9 +96,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x0755` Server0755
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0755` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0755` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -107,9 +107,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x0757` Server0757
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0757` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0757` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -118,9 +118,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x075A` Server075A
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x075A` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x075A` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -167,9 +167,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x075B` Server075B
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x075B` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x075B` | server to client | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -222,9 +222,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x0356` Client0356
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0356` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0356` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -232,9 +232,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x0360` Client0360
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0360` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0360` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|

@@ -1,9 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `79d6838` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c1cc898` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+
+**Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
 ## Server to client
 
@@ -11,9 +13,9 @@ Every message in the Entity area: its opcode, direction, how far it is verified,
 
 Starts a stun breakout: the direction the player presses to break free.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00C4` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00C4` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -25,9 +27,9 @@ The client raises ActivateCCStateStun with the direction and starts its breakout
 
 Names the player's own unit: the client takes it as the player and as the unit it moves.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x019B` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x019B` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -40,9 +42,9 @@ Taken after `EnterWorld`. The client refuses it while it already has a player, w
 
 Sets the player's gear score.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x01A6` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x01A6` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -54,9 +56,9 @@ The client raises UpdateGearScore.
 
 Creates a unit in the client's world under an id the client then knows it by: its type and the data that type carries, its stats and other values set by id, the commands applied to it, the spells created on it, its faction, and its display and outfit.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0262` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0262` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -560,9 +562,9 @@ The client ignores a create for an id it already has, and that unit keeps what i
 
 Destroys a unit.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0355` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0355` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -573,9 +575,9 @@ Destroys a unit.
 
 Plays an emote on another unit.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x037F` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x037F` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -590,9 +592,9 @@ Plays an emote on another unit.
 
 Sets the guilds a unit belongs to.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x04D4` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x04D4` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -607,9 +609,9 @@ The client raises UnitMemberOfGuildChange.
 
 Answers an `InspectRequest` with a unit's equipped items.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0553` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0553` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -660,9 +662,9 @@ The client raises Inspect with the items, and averages their item levels into th
 
 Swaps two items among the player's inventories.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0568` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0568` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -679,9 +681,9 @@ The client raises PlayerEquippedItemChanged for each equipped slot involved.
 
 Moves an item among the player's inventories.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0569` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0569` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -695,9 +697,9 @@ The client raises PlayerEquippedItemChanged for an equipped slot the item leaves
 
 A unit says a line.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0753` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0753` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -752,9 +754,9 @@ The client shows the line in a speech bubble and posts it on the NPCSay channel,
 
 A unit yells a line.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x075C` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x075C` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -808,9 +810,9 @@ The client posts the line on the NPCYell channel with a speech bubble, or under 
 
 Seats a passenger in a vehicle.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x086F` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x086F` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -821,9 +823,9 @@ Seats a passenger in a vehicle.
 
 ### `0x0881` Server0881
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0881` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0881` | server to client | unverified | yes | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -833,9 +835,9 @@ Seats a passenger in a vehicle.
 
 Sets a unit's minimap marker.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x088A` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x088A` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -848,9 +850,9 @@ The client keeps the marker where it keeps `MiniMapMarkerId` and raises UnitMini
 
 Sets the vehicle a unit is in.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x089B` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x089B` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -865,9 +867,9 @@ The client raises Mount when the unit is the player.
 
 A unit takes an item from loot.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08A5` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08A5` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -897,9 +899,9 @@ The client raises LootTakenBy, and flies the item from the loot to the looter.
 
 Changes the creature a unit is, and its look.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08A8` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08A8` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -913,9 +915,9 @@ Changes the creature a unit is, and its look.
 
 Sets a player unit's path.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08B8` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08B8` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -926,9 +928,9 @@ Sets a player unit's path.
 
 Takes a passenger out of a vehicle.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08C7` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08C7` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -941,9 +943,9 @@ The client raises Mount for the passenger.
 
 Renames a unit.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08CC` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08CC` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -954,9 +956,9 @@ The client raises UnitNameChanged.
 
 ### `0x08CF` Server08CF
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x08CF` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x08CF` | server to client | unverified | yes | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -968,9 +970,9 @@ The client raises UnitNameChanged.
 
 Changes a unit's look: its race, gender, creature and display.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0905` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0905` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -993,9 +995,9 @@ Changes a unit's look: its race, gender, creature and display.
 
 Sets a unit's target.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0908` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0908` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1007,9 +1009,9 @@ The client raises TargetedByUnit or UnTargetedByUnit.
 
 ### `0x090A` Server090A
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x090A` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x090A` | server to client | unverified | yes | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1019,9 +1021,9 @@ The client raises TargetedByUnit or UnTargetedByUnit.
 
 ### `0x0931` Server0931
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0931` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0931` | server to client | unverified | yes | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1034,9 +1036,9 @@ The client raises TargetedByUnit or UnTargetedByUnit.
 
 Sets the look and colour of items a unit shows, slot by slot.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0933` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0933` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1052,9 +1054,9 @@ Sets the look and colour of items a unit shows, slot by slot.
 
 Sets a unit's faction.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0934` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0934` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1065,9 +1067,9 @@ Sets a unit's faction.
 
 Sets one float stat on a unit, replacing its value.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0935` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0935` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1082,9 +1084,9 @@ For the player's dash energy (stat 9) or endurance (stat 2) the client also tell
 
 Sets one integer stat on a unit, replacing its value.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0938` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0938` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1099,9 +1101,9 @@ A float stat sent here is set to 0. `UnitFloatStat` is the same message with a f
 
 Sets a unit's name and title.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0939` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0939` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1114,9 +1116,9 @@ Sets a unit's name and title.
 
 Sets values on a unit, each a base and a current value under a property id.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x093A` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x093A` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1131,9 +1133,9 @@ The client sets each entry as it sets those of `Properties`, and for the player'
 
 ### `0x093B` Server093B
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x093B` | server to client | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x093B` | server to client | unverified | yes | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1144,9 +1146,9 @@ The client sets each entry as it sets those of `Properties`, and for the player'
 
 Sets a unit's stand state.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x093C` | server to client | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x093C` | server to client | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1158,9 +1160,9 @@ Sets a unit's stand state.
 
 Sets the maximum of one of a unit's vitals.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x093D` | server to client | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x093D` | server to client | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1175,9 +1177,9 @@ Sets the maximum of one of a unit's vitals.
 
 Reports the direction keys pressed and held while the player breaks out of a stun.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x00C3` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x00C3` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1188,9 +1190,9 @@ The client sends it when the keys held change or a key was pressed, and counts t
 
 ### `0x014E` Client014E
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x014E` | client to server | unverified |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x014E` | client to server | unverified | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1201,9 +1203,9 @@ The client sends it when the keys held change or a key was pressed, and counts t
 
 Resurrects a unit, the player included, the way the player chose.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x015A` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x015A` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1215,9 +1217,9 @@ Resurrects a unit, the player included, the way the player chose.
 
 Sets the player's target.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0185` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0185` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1229,9 +1231,9 @@ The client sets the target itself before sending, and raises TargetUnitChanged.
 
 Tells the server of an emote the player played.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x037E` | client to server | purpose |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x037E` | client to server | purpose | | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1247,9 +1249,9 @@ The client plays the emote before sending it.
 
 Places one of the group's target markers on a unit, or takes one off.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0432` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0432` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1262,9 +1264,9 @@ The client sends it only when the player may mark targets in the group.
 
 Asks for a unit's equipped items.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x0552` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x0552` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1276,9 +1278,9 @@ The server answers with `InspectResponse`.
 
 Interacts with a unit, opening the window its interaction calls for, such as the bank, the taxi map or the barber.
 
-| Opcode | Direction | Verified to |
-|---|---|---|
-| `0x07EA` | client to server | fields |
+| Opcode | Direction | Verified to | Layout confirmed | Dormant |
+|---|---|---|---|---|
+| `0x07EA` | client to server | fields | | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
