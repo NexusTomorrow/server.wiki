@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6f2136a](https://img.shields.io/badge/dev-6f2136a-6e7781)](https://github.com/NexusTomorrow/server/commit/6f2136a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2be972](https://img.shields.io/badge/dev-f2be972-6e7781)](https://github.com/NexusTomorrow/server/commit/f2be972)
 
 Every message in the Store area: its opcode, direction, how far it is verified, and its fields.
 
 This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
 
 > [!NOTE]
-> Generated from the message declarations at dev `6f2136a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `f2be972` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -151,7 +151,7 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0[].Unknown1` | 64 | unsigned |
 | `Unknown0[].Unknown2` | 5 | unsigned |
 | `Unknown0[].Unknown3` | 3 | unsigned |
-| `Unknown0[].Unknown4` | 32 | unsigned |
+| `Unknown0[].Unknown4` | 32 | float |
 | `Unknown0[].Unknown5` | varies | wide string |
 | `Unknown0[].Unknown6` | 1 | unsigned |
 | `Unknown0[].Unknown7` | 64 | unsigned |
@@ -186,9 +186,9 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown7` | varies | wide string |
 | `Unknown8` | varies | wide string |
 | `Unknown9` | varies | wide string |
-| `Unknown10` | 32 | unsigned |
-| `Unknown11` | 32 | unsigned |
-| `Unknown12` | 32 | unsigned |
+| `Unknown10` | 32 | float |
+| `Unknown11` | 32 | float |
+| `Unknown12` | 32 | float |
 | `Unknown13` | varies | wide string |
 
 ## Client to server
@@ -203,7 +203,7 @@ This area groups messages by the client feature they belong to; a message may si
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 5 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| `Unknown2` | 32 | float |
 | `Unknown3` | 14 | unsigned |
 | `Unknown4` | 32 | unsigned |
 | `Unknown5` | 14 | unsigned |

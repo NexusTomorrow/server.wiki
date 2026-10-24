@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6f2136a](https://img.shields.io/badge/dev-6f2136a-6e7781)](https://github.com/NexusTomorrow/server/commit/6f2136a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2be972](https://img.shields.io/badge/dev-f2be972-6e7781)](https://github.com/NexusTomorrow/server/commit/f2be972)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `6f2136a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `f2be972` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -1010,7 +1010,7 @@ Changes a unit's look: its race, gender, creature and display.
 | `CreatureId` | 18 | unsigned |
 | `DisplayInfoId` | 17 | unsigned |
 | `Unknown5` | 15 | unsigned |
-| `Unknown6` | 32 | unsigned |
+| `Unknown6` | 32 | float |
 | `Unknown7` | 1 | unsigned |
 | `Items count` | 32 | unsigned |
 | `Items` | | array, counted by `Items count` |
@@ -1196,7 +1196,7 @@ Sets the maximum of one of a unit's vitals.
 |---|---|---|
 | `UnitId` | 32 | unsigned |
 | `Unknown1` | 5 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| `Unknown2` | 32 | float |
 | `Max` | 32 | float |
 
 ## Client to server

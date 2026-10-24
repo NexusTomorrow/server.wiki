@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40118426194)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2be972](https://img.shields.io/badge/dev-f2be972-6e7781)](https://github.com/NexusTomorrow/server/commit/f2be972) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40122056833)
 
 The client facts table and the check that holds every declaration to it: the table's format, how two layouts are compared, how a disagreement is pinned, and where the check stands. Why the codec is checked this way is on [Codec](Codec).
 
@@ -71,10 +71,10 @@ Each run reports the check on its own lines. In the CI run in the header badge:
 
 | Line | Reads |
 |---|---|
-| **The facts check** | "1119 declared messages: 1077 agree with the client facts; 118 disagreements pinned." |
+| **The facts check** | "1119 declared messages: 1104 agree with the client facts; 18 disagreements pinned." |
 | **The split gate** | "481 messages at fields; 10 layout-confirmed; 3 splits settled." |
 
-Most of the layout pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked. 100 pins, on 30 message sides, name a field the client reads as a float and the declaration as an integer; each is settled when that field's encoding is.
+Most pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked. No pin names a float: every field the client reads as one is declared as one.
 
 ## Known edges
 

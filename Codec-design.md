@@ -1,4 +1,4 @@
-![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6f2136a](https://img.shields.io/badge/dev-6f2136a-6e7781)](https://github.com/NexusTomorrow/server/commit/6f2136a) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40119588637)
+![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2be972](https://img.shields.io/badge/dev-f2be972-6e7781)](https://github.com/NexusTomorrow/server/commit/f2be972) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40122056833)
 
 The design the codec was built to, build step 2 on the [Roadmap](Roadmap), and the record of how it was built: the conversion from the old message models, the order of the work, and the facts check's counts along the way. What's built is on [Codec](Codec) and its reference pages.
 
@@ -69,6 +69,7 @@ The check began on the empty path alone, and compared whole trees from `d3aa2dd`
 | **`35a9574`** | [40055001813](https://github.com/NexusTomorrow/server/actions/runs/40055001813) | 1,103 | 19 | Reading the map declared `0x01B4`'s explored hexes as bytes behind a 32-bit count, where a blob stood, settling its pin |
 | **`d7033a9`** | [40066847332](https://github.com/NexusTomorrow/server/actions/runs/40066847332) | 1,104 | 18 | Reading support declared `0x033F`'s customer survey answer as one flat record, where a union stood, settling its pin |
 | **`f2ad749`** | [40118426194](https://github.com/NexusTomorrow/server/actions/runs/40118426194) | 1,077 | 118 | The facts mark each field the client reads as a float, and the check compares encodings: 100 fields on 30 message sides that declarations read as integers are pinned until each field's encoding is settled |
+| **`f2be972`** | [40122056833](https://github.com/NexusTomorrow/server/actions/runs/40122056833) | 1,104 | 18 | Declaring those 100 fields as floats, as the client reads them, settled every float pin |
 
 Most of the tree comparison's pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked.
 

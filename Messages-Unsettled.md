@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6f2136a](https://img.shields.io/badge/dev-6f2136a-6e7781)](https://github.com/NexusTomorrow/server/commit/6f2136a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2be972](https://img.shields.io/badge/dev-f2be972-6e7781)](https://github.com/NexusTomorrow/server/commit/f2be972)
 
 Every message in the Unsettled area: its opcode, direction, how far it is verified, and its fields.
 
 These messages wait here until the client feature they belong to is found. This page claims nothing about what they do.
 
 > [!NOTE]
-> Generated from the message declarations at dev `6f2136a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `f2be972` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Dormant**: the 16042 client never acts on the message. It never sends the message and does nothing with it when it arrives, so the server never sends or handles it either.
 
@@ -122,11 +122,11 @@ These messages wait here until the client feature they belong to is found. This 
 | `Unknown9` | 15 | unsigned |
 | `Unknown10` | 15 | unsigned |
 | `Unknown11` | 14 | unsigned |
-| `Unknown12` | 32 | unsigned |
-| `Unknown13` | 32 | unsigned |
-| `Unknown14` | 32 | unsigned |
-| `Unknown15` | 32 | unsigned |
-| `Unknown16` | 32 | unsigned |
+| `Unknown12` | 32 | float |
+| `Unknown13` | 32 | float |
+| `Unknown14` | 32 | float |
+| `Unknown15` | 32 | float |
+| `Unknown16` | 32 | float |
 | `Unknown17` | 3 | unsigned |
 | `Unknown18` | 1 | unsigned |
 | `Unknown19` | 1 | unsigned |
@@ -138,8 +138,8 @@ These messages wait here until the client feature they belong to is found. This 
 | `Unknown23[]` | 32 | unsigned |
 | `Unknown24 count` | 32 | unsigned |
 | `Unknown24` | | array, counted by `Unknown24 count` |
-| `Unknown24[]` | 32 | unsigned |
-| `Unknown25` | 32 | unsigned |
+| `Unknown24[]` | 32 | float |
+| `Unknown25` | 32 | float |
 
 ### `0x0110` Server0110
 
@@ -262,7 +262,7 @@ These messages wait here until the client feature they belong to is found. This 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 14 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| `Unknown1` | 32 | float |
 
 ### `0x01B2` Server01B2
 
@@ -318,18 +318,18 @@ These messages wait here until the client feature they belong to is found. This 
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
-| `Unknown4` | 32 | unsigned |
-| `Unknown5` | 32 | unsigned |
-| `Unknown6` | 32 | unsigned |
-| `Unknown7` | 32 | unsigned |
-| `Unknown8` | 32 | unsigned |
-| `Unknown9` | 32 | unsigned |
-| `Unknown10` | 32 | unsigned |
-| `Unknown11` | 32 | unsigned |
+| `Unknown0` | 32 | float |
+| `Unknown1` | 32 | float |
+| `Unknown2` | 32 | float |
+| `Unknown3` | 32 | float |
+| `Unknown4` | 32 | float |
+| `Unknown5` | 32 | float |
+| `Unknown6` | 32 | float |
+| `Unknown7` | 32 | float |
+| `Unknown8` | 32 | float |
+| `Unknown9` | 32 | float |
+| `Unknown10` | 32 | float |
+| `Unknown11` | 32 | float |
 
 ### `0x0349` Server0349
 
@@ -370,10 +370,10 @@ These messages wait here until the client feature they belong to is found. This 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 5 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
-| `Unknown4` | 32 | unsigned |
+| `Unknown1` | 32 | float |
+| `Unknown2` | 32 | float |
+| `Unknown3` | 32 | float |
+| `Unknown4` | 32 | float |
 | `Unknown5` | 32 | unsigned |
 | `Unknown6` | 32 | unsigned |
 
@@ -385,22 +385,22 @@ These messages wait here until the client feature they belong to is found. This 
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
-| `Unknown4` | 32 | unsigned |
-| `Unknown5` | 32 | unsigned |
-| `Unknown6` | 32 | unsigned |
-| `Unknown7` | 32 | unsigned |
-| `Unknown8` | 32 | unsigned |
-| `Unknown9` | 32 | unsigned |
-| `Unknown10` | 32 | unsigned |
-| `Unknown11` | 32 | unsigned |
-| `Unknown12` | 32 | unsigned |
-| `Unknown13` | 32 | unsigned |
-| `Unknown14` | 32 | unsigned |
-| `Unknown15` | 32 | unsigned |
+| `Unknown0` | 32 | float |
+| `Unknown1` | 32 | float |
+| `Unknown2` | 32 | float |
+| `Unknown3` | 32 | float |
+| `Unknown4` | 32 | float |
+| `Unknown5` | 32 | float |
+| `Unknown6` | 32 | float |
+| `Unknown7` | 32 | float |
+| `Unknown8` | 32 | float |
+| `Unknown9` | 32 | float |
+| `Unknown10` | 32 | float |
+| `Unknown11` | 32 | float |
+| `Unknown12` | 32 | float |
+| `Unknown13` | 32 | float |
+| `Unknown14` | 32 | float |
+| `Unknown15` | 32 | float |
 
 ### `0x034E` Server034E
 
@@ -454,13 +454,13 @@ These messages wait here until the client feature they belong to is found. This 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
-| `Unknown4` | 32 | unsigned |
-| `Unknown5` | 32 | unsigned |
-| `Unknown6` | 32 | unsigned |
-| `Unknown7` | 32 | unsigned |
+| `Unknown1` | 32 | float |
+| `Unknown2` | 32 | float |
+| `Unknown3` | 32 | float |
+| `Unknown4` | 32 | float |
+| `Unknown5` | 32 | float |
+| `Unknown6` | 32 | float |
+| `Unknown7` | 32 | float |
 
 ### `0x03EF` Server03EF
 
@@ -485,9 +485,9 @@ These messages wait here until the client feature they belong to is found. This 
 |---|---|---|
 | `Unknown0` | 14 | unsigned |
 | `Unknown1` | 64 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
-| `Unknown4` | 32 | unsigned |
+| `Unknown2` | 32 | float |
+| `Unknown3` | 32 | float |
+| `Unknown4` | 32 | float |
 
 ### `0x0461` Server0461
 
@@ -576,7 +576,7 @@ These messages wait here until the client feature they belong to is found. This 
 | `Unknown0` | | array, counted by `Unknown0 count` |
 | `Unknown0[].Unknown0` | 32 | unsigned |
 | `Unknown0[].Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown2` | 32 | unsigned |
+| `Unknown0[].Unknown2` | 32 | float |
 
 ### `0x05CF` Server05CF
 
@@ -641,7 +641,7 @@ These messages wait here until the client feature they belong to is found. This 
 | `Unknown0` | 64 | unsigned |
 | `Unknown1` | 15 | unsigned |
 | `Unknown2` | 64 | unsigned |
-| `Unknown3` | 32 | unsigned |
+| `Unknown3` | 32 | float |
 | `Unknown4` | 32 | unsigned |
 
 ### `0x074A` Server074A
@@ -654,8 +654,8 @@ These messages wait here until the client feature they belong to is found. This 
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
+| `Unknown2` | 32 | float |
+| `Unknown3` | 32 | float |
 | `Unknown4` | 32 | unsigned |
 | `Unknown5` | 16 | unsigned |
 
@@ -710,7 +710,7 @@ These messages wait here until the client feature they belong to is found. This 
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `Unknown0` | 32 | float |
 
 ### `0x0879` Server0879
 
@@ -893,7 +893,7 @@ These messages wait here until the client feature they belong to is found. This 
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | varies | wide string |
 | `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
+| `Unknown3` | 32 | float |
 | `Unknown4` | 32 | unsigned |
 
 ## Client to server
@@ -1011,9 +1011,9 @@ These messages wait here until the client feature they belong to is found. This 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 1 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
+| `Unknown1` | 32 | float |
+| `Unknown2` | 32 | float |
+| `Unknown3` | 32 | float |
 
 ### `0x00FD` Client00FD
 
@@ -1195,9 +1195,9 @@ These messages wait here until the client feature they belong to is found. This 
 |---|---|---|
 | `Unknown0` | 14 | unsigned |
 | `Unknown1` | 64 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
-| `Unknown4` | 32 | unsigned |
+| `Unknown2` | 32 | float |
+| `Unknown3` | 32 | float |
+| `Unknown4` | 32 | float |
 
 ### `0x045C` Client045C
 
@@ -1437,7 +1437,7 @@ These messages wait here until the client feature they belong to is found. This 
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 3 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| `Unknown2` | 32 | float |
 | `Unknown3` | varies | wide string |
 | `Unknown4` | 64 | unsigned |
 | `Unknown5` | 32 | unsigned |
@@ -1596,15 +1596,15 @@ These messages wait here until the client feature they belong to is found. This 
 | `Unknown2` | 2 | unsigned |
 | `Unknown3 count` | 32 | unsigned |
 | `Unknown3` | | array, counted by `Unknown3 count` |
-| `Unknown3[].Unknown0` | 32 | unsigned |
-| `Unknown3[].Unknown1` | 32 | unsigned |
-| `Unknown3[].Unknown2` | 32 | unsigned |
-| `Unknown3[].Unknown3` | 32 | unsigned |
-| `Unknown3[].Unknown4` | 32 | unsigned |
-| `Unknown3[].Unknown5` | 32 | unsigned |
-| `Unknown3[].Unknown6` | 32 | unsigned |
-| `Unknown3[].Unknown7` | 32 | unsigned |
-| `Unknown3[].Unknown8` | 32 | unsigned |
+| `Unknown3[].Unknown0` | 32 | float |
+| `Unknown3[].Unknown1` | 32 | float |
+| `Unknown3[].Unknown2` | 32 | float |
+| `Unknown3[].Unknown3` | 32 | float |
+| `Unknown3[].Unknown4` | 32 | float |
+| `Unknown3[].Unknown5` | 32 | float |
+| `Unknown3[].Unknown6` | 32 | float |
+| `Unknown3[].Unknown7` | 32 | float |
+| `Unknown3[].Unknown8` | 32 | float |
 | `Unknown3[].Unknown9` | 32 | unsigned |
 
 ### `0x081B` Message081B
@@ -1617,9 +1617,9 @@ These messages wait here until the client feature they belong to is found. This 
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
-| `Unknown3` | 32 | unsigned |
-| `Unknown4` | 32 | unsigned |
+| `Unknown2` | 32 | float |
+| `Unknown3` | 32 | float |
+| `Unknown4` | 32 | float |
 | `Unknown5 count` | 32 | unsigned |
 | `Unknown5` | | array, counted by `Unknown5 count` |
 | `Unknown5[]` | 32 | unsigned |

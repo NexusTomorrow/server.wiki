@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6f2136a](https://img.shields.io/badge/dev-6f2136a-6e7781)](https://github.com/NexusTomorrow/server/commit/6f2136a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2be972](https://img.shields.io/badge/dev-f2be972-6e7781)](https://github.com/NexusTomorrow/server/commit/f2be972)
 
 Every message in the Crafting area: its opcode, direction, how far it is verified, and its fields.
 
 This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
 
 > [!NOTE]
-> Generated from the message declarations at dev `6f2136a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `f2be972` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Dormant**: the 16042 client never acts on the message. It never sends the message and does nothing with it when it arrives, so the server never sends or handles it either.
 
@@ -86,7 +86,7 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
 | `Unknown3` | 32 | unsigned |
-| `Unknown4` | 32 | unsigned |
+| `Unknown4` | 32 | float |
 | `Unknown5` | 32 | unsigned |
 
 ### `0x084C` Server084C
@@ -103,7 +103,7 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown0[].Unknown1` | 32 | unsigned |
 | `Unknown0[].Unknown2` | 32 | unsigned |
 | `Unknown0[].Unknown3` | 32 | unsigned |
-| `Unknown0[].Unknown4` | 32 | unsigned |
+| `Unknown0[].Unknown4` | 32 | float |
 | `Unknown0[].Unknown5` | 32 | float |
 | `Unknown0[].Unknown6` | 32 | unsigned |
 
@@ -169,8 +169,8 @@ This area groups messages by the client feature they belong to; a message may si
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| `Unknown1` | 32 | float |
+| `Unknown2` | 32 | float |
 
 ### `0x0856` Server0856
 
