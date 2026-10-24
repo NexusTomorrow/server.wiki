@@ -1,4 +1,4 @@
-![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b790f35](https://img.shields.io/badge/dev-b790f35-6e7781)](https://github.com/NexusTomorrow/server/commit/b790f35) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40086096371)
+![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cbd245](https://img.shields.io/badge/dev-5cbd245-6e7781)](https://github.com/NexusTomorrow/server/commit/5cbd245) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40087954328)
 
 The design the codec was built to, build step 2 on the [Roadmap](Roadmap), and the record of how it was built: the conversion from the old message models, the order of the work, and the facts check's counts along the way. What's built is on [Codec](Codec) and its reference pages.
 

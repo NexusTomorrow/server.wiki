@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b790f35](https://img.shields.io/badge/dev-b790f35-6e7781)](https://github.com/NexusTomorrow/server/commit/b790f35)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cbd245](https://img.shields.io/badge/dev-5cbd245-6e7781)](https://github.com/NexusTomorrow/server/commit/5cbd245)
 
 Every message in the WorldEntry area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `b790f35` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `5cbd245` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -77,14 +77,14 @@ The settings of the world the client is entering.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x00F1` | to client | fields | |
+| `0x00F1` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Difficulty` | 2 | unsigned | The world's difficulty, as the client's interface shows it. Until this message arrives the client holds 2. |
-| `PrimeLevel` | 32 | unsigned | The world's prime level, as the client's interface shows it. |
-| `Flags` | 8 | unsigned | Flags. Bit 0: the world scales the player's level, as the client's interface shows it. Bits 2 and 3 each make the client run a delayed effect once it has entered the world, when `WorldEntryComplete` arrives. The client reads no other bit. |
-| `MovementInterval` | 32 | unsigned | The period, in milliseconds, of the client's movement timer, from which the client sends the movement of the unit it moves (`ClientMovement`). The client clamps it to 25 to 1,000. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Difficulty` | 2 | unsigned |
+| `PrimeLevel` | 32 | unsigned |
+| `Flags` | 8 | unsigned |
+| `MovementInterval` | 32 | unsigned |
 
 Taken in any state, after `EnterWorld`, which clears the difficulty and the readiness this message grants. On arrival the client sends `0x00D5` and `0x063B`. The client needs it to finish entering the world: it sends `WorldReady` only after it.
 

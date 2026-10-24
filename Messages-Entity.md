@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b790f35](https://img.shields.io/badge/dev-b790f35-6e7781)](https://github.com/NexusTomorrow/server/commit/b790f35)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cbd245](https://img.shields.io/badge/dev-5cbd245-6e7781)](https://github.com/NexusTomorrow/server/commit/5cbd245)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `b790f35` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `5cbd245` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -492,23 +492,23 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0` | | the fields below |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Unknown0` | 32 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
-| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Absorption` | 32 | unsigned |
-| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Shield` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Unknown2` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Unknown3` | 32 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Amount` | 32 | unsigned |
-| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Excess` | 32 | unsigned |
-| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.GlanceAmount` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Unknown5` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Unknown6` | 32 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.TargetKilled` | 1 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.CombatResult` | 4 | unsigned |
-| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.DamageType` | 3 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Unknown9` | 3 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits count` | 8 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits` | | array, counted by `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits count` |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown0` | 32 | unsigned |
-| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Amount` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown1` | 32 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown2` | 32 | unsigned |
-| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Absorption` | 32 | unsigned |
-| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Shield` | 32 | unsigned |
-| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].GlanceAmount` | 32 | unsigned |
-| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Overkill` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown3` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown4` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown5` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown6` | 32 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown7` | 3 | unsigned |
 | `Spells[].Unknown6 count` | 8 | unsigned |
 | `Spells[].Unknown6` | | array, counted by `Spells[].Unknown6 count` |

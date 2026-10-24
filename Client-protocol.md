@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 4f5f579](https://img.shields.io/badge/dev-4f5f579-6e7781)](https://github.com/NexusTomorrow/server/commit/4f5f579) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40085201298)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cbd245](https://img.shields.io/badge/dev-5cbd245-6e7781)](https://github.com/NexusTomorrow/server/commit/5cbd245) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40087954328)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area: pregame's are on [Messages-Pregame](Messages-Pregame), and world entry's on [Messages-WorldEntry](Messages-WorldEntry), [Messages-Entity](Messages-Entity), [Messages-Movement](Messages-Movement) and [Messages-PlayerPath](Messages-PlayerPath).
 
@@ -110,7 +110,7 @@ Each answer is taken only while its request is pending.
 | **`DeletedCharacterList`** | `0x0116` | The account's deleted characters |
 | **`CreationLevelLimit`** | `0x0036` | A level that limits the creation options the client offers |
 | **`SubscriptionState`** | `0x033D` | The account's subscription state |
-| **`CharacterDisabled`** | `0x00E7` | Marks one listed character disabled or enabled; in the world the client ignores it |
+| **`CharacterDisabled`** | `0x00E7` | Names one character of the list on character select; in the world the client ignores it |
 | **`LoginQueueStatus`**, **`LoginQueueFinished`** | `0x0717`, `0x0715` | The login queue's progress and its end |
 | **`RealmAnnouncement`** | `0x03E1` | A realm-wide announcement, taken on every screen |
 | **`PtrCopyQueued`** | `0x06EA` | A copy of a character to the test realm was queued |
@@ -122,7 +122,7 @@ While the client sits on character select or realm select, it sends `PregameKeep
 1. From character select, the client asks for the realm list with `RealmListRequest` (`0x07A4`), and realm select takes over the connection. The server answers with `RealmList` (`0x0761`), which also carries the realm notices.
 2. The player's choice goes back as `RealmChoice` (`0x07DF`).
    - **The current realm:** the client carries on in character select without waiting.
-   - **Another realm:** the server answers with `RealmRedirect` (`0x07A1`): the new world server, a session key and the realm's details. The client connects there and waits for its greeting, as in the hand-off above.
+   - **Another realm:** the server answers with `RealmRedirect` (`0x07A1`): a session key and the realm's details. Which of its values names the world server to connect to isn't established yet.
 
 **Transfers.** While the subscription hasn't expired, the client can ask which realms a character could move to with `TransferDestinationsRequest` (`0x03EE`). The answer is `TransferDestinationList` (`0x0862`), and a transfer's outcome comes back as `RealmTransferResult` (`0x0765`).
 
@@ -168,7 +168,7 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 
 | Message | Opcode | Taken on | The client |
 |---|---|---|---|
-| **`Kicked`** | `0x036A` | Character select, realm select and in the world | Drops its connections and shows the reason |
+| **`Kicked`** | `0x036A` | Character select, realm select and in the world | Drops its connections and shows a message |
 | **`WorldLogout`** | `0x0594` | In the world only; the pregame screens drop it | Ends the session: back to character select on the same connection, or a disconnect message, as the message says |
 
 ## Vocabulary
@@ -186,8 +186,8 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 
 | Part | Basis |
 |---|---|
-| **Every message named here but `CharacterList`, `UnitCreate`, `PlayerState`, `ClientMovement`, `UnitMovement` and `LogoutCountdown`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
-| **`CharacterList` (`0x0117`), `UnitCreate` (`0x0262`), `PlayerState` (`0x025E`), `ClientMovement` (`0x0637`), `UnitMovement` (`0x0638`) and `LogoutCountdown` (`0x0092`)** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields. The server may send the five it sends once every member it sets is verified, and handle the client's `ClientMovement` once every member its handler reads is |
+| **Every message named here but those in the next row** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
+| **`CharacterList`, `CharacterDeleteResult`, `DeletedCharacterList`, `SubscriptionState`, `CharacterDisabled`, `LoginQueueStatus`, `RealmList`, `RealmRedirect`, `TransferDestinationsRequest`, `TransferDestinationList`, `RealmTransferResult`, `Kicked`, `UnitCreate`, `PlayerState`, `WorldSettings`, `ClientMovement`, `UnitMovement` and `LogoutCountdown`** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields. The server may send one once every member it sets is verified, and handle the client's `ClientMovement` once every member its handler reads is |
 | **The order and the conditions on each step** | Established from the client, and seen with the real client against our own server from login through entering the world, moving and logging out |
 | **Sign-on** | Our own server's, and a real client signs on through it; a text exchange, outside the audit |
 | **The conversation from login to logging out** | Seen with the real client against our own server: logging in, character select and creation, entering the world, moving, logging out and exiting |

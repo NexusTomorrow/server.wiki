@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b790f35](https://img.shields.io/badge/dev-b790f35-6e7781)](https://github.com/NexusTomorrow/server/commit/b790f35)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cbd245](https://img.shields.io/badge/dev-5cbd245-6e7781)](https://github.com/NexusTomorrow/server/commit/5cbd245)
 
 Every message in the Pregame area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `b790f35` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `5cbd245` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Dormant**: the 16042 client never acts on the message. It never sends the message and does nothing with it when it arrives, so the server never sends or handles it either.
 
@@ -87,27 +87,27 @@ The answer to `CharacterDelete`.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x00E6` | to client | fields | |
+| `0x00E6` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Result` | 6 | unsigned | The result. 0 means the character was deleted: the client removes it from its list. The interface has a message of its own for 2 (the character leads a guild) and 42 (the character is online), and a general message for the rest. |
-| `Count` | 32 | unsigned | A number the interface puts into result 2's message; it reads it for no other result. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Result` | 6 | unsigned |
+| `Unknown1` | 32 | unsigned |
 
 Taken only while a deletion is pending.
 
 ### `0x00E7` CharacterDisabled
 
-Marks one listed character disabled or enabled on character select.
+Names one character of the list on character select.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x00E7` | to client | fields | |
+| `0x00E7` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `CharacterId` | 64 | unsigned | The character, as listed in the character list (0x0117). |
-| `Disabled` | 1 | unsigned | Whether the character is disabled; the client keeps the flag with the character and shows it. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `CharacterId` | 64 | unsigned |
+| `Unknown1` | 1 | unsigned |
 
 Taken on character select, which ignores a character the list does not hold. In the world the client receives it and ignores it.
 
@@ -117,24 +117,24 @@ The account's deleted characters, kept for the character-select interface to loo
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0116` | to client | fields | |
+| `0x0116` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Characters count` | 32 | unsigned | |
-| `Characters` | | array, counted by `Characters count` | The deleted characters. |
-| `Characters[].Unknown0` | 64 | unsigned | The client gives this value no meaning. |
-| `Characters[].Unknown1` | 32 | unsigned | The client gives this value no meaning. |
-| `Characters[].Name` | varies | wide string | The character's name. |
-| `Characters[].Level` | 32 | unsigned | The character's level. |
-| `Characters[].ClassId` | 14 | unsigned | The character's class id. |
-| `Characters[].RaceId` | 14 | unsigned | The character's race id. |
-| `Characters[].GenderId` | 2 | unsigned | The character's gender id. |
-| `Characters[].FactionId` | 14 | unsigned | The character's faction id. |
-| `Characters[].PathId` | 3 | unsigned | The character's path id. |
-| `Characters[].WorldId` | 15 | unsigned | The world the character was in. |
-| `Characters[].WorldZoneId` | 15 | unsigned | The zone the character was in, as a world zone id. |
-| `Characters[].Unknown11` | 32 | float | The client gives this value no meaning. It hands it to its interface as the character's purge date. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Characters count` | 32 | unsigned |
+| `Characters` | | array, counted by `Characters count` |
+| `Characters[].Unknown0` | 64 | unsigned |
+| `Characters[].Unknown1` | 32 | unsigned |
+| `Characters[].Unknown2` | varies | wide string |
+| `Characters[].Unknown3` | 32 | unsigned |
+| `Characters[].Unknown4` | 14 | unsigned |
+| `Characters[].Unknown5` | 14 | unsigned |
+| `Characters[].Unknown6` | 2 | unsigned |
+| `Characters[].Unknown7` | 14 | unsigned |
+| `Characters[].Unknown8` | 3 | unsigned |
+| `Characters[].Unknown9` | 15 | unsigned |
+| `Characters[].Unknown10` | 15 | unsigned |
+| `Characters[].Unknown11` | 32 | float |
 
 Taken while character select is active; the client replaces the list it holds and raises nothing. No interface script looks the list up.
 
@@ -190,7 +190,7 @@ The account's characters and its character creation options, the answer to `Char
 | `Characters[].Bones count` | 32 | unsigned |
 | `Characters[].Bones` | | array, counted by `Characters[].Bones count` |
 | `Characters[].Bones[]` | 32 | float |
-| `Characters[].LastLoggedOutDays` | 32 | float |
+| `Characters[].Unknown23` | 32 | unsigned |
 | `OfferedCreationIds count` | 32 | unsigned |
 | `OfferedCreationIds` | | array, counted by `OfferedCreationIds count` |
 | `OfferedCreationIds[]` | 32 | unsigned |
@@ -201,7 +201,7 @@ The account's characters and its character creation options, the answer to `Char
 | `Removal` | | the fields below |
 | `Removal.RealmId` | 14 | unsigned |
 | `Removal.Id` | 64 | unsigned |
-| `RemovalTime` | 32 | unsigned |
+| `Unknown6` | 32 | unsigned |
 | `Unknown7` | 32 | unsigned |
 | `Unknown8` | 32 | unsigned |
 | `Unknown9` | 32 | unsigned |
@@ -246,13 +246,13 @@ The account's subscription state.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x033D` | to client | fields | |
+| `0x033D` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `TransferFlags` | 32 | unsigned | Bit 0 set makes the interface offer a free realm transfer; the client reads no other bit. |
-| `Expired` | 1 | unsigned | Whether the subscription has expired. While it has, the client refuses to create, delete, rename or select characters and to ask for transfer destinations. |
-| `GameTimeHours` | 32 | float | The game time left, in hours. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `TransferFlags` | 32 | unsigned |
+| `Expired` | 1 | unsigned |
+| `Unknown2` | 32 | unsigned |
 
 ### `0x036A` Kicked
 
@@ -260,13 +260,13 @@ The server ends the player's session.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x036A` | to client | fields | |
+| `0x036A` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Reason` | 5 | unsigned | Why the session ended: 6, 7, 8, 12, 15, 16, 19 and 20 each have a message of their own, any other value a general message. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 5 | unsigned |
 
-Taken on character select, realm select and in the world: the client drops its connections and shows the reason's message.
+Taken on character select, realm select and in the world: the client drops its connections and shows a message.
 
 ### `0x03DB` RealmHandoff
 
@@ -406,13 +406,13 @@ The login queue's status, which the client passes to the character-select interf
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0717` | to client | fields | |
+| `0x0717` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Position` | 32 | unsigned | The player's place in the queue, shown as a number. |
-| `WaitSeconds` | 32 | unsigned | The expected wait, in seconds. |
-| `ShowNotice` | 1 | unsigned | Whether the interface shows an extra notice in its queue window. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 32 | unsigned |
+| `Unknown1` | 32 | unsigned |
+| `Unknown2` | 1 | unsigned |
 
 Taken while character select is active; realm select drops it.
 
@@ -441,45 +441,45 @@ The outcome of a realm transfer, which the client hands to the character-select 
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0765` | to client | fields | |
+| `0x0765` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Result` | 6 | unsigned | The result. 21 means the transfer went through, and the interface treats every other value as an error. It has a message of its own for 20 to 33, 47, 48, 51 and 55. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 6 | unsigned |
 
 ### `0x07A1` RealmRedirect
 
-The server's answer to a `RealmChoice` of another realm: its world server, the session key and the realm's details.
+The server's answer to a `RealmChoice` of another realm: the session key and the realm's details.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x07A1` | to client | fields | |
+| `0x07A1` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Unknown0` | 32 | unsigned | The client gives this value no meaning. |
-| `SessionKey` | | the fields below | The session key, in the GUID layout. The client sends it back in `WorldHello` on the new connection and derives that connection's key from it. |
-| `SessionKey.Data1` | 32 | signed | The first 32 bits. |
-| `SessionKey.Data2` | 16 | signed | The next 16 bits. |
-| `SessionKey.Data3` | 16 | signed | The 16 bits after those. |
-| `SessionKey.Data4[0]` | 8 | unsigned | The last eight bytes, in order. |
-| `SessionKey.Data4[1]` | 8 | unsigned | |
-| `SessionKey.Data4[2]` | 8 | unsigned | |
-| `SessionKey.Data4[3]` | 8 | unsigned | |
-| `SessionKey.Data4[4]` | 8 | unsigned | |
-| `SessionKey.Data4[5]` | 8 | unsigned | |
-| `SessionKey.Data4[6]` | 8 | unsigned | |
-| `SessionKey.Data4[7]` | 8 | unsigned | |
-| `Gateway` | | the fields below | The realm's world server. |
-| `Gateway.Address` | 32 | unsigned | The IPv4 address as a host-order integer: a.b.c.d is (a << 24) \| (b << 16) \| (c << 8) \| d. |
-| `Gateway.Port` | 16 | unsigned | The TCP port. |
-| `Unknown3` | 1 | unsigned | The client gives this value no meaning. |
-| `RealmName` | varies | wide string | The realm's name; the client keeps it and names its settings file for the realm with it. |
-| `RealmFlags` | 32 | unsigned | The realm's flags. Bit 4 set means the realm keeps characters to one faction; the client tests no other bit. |
-| `PvpType` | 2 | unsigned | The realm's PvP type: 0 PvE, 1 PvP. The interface treats any other value as PvE. |
-| `NoteTextId` | 21 | unsigned | A note about the realm, as an id in the client's text table; 0 means none. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 32 | unsigned |
+| `SessionKey` | | the fields below |
+| `SessionKey.Data1` | 32 | signed |
+| `SessionKey.Data2` | 16 | signed |
+| `SessionKey.Data3` | 16 | signed |
+| `SessionKey.Data4[0]` | 8 | unsigned |
+| `SessionKey.Data4[1]` | 8 | unsigned |
+| `SessionKey.Data4[2]` | 8 | unsigned |
+| `SessionKey.Data4[3]` | 8 | unsigned |
+| `SessionKey.Data4[4]` | 8 | unsigned |
+| `SessionKey.Data4[5]` | 8 | unsigned |
+| `SessionKey.Data4[6]` | 8 | unsigned |
+| `SessionKey.Data4[7]` | 8 | unsigned |
+| `Unknown2` | | the fields below |
+| `Unknown2.Unknown0` | 32 | unsigned |
+| `Unknown2.Unknown1` | 16 | unsigned |
+| `Unknown3` | 1 | unsigned |
+| `RealmName` | varies | wide string |
+| `RealmFlags` | 32 | unsigned |
+| `PvpType` | 2 | unsigned |
+| `NoteTextId` | 21 | unsigned |
 
-Taken on the realm-select connection. The client connects to `Gateway` and waits there for `ServerHello`.
+Taken on the realm-select connection.
 
 ## Client to server
 
@@ -569,11 +569,11 @@ Asks for the realms a character could transfer to.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x03EE` | to server | fields | |
+| `0x03EE` | to server | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Paid` | 1 | unsigned | True when the player asks from the interface's paid transfer, false from its free transfer. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 1 | unsigned |
 
 The client sends it only while the account's subscription has not expired (`SubscriptionState`); the answer is `TransferDestinationList`.
 
@@ -803,54 +803,54 @@ The realm-select screen's list of realms, and the realm notices.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0761` | both ways | fields | |
+| `0x0761` | both ways | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Unknown0` | 64 | unsigned | The client gives this value no meaning. |
-| `Realms count` | 32 | unsigned | |
-| `Realms` | | array, counted by `Realms count` | The realms. The client replaces its list with these. |
-| `Realms[].RealmId` | 32 | unsigned | The realm's id; `RealmChoice` names a realm by it. |
-| `Realms[].Name` | varies | wide string | The realm's name, shown to the player. |
-| `Realms[].NoteTextId` | 32 | unsigned | A note about the realm, as an id in the client's text table, shown to the player. |
-| `Realms[].Flags` | 32 | unsigned | The realm's flags. Bit 4 set means the realm keeps characters to one faction; bit 0 marks the realm the client picks when it selects one on its own. The client tests no other bit. |
-| `Realms[].PvpType` | 2 | unsigned | The realm's PvP type: 0 PvE, 1 PvP. The interface treats any other value as PvE. |
-| `Realms[].Status` | 3 | unsigned | The realm's status: 0 unknown, 1 offline, 2 down, 3 on standby, 4 up. The interface shows any other value as unknown. |
-| `Realms[].Population` | 3 | unsigned | The realm's population: 0 low, 1 medium, 2 high, 3 full. The interface labels no other value. |
-| `Realms[].Unknown7` | 32 | unsigned | The client gives this value no meaning. |
-| `Realms[].Unknown8[0]` | 8 | unsigned | The client gives this value no meaning. |
-| `Realms[].Unknown8[1]` | 8 | unsigned | |
-| `Realms[].Unknown8[2]` | 8 | unsigned | |
-| `Realms[].Unknown8[3]` | 8 | unsigned | |
-| `Realms[].Unknown8[4]` | 8 | unsigned | |
-| `Realms[].Unknown8[5]` | 8 | unsigned | |
-| `Realms[].Unknown8[6]` | 8 | unsigned | |
-| `Realms[].Unknown8[7]` | 8 | unsigned | |
-| `Realms[].Unknown8[8]` | 8 | unsigned | |
-| `Realms[].Unknown8[9]` | 8 | unsigned | |
-| `Realms[].Unknown8[10]` | 8 | unsigned | |
-| `Realms[].Unknown8[11]` | 8 | unsigned | |
-| `Realms[].Unknown8[12]` | 8 | unsigned | |
-| `Realms[].Unknown8[13]` | 8 | unsigned | |
-| `Realms[].Unknown8[14]` | 8 | unsigned | |
-| `Realms[].Unknown8[15]` | 8 | unsigned | |
-| `Realms[].Summary` | | the fields below | Values the client shows with the realm. |
-| `Realms[].Summary.Unknown0` | 14 | unsigned | The client gives this value no meaning. |
-| `Realms[].Summary.Count` | 32 | unsigned | A count the client shows with the realm. |
-| `Realms[].Summary.LastPlayed` | varies | wide string | A character name the client shows as last played on the realm, when present. |
-| `Realms[].Summary.Unknown3` | 64 | unsigned | The client gives this value no meaning. |
-| `Realms[].Unknown10` | 16 | unsigned | The client gives this value no meaning. |
-| `Realms[].Unknown11` | 16 | unsigned | The client gives this value no meaning. |
-| `Realms[].Unknown12` | 16 | unsigned | The client gives this value no meaning. |
-| `Realms[].Unknown13` | 16 | unsigned | The client gives this value no meaning. |
-| `Notices count` | 32 | unsigned | |
-| `Notices` | | array, counted by `Notices count` | The realm notices. The client replaces the ones it holds with these. |
-| `Notices[].Unknown0` | 32 | unsigned | The client gives this value no meaning. |
-| `Notices[].Translations count` | 8 | unsigned | |
-| `Notices[].Translations` | | array, counted by `Notices[].Translations count` | The notice's text per language: the client shows the string at its language id less one (the id its Language table gives the language), and the first string when that one is empty. It does not check that index against the notice's own string count, and the ids are not consecutive, so every notice carries strings through the highest language id less one, with any string at an index no language uses. |
-| `Notices[].Translations[]` | varies | wide string | |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 64 | unsigned |
+| `Realms count` | 32 | unsigned |
+| `Realms` | | array, counted by `Realms count` |
+| `Realms[].RealmId` | 32 | unsigned |
+| `Realms[].Name` | varies | wide string |
+| `Realms[].NoteTextId` | 32 | unsigned |
+| `Realms[].Unknown3` | 32 | unsigned |
+| `Realms[].PvpType` | 2 | unsigned |
+| `Realms[].Status` | 3 | unsigned |
+| `Realms[].Population` | 3 | unsigned |
+| `Realms[].Unknown7` | 32 | unsigned |
+| `Realms[].Unknown8[0]` | 8 | unsigned |
+| `Realms[].Unknown8[1]` | 8 | unsigned |
+| `Realms[].Unknown8[2]` | 8 | unsigned |
+| `Realms[].Unknown8[3]` | 8 | unsigned |
+| `Realms[].Unknown8[4]` | 8 | unsigned |
+| `Realms[].Unknown8[5]` | 8 | unsigned |
+| `Realms[].Unknown8[6]` | 8 | unsigned |
+| `Realms[].Unknown8[7]` | 8 | unsigned |
+| `Realms[].Unknown8[8]` | 8 | unsigned |
+| `Realms[].Unknown8[9]` | 8 | unsigned |
+| `Realms[].Unknown8[10]` | 8 | unsigned |
+| `Realms[].Unknown8[11]` | 8 | unsigned |
+| `Realms[].Unknown8[12]` | 8 | unsigned |
+| `Realms[].Unknown8[13]` | 8 | unsigned |
+| `Realms[].Unknown8[14]` | 8 | unsigned |
+| `Realms[].Unknown8[15]` | 8 | unsigned |
+| `Realms[].Summary` | | the fields below |
+| `Realms[].Summary.Unknown0` | 14 | unsigned |
+| `Realms[].Summary.Count` | 32 | unsigned |
+| `Realms[].Summary.LastPlayed` | varies | wide string |
+| `Realms[].Summary.Unknown3` | 64 | unsigned |
+| `Realms[].Unknown10` | 16 | unsigned |
+| `Realms[].Unknown11` | 16 | unsigned |
+| `Realms[].Unknown12` | 16 | unsigned |
+| `Realms[].Unknown13` | 16 | unsigned |
+| `Notices count` | 32 | unsigned |
+| `Notices` | | array, counted by `Notices count` |
+| `Notices[].Unknown0` | 32 | unsigned |
+| `Notices[].Translations count` | 8 | unsigned |
+| `Notices[].Translations` | | array, counted by `Notices[].Translations count` |
+| `Notices[].Translations[]` | varies | wide string |
 
-The client registers a writer for it as well. When a client-side switch is set, the client selects a realm from the list on its own: the first whose `Flags` has bit 0 set, else the first.
+The client registers a writer for it as well.
 
 ### `0x0862` TransferDestinationList
 
@@ -858,46 +858,46 @@ The realms a character may transfer to, the answer to `TransferDestinationsReque
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0862` | both ways | fields | |
+| `0x0862` | both ways | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Destinations count` | 32 | unsigned | |
-| `Destinations` | | array, counted by `Destinations count` | The realms. |
-| `Destinations[].RealmId` | 32 | unsigned | The realm's id; `RealmChoice` names a realm by it. |
-| `Destinations[].Name` | varies | wide string | The realm's name, shown to the player. |
-| `Destinations[].NoteTextId` | 32 | unsigned | A note about the realm, as an id in the client's text table, shown to the player. |
-| `Destinations[].Flags` | 32 | unsigned | The realm's flags. Bit 4 set means the realm keeps characters to one faction; bit 0 marks the realm the client picks when it selects one on its own. The client tests no other bit. |
-| `Destinations[].PvpType` | 2 | unsigned | The realm's PvP type: 0 PvE, 1 PvP. The interface treats any other value as PvE. |
-| `Destinations[].Status` | 3 | unsigned | The realm's status: 0 unknown, 1 offline, 2 down, 3 on standby, 4 up. The interface shows any other value as unknown. |
-| `Destinations[].Population` | 3 | unsigned | The realm's population: 0 low, 1 medium, 2 high, 3 full. The interface labels no other value. |
-| `Destinations[].Unknown7` | 32 | unsigned | The client gives this value no meaning. |
-| `Destinations[].Unknown8[0]` | 8 | unsigned | The client gives this value no meaning. |
-| `Destinations[].Unknown8[1]` | 8 | unsigned | |
-| `Destinations[].Unknown8[2]` | 8 | unsigned | |
-| `Destinations[].Unknown8[3]` | 8 | unsigned | |
-| `Destinations[].Unknown8[4]` | 8 | unsigned | |
-| `Destinations[].Unknown8[5]` | 8 | unsigned | |
-| `Destinations[].Unknown8[6]` | 8 | unsigned | |
-| `Destinations[].Unknown8[7]` | 8 | unsigned | |
-| `Destinations[].Unknown8[8]` | 8 | unsigned | |
-| `Destinations[].Unknown8[9]` | 8 | unsigned | |
-| `Destinations[].Unknown8[10]` | 8 | unsigned | |
-| `Destinations[].Unknown8[11]` | 8 | unsigned | |
-| `Destinations[].Unknown8[12]` | 8 | unsigned | |
-| `Destinations[].Unknown8[13]` | 8 | unsigned | |
-| `Destinations[].Unknown8[14]` | 8 | unsigned | |
-| `Destinations[].Unknown8[15]` | 8 | unsigned | |
-| `Destinations[].Summary` | | the fields below | Values the client shows with the realm. |
-| `Destinations[].Summary.Unknown0` | 14 | unsigned | The client gives this value no meaning. |
-| `Destinations[].Summary.Count` | 32 | unsigned | A count the client shows with the realm. |
-| `Destinations[].Summary.LastPlayed` | varies | wide string | A character name the client shows as last played on the realm, when present. |
-| `Destinations[].Summary.Unknown3` | 64 | unsigned | The client gives this value no meaning. |
-| `Destinations[].Unknown10` | 16 | unsigned | The client gives this value no meaning. |
-| `Destinations[].Unknown11` | 16 | unsigned | The client gives this value no meaning. |
-| `Destinations[].Unknown12` | 16 | unsigned | The client gives this value no meaning. |
-| `Destinations[].Unknown13` | 16 | unsigned | The client gives this value no meaning. |
-| `Destinations[].IsFree` | 1 | unsigned | Whether the transfer to this realm is free; the interface leaves such realms out of its paid-transfer list. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Destinations count` | 32 | unsigned |
+| `Destinations` | | array, counted by `Destinations count` |
+| `Destinations[].RealmId` | 32 | unsigned |
+| `Destinations[].Name` | varies | wide string |
+| `Destinations[].NoteTextId` | 32 | unsigned |
+| `Destinations[].Unknown3` | 32 | unsigned |
+| `Destinations[].PvpType` | 2 | unsigned |
+| `Destinations[].Status` | 3 | unsigned |
+| `Destinations[].Population` | 3 | unsigned |
+| `Destinations[].Unknown7` | 32 | unsigned |
+| `Destinations[].Unknown8[0]` | 8 | unsigned |
+| `Destinations[].Unknown8[1]` | 8 | unsigned |
+| `Destinations[].Unknown8[2]` | 8 | unsigned |
+| `Destinations[].Unknown8[3]` | 8 | unsigned |
+| `Destinations[].Unknown8[4]` | 8 | unsigned |
+| `Destinations[].Unknown8[5]` | 8 | unsigned |
+| `Destinations[].Unknown8[6]` | 8 | unsigned |
+| `Destinations[].Unknown8[7]` | 8 | unsigned |
+| `Destinations[].Unknown8[8]` | 8 | unsigned |
+| `Destinations[].Unknown8[9]` | 8 | unsigned |
+| `Destinations[].Unknown8[10]` | 8 | unsigned |
+| `Destinations[].Unknown8[11]` | 8 | unsigned |
+| `Destinations[].Unknown8[12]` | 8 | unsigned |
+| `Destinations[].Unknown8[13]` | 8 | unsigned |
+| `Destinations[].Unknown8[14]` | 8 | unsigned |
+| `Destinations[].Unknown8[15]` | 8 | unsigned |
+| `Destinations[].Summary` | | the fields below |
+| `Destinations[].Summary.Unknown0` | 14 | unsigned |
+| `Destinations[].Summary.Count` | 32 | unsigned |
+| `Destinations[].Summary.LastPlayed` | varies | wide string |
+| `Destinations[].Summary.Unknown3` | 64 | unsigned |
+| `Destinations[].Unknown10` | 16 | unsigned |
+| `Destinations[].Unknown11` | 16 | unsigned |
+| `Destinations[].Unknown12` | 16 | unsigned |
+| `Destinations[].Unknown13` | 16 | unsigned |
+| `Destinations[].Unknown14` | 1 | unsigned |
 
 The client registers a writer for it as well.
 

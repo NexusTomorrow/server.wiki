@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 1ac55c2](https://img.shields.io/badge/dev-1ac55c2-6e7781)](https://github.com/NexusTomorrow/server/commit/1ac55c2) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40067297738)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cbd245](https://img.shields.io/badge/dev-5cbd245-6e7781)](https://github.com/NexusTomorrow/server/commit/5cbd245) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40087954328)
 
 The account owner: who may play and who is playing. It holds game tokens, session keys, the sessions in the world, and the suspensions changed while the server runs. How it fits the server is on [Owners](Owners).
 
@@ -26,7 +26,7 @@ Admin changes arrive from the [command layer](Command-layer): creating an accoun
 
 ## Known edges
 
-- Every login refusal sends the client's general result, and a kick sends reason 0, until the numbered ones are verified.
+- Every login refusal sends the client's general result, and a kick sends its one value at 0, until what they carry is verified.
 - An expired token stays counted until the next token is issued or redeemed.
 - The echo value is random, while the client takes it as the player's account id, the id it matches against the account friend messages to recognize its own account.
 

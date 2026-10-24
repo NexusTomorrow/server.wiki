@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781)
 
 The design for what's still to build in the gateway: the opcode table's full shape, the limits beyond each opcode's own, the world's flush, and the operations sink. Step 3's first and second stages built the connections, sign-on, the gate, tagged routing to the maps and the gates by verified members, described on [Gateway](Gateway) and its references; this page holds the rest, and [Roadmap](Roadmap) says how far it has got.
 
@@ -48,4 +48,4 @@ None recorded for what's left. The gateway's rejected ideas are on [Gateway](Gat
 
 ## Open questions
 
-- What the `LoginDenied` (`0x063D`) and `Kicked` (`0x036A`) values mean beyond the general ones; until they're read, the gateway sends the general one.
+- What the `LoginDenied` (`0x063D`) values mean beyond the general one, and what `Kicked` (`0x036A`) carries; until they're read, the gateway sends `LoginDenied`'s general value and `Kicked` with its value at its default.
