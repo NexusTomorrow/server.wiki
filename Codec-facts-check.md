@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2be972](https://img.shields.io/badge/dev-f2be972-6e7781)](https://github.com/NexusTomorrow/server/commit/f2be972) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40122056833)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 18cf1ed](https://img.shields.io/badge/dev-18cf1ed-6e7781)](https://github.com/NexusTomorrow/server/commit/18cf1ed) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40130741824)
 
 The client facts table and the check that holds every declaration to it: the table's format, how two layouts are compared, how a disagreement is pinned, and where the check stands. Why the codec is checked this way is on [Codec](Codec).
 
@@ -6,7 +6,7 @@ The client facts table and the check that holds every declaration to it: the tab
 
 ### Rows
 
-One JSON Lines row per wire opcode, 1,119 rows: 366 client to server, 718 server to client and 35 both ways. A row holds the direction, and for each side whether the layout is fixed or computed, its total bits on the empty path, its field widths in order, where its computed parts (strings, arrays, unions, blobs) sit, and the client's full layout in the [layout tree](Codec-layout-tree) notation, each field the client reads as an IEEE float marked `f`. The widths are taken from the tree, so where the client copies raw bytes they're bytes:
+One JSON Lines row per wire opcode, 1,119 rows: 366 client to server, 718 server to client and 35 both ways. A row holds the direction, and for each side whether the layout is fixed or computed, its total bits on the empty path, its field widths in order, where its computed parts (strings, arrays, unions, blobs) sit, and the client's full layout in the [layout tree](Codec-layout-tree) notation, each field the client reads as a signed integer, an IEEE float or a packed float marked `s`, `f` or `h`. The widths are taken from the tree, so where the client copies raw bytes they're bytes:
 
 ```json
 {"op":154,"dir":"c2s","c2s":{"kind":"fixed","bits":81,"widths":[32,16,32,1],"tree":"32 16 32 1"}}
@@ -23,6 +23,8 @@ One JSON Lines row per wire opcode, 1,119 rows: 366 client to server, 718 server
 | **`rows`** | `1119` |
 | **`sides_without_tree`** | `3`: the client envelopes `ClientEnvelope` (`0x0244`), `NestedMessage` (`0x025C`) and `TaggedMessage` (`0x038C`), checked on the empty path |
 | **`float_fields`** | `417` server to client and `224` client to server: the fields the client reads as IEEE floats |
+| **`half_fields`** | `0` server to client: the fields the client reads as packed floats |
+| **`signed_fields`** | `4` server to client: the fields the client reads as signed integers |
 
 The table is our own numbers, public beside the codec, so public CI checks it with no client data. It holds for both the 64-bit and the 32-bit client of build 16042, whose trees agree on 1,145 of the 1,154 sides. Six, all envelopes, can't be compared between the two, and three differ: in each, the 32-bit client also accepts two selector values far outside the range, and in `0x098B` one arm differs as well, settled when its area is read.
 
@@ -48,16 +50,16 @@ Every declared message's full tree is compared with the client's, node by node. 
 
 **A message marked `[LayoutConfirmed]` agrees with the client facts on every side it travels,** field for field, with no split of one field into several but a settled one, and no pinned disagreement on it, and the facts give a layout for each of those sides. The marker check fails otherwise, so a confirmed layout can't drift from the table. The marked messages read "layout confirmed" in the Mark column on [Messages](Messages).
 
-### Floats
+### Encodings
 
-**A field the client reads as an IEEE float has to be one in the declaration.** The client facts mark only those fields, `f` in the tree, so a declaration that reads a marked field as an integer disagrees, while an unmarked field says nothing against any encoding the declaration gives it.
+**A field the client reads as a signed integer, an IEEE float or a packed float has to be read that way in the declaration.** The client facts mark those fields, `s`, `f` or `h` in the tree, so a declaration that reads a marked field otherwise disagrees, while an unmarked field says nothing against any encoding the declaration gives it.
 
 ### What's compared, and what isn't
 
 - For a selector wider than 8 bits, the client facts hold its arms only at 0, 1, 2, 3, `0xFF`, `0x100`, its top bit alone and all ones, so other values aren't compared.
 - A layout that contains itself is reported, not expanded.
 - **It catches** wrong widths, missing or extra fields, wrong enum widths, opcodes swapped between different layouts, fields swapped when their widths differ, and anywhere in a full layout: an array's element, a missing or extra union arm, a string of the wrong kind, a count or selector read from the wrong field.
-- **It can't see** swaps of equal width and encoding, which fields are signed, or meaning. Generated round-trip tests cover every declared message on top of it.
+- **It can't see** swaps of equal width and encoding, or meaning. Generated round-trip tests cover every declared message on top of it.
 
 ## Pins
 
@@ -71,10 +73,10 @@ Each run reports the check on its own lines. In the CI run in the header badge:
 
 | Line | Reads |
 |---|---|
-| **The facts check** | "1119 declared messages: 1104 agree with the client facts; 18 disagreements pinned." |
+| **The facts check** | "1119 declared messages: 1101 agree with the client facts; 21 disagreements pinned." |
 | **The split gate** | "484 messages at fields; 10 layout-confirmed; 3 splits settled." |
 
-Most pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked. No pin names a float: every field the client reads as one is declared as one.
+Most pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked. No pin names a float: every field the client reads as one is declared as one. Three pins name a field the client reads as a signed integer and the declaration as unsigned; each is settled when that field's sign is.
 
 ## Known edges
 

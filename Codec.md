@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 64f6adc](https://img.shields.io/badge/dev-64f6adc-6e7781)](https://github.com/NexusTomorrow/server/commit/64f6adc) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40125194964)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 18cf1ed](https://img.shields.io/badge/dev-18cf1ed-6e7781)](https://github.com/NexusTomorrow/server/commit/18cf1ed) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40130741824)
 
 How the codec works as built: one declaration per message, a source generator that writes each declaration's reader and writer, and a table of the client's own layouts that every declaration is checked against. The facts to look up are on [Codec declarations](Codec-declarations), [Codec layout tree](Codec-layout-tree) and [Codec facts check](Codec-facts-check); every declared message is in the generated [message reference](Messages), how each is checked for what it means is on [Message audit design](Message-audit-design), and how the codec was built is on [Codec design](Codec-design).
 
@@ -23,7 +23,7 @@ flowchart TD
 
 **The generator writes everything else.** From each declaration it writes a reader, a writer, a size, the message's full layout as a tree, and the search the send gate runs for a value set in a member that isn't verified ([Codec declarations](Codec-declarations#verified-members)). Where a list declares the most elements the client holds, the writer refuses more, so the server never sends a list the client would overrun. One registry per assembly, `WireMessages`, holds every message by opcode and direction. The gateway reads and writes messages only through those registries, and the message reference is generated from them. A declaration that breaks a rule gets no code at all, so the build fails at the declaration, never in generated code.
 
-**The client's own layouts check every declaration.** The client facts table holds the full layout of every message the client registers, written as our own numbers. The facts check compares each declaration's tree with the client's, node by node, down to a field the client reads as a float, in public CI with no client data. A disagreement is pinned with its reason, and the list of pins can only shrink.
+**The client's own layouts check every declaration.** The client facts table holds the full layout of every message the client registers, written as our own numbers. The facts check compares each declaration's tree with the client's, node by node, down to how the client reads each field it marks: as a signed integer, a float or a packed float, in public CI with no client data. A disagreement is pinned with its reason, and the list of pins can only shrink.
 
 **How far a message is verified is a separate check.** A declaration records its rung, and the verification check, beside the facts check, holds every message to it. That's the [message audit](Message-audit-design)'s half: the facts check proves a layout, the audit proves what it means.
 
@@ -65,8 +65,8 @@ The codec has no runtime settings. Two things are set at build time: `<HotPath>t
 
 ## Known edges
 
-- 18 disagreements with the client's layouts are pinned, each settled as the [message audit](Message-audit-design) reads its area. [Codec facts check](Codec-facts-check) has the count from the latest run.
-- The facts check can't see a swap of two fields of equal width and encoding, which fields are signed, or meaning; generated round trips and the audit cover those.
+- 21 disagreements with the client's layouts are pinned, each settled as the [message audit](Message-audit-design) reads its area. [Codec facts check](Codec-facts-check) has the count from the latest run.
+- The facts check can't see a swap of two fields of equal width and encoding, or meaning; generated round trips and the audit cover those.
 - Which client fields are signed is settled message by message, as the audit reads each one's fields.
 
 ## Where the code lives

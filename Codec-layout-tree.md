@@ -11,7 +11,7 @@ A tree is a sequence of nodes in wire order, separated by one space. The codec r
 | Text | Node | Empty path |
 |---|---|---|
 | **`32`** | A field of 32 bits, 1 to 64, read as an integer. Selectors and counts are fields too | `32` |
-| **`32s`**, **`32f`**, **`16h`** | A field read as a signed integer, an IEEE float or the client's 16-bit packed float. The client facts mark only the fields the client reads as IEEE floats ([Codec facts check](Codec-facts-check#floats)) | The width alone, `32` |
+| **`32s`**, **`32f`**, **`16h`** | A field read as a signed integer, an IEEE float or the client's 16-bit packed float. The client facts mark the fields the client reads as signed integers, IEEE floats or packed floats ([Codec facts check](Codec-facts-check#encodings)) | The width alone, `32` |
 | **`w`** | A wide string: a 1-bit form flag, a 7 or 15-bit length, then UTF-16 units | `1 7` |
 | **`n`** | A narrow string: the same header, then bytes | `1 7` |
 | **`t`** | A terminated wide string: a 16-bit count including the terminator, then the units | `16 16` written, `16` read |
