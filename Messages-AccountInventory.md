@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 088145a](https://img.shields.io/badge/dev-088145a-6e7781)](https://github.com/NexusTomorrow/server/commit/088145a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
 
 Every message in the AccountInventory area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `088145a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -11,9 +11,9 @@ Every message in the AccountInventory area: its opcode, direction, how far it is
 
 Sets one of the character's entitlements; the client raises CharacterEntitlementUpdate, and prints a chat line when the count rose.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0918` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0918` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -24,9 +24,9 @@ Sets one of the character's entitlements; the client raises CharacterEntitlement
 
 Sets the amounts of the account's currencies; the client raises AccountCurrencyChanged.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0966` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0966` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -39,9 +39,9 @@ Sets the amounts of the account's currencies; the client raises AccountCurrencyC
 
 Sets each listed entitlement; the client raises AccountEntitlementUpdate for each.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0968` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0968` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -54,9 +54,9 @@ Sets each listed entitlement; the client raises AccountEntitlementUpdate for eac
 
 Sets each listed cooldown; the client raises AccountInventoryUpdate.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0969` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0969` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -69,9 +69,9 @@ Sets each listed cooldown; the client raises AccountInventoryUpdate.
 
 Adds an account item to the items in progress. While an item in progress has no currency in its AccountItem row, the client counts a CREDD redemption as in progress.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x096A` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x096A` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -89,9 +89,9 @@ Adds an account item to the items in progress. While an item in progress has no 
 
 Adds account items to the items in progress, as `AccountItemInProgressAdd` adds one.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x096B` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x096B` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -110,9 +110,9 @@ Adds account items to the items in progress, as `AccountItemInProgressAdd` adds 
 
 Removes an account item from the items in progress.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x096C` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x096C` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -123,9 +123,9 @@ Removes an account item from the items in progress.
 
 Adds items to the account's inventory; the client raises AccountInventoryUpdate and AccountItemUpdate.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x096D` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x096D` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -143,9 +143,9 @@ Adds items to the account's inventory; the client raises AccountInventoryUpdate 
 
 Sets the account's login days, the rewards it has had and the premium lockbox key's state; the client raises DailyLoginUpdate.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x096E` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x096E` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -161,9 +161,9 @@ Sets the account's login days, the rewards it has had and the premium lockbox ke
 
 Sets the Omnibits bonus the account has earned this week; the client raises AccountCurrencyChanged.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x096F` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x096F` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -173,9 +173,9 @@ Sets the Omnibits bonus the account has earned this week; the client raises Acco
 
 Reports the result of an account operation; the client raises AccountOperationResults with both values.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0970` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0970` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -186,9 +186,9 @@ Reports the result of an account operation; the client raises AccountOperationRe
 
 Restricts one of the account's privileges for a time; the client raises AccountPrivilegeRestrictionUpdate.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0971` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0971` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -199,9 +199,9 @@ Restricts one of the account's privileges for a time; the client raises AccountP
 
 Sets one of the account's entitlements; the client raises AccountEntitlementUpdate, and prints a chat line when the count rose.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0973` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0973` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -212,9 +212,9 @@ Sets one of the account's entitlements; the client raises AccountEntitlementUpda
 
 Sets one account item cooldown; the client raises AccountInventoryUpdate.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0974` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0974` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -226,9 +226,9 @@ Sets one account item cooldown; the client raises AccountInventoryUpdate.
 
 Adds one item to the account's inventory and marks it new; the client raises AccountInventoryUpdate and AccountItemUpdate.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0975` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0975` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -245,9 +245,9 @@ Adds one item to the account's inventory and marks it new; the client raises Acc
 
 Adds one pending item and marks it new; the client raises AccountPendingItemsUpdate and AccountItemUpdate.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0976` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0976` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -271,9 +271,9 @@ Adds one pending item and marks it new; the client raises AccountPendingItemsUpd
 
 Clears every pending item, grouped and ungrouped; the client raises no event.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0977` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0977` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -283,9 +283,9 @@ Clears every pending item, grouped and ungrouped; the client raises no event.
 
 Replaces the pending items, grouped and ungrouped, with these; the client raises AccountPendingItemsUpdate and AccountItemUpdate.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0979` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0979` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -310,9 +310,9 @@ Replaces the pending items, grouped and ungrouped, with these; the client raises
 
 Removes an item from the account's inventory; the client raises AccountInventoryUpdate and AccountItemUpdate.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x097C` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x097C` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -322,9 +322,9 @@ Removes an item from the account's inventory; the client raises AccountInventory
 
 Removes a pending item group.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x097D` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x097D` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -335,9 +335,9 @@ Removes a pending item group.
 
 Removes an ungrouped pending item.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x097E` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x097E` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -348,9 +348,9 @@ Removes an ungrouped pending item.
 
 Sets the account's premium tier; when the tier changes, the client raises PremiumTierChanged with it.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x097F` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x097F` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -362,9 +362,9 @@ Sets the account's premium tier; when the tier changes, the client raises Premiu
 
 Asks to claim a pending item group.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0233` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0233` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -374,9 +374,9 @@ Asks to claim a pending item group.
 
 Submits an order to buy CREDD on the CREDD exchange; the client raises CREDDExchangeOrderSubmitted as it sends it.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0265` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0265` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -387,9 +387,9 @@ Submits an order to buy CREDD on the CREDD exchange; the client raises CREDDExch
 
 Submits an order to sell CREDD on the CREDD exchange; the client raises CREDDExchangeOrderSubmitted as it sends it.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x026B` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x026B` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -403,9 +403,9 @@ Submits an order to sell CREDD on the CREDD exchange; the client raises CREDDExc
 
 Asks to give a pending item group to an account friend.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x03F1` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x03F1` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -420,9 +420,9 @@ Asks to give a pending item group to an account friend.
 
 Asks to give a pending item group to a friend's character.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x03F2` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x03F2` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -435,9 +435,9 @@ Asks to give a pending item group to a friend's character.
 
 Asks to redeem a CREDD; the client sends it only while the account holds one.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0770` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0770` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -447,9 +447,9 @@ Asks to redeem a CREDD; the client sends it only while the account holds one.
 
 Asks for the daily login rewards due; the client sends it only when a reward is due or the lockbox key's status is `Available`.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x078F` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x078F` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -459,9 +459,9 @@ Asks for the daily login rewards due; the client sends it only when a reward is 
 
 Asks for the premium lockbox key.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x079E` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x079E` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -471,9 +471,9 @@ Asks for the premium lockbox key.
 
 Asks to return a pending item group.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x07C6` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x07C6` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -483,9 +483,9 @@ Asks to return a pending item group.
 
 Asks to take an item from the account's inventory; the client sends only an id it holds.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0839` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0839` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|

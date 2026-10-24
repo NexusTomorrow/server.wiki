@@ -1,17 +1,17 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 088145a](https://img.shields.io/badge/dev-088145a-6e7781)](https://github.com/NexusTomorrow/server/commit/088145a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
 
 Every message in the Movement area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `088145a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
 ### `0x0070` Server0070
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0070` | server to client | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0070` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -21,9 +21,9 @@ Every message in the Movement area: its opcode, direction, how far it is verifie
 
 Gives the client control of a unit's movement.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0636` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0636` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -37,9 +37,9 @@ Taken only after `PlayerUnit`; before it the client ignores it. The client answe
 
 Moves a unit the client does not move, by commands stamped with the sender's clock.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0638` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0638` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -252,9 +252,9 @@ The client ignores the whole message for the unit it moves.
 
 Takes the movement of the unit the client moves back from the client.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0639` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0639` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -268,9 +268,9 @@ The client stops moving the unit, drops the movement it has gathered but not yet
 
 Tells the server the player has dashed.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x00DE` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x00DE` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -280,9 +280,9 @@ The client sends it once, when the dash starts, and moves the unit itself. It se
 
 ### `0x00FB` Client00FB
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x00FB` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x00FB` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -290,9 +290,9 @@ The client sends it once, when the dash starts, and moves the unit itself. It se
 
 ### `0x0141` Client0141
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0141` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0141` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -303,9 +303,9 @@ The client sends it once, when the dash starts, and moves the unit itself. It se
 
 Tells the server the player has dashed while knocked down.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x015C` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x015C` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -315,9 +315,9 @@ The client sends it instead of `Dash` while the unit is knocked down, and the da
 
 ### `0x01AF` Client01AF
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01AF` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01AF` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -327,9 +327,9 @@ The client sends it instead of `Dash` while the unit is knocked down, and the da
 
 Answers a `MovementControl`: the client sends it as soon as it takes one, before it acts on it.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0635` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0635` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -341,9 +341,9 @@ The client registers a reader for it as well, but does nothing with one it recei
 
 The movement of the unit the client moves, as commands in batches the client stamps with its own clock. Every one opens with a `SetTimeCommand`, and the client puts no command in it other than `SetTimeCommand`, `SetPlatformCommand`, `SetPositionCommand`, `SetVelocityCommand`, `SetMoveCommand`, `SetRotationCommand`, `SetStateCommand`, `SetModeCommand` and commands 10, 13, 18 and 20. Walking forward brings a `SetPositionCommand`, a `SetVelocityCommand`, a `SetMoveCommand` and a `SetStateCommand`; walking back brings a `SetVelocityCommand`, a `SetMoveCommand` and a `SetStateCommand`; turning in place brings a `SetRotationCommand`.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0637` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0637` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -553,9 +553,9 @@ The client sends it while it moves a unit: `MovementControl` starts it and `Move
 
 Tells the server the zone of the unit the client moves when it changes, and on some takeovers of the player's own unit repeats the last one it reported.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x063A` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x063A` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|

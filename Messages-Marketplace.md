@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 088145a](https://img.shields.io/badge/dev-088145a-6e7781)](https://github.com/NexusTomorrow/server/commit/088145a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
 
 Every message in the Marketplace area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `088145a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -11,9 +11,9 @@ Every message in the Marketplace area: its opcode, direction, how far it is veri
 
 Reports a commodity order partly filled; the client raises CommodityAuctionFilledPartial from it.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x024A` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x024A` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -33,9 +33,9 @@ Reports a commodity order partly filled; the client raises CommodityAuctionFille
 
 Reports a commodity order removed; the client raises CommodityAuctionRemoved from it.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x024B` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x024B` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -55,9 +55,9 @@ Reports a commodity order removed; the client raises CommodityAuctionRemoved fro
 
 One item's commodity market: its order counts, its average prices and its orders. The client raises CommodityInfoResults with the item, the counts and prices, and the orders.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x024C` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x024C` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -86,9 +86,9 @@ One item's commodity market: its order counts, its average prices and its orders
 
 The CREDD exchange's order counts and average prices, and CREDD orders; the client raises CREDDExchangeInfoResults with them.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x026A` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x026A` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -112,9 +112,9 @@ The CREDD exchange's order counts and average prices, and CREDD orders; the clie
 
 Reports a bid posted on an item auction; the client raises ItemAuctionBidPosted with the auction.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x055F` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x055F` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -141,9 +141,9 @@ Reports a bid posted on an item auction; the client raises ItemAuctionBidPosted 
 
 The result of a bid on an item auction; the client raises ItemAuctionBidResult with the result and the auction.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0560` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0560` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -171,9 +171,9 @@ The result of a bid on an item auction; the client raises ItemAuctionBidResult w
 
 Reports an item auction expired; the client raises ItemAuctionExpired with the auction.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0561` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0561` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -200,9 +200,9 @@ Reports an item auction expired; the client raises ItemAuctionExpired with the a
 
 Reports an item auction outbid; the client raises ItemAuctionOutbid with the auction.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0562` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0562` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -229,9 +229,9 @@ Reports an item auction outbid; the client raises ItemAuctionOutbid with the auc
 
 One page of auction search results; the client raises ItemAuctionSearchResults with the page, the total and the auctions.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0563` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0563` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -261,9 +261,9 @@ One page of auction search results; the client raises ItemAuctionSearchResults w
 
 Reports an item auction won; the client raises ItemAuctionWon with the auction.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0564` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0564` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -290,9 +290,9 @@ Reports an item auction won; the client raises ItemAuctionWon with the auction.
 
 The result of cancelling an item auction; the client raises ItemCancelResult with the result and the auction.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0565` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0565` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -320,9 +320,9 @@ The result of cancelling an item auction; the client raises ItemCancelResult wit
 
 Which marketplaces are disabled; the client keeps the status, raising ItemAuctionsDisabled or CommodityAuctionsDisabled as a bit changes.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0640` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0640` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -334,9 +334,9 @@ While a bit is set the client offers no interaction with that kind of terminal, 
 
 The player's own commodity orders; the client raises OwnedCommodityOrders with them.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x064C` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x064C` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -356,9 +356,9 @@ The player's own commodity orders; the client raises OwnedCommodityOrders with t
 
 The player's own item auctions; the client raises OwnedItemAuctions with them.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x064D` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x064D` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -384,9 +384,9 @@ The player's own item auctions; the client raises OwnedItemAuctions with them.
 
 ### `0x0687` Server0687
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0687` | server to client | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0687` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -394,9 +394,9 @@ The player's own item auctions; the client raises OwnedItemAuctions with them.
 
 ### `0x0688` Server0688
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0688` | server to client | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0688` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -406,9 +406,9 @@ The player's own item auctions; the client raises OwnedItemAuctions with them.
 
 The result of posting a commodity order; the client raises PostCommodityOrderResult from it.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x06DB` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x06DB` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -429,9 +429,9 @@ The result of posting a commodity order; the client raises PostCommodityOrderRes
 
 The result of posting an item auction; the client raises PostItemAuctionResult with the result and the auction.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x06DD` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x06DD` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -459,9 +459,9 @@ The result of posting an item auction; the client raises PostItemAuctionResult w
 
 The account's CREDD history; the client keeps its entries and raises CREDDOperationHistoryResults from them.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0978` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0978` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -483,9 +483,9 @@ The account's CREDD history; the client keeps its entries and raises CREDDOperat
 
 The result of redeeming CREDD; the client raises CREDDRedeemResult with it, in the world or on the character screen.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x097B` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x097B` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -497,9 +497,9 @@ The result of redeeming CREDD; the client raises CREDDRedeemResult with it, in t
 
 Cancels a commodity order.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0093` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0093` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -513,9 +513,9 @@ The client refuses to send it for an order that is not posted, and copies each f
 
 Cancels one of the player's item auctions.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0094` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0094` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -528,9 +528,9 @@ The client refuses to send it for an auction the player does not own, and copies
 
 Cancels a CREDD exchange order.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0267` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0267` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -543,9 +543,9 @@ Cancels a CREDD exchange order.
 
 Asks for the CREDD exchange's order counts, prices and orders, which `CreddExchangeInfo` answers.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0269` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0269` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -555,9 +555,9 @@ Asks for the CREDD exchange's order counts, prices and orders, which `CreddExcha
 
 Asks for one item's commodity market, which `CommodityInfoResults` answers.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x03E6` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x03E6` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -569,9 +569,9 @@ MarketplaceLib.RequestCommodityInfo sends it, and sends nothing for item 0.
 
 Asks for the account's CREDD history, which `CreddOperationHistory` answers.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x03E7` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x03E7` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -581,9 +581,9 @@ Asks for the account's CREDD history, which `CreddOperationHistory` answers.
 
 Asks for the player's own commodity orders, which `OwnedCommodityOrders` answers.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x03EC` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x03EC` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -593,9 +593,9 @@ Asks for the player's own commodity orders, which `OwnedCommodityOrders` answers
 
 Asks for the player's own item auctions, which `OwnedItemAuctions` answers.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x03ED` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x03ED` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -605,9 +605,9 @@ Asks for the player's own item auctions, which `OwnedItemAuctions` answers.
 
 Bids on an item auction. A buyout is a bid of the auction's buyout price.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x055E` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x055E` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -621,9 +621,9 @@ The client refuses to send it for the player's own auction.
 
 Posts a commodity order, to buy or to sell by `IsBuy`.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x06DA` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x06DA` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -644,9 +644,9 @@ The client sends it only for an order it can post, with the whole order as the a
 
 Posts an item from the player's inventory for auction.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x06DC` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x06DC` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -660,9 +660,9 @@ The client sends it only for an item that can be auctioned, with a minimum bid a
 
 Searches the auction house by item family, category, type or a list of items, with filters, a sort and a page.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x07DC` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x07DC` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|

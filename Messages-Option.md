@@ -1,19 +1,19 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 088145a](https://img.shields.io/badge/dev-088145a-6e7781)](https://github.com/NexusTomorrow/server/commit/088145a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
 
 Every message in the Option area: its opcode, direction, how far it is verified, and its fields.
 
 This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
 
 > [!NOTE]
-> Generated from the message declarations at dev `088145a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Client to server
 
 ### `0x00D5` Client00D5
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x00D5` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x00D5` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -23,9 +23,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x012B` Client012B
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x012B` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x012B` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -34,9 +34,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x0248` Client0248
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0248` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0248` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -45,9 +45,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x0249` Client0249
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0249` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0249` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -55,9 +55,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x0570` Client0570
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0570` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0570` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -65,9 +65,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x0571` Client0571
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0571` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0571` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -77,9 +77,9 @@ This area groups messages by the client feature they belong to; a message may si
 
 ### `0x056F` Message056F
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x056F` | both ways | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x056F` | both ways | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|

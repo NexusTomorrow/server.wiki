@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 088145a](https://img.shields.io/badge/dev-088145a-6e7781)](https://github.com/NexusTomorrow/server/commit/088145a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
 
 Every message in the Chat area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `088145a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Dormant**: the 16042 client never acts on the message. It never sends the message and does nothing with it when it arrives, so the server never sends or handles it either.
 
@@ -13,9 +13,9 @@ Every message in the Chat area: its opcode, direction, how far it is verified, a
 
 Reports an action taken in a chat channel.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01B5` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01B5` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -32,9 +32,9 @@ The client raises ChatAction with the channel, the action, the actor and the tar
 
 Sets the player's standing in a chat channel.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01B7` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01B7` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -49,9 +49,9 @@ The client raises ChatFlag.
 
 Reports the result of joining a chat channel.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01BB` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01BB` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -65,9 +65,9 @@ The client raises ChatJoinResult with the name and the result.
 
 Adds a chat channel the player has joined.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01BC` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01BC` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -85,9 +85,9 @@ The client takes the channel only when its ChatChannel row allows it, names a zo
 
 Takes the player out of a chat channel.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01BF` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01BF` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -102,9 +102,9 @@ For a channel the player may leave, the client raises ChatLeave and drops the ch
 
 Lists a chat channel's members: the answer to `ChatChannelRequestMembers`.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01C0` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01C0` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -124,9 +124,9 @@ The client raises ChatList.
 
 Accepts a chat line the player sent: the client posts its own copy, as `ChatMessageReceived` would.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01C2` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01C2` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -161,9 +161,9 @@ The client swaps in each item record for the inventory item link with the same i
 
 Posts a line of the game's own text on a chat channel.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01C6` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01C6` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -177,9 +177,9 @@ Posts a line of the game's own text on a chat channel.
 
 Delivers a chat line on a channel.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01C8` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01C8` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -255,9 +255,9 @@ The client drops a line from a sender it ignores, and an account whisper from so
 
 Posts a line on a chat channel, part from the game's own text and part given.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01CA` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01CA` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -271,9 +271,9 @@ Posts a line on a chat channel, part from the game's own text and part given.
 
 Reports the result of sending a chat line.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01D3` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01D3` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -289,9 +289,9 @@ The client raises ChatResult, unless the channel's ChatChannel row suppresses it
 
 Reports that a whisper could not be delivered.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01D9` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01D9` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -305,9 +305,9 @@ The client raises ChatTellFailed on the whisper channel, or on the account whisp
 
 Tells the client which zone the player is in, for its zone channels' names.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01DA` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01DA` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -321,9 +321,9 @@ The client renames every zone channel after the zone and raises ChatZoneChange.
 
 Asks to join a chat channel: the request ChatSystemLib.JoinChannel sends, and its slash command.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01BA` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01BA` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -336,9 +336,9 @@ Asks to join a chat channel: the request ChatSystemLib.JoinChannel sends, and it
 
 Kicks a player from a chat channel: the request a channel's Kick call sends, and its slash command.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01BD` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01BD` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -353,9 +353,9 @@ The client sends it only for a name that passes its name check.
 
 Leaves a chat channel: the request a channel's Leave call sends, and its slash command.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01BE` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01BE` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -367,9 +367,9 @@ Leaves a chat channel: the request a channel's Leave call sends, and its slash c
 
 Sends a chat line on a channel: the request a channel's Send call and the chat input send, for every channel but whispers.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01C3` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01C3` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -433,9 +433,9 @@ The server answers by the line's slot, with `ChatSendAccepted` or `ChatSendResul
 
 Sets whether a player moderates a chat channel: the request a channel's SetModerator call sends, and its slash command.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01CD` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01CD` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -449,9 +449,9 @@ Sets whether a player moderates a chat channel: the request a channel's SetModer
 
 Mutes or unmutes a player in a chat channel: the request a channel's SetMute call sends, and its slash commands.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01CE` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01CE` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -465,9 +465,9 @@ Mutes or unmutes a player in a chat channel: the request a channel's SetMute cal
 
 Passes a chat channel's ownership to another player: the request a channel's PassOwner call sends, and its slash command.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01CF` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01CF` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -480,9 +480,9 @@ Passes a chat channel's ownership to another player: the request a channel's Pas
 
 Sets a chat channel's password: the request a channel's SetPassword call sends, and its slash command.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01D0` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01D0` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -495,9 +495,9 @@ Sets a chat channel's password: the request a channel's SetPassword call sends, 
 
 Asks for a chat channel's members: the request a channel's RequestMembers call sends, and its slash command.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01D2` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01D2` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -511,9 +511,9 @@ The server answers with `ChatChannelMembers`.
 
 Whispers a chat line to a player or, by the account whisper channel, to an account friend.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01D4` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01D4` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -579,9 +579,9 @@ The server answers a failed whisper with `ChatWhisperFailed`, which returns the 
 
 A chat channel key, which the client registers as a message of its own; nothing sends it.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01B6` | both ways | fields | | yes |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01B6` | both ways | fields | dormant |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -592,9 +592,9 @@ A chat channel key, which the client registers as a message of its own; nothing 
 
 A chat link, which the client registers as a message of its own; nothing sends it.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01B8` | both ways | purpose | | yes |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01B8` | both ways | purpose | dormant |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -650,9 +650,9 @@ A chat link, which the client registers as a message of its own; nothing sends i
 
 The text block of a chat line the client receives, which it registers as a message of its own; nothing sends it alone.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01C1` | both ways | purpose | | yes |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01C1` | both ways | purpose | dormant |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -712,9 +712,9 @@ The text block of a chat line the client receives, which it registers as a messa
 
 The text block of a chat line the client sends, which it registers as a message of its own; nothing sends it alone.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x01C4` | both ways | purpose | | yes |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x01C4` | both ways | purpose | dormant |
 
 | Field | Bits | Encoding |
 |---|---|---|

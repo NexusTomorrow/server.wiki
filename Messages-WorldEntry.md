@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 088145a](https://img.shields.io/badge/dev-088145a-6e7781)](https://github.com/NexusTomorrow/server/commit/088145a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
 
 Every message in the WorldEntry area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `088145a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -11,9 +11,9 @@ Every message in the WorldEntry area: its opcode, direction, how far it is verif
 
 Tells the client it has finished entering the world.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0061` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0061` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -25,9 +25,9 @@ The client completes its world-entry checklist, which the loading screen waits o
 
 Starts the countdown before a logout completes, or cancels the pending request.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0092` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0092` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -75,9 +75,9 @@ Starts the countdown before a logout completes, or cancels the pending request.
 
 The settings of the world the client is entering.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x00F1` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x00F1` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -90,9 +90,9 @@ Taken in any state, after `EnterWorld`, which clears the difficulty and the read
 
 ### `0x00FE` Server00FE
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x00FE` | server to client | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x00FE` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -102,9 +102,9 @@ Taken in any state, after `EnterWorld`, which clears the difficulty and the read
 
 The player's own state: the amount of each currency, experience, item proficiencies, entitlements and other values the client keeps for the player.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x025E` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x025E` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -717,9 +717,9 @@ Taken only after `PlayerUnit`; before it the client refuses it and keeps none of
 
 ### `0x0689` Server0689
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0689` | server to client | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0689` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -731,9 +731,9 @@ Taken only after `PlayerUnit`; before it the client refuses it and keeps none of
 
 Asks to leave the world, or cancels a request still waiting.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x00BF` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x00BF` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -745,9 +745,9 @@ The request is the same however the player chose to leave. The client sends `Log
 
 Confirms the player is leaving the world.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x00C0` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x00C0` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -759,9 +759,9 @@ The client sends it once while a request is pending: when the countdown from `Lo
 
 Tells the server the client has loaded the world and its player.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x00F2` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x00F2` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -773,9 +773,9 @@ Sent once per world by the client's world-entry checklist, once the world is loa
 
 ### `0x0634` Message0634
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0634` | both ways | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0634` | both ways | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|

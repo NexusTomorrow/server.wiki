@@ -1,17 +1,17 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 088145a](https://img.shields.io/badge/dev-088145a-6e7781)](https://github.com/NexusTomorrow/server/commit/088145a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
 
 Every message in the Connection area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `088145a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Client to server
 
 ### `0x023C` Client023C
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x023C` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x023C` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -25,9 +25,9 @@ Every message in the Connection area: its opcode, direction, how far it is verif
 
 ### `0x023D` Client023D
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x023D` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x023D` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -43,9 +43,9 @@ Every message in the Connection area: its opcode, direction, how far it is verif
 
 ### `0x023E` Client023E
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x023E` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x023E` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -60,9 +60,9 @@ Every message in the Connection area: its opcode, direction, how far it is verif
 
 ### `0x023F` Client023F
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x023F` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x023F` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -76,9 +76,9 @@ Every message in the Connection area: its opcode, direction, how far it is verif
 
 Reports how long the client's frames take, in milliseconds.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0240` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0240` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -98,9 +98,9 @@ Reports how long the client's frames take, in milliseconds.
 
 One whole client message, under a tag that depends on which message it is.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x038C` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x038C` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|

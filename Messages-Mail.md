@@ -1,17 +1,17 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 088145a](https://img.shields.io/badge/dev-088145a-6e7781)](https://github.com/NexusTomorrow/server/commit/088145a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
 
 Every message in the Mail area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `088145a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
 ### `0x0143` Server0143
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0143` | server to client | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0143` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -21,9 +21,9 @@ Every message in the Mail area: its opcode, direction, how far it is verified, a
 
 Mails for which the client raises its ItemDeprecationAlert event, passing the mail.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0566` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0566` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -37,9 +37,9 @@ For a listed mail it holds the client raises the event at once; it keeps the oth
 
 The result of a mail action on one mail.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x05A2` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x05A2` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -53,9 +53,9 @@ Any result but 0 the client raises as its MailResult event. On 0 with `Unknown0`
 
 Adds mails to the client's mailbox; a mail it already holds is left as it is. If it added any, the client raises its AvailableMail event.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x05A3` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x05A3` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -105,9 +105,9 @@ Adds mails to the client's mailbox; a mail it already holds is left as it is. If
 
 Removes one mail from the client's mailbox.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x05A7` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x05A7` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -119,9 +119,9 @@ The client then raises its UnavailableMail event with the mail's id.
 
 Removes one attachment from a mail the client holds when `Result` is 0, and marks the mail read and not returnable.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x05A8` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x05A8` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -137,9 +137,9 @@ Any other result the client raises as its MailResult event, changing nothing.
 
 Deletes mails: the request the script calls MailSystemLib DeleteMessage and DeleteMultipleMessages send.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x011E` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x011E` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -153,9 +153,9 @@ The client sends only mails it holds, each once.
 
 Marks mails read: the request the script calls MailSystemLib MarkAsRead and MarkMultipleMessagesAsRead send.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0122` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0122` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -169,9 +169,9 @@ The client marks the mails read itself as it sends, and sends only mails it hold
 
 Pays a mail's CoD: the request the script call MailSystemLib PayCoD sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0123` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0123` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -182,9 +182,9 @@ Pays a mail's CoD: the request the script call MailSystemLib PayCoD sends.
 
 Returns a mail to its sender: the request the script call MailSystemLib ReturnToSender sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0124` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0124` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -196,9 +196,9 @@ The client sends it only for a mail it holds whose flags lack 0x8; otherwise it 
 
 Takes all attachments from one or more mails: the request the script calls MailSystemLib TakeAllAttachments and TakeAllAttachmentsFromMultipleMessages send.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0125` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0125` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -213,9 +213,9 @@ The client sends only mails it holds, each once.
 
 Takes one attachment from a mail: the request the script call MailSystemLib TakeAttachment sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0126` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0126` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -227,9 +227,9 @@ Takes one attachment from a mail: the request the script call MailSystemLib Take
 
 Takes a mail's money: the request the script call MailSystemLib TakeMoney sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0127` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0127` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -238,9 +238,9 @@ Takes a mail's money: the request the script call MailSystemLib TakeMoney sends.
 
 ### `0x0168` Client0168
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0168` | client to server | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0168` | to server | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|

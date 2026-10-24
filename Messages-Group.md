@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 088145a](https://img.shields.io/badge/dev-088145a-6e7781)](https://github.com/NexusTomorrow/server/commit/088145a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
 
 Every message in the Group area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `088145a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -11,9 +11,9 @@ Every message in the Group area: its opcode, direction, how far it is verified, 
 
 Adds a member to one of the player's groups.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0405` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0405` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -85,9 +85,9 @@ For its current group the client raises Group_Add with the member's name.
 
 Sets a group's flags.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0410` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0410` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -101,9 +101,9 @@ For its current group the client then raises Group_FlagsChanged.
 
 Sets a group's instance difficulty.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0414` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0414` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -117,9 +117,9 @@ The client stores it on whichever of its current and previous groups has the id.
 
 Reports what became of a group invitation.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x041D` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x041D` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -133,9 +133,9 @@ The client raises Group_Invite_Result with the name and the result.
 
 Invites the player to a group.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x041F` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x041F` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -203,9 +203,9 @@ The client keeps the invitation, which `GroupInviteAnswer` answers, and raises G
 
 Tells the player that someone asks to join the group.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0424` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0424` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -274,9 +274,9 @@ The client keeps it as the pending request, which `GroupRequestAnswer` answers, 
 
 ### `0x0427` Server0427
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0427` | server to client | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0427` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -365,9 +365,9 @@ The client keeps it as the pending request, which `GroupRequestAnswer` answers, 
 
 Tells the player that the group's leader has moved into another phase.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x042A` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x042A` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -381,9 +381,9 @@ The client raises GroupLeaderPhaseChanged with the three fields.
 
 Takes the player out of a group.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x042D` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x042D` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -396,9 +396,9 @@ For its current group the client raises Group_Left with `Reason` and makes its p
 
 Sets a group's loot rules.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x042F` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x042F` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -413,9 +413,9 @@ For its current group the client then raises Group_LootRulesChanged.
 
 ### `0x0431` Server0431
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0431` | server to client | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0431` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -429,9 +429,9 @@ For its current group the client then raises Group_LootRulesChanged.
 
 Sets a group member's flags.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0437` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0437` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -449,9 +449,9 @@ For its current group the client raises Group_MemberFlagsChanged with the member
 
 Sets the order of a group's members.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0438` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0438` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -470,9 +470,9 @@ For its current group the client then raises Group_MemberOrderChanged.
 
 Warns that a mentoring pair has moved out of range, or ends the warning.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x043A` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x043A` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -485,9 +485,9 @@ While the player is in a group, the client raises Group_MentorLeftAOI with the t
 
 Starts or ends a mentoring pair in the player's current group.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0441` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0441` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -507,9 +507,9 @@ When one starts, the client raises Group_MentorRelationship with the mentor and 
 
 Reports the result of a group operation.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0443` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0443` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -525,9 +525,9 @@ For its current group the client raises Group_Operation_Result with the member's
 
 Makes a member the group's leader.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0447` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0447` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -543,9 +543,9 @@ The client clears the old leader's mark and marks the new one; for its current g
 
 Starts a ready check in the player's current group.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x044C` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x044C` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -561,9 +561,9 @@ The client raises Group_ReadyCheck and starts a timer of GameFormula row 1128's 
 
 Tells the player that a group member asks for another player to be invited.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x044F` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x044F` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -579,9 +579,9 @@ The client keeps it as the pending request, which `GroupRequestAnswer` answers, 
 
 Removes a member from one of the player's groups.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0450` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0450` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -598,9 +598,9 @@ For its current group the client raises Group_Remove with the member's name and 
 
 Reports how the server processed a request to join a group.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0456` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0456` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -615,9 +615,9 @@ The client raises Group_Request_Result with the three named fields.
 
 Places one of a group's target markers on a unit, or clears it.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x045B` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x045B` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -631,9 +631,9 @@ For its current or previous group the client moves the marker and raises Group_S
 
 Sets a group's maximum size, which GroupLib.GetGroupMaxSize reports.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0462` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0462` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -645,9 +645,9 @@ Sets a group's maximum size, which GroupLib.GetGroupMaxSize reports.
 
 Updates a group member's level, vitals and path.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0466` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0466` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -696,9 +696,9 @@ The client stores each field on the member, for whichever of its current and pre
 
 Updates where a group member is.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0467` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0467` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -716,9 +716,9 @@ The client stores the other fields on the member, for whichever of its current a
 
 ### `0x0600` Server0600
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0600` | server to client | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0600` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -731,9 +731,9 @@ The client stores the other fields on the member, for whichever of its current a
 
 Lists the player's raid lockouts.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x071A` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x071A` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -749,9 +749,9 @@ The client raises RaidInfoResponse with one entry per lockout.
 
 ### `0x088C` Server088C
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x088C` | server to client | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x088C` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -764,9 +764,9 @@ The client raises RaidInfoResponse with one entry per lockout.
 
 Sets the group a unit belongs to.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0936` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0936` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -781,9 +781,9 @@ The client raises UnitGroupChanged with the unit; Unit.IsInYourGroup compares th
 
 Sets the group's flags: the request GroupLib.ConvertToRaid sends, among others.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0406` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0406` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -796,9 +796,9 @@ GroupLib.ConvertToRaid sends the group's flags with 0x2 set; GroupLib.SetJoinReq
 
 Sets a group member's flags: the request GroupLib.SetReady sends, among others.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0408` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0408` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -815,9 +815,9 @@ GroupLib.SetReady sends the player's own member, with 0x800 (bReady) set or clea
 
 Asks to go to the group's instance: the request GroupLib.GotoGroupInstance sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0411` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0411` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -827,9 +827,9 @@ Asks to go to the group's instance: the request GroupLib.GotoGroupInstance sends
 
 Sets the group's instance difficulty: the request GroupLib.SetInstanceDifficulty sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0412` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0412` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -840,9 +840,9 @@ Sets the group's instance difficulty: the request GroupLib.SetInstanceDifficulty
 
 Invites a player to the group: the request GroupLib.Invite and Unit:InviteToGroup send.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0416` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0416` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -855,9 +855,9 @@ GroupLib.Invite's third argument, strMessage, is not sent.
 
 Answers a group invitation: the request GroupLib.AcceptInvite and GroupLib.DeclineInvite send.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x041A` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x041A` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -869,9 +869,9 @@ Answers a group invitation: the request GroupLib.AcceptInvite and GroupLib.Decli
 
 Asks to join a player's group: the request GroupLib.Join sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0422` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0422` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -884,9 +884,9 @@ The shipped add-ons call GroupLib.Join with the player's display name and the re
 
 Asks to remove a member from the group: the request GroupLib.Kick sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0428` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0428` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -899,9 +899,9 @@ Asks to remove a member from the group: the request GroupLib.Kick sends.
 
 Leaves or disbands the player's current group: the request GroupLib.LeaveGroup and GroupLib.DisbandGroup send.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x042B` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x042B` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -912,9 +912,9 @@ Leaves or disbands the player's current group: the request GroupLib.LeaveGroup a
 
 Sets the group's loot rules: the request GroupLib.SetLootRules sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x042E` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x042E` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -930,9 +930,9 @@ The shipped add-ons call it with the four rules GroupLib.GetLootRules reports, i
 
 Dismisses the warning that a mentoring pair is out of range: the request GroupLib.CloseMentoringAOIDialog sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0439` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0439` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -945,9 +945,9 @@ Dismisses the warning that a mentoring pair is out of range: the request GroupLi
 
 Asks to stop mentoring: the request GroupLib.CancelMentoring sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x043B` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x043B` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -957,9 +957,9 @@ Asks to stop mentoring: the request GroupLib.CancelMentoring sends.
 
 Asks to mentor a group member: the request GroupLib.AcceptMentoring sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x043E` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x043E` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -974,9 +974,9 @@ The client sends it only for a member who is not the player and not already the 
 
 Asks to make a member the group's leader: the request GroupLib.Promote sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0446` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0446` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -989,9 +989,9 @@ Asks to make a member the group's leader: the request GroupLib.Promote sends.
 
 Starts a ready check: the request GroupLib.ReadyCheck sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x044A` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x044A` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1004,9 +1004,9 @@ The client sends it only while no ready check is running.
 
 Answers a request to join the group: the request GroupLib.AcceptRequest and GroupLib.DenyRequest send.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0453` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0453` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|

@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 088145a](https://img.shields.io/badge/dev-088145a-6e7781)](https://github.com/NexusTomorrow/server/commit/088145a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
 
 Every message in the Cinematic area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `088145a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -11,9 +11,9 @@ Every message in the Cinematic area: its opcode, direction, how far it is verifi
 
 Sets the camera's rotation at once, outside a cinematic's command queue.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0091` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0091` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -24,9 +24,9 @@ Sets the camera's rotation at once, outside a cinematic's command queue.
 
 Starts playback of the announced cinematic: its commands run by their times from now, and its duration starts.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0210` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0210` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -38,9 +38,9 @@ While a screen fade or a sound the cinematic loads is still pending, the client 
 
 Puts a unit on a platform unit at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0211` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0211` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -53,9 +53,9 @@ Puts a unit on a platform unit at the command's time.
 
 Pins the camera subject the client reports to a position: the client reports that position at once, with zero velocity, in `CinematicCameraSubjectPositionVelocity`, and stops its per-frame subject report until the cinematic state resets.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0212` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0212` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -69,9 +69,9 @@ Pins the camera subject the client reports to a position: the client reports tha
 
 Attaches the cinematic camera's position to a unit, from the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0213` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0213` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -85,9 +85,9 @@ Attaches the cinematic camera's position to a unit, from the command's time.
 
 Moves the cinematic camera's position, or the point it looks at, from a position at a constant velocity, from the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0214` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0214` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -105,9 +105,9 @@ Moves the cinematic camera's position, or the point it looks at, from a position
 
 Moves the cinematic camera's position, or the point it looks at, along a spline, from the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0215` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0215` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -122,9 +122,9 @@ Moves the cinematic camera's position, or the point it looks at, along a spline,
 
 Runs a transition of the cinematic camera at the command's time, after reporting the camera's subject to the server.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0216` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0216` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -138,9 +138,9 @@ Runs a transition of the cinematic camera at the command's time, after reporting
 
 Puts the cinematic camera's position, or the point it looks at, on a unit, from the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0217` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0217` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -152,9 +152,9 @@ Puts the cinematic camera's position, or the point it looks at, on a unit, from 
 
 Begins or ends the cinematic camera at the command's time, with the transition it ends through.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0218` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0218` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -171,9 +171,9 @@ The client reports `CameraStarted` when the camera begins and `CameraEnded` when
 
 Gives the player movement control during the cinematic, or takes it away, from the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0219` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0219` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -184,9 +184,9 @@ Gives the player movement control during the cinematic, or takes it away, from t
 
 Adds a full-screen effect at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x021A` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x021A` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -197,9 +197,9 @@ Adds a full-screen effect at the command's time.
 
 Launches a missile from one unit to another at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x021B` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x021B` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -213,9 +213,9 @@ Launches a missile from one unit to another at the command's time.
 
 Adds a visual effect on a unit or at a position, with its sounds, at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x021C` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x021C` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -233,9 +233,9 @@ Adds a visual effect on a unit or at a position, with its sounds, at the command
 
 Removes a cinematic actor at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x021D` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x021D` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -246,9 +246,9 @@ Removes a cinematic actor at the command's time.
 
 Takes a unit off the platform `CinematicPlatformAttach` put it on, at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x021E` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x021E` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -259,9 +259,9 @@ Takes a unit off the platform `CinematicPlatformAttach` put it on, at the comman
 
 Continues a cinematic camera held after its fade-out by `AwaitContinue`, which then fades back in.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x021F` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x021F` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -273,9 +273,9 @@ When the client answered a `CinematicWhiteOut` at once because the camera was ho
 
 Sets which units are drawn during the cinematic, from the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0220` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0220` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -288,9 +288,9 @@ Sets which units are drawn during the cinematic, from the command's time.
 
 Sets the camera's rotation at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0221` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0221` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -302,9 +302,9 @@ Sets the camera's rotation at the command's time.
 
 Fades the screen out, holds the cinematic's commands until the fade-out and the hold have passed, and fades playback back in.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0222` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0222` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -317,9 +317,9 @@ Fades the screen out, holds the cinematic's commands until the fade-out and the 
 
 Removes a full-screen effect at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0223` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0223` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -330,9 +330,9 @@ Removes a full-screen effect at the command's time.
 
 Removes a missile at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0224` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0224` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -343,9 +343,9 @@ Removes a missile at the command's time.
 
 Removes a visual effect at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0225` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0225` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -356,9 +356,9 @@ Removes a visual effect at the command's time.
 
 Makes the times of the commands that follow count from when the client runs this one.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0226` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0226` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -368,9 +368,9 @@ Makes the times of the commands that follow count from when the client runs this
 
 Sets which parts of the scene are drawn while the cinematic camera runs, from the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0227` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0227` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -381,9 +381,9 @@ Sets which parts of the scene are drawn while the cinematic camera runs, from th
 
 Adds a cinematic actor, a unit the client makes for the cinematic, at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0228` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0228` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -404,9 +404,9 @@ Adds a cinematic actor, a unit the client makes for the cinematic, at the comman
 
 Hides the story panel at the command's time; the client raises StoryPanelDialog_Hide.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0229` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0229` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -416,9 +416,9 @@ Hides the story panel at the command's time; the client raises StoryPanelDialog_
 
 Shows or clears the cinematic's subtitle at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x022A` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x022A` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -430,9 +430,9 @@ Shows or clears the cinematic's subtitle at the command's time.
 
 Shows or hides units' text bubbles during the cinematic camera, from the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x022B` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x022B` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -443,9 +443,9 @@ Shows or hides units' text bubbles during the cinematic camera, from the command
 
 Ends the white-out `CinematicWhiteOut` began. When `ApplyRotation` is set it first sets the camera's rotation. After the white-out's time it fades the screen back in; if the client answered the white-out at once because the camera was holding, it instead releases a continue `CinematicContinue` deferred.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x022C` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x022C` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -457,9 +457,9 @@ Ends the white-out `CinematicWhiteOut` began. When `ApplyRotation` is set it fir
 
 Fades the screen out to white; the client answers `CinematicWhiteOutFinished` once the fade is done.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x022D` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x022D` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -471,9 +471,9 @@ The client answers at once when the cinematic camera already holds after a `Fade
 
 Enters or leaves the client's cinematic interface mode at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x022E` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x022E` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -485,9 +485,9 @@ Enters or leaves the client's cinematic interface mode at the command's time.
 
 Moves a cinematic actor along a spline from the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x022F` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x022F` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -503,9 +503,9 @@ Moves a cinematic actor along a spline from the command's time.
 
 Turns a cinematic actor at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0230` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0230` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -517,9 +517,9 @@ Turns a cinematic actor at the command's time.
 
 Changes a cinematic actor's mode at the command's time.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0231` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0231` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -531,9 +531,9 @@ Changes a cinematic actor's mode at the command's time.
 
 Announces a cinematic, or queues the end of the one playing.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0232` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0232` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -550,9 +550,9 @@ With `Begin` the client resets its cinematic state, keeps the announcement and r
 
 Reports the cinematic camera's subject as a position and a velocity.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x071D` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x071D` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -568,9 +568,9 @@ Reports the cinematic camera's subject as a position and a velocity.
 
 Reports the cinematic camera's subject as a spline.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x071E` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x071E` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -582,9 +582,9 @@ Reports the cinematic camera's subject as a spline.
 
 Reports the cinematic camera's subject as a unit, when a `CinematicCameraTransition` runs.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x071F` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x071F` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -594,9 +594,9 @@ Reports the cinematic camera's subject as a unit, when a `CinematicCameraTransit
 
 Reports the cinematic's progress to the server.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0720` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0720` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -607,9 +607,9 @@ Reports the cinematic's progress to the server.
 
 Tells the server the screen has faded out after `CinematicWhiteOut`.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0721` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0721` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|

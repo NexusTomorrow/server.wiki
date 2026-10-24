@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 088145a](https://img.shields.io/badge/dev-088145a-6e7781)](https://github.com/NexusTomorrow/server/commit/088145a)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
 
 Every message in the Guild area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `088145a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -11,9 +11,9 @@ Every message in the Guild area: its opcode, direction, how far it is verified, 
 
 Adds an item to a guild bank tab.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x046F` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x046F` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -65,9 +65,9 @@ The client puts the item in its tab's slot and raises GuildBankItem.
 
 Removes an item from a guild bank tab.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0470` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0470` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -82,9 +82,9 @@ The client clears the item's slot and raises GuildBankItem.
 
 Changes the stack count of an item in a guild bank tab.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0476` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0476` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -98,9 +98,9 @@ Changes the stack count of an item in a guild bank tab.
 
 Sets how many bank tabs a guild has.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0478` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0478` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -115,9 +115,9 @@ GuildTypeLib's GetBankTabCount returns it; the client raises GuildBankTabCount w
 
 Names a guild's bank tabs.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0479` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0479` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -141,9 +141,9 @@ GuildTypeLib's GetBankTabName returns each; the client raises GuildBankTabRename
 
 Fills a guild bank tab with its items.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x047A` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x047A` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -197,9 +197,9 @@ The client marks the tab loaded and raises GuildBankTab with the tab's 1-based i
 
 Sets a guild's classification.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0480` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0480` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -214,9 +214,9 @@ GuildTypeLib's GetGuildClassification returns it.
 
 Adds an entry to a guild's event log, or replaces the entry with its id.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0487` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0487` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -238,9 +238,9 @@ The client files the entry by its id and raises GuildEventLogChange.
 
 Sends a guild's event log or its bank log.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0489` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0489` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -262,9 +262,9 @@ Sends a guild's event log or its bank log.
 
 Removes an entry from a guild's event log.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x048A` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x048A` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -277,9 +277,9 @@ Removes an entry from a guild's event log.
 
 Sets a guild's flags.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x048B` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x048B` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -294,9 +294,9 @@ The client then raises GuildFlags.
 
 Sets a guild's influence, money and war coins.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x048D` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x048D` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -314,9 +314,9 @@ The client raises GuildInfluenceAndMoney with the guild, the influence, the mone
 
 Sets a guild's info message.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x048F` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x048F` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -331,9 +331,9 @@ GuildTypeLib's GetInfoMessage returns it; the client raises GuildInfoMessage.
 
 Invites the player to a guild.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0491` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0491` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -349,9 +349,9 @@ The client raises GuildInvite with the guild's name, the inviter's, the type and
 
 Adds a guild the player belongs to.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0493` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0493` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -523,9 +523,9 @@ The client raises GuildChange, and GuildMessageOfTheDay when the guild has a mes
 
 Takes the player out of a guild.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0495` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0495` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -539,9 +539,9 @@ The client leaves the guild's chat and drops the guild.
 
 Lists every guild the player belongs to.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0497` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0497` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -714,9 +714,9 @@ The client drops any guild it holds that the list leaves out, then raises GuildC
 
 Sets whether a guild member is available for recruitment.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x049F` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x049F` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -734,9 +734,9 @@ The client stores it only for the player's own member, where GuildTypeLib's GetM
 
 Sends members of a guild's roster.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04A0` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04A0` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -767,9 +767,9 @@ Sends members of a guild's roster.
 
 Updates what the player has withdrawn from the guild bank today.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04A1` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04A1` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -796,9 +796,9 @@ The client raises GuildBankWithdraw.
 
 Removes a member from a guild and sets its member counts.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04A2` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04A2` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -817,9 +817,9 @@ The client then raises GuildMemberChange.
 
 Updates one member of a guild and sets its member counts.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04A3` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04A3` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -852,9 +852,9 @@ The client then raises GuildMemberChange.
 
 Sets a guild's message of the day.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04A5` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04A5` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -869,9 +869,9 @@ GuildTypeLib's GetMessageOfTheDay returns it; the client raises GuildMessageOfTh
 
 Sets the guild the player shows on their nameplate.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04AC` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04AC` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -885,9 +885,9 @@ GuildTypeLib's IsNameplate is true for that guild alone; the client raises Guild
 
 Sets the guild a unit shows on its nameplate.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04AE` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04AE` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -901,9 +901,9 @@ The client raises UnitGuildNameplateChanged.
 
 Renames a guild.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04AF` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04AF` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -918,9 +918,9 @@ GuildTypeLib's GetName returns the name; the client raises GuildName.
 
 Activates one of a guild's perks.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04B6` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04B6` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -936,9 +936,9 @@ The client files the perk among the active ones and raises GuildPerkActivated.
 
 Deactivates one of a guild's perks.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04BA` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04BA` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -953,9 +953,9 @@ The client removes the perk from the active ones and raises GuildPerkDeactivated
 
 Unlocks one of a guild's perks.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04BD` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04BD` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -970,9 +970,9 @@ The client raises GuildPerkUnlocked.
 
 Updates a guild's PvP record.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04C1` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04C1` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -990,9 +990,9 @@ GuildTypeLib's GetPvpRatings reports the four values as nWins, nLosses, nDraws a
 
 Sets a guild's queue state.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04C3` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04C3` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1007,9 +1007,9 @@ GuildTypeLib's GetQueueState returns it; on a change the client raises GuildQueu
 
 Sets a guild's ranks.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04C5` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04C5` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1083,9 +1083,9 @@ The client raises GuildRankChange.
 
 The result of a guild operation.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04C9` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04C9` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1100,9 +1100,9 @@ The client raises GuildResult with the guild it holds under `GuildId`, if any, a
 
 ### `0x04CA` Server04CA
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04CA` | server to client | unverified | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04CA` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1117,9 +1117,9 @@ The client raises GuildResult with the guild it holds under `GuildId`, if any, a
 
 Sets a guild's standard.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04D0` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04D0` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1149,9 +1149,9 @@ GuildTypeLib's GetStandard returns it; the client raises GuildStandard.
 
 Lists the guilds that are recruiting.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0767` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0767` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1174,9 +1174,9 @@ The client replaces its list and raises RecruitmentGuildsList.
 
 Sets what a recruiting guild asks for.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0768` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0768` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1203,9 +1203,9 @@ The client raises RecruitmentDemands.
 
 Sets a recruiting guild's description.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0769` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0769` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1220,9 +1220,9 @@ GuildTypeLib's GetRecruitmentDescription returns it; the client raises Recruitme
 
 Sends a recruiting guild's details.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x076A` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x076A` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1253,9 +1253,9 @@ The client raises RecruitmentDetailedGuildInfo; RecruitmentGetDetailedGuildInfo 
 
 Adds or updates recruiting guilds in the client's list.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x076B` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x076B` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1275,9 +1275,9 @@ The client raises RecruitmentGuildsUpdated.
 
 Sets the lowest level a recruiting guild takes.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x076C` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x076C` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1292,9 +1292,9 @@ GuildTypeLib's GetRecruitmentMinLevel returns it; the client raises RecruitmentM
 
 Changes the recruiters listed for recruiting guilds.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x076D` | server to client | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x076D` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1312,9 +1312,9 @@ Changes the recruiters listed for recruiting guilds.
 
 Lists a war party's boss tokens.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0951` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0951` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1332,9 +1332,9 @@ The client replaces the tokens it holds and raises WarPartyBossTokensUpdated.
 
 Reports a war plot match's results for both sides.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0954` | server to client | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0954` | to client | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1357,9 +1357,9 @@ The client raises WarPartyMatchResults with each side's rating, repair cost, des
 
 Sets how the player's guild holomark shows: the request GameLib.ShowGuildHolomark sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x010C` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x010C` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1374,9 +1374,9 @@ The shipped add-ons call GameLib.ShowGuildHolomark with four flags: whether the 
 
 Moves an item within the guild bank: the request GuildTypeLib's EndBankItemTransfer sends when both slots are in the bank.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0471` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0471` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1399,9 +1399,9 @@ GuildTypeLib's BeginBankItemTransfer picks the item and the count.
 
 Moves an item between the guild bank and the player's bags: the request GuildTypeLib's MoveBankItemToInventory and EndBankItemTransfer send.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0473` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0473` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1424,9 +1424,9 @@ Moves an item between the guild bank and the player's bags: the request GuildTyp
 
 Opens a guild bank tab: the request GuildTypeLib's OpenBankTab sends, among others.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0477` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0477` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1441,9 +1441,9 @@ The client sends it only for a tab it does not hold already.
 
 Creates a guild: the request GuildLib.Create sends, among others.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0481` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0481` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1477,9 +1477,9 @@ Buying a community sends type 7 with the default rank names and no holomark.
 
 Answers a guild invitation: the request GuildLib.Accept and GuildLib.Decline send.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0490` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0490` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1489,9 +1489,9 @@ Answers a guild invitation: the request GuildLib.Accept and GuildLib.Decline sen
 
 Changes the guild's holomark: the request GuildTypeLib's Modify sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04A6` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04A6` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1519,9 +1519,9 @@ Changes the guild's holomark: the request GuildTypeLib's Modify sends.
 
 Moves money into or out of the guild bank: the request GuildTypeLib's DepositMoney and WithdrawMoney send.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04A8` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04A8` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1534,9 +1534,9 @@ Moves money into or out of the guild bank: the request GuildTypeLib's DepositMon
 
 Asks for an operation on a guild: the request most GuildLib and GuildTypeLib calls send, each with its own operation.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04B1` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04B1` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1554,9 +1554,9 @@ Each operation fills the rank, the value and the text it needs and leaves the ot
 
 Activates a guild perk: the request GuildTypeLib's ActivatePerk sends, laid out as `GuildOperationRequest`.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04B2` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04B2` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1574,9 +1574,9 @@ Activates a guild perk: the request GuildTypeLib's ActivatePerk sends, laid out 
 
 Renames a guild bank tab: the request GuildTypeLib's RenameBankTab sends, laid out as `GuildOperationRequest`.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04B3` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04B3` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1594,9 +1594,9 @@ Renames a guild bank tab: the request GuildTypeLib's RenameBankTab sends, laid o
 
 Sets the guild's standard: the request GuildTypeLib's SetStandard sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x04CF` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x04CF` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1624,9 +1624,9 @@ Sets the guild's standard: the request GuildTypeLib's SetStandard sends.
 
 Asks for a recruiting guild's details.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x076E` | client to server | purpose | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x076E` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1640,9 +1640,9 @@ The client sends it at most once a second.
 
 Subscribes to guild recruitment, or unsubscribes: the request GuildLib.RecruitmentSubscribe and GuildLib.RecruitmentUnsubscribe send.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x076F` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x076F` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
@@ -1654,9 +1654,9 @@ Subscribing also starts a 120000 ms timer.
 
 Asks for a war party's boss tokens: the request GuildTypeLib's ListBossTokens sends.
 
-| Opcode | Direction | Verified to | Layout confirmed | Dormant |
-|---|---|---|---|---|
-| `0x0956` | client to server | fields | | |
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0956` | to server | fields | |
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
