@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6f2136a](https://img.shields.io/badge/dev-6f2136a-6e7781)](https://github.com/NexusTomorrow/server/commit/6f2136a)
 
 Every diagnostic the codec's source generator reports: when it fires and how severe it is. How a declaration is written is on [Codec declarations](Codec-declarations).
 
 > [!NOTE]
-> Generated from the source generator's diagnostics at dev `f2ad749` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the diagnostic's description and regenerate.
+> Generated from the source generator's diagnostics at dev `6f2136a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the diagnostic's description and regenerate.
 
 The generator refuses to emit code for a type that breaks a rule, and the build fails. A type with any error gets no generated code, and neither does a type that nests or derives from it.
 

@@ -48,6 +48,7 @@ The client is fixed, and these facts about it shape everything below.
 | **An entitlement's count is the character's plus the account's,** capped at its table row's maximum, and the trade money limit applies only under reward property 20 of `RewardPropertiesChanged` (`0x092C`) | Entitlements live on the account owner, and the account's base set goes before character select |
 | **The client confirms a logout countdown at its deadline, whether or not it asked for one** | The server sends `LogoutCountdown` only in answer to a request, and ends any countdown it starts by sending one of 0 |
 | **Revoking movement control also switches off the client's knockdown-break dash** | Stun and root revoke nothing until the spells and combat wave is designed |
+| **An action set's ability slots name spells the client already holds,** from `AbilityBookChanged` (`0x01A0`), and `ActionSetChanged` (`0x019D`) reads result 1 as Ok, showing an error for any other | The ability book goes out before any action set, and an accepted change answers with result 1 |
 
 ## How it fits together
 

@@ -72,7 +72,7 @@ Each run reports the check on its own lines. In the CI run in the header badge:
 | Line | Reads |
 |---|---|
 | **The facts check** | "1119 declared messages: 1077 agree with the client facts; 118 disagreements pinned." |
-| **The split gate** | "477 messages at fields; 10 layout-confirmed; 3 splits settled." |
+| **The split gate** | "481 messages at fields; 10 layout-confirmed; 3 splits settled." |
 
 Most of the layout pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked. 100 pins, on 30 message sides, name a field the client reads as a float and the declaration as an integer; each is settled when that field's encoding is.
 

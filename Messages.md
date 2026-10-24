@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6f2136a](https://img.shields.io/badge/dev-6f2136a-6e7781)](https://github.com/NexusTomorrow/server/commit/6f2136a)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `f2ad749` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `6f2136a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -37,7 +37,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00AE` | [Server00AE](Messages-Achievement#0x00ae-server00ae) | to client | unverified | | [Achievement](Messages-Achievement) |
 | `0x00AF` | [Server00AF](Messages-Crafting#0x00af-server00af) | to client | unverified | | [Crafting](Messages-Crafting) |
 | `0x00B0` | [ItemCreatedFloater](Messages-Spell#0x00b0-itemcreatedfloater) | to client | fields | | [Spell](Messages-Spell) |
-| `0x00B1` | [Client00B1](Messages-Abilities#0x00b1-client00b1) | to server | unverified | | [Abilities](Messages-Abilities) |
+| `0x00B1` | [ActionSetChangeRequest](Messages-Abilities#0x00b1-actionsetchangerequest) | to server | fields | | [Abilities](Messages-Abilities) |
 | `0x00B2` | [Server00B2](Messages-Abilities#0x00b2-server00b2) | to client | unverified | | [Abilities](Messages-Abilities) |
 | `0x00B3` | [UnitActivate](Messages-Spell#0x00b3-unitactivate) | to server | fields | | [Spell](Messages-Spell) |
 | `0x00B5` | [Client00B5](Messages-Loot#0x00b5-client00b5) | to server | unverified | | [Loot](Messages-Loot) |
@@ -197,7 +197,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0166` | [SellItemToVendor](Messages-Inventory#0x0166-sellitemtovendor) | to server | fields | | [Inventory](Messages-Inventory) |
 | `0x0167` | [Client0167](Messages-Unsettled#0x0167-client0167) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x0168` | [Client0168](Messages-Mail#0x0168-client0168) | to server | unverified | | [Mail](Messages-Mail) |
-| `0x0169` | [Server0169](Messages-Abilities#0x0169-server0169) | to client | unverified | | [Abilities](Messages-Abilities) |
+| `0x0169` | [AbilityPointsChanged](Messages-Abilities#0x0169-abilitypointschanged) | to client | fields | | [Abilities](Messages-Abilities) |
 | `0x016A` | [Client016A](Messages-Abilities#0x016a-client016a) | to server | unverified | | [Abilities](Messages-Abilities) |
 | `0x016B` | [ActionBarShortcutsSet](Messages-Spell#0x016b-actionbarshortcutsset) | to client | purpose | | [Spell](Messages-Spell) |
 | `0x016C` | [ActionBarShortcutSetShow](Messages-Spell#0x016c-actionbarshortcutsetshow) | to client | purpose | | [Spell](Messages-Spell) |
@@ -249,10 +249,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x019A` | [Server019A](Messages-Unsettled#0x019a-server019a) | to client | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x019B` | [PlayerUnit](Messages-Entity#0x019b-playerunit) | to client | fields | | [Entity](Messages-Entity) |
 | `0x019C` | [Server019C](Messages-Abilities#0x019c-server019c) | to client | unverified | | [Abilities](Messages-Abilities) |
-| `0x019D` | [Server019D](Messages-Abilities#0x019d-server019d) | to client | unverified | | [Abilities](Messages-Abilities) |
+| `0x019D` | [ActionSetChanged](Messages-Abilities#0x019d-actionsetchanged) | to client | fields | | [Abilities](Messages-Abilities) |
 | `0x019E` | [Server019E](Messages-Inventory#0x019e-server019e) | to client | unverified | | [Inventory](Messages-Inventory) |
 | `0x019F` | [StanceChanged](Messages-Spell#0x019f-stancechanged) | to client | fields | | [Spell](Messages-Spell) |
-| `0x01A0` | [Server01A0](Messages-Abilities#0x01a0-server01a0) | to client | unverified | | [Abilities](Messages-Abilities) |
+| `0x01A0` | [AbilityBookChanged](Messages-Abilities#0x01a0-abilitybookchanged) | to client | fields | | [Abilities](Messages-Abilities) |
 | `0x01A1` | [Server01A1](Messages-Abilities#0x01a1-server01a1) | to client | unverified | | [Abilities](Messages-Abilities) |
 | `0x01A2` | [Client01A2](Messages-Abilities#0x01a2-client01a2) | to server | unverified | | [Abilities](Messages-Abilities) |
 | `0x01A3` | [Server01A3](Messages-Abilities#0x01a3-server01a3) | to client | unverified | | [Abilities](Messages-Abilities) |
@@ -1137,7 +1137,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 
 | Area | Messages | At fields or above |
 |---|---|---|
-| [Abilities](Messages-Abilities) | 21 | 0 |
+| [Abilities](Messages-Abilities) | 21 | 4 |
 | [AccountInventory](Messages-AccountInventory) | 32 | 29 |
 | [Achievement](Messages-Achievement) | 3 | 0 |
 | [Challenges](Messages-Challenges) | 5 | 0 |
