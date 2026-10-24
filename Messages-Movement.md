@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 1ac55c2](https://img.shields.io/badge/dev-1ac55c2-6e7781)](https://github.com/NexusTomorrow/server/commit/1ac55c2)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b54f220](https://img.shields.io/badge/dev-b54f220-6e7781)](https://github.com/NexusTomorrow/server/commit/b54f220)
 
 Every message in the Movement area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `1ac55c2` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `b54f220` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -63,29 +63,29 @@ Moves a unit the client does not move, by commands stamped with the sender's clo
 | `Unknown4[].Unknown1(2).Position.Z` | 32 | float |
 | `Unknown4[].Unknown1(2).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(3)` | | when `Unknown4[].Unknown0` is 3 |
-| `Unknown4[].Unknown1(3).Unknown0` | 10 | unsigned; counts `Unknown4[].Unknown1(3).Unknown1`, `Unknown4[].Unknown1(3).Unknown2` |
-| `Unknown4[].Unknown1(3).Unknown1` | | array, counted by `Unknown4[].Unknown1(3).Unknown0` |
-| `Unknown4[].Unknown1(3).Unknown1[]` | 32 | unsigned |
-| `Unknown4[].Unknown1(3).Unknown2` | | array, counted by `Unknown4[].Unknown1(3).Unknown0` |
-| `Unknown4[].Unknown1(3).Unknown2[].X` | 32 | float |
-| `Unknown4[].Unknown1(3).Unknown2[].Y` | 32 | float |
-| `Unknown4[].Unknown1(3).Unknown2[].Z` | 32 | float |
+| `Unknown4[].Unknown1(3).Count` | 10 | unsigned; counts `Unknown4[].Unknown1(3).Times`, `Unknown4[].Unknown1(3).Positions` |
+| `Unknown4[].Unknown1(3).Times` | | array, counted by `Unknown4[].Unknown1(3).Count` |
+| `Unknown4[].Unknown1(3).Times[]` | 32 | unsigned |
+| `Unknown4[].Unknown1(3).Positions` | | array, counted by `Unknown4[].Unknown1(3).Count` |
+| `Unknown4[].Unknown1(3).Positions[].X` | 32 | float |
+| `Unknown4[].Unknown1(3).Positions[].Y` | 32 | float |
+| `Unknown4[].Unknown1(3).Positions[].Z` | 32 | float |
 | `Unknown4[].Unknown1(3).Unknown3` | 2 | unsigned |
-| `Unknown4[].Unknown1(3).Unknown4` | 32 | unsigned |
-| `Unknown4[].Unknown1(3).Unknown5` | 1 | unsigned |
+| `Unknown4[].Unknown1(3).TimeOffset` | 32 | unsigned |
+| `Unknown4[].Unknown1(3).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(4)` | | when `Unknown4[].Unknown0` is 4 |
-| `Unknown4[].Unknown1(4).Unknown0 count` | 10 | unsigned |
-| `Unknown4[].Unknown1(4).Unknown0` | | array, counted by `Unknown4[].Unknown1(4).Unknown0 count` |
-| `Unknown4[].Unknown1(4).Unknown0[].X` | 32 | float |
-| `Unknown4[].Unknown1(4).Unknown0[].Y` | 32 | float |
-| `Unknown4[].Unknown1(4).Unknown0[].Z` | 32 | float |
-| `Unknown4[].Unknown1(4).Unknown1` | 16 | packed float |
+| `Unknown4[].Unknown1(4).Points count` | 10 | unsigned |
+| `Unknown4[].Unknown1(4).Points` | | array, counted by `Unknown4[].Unknown1(4).Points count` |
+| `Unknown4[].Unknown1(4).Points[].X` | 32 | float |
+| `Unknown4[].Unknown1(4).Points[].Y` | 32 | float |
+| `Unknown4[].Unknown1(4).Points[].Z` | 32 | float |
+| `Unknown4[].Unknown1(4).Speed` | 16 | packed float |
 | `Unknown4[].Unknown1(4).Unknown2` | 2 | unsigned |
 | `Unknown4[].Unknown1(4).Unknown3` | 4 | unsigned |
 | `Unknown4[].Unknown1(4).Unknown4` | 32 | unsigned |
-| `Unknown4[].Unknown1(4).Unknown5` | 1 | unsigned |
+| `Unknown4[].Unknown1(4).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(5)` | | when `Unknown4[].Unknown0` is 5 |
-| `Unknown4[].Unknown1(5).Unknown0` | 32 | unsigned |
+| `Unknown4[].Unknown1(5).SplineId` | 32 | unsigned |
 | `Unknown4[].Unknown1(5).Unknown1` | 32 | float |
 | `Unknown4[].Unknown1(5).Unknown2` | 32 | float |
 | `Unknown4[].Unknown1(5).Unknown3.X` | 16 | packed float |
@@ -93,13 +93,13 @@ Moves a unit the client does not move, by commands stamped with the sender's clo
 | `Unknown4[].Unknown1(5).Unknown3.Z` | 16 | packed float |
 | `Unknown4[].Unknown1(5).Unknown4` | 4 | unsigned |
 | `Unknown4[].Unknown1(5).Unknown5` | 32 | unsigned |
-| `Unknown4[].Unknown1(5).Unknown6` | 1 | unsigned |
+| `Unknown4[].Unknown1(5).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(5).Unknown7` | 1 | unsigned |
 | `Unknown4[].Unknown1(5).Unknown8` | 1 | unsigned |
 | `Unknown4[].Unknown1(6)` | | when `Unknown4[].Unknown0` is 6 |
-| `Unknown4[].Unknown1(6).Unknown0 count` | 10 | unsigned |
-| `Unknown4[].Unknown1(6).Unknown0` | | array, counted by `Unknown4[].Unknown1(6).Unknown0 count` |
-| `Unknown4[].Unknown1(6).Unknown0[]` | 32 | unsigned |
+| `Unknown4[].Unknown1(6).SplineIds count` | 10 | unsigned |
+| `Unknown4[].Unknown1(6).SplineIds` | | array, counted by `Unknown4[].Unknown1(6).SplineIds count` |
+| `Unknown4[].Unknown1(6).SplineIds[]` | 32 | unsigned |
 | `Unknown4[].Unknown1(6).Unknown1` | 16 | packed float |
 | `Unknown4[].Unknown1(6).Unknown2` | 32 | float |
 | `Unknown4[].Unknown1(6).Unknown3` | 32 | float |
@@ -110,83 +110,83 @@ Moves a unit the client does not move, by commands stamped with the sender's clo
 | `Unknown4[].Unknown1(6).Unknown6` | 4 | unsigned |
 | `Unknown4[].Unknown1(6).Unknown7` | 32 | unsigned |
 | `Unknown4[].Unknown1(6).Unknown8` | 32 | unsigned |
-| `Unknown4[].Unknown1(6).Unknown9` | 1 | unsigned |
+| `Unknown4[].Unknown1(6).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(6).Unknown10` | 1 | unsigned |
 | `Unknown4[].Unknown1(7)` | | when `Unknown4[].Unknown0` is 7 |
-| `Unknown4[].Unknown1(7).Unknown0.X` | 32 | float |
-| `Unknown4[].Unknown1(7).Unknown0.Y` | 32 | float |
-| `Unknown4[].Unknown1(7).Unknown0.Z` | 32 | float |
-| `Unknown4[].Unknown1(7).Unknown1.X` | 32 | float |
-| `Unknown4[].Unknown1(7).Unknown1.Y` | 32 | float |
-| `Unknown4[].Unknown1(7).Unknown1.Z` | 32 | float |
-| `Unknown4[].Unknown1(7).Unknown2` | 32 | unsigned |
-| `Unknown4[].Unknown1(7).Unknown3` | 32 | float |
+| `Unknown4[].Unknown1(7).TargetPosition.X` | 32 | float |
+| `Unknown4[].Unknown1(7).TargetPosition.Y` | 32 | float |
+| `Unknown4[].Unknown1(7).TargetPosition.Z` | 32 | float |
+| `Unknown4[].Unknown1(7).StartPosition.X` | 32 | float |
+| `Unknown4[].Unknown1(7).StartPosition.Y` | 32 | float |
+| `Unknown4[].Unknown1(7).StartPosition.Z` | 32 | float |
+| `Unknown4[].Unknown1(7).FlightTime` | 32 | unsigned |
+| `Unknown4[].Unknown1(7).Gravity` | 32 | float |
 | `Unknown4[].Unknown1(7).Unknown4` | 32 | unsigned |
-| `Unknown4[].Unknown1(7).Unknown5` | 1 | unsigned |
+| `Unknown4[].Unknown1(7).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(8)` | | when `Unknown4[].Unknown0` is 8 |
 | `Unknown4[].Unknown1(8).Velocity.X` | 16 | packed float |
 | `Unknown4[].Unknown1(8).Velocity.Y` | 16 | packed float |
 | `Unknown4[].Unknown1(8).Velocity.Z` | 16 | packed float |
 | `Unknown4[].Unknown1(8).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(9)` | | when `Unknown4[].Unknown0` is 9 |
-| `Unknown4[].Unknown1(9).Unknown0` | 10 | unsigned; counts `Unknown4[].Unknown1(9).Unknown1`, `Unknown4[].Unknown1(9).Unknown2` |
-| `Unknown4[].Unknown1(9).Unknown1` | | array, counted by `Unknown4[].Unknown1(9).Unknown0` |
+| `Unknown4[].Unknown1(9).Count` | 10 | unsigned; counts `Unknown4[].Unknown1(9).Unknown1`, `Unknown4[].Unknown1(9).Velocities` |
+| `Unknown4[].Unknown1(9).Unknown1` | | array, counted by `Unknown4[].Unknown1(9).Count` |
 | `Unknown4[].Unknown1(9).Unknown1[]` | 32 | unsigned |
-| `Unknown4[].Unknown1(9).Unknown2` | | array, counted by `Unknown4[].Unknown1(9).Unknown0` |
-| `Unknown4[].Unknown1(9).Unknown2[].X` | 16 | packed float |
-| `Unknown4[].Unknown1(9).Unknown2[].Y` | 16 | packed float |
-| `Unknown4[].Unknown1(9).Unknown2[].Z` | 16 | packed float |
+| `Unknown4[].Unknown1(9).Velocities` | | array, counted by `Unknown4[].Unknown1(9).Count` |
+| `Unknown4[].Unknown1(9).Velocities[].X` | 16 | packed float |
+| `Unknown4[].Unknown1(9).Velocities[].Y` | 16 | packed float |
+| `Unknown4[].Unknown1(9).Velocities[].Z` | 16 | packed float |
 | `Unknown4[].Unknown1(9).Unknown3` | 2 | unsigned |
 | `Unknown4[].Unknown1(9).Unknown4` | 32 | unsigned |
-| `Unknown4[].Unknown1(9).Unknown5` | 1 | unsigned |
+| `Unknown4[].Unknown1(9).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(10)` | | when `Unknown4[].Unknown0` is 10 |
-| `Unknown4[].Unknown1(10).Unknown0` | 1 | unsigned |
+| `Unknown4[].Unknown1(10).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(11)` | | when `Unknown4[].Unknown0` is 11 |
 | `Unknown4[].Unknown1(11).CommandedVelocity.X` | 16 | packed float |
 | `Unknown4[].Unknown1(11).CommandedVelocity.Y` | 16 | packed float |
 | `Unknown4[].Unknown1(11).CommandedVelocity.Z` | 16 | packed float |
 | `Unknown4[].Unknown1(11).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(12)` | | when `Unknown4[].Unknown0` is 12 |
-| `Unknown4[].Unknown1(12).Unknown0` | 10 | unsigned; counts `Unknown4[].Unknown1(12).Unknown1`, `Unknown4[].Unknown1(12).Unknown2` |
-| `Unknown4[].Unknown1(12).Unknown1` | | array, counted by `Unknown4[].Unknown1(12).Unknown0` |
+| `Unknown4[].Unknown1(12).Count` | 10 | unsigned; counts `Unknown4[].Unknown1(12).Unknown1`, `Unknown4[].Unknown1(12).CommandedVelocities` |
+| `Unknown4[].Unknown1(12).Unknown1` | | array, counted by `Unknown4[].Unknown1(12).Count` |
 | `Unknown4[].Unknown1(12).Unknown1[]` | 32 | unsigned |
-| `Unknown4[].Unknown1(12).Unknown2` | | array, counted by `Unknown4[].Unknown1(12).Unknown0` |
-| `Unknown4[].Unknown1(12).Unknown2[].X` | 16 | packed float |
-| `Unknown4[].Unknown1(12).Unknown2[].Y` | 16 | packed float |
-| `Unknown4[].Unknown1(12).Unknown2[].Z` | 16 | packed float |
+| `Unknown4[].Unknown1(12).CommandedVelocities` | | array, counted by `Unknown4[].Unknown1(12).Count` |
+| `Unknown4[].Unknown1(12).CommandedVelocities[].X` | 16 | packed float |
+| `Unknown4[].Unknown1(12).CommandedVelocities[].Y` | 16 | packed float |
+| `Unknown4[].Unknown1(12).CommandedVelocities[].Z` | 16 | packed float |
 | `Unknown4[].Unknown1(12).Unknown3` | 2 | unsigned |
 | `Unknown4[].Unknown1(12).Unknown4` | 32 | unsigned |
-| `Unknown4[].Unknown1(12).Unknown5` | 1 | unsigned |
+| `Unknown4[].Unknown1(12).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(13)` | | when `Unknown4[].Unknown0` is 13 |
-| `Unknown4[].Unknown1(13).Unknown0` | 1 | unsigned |
+| `Unknown4[].Unknown1(13).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(14)` | | when `Unknown4[].Unknown0` is 14 |
 | `Unknown4[].Unknown1(14).Rotation.X` | 32 | float |
 | `Unknown4[].Unknown1(14).Rotation.Y` | 32 | float |
 | `Unknown4[].Unknown1(14).Rotation.Z` | 32 | float |
 | `Unknown4[].Unknown1(14).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(15)` | | when `Unknown4[].Unknown0` is 15 |
-| `Unknown4[].Unknown1(15).Unknown0` | 10 | unsigned; counts `Unknown4[].Unknown1(15).Unknown1`, `Unknown4[].Unknown1(15).Unknown2` |
-| `Unknown4[].Unknown1(15).Unknown1` | | array, counted by `Unknown4[].Unknown1(15).Unknown0` |
-| `Unknown4[].Unknown1(15).Unknown1[]` | 32 | unsigned |
-| `Unknown4[].Unknown1(15).Unknown2` | | array, counted by `Unknown4[].Unknown1(15).Unknown0` |
-| `Unknown4[].Unknown1(15).Unknown2[].X` | 32 | float |
-| `Unknown4[].Unknown1(15).Unknown2[].Y` | 32 | float |
-| `Unknown4[].Unknown1(15).Unknown2[].Z` | 32 | float |
+| `Unknown4[].Unknown1(15).Count` | 10 | unsigned; counts `Unknown4[].Unknown1(15).Times`, `Unknown4[].Unknown1(15).Rotations` |
+| `Unknown4[].Unknown1(15).Times` | | array, counted by `Unknown4[].Unknown1(15).Count` |
+| `Unknown4[].Unknown1(15).Times[]` | 32 | unsigned |
+| `Unknown4[].Unknown1(15).Rotations` | | array, counted by `Unknown4[].Unknown1(15).Count` |
+| `Unknown4[].Unknown1(15).Rotations[].X` | 32 | float |
+| `Unknown4[].Unknown1(15).Rotations[].Y` | 32 | float |
+| `Unknown4[].Unknown1(15).Rotations[].Z` | 32 | float |
 | `Unknown4[].Unknown1(15).Unknown3` | 2 | unsigned |
 | `Unknown4[].Unknown1(15).Unknown4` | 32 | unsigned |
-| `Unknown4[].Unknown1(15).Unknown5` | 1 | unsigned |
+| `Unknown4[].Unknown1(15).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(16)` | | when `Unknown4[].Unknown0` is 16 |
-| `Unknown4[].Unknown1(16).Unknown0` | 32 | unsigned |
+| `Unknown4[].Unknown1(16).SplineId` | 32 | unsigned |
 | `Unknown4[].Unknown1(16).Unknown1` | 16 | unsigned |
 | `Unknown4[].Unknown1(16).Unknown2` | 32 | float |
 | `Unknown4[].Unknown1(16).Unknown3` | 4 | unsigned |
 | `Unknown4[].Unknown1(16).Unknown4` | 32 | unsigned |
-| `Unknown4[].Unknown1(16).Unknown5` | 1 | unsigned |
+| `Unknown4[].Unknown1(16).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(16).Unknown6` | 1 | unsigned |
 | `Unknown4[].Unknown1(17)` | | when `Unknown4[].Unknown0` is 17 |
-| `Unknown4[].Unknown1(17).Unknown0 count` | 10 | unsigned |
-| `Unknown4[].Unknown1(17).Unknown0` | | array, counted by `Unknown4[].Unknown1(17).Unknown0 count` |
-| `Unknown4[].Unknown1(17).Unknown0[]` | 32 | unsigned |
+| `Unknown4[].Unknown1(17).SplineIds count` | 10 | unsigned |
+| `Unknown4[].Unknown1(17).SplineIds` | | array, counted by `Unknown4[].Unknown1(17).SplineIds count` |
+| `Unknown4[].Unknown1(17).SplineIds[]` | 32 | unsigned |
 | `Unknown4[].Unknown1(17).Unknown1` | 16 | packed float |
 | `Unknown4[].Unknown1(17).Unknown2` | 32 | float |
 | `Unknown4[].Unknown1(17).Unknown3` | 32 | float |
@@ -194,15 +194,15 @@ Moves a unit the client does not move, by commands stamped with the sender's clo
 | `Unknown4[].Unknown1(17).Unknown5` | 4 | unsigned |
 | `Unknown4[].Unknown1(17).Unknown6` | 32 | unsigned |
 | `Unknown4[].Unknown1(17).Unknown7` | 32 | unsigned |
-| `Unknown4[].Unknown1(17).Unknown8` | 1 | unsigned |
+| `Unknown4[].Unknown1(17).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(18)` | | when `Unknown4[].Unknown0` is 18 |
-| `Unknown4[].Unknown1(18).Unknown0` | 32 | unsigned |
-| `Unknown4[].Unknown1(18).Unknown1` | 1 | unsigned |
+| `Unknown4[].Unknown1(18).UnitId` | 32 | unsigned |
+| `Unknown4[].Unknown1(18).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(19)` | | when `Unknown4[].Unknown0` is 19 |
 | `Unknown4[].Unknown1(19).Unknown0.X` | 32 | float |
 | `Unknown4[].Unknown1(19).Unknown0.Y` | 32 | float |
 | `Unknown4[].Unknown1(19).Unknown0.Z` | 32 | float |
-| `Unknown4[].Unknown1(19).Unknown1` | 1 | unsigned |
+| `Unknown4[].Unknown1(19).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(20)` | | when `Unknown4[].Unknown0` is 20 |
 | `Unknown4[].Unknown1(20).Unknown0.X` | 32 | float |
 | `Unknown4[].Unknown1(20).Unknown0.Y` | 32 | float |
@@ -210,40 +210,40 @@ Moves a unit the client does not move, by commands stamped with the sender's clo
 | `Unknown4[].Unknown1(20).Unknown1` | 32 | unsigned |
 | `Unknown4[].Unknown1(20).Unknown2` | 16 | packed float |
 | `Unknown4[].Unknown1(20).Unknown3` | 32 | unsigned |
-| `Unknown4[].Unknown1(20).Unknown4` | 1 | unsigned |
+| `Unknown4[].Unknown1(20).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(21)` | | when `Unknown4[].Unknown0` is 21 |
-| `Unknown4[].Unknown1(21).Unknown0` | 1 | unsigned |
+| `Unknown4[].Unknown1(21).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(22)` | | when `Unknown4[].Unknown0` is 22 |
-| `Unknown4[].Unknown1(22).Unknown0` | 16 | packed float |
-| `Unknown4[].Unknown1(22).Unknown1` | 1 | unsigned |
+| `Unknown4[].Unknown1(22).Scale` | 16 | packed float |
+| `Unknown4[].Unknown1(22).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(23)` | | when `Unknown4[].Unknown0` is 23 |
-| `Unknown4[].Unknown1(23).Unknown0` | 8 | unsigned; counts `Unknown4[].Unknown1(23).Unknown1`, `Unknown4[].Unknown1(23).Unknown2` |
-| `Unknown4[].Unknown1(23).Unknown1` | | array, counted by `Unknown4[].Unknown1(23).Unknown0` |
+| `Unknown4[].Unknown1(23).Count` | 8 | unsigned; counts `Unknown4[].Unknown1(23).Unknown1`, `Unknown4[].Unknown1(23).Scales` |
+| `Unknown4[].Unknown1(23).Unknown1` | | array, counted by `Unknown4[].Unknown1(23).Count` |
 | `Unknown4[].Unknown1(23).Unknown1[]` | 32 | unsigned |
-| `Unknown4[].Unknown1(23).Unknown2` | | array, counted by `Unknown4[].Unknown1(23).Unknown0` |
-| `Unknown4[].Unknown1(23).Unknown2[]` | 16 | packed float |
+| `Unknown4[].Unknown1(23).Scales` | | array, counted by `Unknown4[].Unknown1(23).Count` |
+| `Unknown4[].Unknown1(23).Scales[]` | 16 | packed float |
 | `Unknown4[].Unknown1(23).Unknown3` | 2 | unsigned |
 | `Unknown4[].Unknown1(23).Unknown4` | 32 | unsigned |
-| `Unknown4[].Unknown1(23).Unknown5` | 1 | unsigned |
+| `Unknown4[].Unknown1(23).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(24)` | | when `Unknown4[].Unknown0` is 24 |
 | `Unknown4[].Unknown1(24).State` | 32 | unsigned |
 | `Unknown4[].Unknown1(25)` | | when `Unknown4[].Unknown0` is 25 |
-| `Unknown4[].Unknown1(25).Unknown0` | 8 | unsigned; counts `Unknown4[].Unknown1(25).Unknown1`, `Unknown4[].Unknown1(25).Unknown2` |
-| `Unknown4[].Unknown1(25).Unknown1` | | array, counted by `Unknown4[].Unknown1(25).Unknown0` |
+| `Unknown4[].Unknown1(25).Count` | 8 | unsigned; counts `Unknown4[].Unknown1(25).Unknown1`, `Unknown4[].Unknown1(25).States` |
+| `Unknown4[].Unknown1(25).Unknown1` | | array, counted by `Unknown4[].Unknown1(25).Count` |
 | `Unknown4[].Unknown1(25).Unknown1[]` | 32 | unsigned |
-| `Unknown4[].Unknown1(25).Unknown2` | | array, counted by `Unknown4[].Unknown1(25).Unknown0` |
-| `Unknown4[].Unknown1(25).Unknown2[]` | 32 | unsigned |
+| `Unknown4[].Unknown1(25).States` | | array, counted by `Unknown4[].Unknown1(25).Count` |
+| `Unknown4[].Unknown1(25).States[]` | 32 | unsigned |
 | `Unknown4[].Unknown1(25).Unknown3` | 32 | unsigned |
 | `Unknown4[].Unknown1(26)` | | when `Unknown4[].Unknown0` is 26 |
 | `Unknown4[].Unknown1(26).Unknown0` | 1 | unsigned |
 | `Unknown4[].Unknown1(27)` | | when `Unknown4[].Unknown0` is 27 |
 | `Unknown4[].Unknown1(27).Mode` | 32 | unsigned |
 | `Unknown4[].Unknown1(28)` | | when `Unknown4[].Unknown0` is 28 |
-| `Unknown4[].Unknown1(28).Unknown0` | 8 | unsigned; counts `Unknown4[].Unknown1(28).Unknown1`, `Unknown4[].Unknown1(28).Unknown2` |
-| `Unknown4[].Unknown1(28).Unknown1` | | array, counted by `Unknown4[].Unknown1(28).Unknown0` |
+| `Unknown4[].Unknown1(28).Count` | 8 | unsigned; counts `Unknown4[].Unknown1(28).Unknown1`, `Unknown4[].Unknown1(28).Modes` |
+| `Unknown4[].Unknown1(28).Unknown1` | | array, counted by `Unknown4[].Unknown1(28).Count` |
 | `Unknown4[].Unknown1(28).Unknown1[]` | 32 | unsigned |
-| `Unknown4[].Unknown1(28).Unknown2` | | array, counted by `Unknown4[].Unknown1(28).Unknown0` |
-| `Unknown4[].Unknown1(28).Unknown2[]` | 32 | unsigned |
+| `Unknown4[].Unknown1(28).Modes` | | array, counted by `Unknown4[].Unknown1(28).Count` |
+| `Unknown4[].Unknown1(28).Modes[]` | 32 | unsigned |
 | `Unknown4[].Unknown1(28).Unknown3` | 32 | unsigned |
 | `Unknown4[].Unknown1(29)` | | when `Unknown4[].Unknown0` is 29 |
 | `Unknown4[].Unknown1(29).Unknown0` | 1 | unsigned |
@@ -364,29 +364,29 @@ The movement of the unit the client moves, as commands in batches the client sta
 | `Unknown1[].Unknown1(2).Position.Z` | 32 | float |
 | `Unknown1[].Unknown1(2).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(3)` | | when `Unknown1[].Unknown0` is 3 |
-| `Unknown1[].Unknown1(3).Unknown0` | 10 | unsigned; counts `Unknown1[].Unknown1(3).Unknown1`, `Unknown1[].Unknown1(3).Unknown2` |
-| `Unknown1[].Unknown1(3).Unknown1` | | array, counted by `Unknown1[].Unknown1(3).Unknown0` |
-| `Unknown1[].Unknown1(3).Unknown1[]` | 32 | unsigned |
-| `Unknown1[].Unknown1(3).Unknown2` | | array, counted by `Unknown1[].Unknown1(3).Unknown0` |
-| `Unknown1[].Unknown1(3).Unknown2[].X` | 32 | float |
-| `Unknown1[].Unknown1(3).Unknown2[].Y` | 32 | float |
-| `Unknown1[].Unknown1(3).Unknown2[].Z` | 32 | float |
+| `Unknown1[].Unknown1(3).Count` | 10 | unsigned; counts `Unknown1[].Unknown1(3).Times`, `Unknown1[].Unknown1(3).Positions` |
+| `Unknown1[].Unknown1(3).Times` | | array, counted by `Unknown1[].Unknown1(3).Count` |
+| `Unknown1[].Unknown1(3).Times[]` | 32 | unsigned |
+| `Unknown1[].Unknown1(3).Positions` | | array, counted by `Unknown1[].Unknown1(3).Count` |
+| `Unknown1[].Unknown1(3).Positions[].X` | 32 | float |
+| `Unknown1[].Unknown1(3).Positions[].Y` | 32 | float |
+| `Unknown1[].Unknown1(3).Positions[].Z` | 32 | float |
 | `Unknown1[].Unknown1(3).Unknown3` | 2 | unsigned |
-| `Unknown1[].Unknown1(3).Unknown4` | 32 | unsigned |
-| `Unknown1[].Unknown1(3).Unknown5` | 1 | unsigned |
+| `Unknown1[].Unknown1(3).TimeOffset` | 32 | unsigned |
+| `Unknown1[].Unknown1(3).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(4)` | | when `Unknown1[].Unknown0` is 4 |
-| `Unknown1[].Unknown1(4).Unknown0 count` | 10 | unsigned |
-| `Unknown1[].Unknown1(4).Unknown0` | | array, counted by `Unknown1[].Unknown1(4).Unknown0 count` |
-| `Unknown1[].Unknown1(4).Unknown0[].X` | 32 | float |
-| `Unknown1[].Unknown1(4).Unknown0[].Y` | 32 | float |
-| `Unknown1[].Unknown1(4).Unknown0[].Z` | 32 | float |
-| `Unknown1[].Unknown1(4).Unknown1` | 16 | packed float |
+| `Unknown1[].Unknown1(4).Points count` | 10 | unsigned |
+| `Unknown1[].Unknown1(4).Points` | | array, counted by `Unknown1[].Unknown1(4).Points count` |
+| `Unknown1[].Unknown1(4).Points[].X` | 32 | float |
+| `Unknown1[].Unknown1(4).Points[].Y` | 32 | float |
+| `Unknown1[].Unknown1(4).Points[].Z` | 32 | float |
+| `Unknown1[].Unknown1(4).Speed` | 16 | packed float |
 | `Unknown1[].Unknown1(4).Unknown2` | 2 | unsigned |
 | `Unknown1[].Unknown1(4).Unknown3` | 4 | unsigned |
 | `Unknown1[].Unknown1(4).Unknown4` | 32 | unsigned |
-| `Unknown1[].Unknown1(4).Unknown5` | 1 | unsigned |
+| `Unknown1[].Unknown1(4).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(5)` | | when `Unknown1[].Unknown0` is 5 |
-| `Unknown1[].Unknown1(5).Unknown0` | 32 | unsigned |
+| `Unknown1[].Unknown1(5).SplineId` | 32 | unsigned |
 | `Unknown1[].Unknown1(5).Unknown1` | 32 | float |
 | `Unknown1[].Unknown1(5).Unknown2` | 32 | float |
 | `Unknown1[].Unknown1(5).Unknown3.X` | 16 | packed float |
@@ -394,13 +394,13 @@ The movement of the unit the client moves, as commands in batches the client sta
 | `Unknown1[].Unknown1(5).Unknown3.Z` | 16 | packed float |
 | `Unknown1[].Unknown1(5).Unknown4` | 4 | unsigned |
 | `Unknown1[].Unknown1(5).Unknown5` | 32 | unsigned |
-| `Unknown1[].Unknown1(5).Unknown6` | 1 | unsigned |
+| `Unknown1[].Unknown1(5).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(5).Unknown7` | 1 | unsigned |
 | `Unknown1[].Unknown1(5).Unknown8` | 1 | unsigned |
 | `Unknown1[].Unknown1(6)` | | when `Unknown1[].Unknown0` is 6 |
-| `Unknown1[].Unknown1(6).Unknown0 count` | 10 | unsigned |
-| `Unknown1[].Unknown1(6).Unknown0` | | array, counted by `Unknown1[].Unknown1(6).Unknown0 count` |
-| `Unknown1[].Unknown1(6).Unknown0[]` | 32 | unsigned |
+| `Unknown1[].Unknown1(6).SplineIds count` | 10 | unsigned |
+| `Unknown1[].Unknown1(6).SplineIds` | | array, counted by `Unknown1[].Unknown1(6).SplineIds count` |
+| `Unknown1[].Unknown1(6).SplineIds[]` | 32 | unsigned |
 | `Unknown1[].Unknown1(6).Unknown1` | 16 | packed float |
 | `Unknown1[].Unknown1(6).Unknown2` | 32 | float |
 | `Unknown1[].Unknown1(6).Unknown3` | 32 | float |
@@ -411,83 +411,83 @@ The movement of the unit the client moves, as commands in batches the client sta
 | `Unknown1[].Unknown1(6).Unknown6` | 4 | unsigned |
 | `Unknown1[].Unknown1(6).Unknown7` | 32 | unsigned |
 | `Unknown1[].Unknown1(6).Unknown8` | 32 | unsigned |
-| `Unknown1[].Unknown1(6).Unknown9` | 1 | unsigned |
+| `Unknown1[].Unknown1(6).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(6).Unknown10` | 1 | unsigned |
 | `Unknown1[].Unknown1(7)` | | when `Unknown1[].Unknown0` is 7 |
-| `Unknown1[].Unknown1(7).Unknown0.X` | 32 | float |
-| `Unknown1[].Unknown1(7).Unknown0.Y` | 32 | float |
-| `Unknown1[].Unknown1(7).Unknown0.Z` | 32 | float |
-| `Unknown1[].Unknown1(7).Unknown1.X` | 32 | float |
-| `Unknown1[].Unknown1(7).Unknown1.Y` | 32 | float |
-| `Unknown1[].Unknown1(7).Unknown1.Z` | 32 | float |
-| `Unknown1[].Unknown1(7).Unknown2` | 32 | unsigned |
-| `Unknown1[].Unknown1(7).Unknown3` | 32 | float |
+| `Unknown1[].Unknown1(7).TargetPosition.X` | 32 | float |
+| `Unknown1[].Unknown1(7).TargetPosition.Y` | 32 | float |
+| `Unknown1[].Unknown1(7).TargetPosition.Z` | 32 | float |
+| `Unknown1[].Unknown1(7).StartPosition.X` | 32 | float |
+| `Unknown1[].Unknown1(7).StartPosition.Y` | 32 | float |
+| `Unknown1[].Unknown1(7).StartPosition.Z` | 32 | float |
+| `Unknown1[].Unknown1(7).FlightTime` | 32 | unsigned |
+| `Unknown1[].Unknown1(7).Gravity` | 32 | float |
 | `Unknown1[].Unknown1(7).Unknown4` | 32 | unsigned |
-| `Unknown1[].Unknown1(7).Unknown5` | 1 | unsigned |
+| `Unknown1[].Unknown1(7).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(8)` | | when `Unknown1[].Unknown0` is 8 |
 | `Unknown1[].Unknown1(8).Velocity.X` | 16 | packed float |
 | `Unknown1[].Unknown1(8).Velocity.Y` | 16 | packed float |
 | `Unknown1[].Unknown1(8).Velocity.Z` | 16 | packed float |
 | `Unknown1[].Unknown1(8).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(9)` | | when `Unknown1[].Unknown0` is 9 |
-| `Unknown1[].Unknown1(9).Unknown0` | 10 | unsigned; counts `Unknown1[].Unknown1(9).Unknown1`, `Unknown1[].Unknown1(9).Unknown2` |
-| `Unknown1[].Unknown1(9).Unknown1` | | array, counted by `Unknown1[].Unknown1(9).Unknown0` |
+| `Unknown1[].Unknown1(9).Count` | 10 | unsigned; counts `Unknown1[].Unknown1(9).Unknown1`, `Unknown1[].Unknown1(9).Velocities` |
+| `Unknown1[].Unknown1(9).Unknown1` | | array, counted by `Unknown1[].Unknown1(9).Count` |
 | `Unknown1[].Unknown1(9).Unknown1[]` | 32 | unsigned |
-| `Unknown1[].Unknown1(9).Unknown2` | | array, counted by `Unknown1[].Unknown1(9).Unknown0` |
-| `Unknown1[].Unknown1(9).Unknown2[].X` | 16 | packed float |
-| `Unknown1[].Unknown1(9).Unknown2[].Y` | 16 | packed float |
-| `Unknown1[].Unknown1(9).Unknown2[].Z` | 16 | packed float |
+| `Unknown1[].Unknown1(9).Velocities` | | array, counted by `Unknown1[].Unknown1(9).Count` |
+| `Unknown1[].Unknown1(9).Velocities[].X` | 16 | packed float |
+| `Unknown1[].Unknown1(9).Velocities[].Y` | 16 | packed float |
+| `Unknown1[].Unknown1(9).Velocities[].Z` | 16 | packed float |
 | `Unknown1[].Unknown1(9).Unknown3` | 2 | unsigned |
 | `Unknown1[].Unknown1(9).Unknown4` | 32 | unsigned |
-| `Unknown1[].Unknown1(9).Unknown5` | 1 | unsigned |
+| `Unknown1[].Unknown1(9).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(10)` | | when `Unknown1[].Unknown0` is 10 |
-| `Unknown1[].Unknown1(10).Unknown0` | 1 | unsigned |
+| `Unknown1[].Unknown1(10).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(11)` | | when `Unknown1[].Unknown0` is 11 |
 | `Unknown1[].Unknown1(11).CommandedVelocity.X` | 16 | packed float |
 | `Unknown1[].Unknown1(11).CommandedVelocity.Y` | 16 | packed float |
 | `Unknown1[].Unknown1(11).CommandedVelocity.Z` | 16 | packed float |
 | `Unknown1[].Unknown1(11).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(12)` | | when `Unknown1[].Unknown0` is 12 |
-| `Unknown1[].Unknown1(12).Unknown0` | 10 | unsigned; counts `Unknown1[].Unknown1(12).Unknown1`, `Unknown1[].Unknown1(12).Unknown2` |
-| `Unknown1[].Unknown1(12).Unknown1` | | array, counted by `Unknown1[].Unknown1(12).Unknown0` |
+| `Unknown1[].Unknown1(12).Count` | 10 | unsigned; counts `Unknown1[].Unknown1(12).Unknown1`, `Unknown1[].Unknown1(12).CommandedVelocities` |
+| `Unknown1[].Unknown1(12).Unknown1` | | array, counted by `Unknown1[].Unknown1(12).Count` |
 | `Unknown1[].Unknown1(12).Unknown1[]` | 32 | unsigned |
-| `Unknown1[].Unknown1(12).Unknown2` | | array, counted by `Unknown1[].Unknown1(12).Unknown0` |
-| `Unknown1[].Unknown1(12).Unknown2[].X` | 16 | packed float |
-| `Unknown1[].Unknown1(12).Unknown2[].Y` | 16 | packed float |
-| `Unknown1[].Unknown1(12).Unknown2[].Z` | 16 | packed float |
+| `Unknown1[].Unknown1(12).CommandedVelocities` | | array, counted by `Unknown1[].Unknown1(12).Count` |
+| `Unknown1[].Unknown1(12).CommandedVelocities[].X` | 16 | packed float |
+| `Unknown1[].Unknown1(12).CommandedVelocities[].Y` | 16 | packed float |
+| `Unknown1[].Unknown1(12).CommandedVelocities[].Z` | 16 | packed float |
 | `Unknown1[].Unknown1(12).Unknown3` | 2 | unsigned |
 | `Unknown1[].Unknown1(12).Unknown4` | 32 | unsigned |
-| `Unknown1[].Unknown1(12).Unknown5` | 1 | unsigned |
+| `Unknown1[].Unknown1(12).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(13)` | | when `Unknown1[].Unknown0` is 13 |
-| `Unknown1[].Unknown1(13).Unknown0` | 1 | unsigned |
+| `Unknown1[].Unknown1(13).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(14)` | | when `Unknown1[].Unknown0` is 14 |
 | `Unknown1[].Unknown1(14).Rotation.X` | 32 | float |
 | `Unknown1[].Unknown1(14).Rotation.Y` | 32 | float |
 | `Unknown1[].Unknown1(14).Rotation.Z` | 32 | float |
 | `Unknown1[].Unknown1(14).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(15)` | | when `Unknown1[].Unknown0` is 15 |
-| `Unknown1[].Unknown1(15).Unknown0` | 10 | unsigned; counts `Unknown1[].Unknown1(15).Unknown1`, `Unknown1[].Unknown1(15).Unknown2` |
-| `Unknown1[].Unknown1(15).Unknown1` | | array, counted by `Unknown1[].Unknown1(15).Unknown0` |
-| `Unknown1[].Unknown1(15).Unknown1[]` | 32 | unsigned |
-| `Unknown1[].Unknown1(15).Unknown2` | | array, counted by `Unknown1[].Unknown1(15).Unknown0` |
-| `Unknown1[].Unknown1(15).Unknown2[].X` | 32 | float |
-| `Unknown1[].Unknown1(15).Unknown2[].Y` | 32 | float |
-| `Unknown1[].Unknown1(15).Unknown2[].Z` | 32 | float |
+| `Unknown1[].Unknown1(15).Count` | 10 | unsigned; counts `Unknown1[].Unknown1(15).Times`, `Unknown1[].Unknown1(15).Rotations` |
+| `Unknown1[].Unknown1(15).Times` | | array, counted by `Unknown1[].Unknown1(15).Count` |
+| `Unknown1[].Unknown1(15).Times[]` | 32 | unsigned |
+| `Unknown1[].Unknown1(15).Rotations` | | array, counted by `Unknown1[].Unknown1(15).Count` |
+| `Unknown1[].Unknown1(15).Rotations[].X` | 32 | float |
+| `Unknown1[].Unknown1(15).Rotations[].Y` | 32 | float |
+| `Unknown1[].Unknown1(15).Rotations[].Z` | 32 | float |
 | `Unknown1[].Unknown1(15).Unknown3` | 2 | unsigned |
 | `Unknown1[].Unknown1(15).Unknown4` | 32 | unsigned |
-| `Unknown1[].Unknown1(15).Unknown5` | 1 | unsigned |
+| `Unknown1[].Unknown1(15).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(16)` | | when `Unknown1[].Unknown0` is 16 |
-| `Unknown1[].Unknown1(16).Unknown0` | 32 | unsigned |
+| `Unknown1[].Unknown1(16).SplineId` | 32 | unsigned |
 | `Unknown1[].Unknown1(16).Unknown1` | 16 | unsigned |
 | `Unknown1[].Unknown1(16).Unknown2` | 32 | float |
 | `Unknown1[].Unknown1(16).Unknown3` | 4 | unsigned |
 | `Unknown1[].Unknown1(16).Unknown4` | 32 | unsigned |
-| `Unknown1[].Unknown1(16).Unknown5` | 1 | unsigned |
+| `Unknown1[].Unknown1(16).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(16).Unknown6` | 1 | unsigned |
 | `Unknown1[].Unknown1(17)` | | when `Unknown1[].Unknown0` is 17 |
-| `Unknown1[].Unknown1(17).Unknown0 count` | 10 | unsigned |
-| `Unknown1[].Unknown1(17).Unknown0` | | array, counted by `Unknown1[].Unknown1(17).Unknown0 count` |
-| `Unknown1[].Unknown1(17).Unknown0[]` | 32 | unsigned |
+| `Unknown1[].Unknown1(17).SplineIds count` | 10 | unsigned |
+| `Unknown1[].Unknown1(17).SplineIds` | | array, counted by `Unknown1[].Unknown1(17).SplineIds count` |
+| `Unknown1[].Unknown1(17).SplineIds[]` | 32 | unsigned |
 | `Unknown1[].Unknown1(17).Unknown1` | 16 | packed float |
 | `Unknown1[].Unknown1(17).Unknown2` | 32 | float |
 | `Unknown1[].Unknown1(17).Unknown3` | 32 | float |
@@ -495,15 +495,15 @@ The movement of the unit the client moves, as commands in batches the client sta
 | `Unknown1[].Unknown1(17).Unknown5` | 4 | unsigned |
 | `Unknown1[].Unknown1(17).Unknown6` | 32 | unsigned |
 | `Unknown1[].Unknown1(17).Unknown7` | 32 | unsigned |
-| `Unknown1[].Unknown1(17).Unknown8` | 1 | unsigned |
+| `Unknown1[].Unknown1(17).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(18)` | | when `Unknown1[].Unknown0` is 18 |
-| `Unknown1[].Unknown1(18).Unknown0` | 32 | unsigned |
-| `Unknown1[].Unknown1(18).Unknown1` | 1 | unsigned |
+| `Unknown1[].Unknown1(18).UnitId` | 32 | unsigned |
+| `Unknown1[].Unknown1(18).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(19)` | | when `Unknown1[].Unknown0` is 19 |
 | `Unknown1[].Unknown1(19).Unknown0.X` | 32 | float |
 | `Unknown1[].Unknown1(19).Unknown0.Y` | 32 | float |
 | `Unknown1[].Unknown1(19).Unknown0.Z` | 32 | float |
-| `Unknown1[].Unknown1(19).Unknown1` | 1 | unsigned |
+| `Unknown1[].Unknown1(19).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(20)` | | when `Unknown1[].Unknown0` is 20 |
 | `Unknown1[].Unknown1(20).Unknown0.X` | 32 | float |
 | `Unknown1[].Unknown1(20).Unknown0.Y` | 32 | float |
@@ -511,40 +511,40 @@ The movement of the unit the client moves, as commands in batches the client sta
 | `Unknown1[].Unknown1(20).Unknown1` | 32 | unsigned |
 | `Unknown1[].Unknown1(20).Unknown2` | 16 | packed float |
 | `Unknown1[].Unknown1(20).Unknown3` | 32 | unsigned |
-| `Unknown1[].Unknown1(20).Unknown4` | 1 | unsigned |
+| `Unknown1[].Unknown1(20).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(21)` | | when `Unknown1[].Unknown0` is 21 |
-| `Unknown1[].Unknown1(21).Unknown0` | 1 | unsigned |
+| `Unknown1[].Unknown1(21).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(22)` | | when `Unknown1[].Unknown0` is 22 |
-| `Unknown1[].Unknown1(22).Unknown0` | 16 | packed float |
-| `Unknown1[].Unknown1(22).Unknown1` | 1 | unsigned |
+| `Unknown1[].Unknown1(22).Scale` | 16 | packed float |
+| `Unknown1[].Unknown1(22).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(23)` | | when `Unknown1[].Unknown0` is 23 |
-| `Unknown1[].Unknown1(23).Unknown0` | 8 | unsigned; counts `Unknown1[].Unknown1(23).Unknown1`, `Unknown1[].Unknown1(23).Unknown2` |
-| `Unknown1[].Unknown1(23).Unknown1` | | array, counted by `Unknown1[].Unknown1(23).Unknown0` |
+| `Unknown1[].Unknown1(23).Count` | 8 | unsigned; counts `Unknown1[].Unknown1(23).Unknown1`, `Unknown1[].Unknown1(23).Scales` |
+| `Unknown1[].Unknown1(23).Unknown1` | | array, counted by `Unknown1[].Unknown1(23).Count` |
 | `Unknown1[].Unknown1(23).Unknown1[]` | 32 | unsigned |
-| `Unknown1[].Unknown1(23).Unknown2` | | array, counted by `Unknown1[].Unknown1(23).Unknown0` |
-| `Unknown1[].Unknown1(23).Unknown2[]` | 16 | packed float |
+| `Unknown1[].Unknown1(23).Scales` | | array, counted by `Unknown1[].Unknown1(23).Count` |
+| `Unknown1[].Unknown1(23).Scales[]` | 16 | packed float |
 | `Unknown1[].Unknown1(23).Unknown3` | 2 | unsigned |
 | `Unknown1[].Unknown1(23).Unknown4` | 32 | unsigned |
-| `Unknown1[].Unknown1(23).Unknown5` | 1 | unsigned |
+| `Unknown1[].Unknown1(23).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(24)` | | when `Unknown1[].Unknown0` is 24 |
 | `Unknown1[].Unknown1(24).State` | 32 | unsigned |
 | `Unknown1[].Unknown1(25)` | | when `Unknown1[].Unknown0` is 25 |
-| `Unknown1[].Unknown1(25).Unknown0` | 8 | unsigned; counts `Unknown1[].Unknown1(25).Unknown1`, `Unknown1[].Unknown1(25).Unknown2` |
-| `Unknown1[].Unknown1(25).Unknown1` | | array, counted by `Unknown1[].Unknown1(25).Unknown0` |
+| `Unknown1[].Unknown1(25).Count` | 8 | unsigned; counts `Unknown1[].Unknown1(25).Unknown1`, `Unknown1[].Unknown1(25).States` |
+| `Unknown1[].Unknown1(25).Unknown1` | | array, counted by `Unknown1[].Unknown1(25).Count` |
 | `Unknown1[].Unknown1(25).Unknown1[]` | 32 | unsigned |
-| `Unknown1[].Unknown1(25).Unknown2` | | array, counted by `Unknown1[].Unknown1(25).Unknown0` |
-| `Unknown1[].Unknown1(25).Unknown2[]` | 32 | unsigned |
+| `Unknown1[].Unknown1(25).States` | | array, counted by `Unknown1[].Unknown1(25).Count` |
+| `Unknown1[].Unknown1(25).States[]` | 32 | unsigned |
 | `Unknown1[].Unknown1(25).Unknown3` | 32 | unsigned |
 | `Unknown1[].Unknown1(26)` | | when `Unknown1[].Unknown0` is 26 |
 | `Unknown1[].Unknown1(26).Unknown0` | 1 | unsigned |
 | `Unknown1[].Unknown1(27)` | | when `Unknown1[].Unknown0` is 27 |
 | `Unknown1[].Unknown1(27).Mode` | 32 | unsigned |
 | `Unknown1[].Unknown1(28)` | | when `Unknown1[].Unknown0` is 28 |
-| `Unknown1[].Unknown1(28).Unknown0` | 8 | unsigned; counts `Unknown1[].Unknown1(28).Unknown1`, `Unknown1[].Unknown1(28).Unknown2` |
-| `Unknown1[].Unknown1(28).Unknown1` | | array, counted by `Unknown1[].Unknown1(28).Unknown0` |
+| `Unknown1[].Unknown1(28).Count` | 8 | unsigned; counts `Unknown1[].Unknown1(28).Unknown1`, `Unknown1[].Unknown1(28).Modes` |
+| `Unknown1[].Unknown1(28).Unknown1` | | array, counted by `Unknown1[].Unknown1(28).Count` |
 | `Unknown1[].Unknown1(28).Unknown1[]` | 32 | unsigned |
-| `Unknown1[].Unknown1(28).Unknown2` | | array, counted by `Unknown1[].Unknown1(28).Unknown0` |
-| `Unknown1[].Unknown1(28).Unknown2[]` | 32 | unsigned |
+| `Unknown1[].Unknown1(28).Modes` | | array, counted by `Unknown1[].Unknown1(28).Count` |
+| `Unknown1[].Unknown1(28).Modes[]` | 32 | unsigned |
 | `Unknown1[].Unknown1(28).Unknown3` | 32 | unsigned |
 | `Unknown1[].Unknown1(29)` | | when `Unknown1[].Unknown0` is 29 |
 | `Unknown1[].Unknown1(29).Unknown0` | 1 | unsigned |

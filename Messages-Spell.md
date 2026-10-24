@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 1ac55c2](https://img.shields.io/badge/dev-1ac55c2-6e7781)](https://github.com/NexusTomorrow/server/commit/1ac55c2)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b54f220](https://img.shields.io/badge/dev-b54f220-6e7781)](https://github.com/NexusTomorrow/server/commit/b54f220)
 
 Every message in the Spell area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `1ac55c2` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `b54f220` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -605,8 +605,8 @@ Creates the player's spells.
 |---|---|---|
 | `Spells count` | 32 | unsigned |
 | `Spells` | | array, counted by `Spells count` |
-| `Spells[].CasterId` | 32 | unsigned |
-| `Spells[].TargetId` | 32 | unsigned |
+| `Spells[].CasterUnitId` | 32 | unsigned |
+| `Spells[].SecondUnitId` | 32 | unsigned |
 | `Spells[].CastId` | 32 | unsigned |
 | `Spells[].Spell4Id` | 18 | unsigned |
 | `Spells[].Unknown4` | 1 | unsigned |
@@ -629,7 +629,7 @@ Creates the player's spells.
 | `Spells[].Targets[].Effects[].Unknown5(0).Unknown0` | 1 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1)` | | when `Spells[].Targets[].Effects[].Unknown4` is 1 |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0` | | the fields below |
-| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.RawDamage` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Unknown0` | 32 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Absorption` | 32 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Shield` | 32 | unsigned |
@@ -641,7 +641,7 @@ Creates the player's spells.
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.DamageType` | 3 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits count` | 8 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits` | | array, counted by `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits count` |
-| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].RawDamage` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown0` | 32 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Amount` | 32 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown2` | 32 | unsigned |
 | `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Absorption` | 32 | unsigned |
@@ -658,7 +658,7 @@ Creates the player's spells.
 | `Spells[].Unknown6[].Unknown2.Unknown0.Y` | 32 | float |
 | `Spells[].Unknown6[].Unknown2.Unknown0.Z` | 32 | float |
 | `Spells[].Unknown6[].Unknown3` | 32 | float |
-| `Spells[].Unknown6[].Unknown4` | 32 | float |
+| `Spells[].Unknown6[].Unknown4` | 32 | unsigned |
 | `Spells[].Unknown7 count` | 8 | unsigned |
 | `Spells[].Unknown7` | | array, counted by `Spells[].Unknown7 count` |
 | `Spells[].Unknown7[].Unknown0` | 16 | unsigned |
@@ -669,7 +669,7 @@ Creates the player's spells.
 | `Spells[].Unknown7[].Unknown3.Unknown0.Y` | 32 | float |
 | `Spells[].Unknown7[].Unknown3.Unknown0.Z` | 32 | float |
 | `Spells[].Unknown7[].Unknown4` | 32 | float |
-| `Spells[].Unknown7[].Unknown5` | 32 | float |
+| `Spells[].Unknown7[].Unknown5` | 32 | unsigned |
 
 The client creates each spell on the player's unit and files it with the unit's spells, as it does for the spells a `UnitCreate` carries.
 
@@ -825,7 +825,7 @@ Fires a cast.
 | `Unknown3[].Effects[].Unknown5(0).Unknown0` | 1 | unsigned |
 | `Unknown3[].Effects[].Unknown5(1)` | | when `Unknown3[].Effects[].Unknown4` is 1 |
 | `Unknown3[].Effects[].Unknown5(1).Unknown0` | | the fields below |
-| `Unknown3[].Effects[].Unknown5(1).Unknown0.RawDamage` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.Unknown0` | 32 | unsigned |
 | `Unknown3[].Effects[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
 | `Unknown3[].Effects[].Unknown5(1).Unknown0.Absorption` | 32 | unsigned |
 | `Unknown3[].Effects[].Unknown5(1).Unknown0.Shield` | 32 | unsigned |
@@ -837,7 +837,7 @@ Fires a cast.
 | `Unknown3[].Effects[].Unknown5(1).Unknown0.DamageType` | 3 | unsigned |
 | `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits count` | 8 | unsigned |
 | `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits` | | array, counted by `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits count` |
-| `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].RawDamage` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown0` | 32 | unsigned |
 | `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].Amount` | 32 | unsigned |
 | `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown2` | 32 | unsigned |
 | `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].Absorption` | 32 | unsigned |
@@ -854,7 +854,7 @@ Fires a cast.
 | `Unknown4[].Unknown2.Unknown0.Y` | 32 | float |
 | `Unknown4[].Unknown2.Unknown0.Z` | 32 | float |
 | `Unknown4[].Unknown3` | 32 | float |
-| `Unknown4[].Unknown4` | 32 | float |
+| `Unknown4[].Unknown4` | 32 | unsigned |
 | `Unknown5 count` | 8 | unsigned |
 | `Unknown5` | | array, counted by `Unknown5 count` |
 | `Unknown5[].Unknown0` | 16 | unsigned |
@@ -865,7 +865,7 @@ Fires a cast.
 | `Unknown5[].Unknown3.Unknown0.Y` | 32 | float |
 | `Unknown5[].Unknown3.Unknown0.Z` | 32 | float |
 | `Unknown5[].Unknown4` | 32 | float |
-| `Unknown5[].Unknown5` | 32 | float |
+| `Unknown5[].Unknown5` | 32 | unsigned |
 | `Unknown6 count` | 8 | unsigned |
 | `Unknown6` | | array, counted by `Unknown6 count` |
 | `Unknown6[].Unknown0` | | the fields below |
@@ -910,7 +910,7 @@ Reflects a cast.
 | `Unknown2` | 32 | unsigned |
 | `Unknown3` | 32 | unsigned |
 | `Unknown4` | | the fields below |
-| `Unknown4.RawDamage` | 32 | unsigned |
+| `Unknown4.Unknown0` | 32 | unsigned |
 | `Unknown4.Unknown1` | 32 | unsigned |
 | `Unknown4.Absorption` | 32 | unsigned |
 | `Unknown4.Shield` | 32 | unsigned |
@@ -922,7 +922,7 @@ Reflects a cast.
 | `Unknown4.DamageType` | 3 | unsigned |
 | `Unknown4.MultiHits count` | 8 | unsigned |
 | `Unknown4.MultiHits` | | array, counted by `Unknown4.MultiHits count` |
-| `Unknown4.MultiHits[].RawDamage` | 32 | unsigned |
+| `Unknown4.MultiHits[].Unknown0` | 32 | unsigned |
 | `Unknown4.MultiHits[].Amount` | 32 | unsigned |
 | `Unknown4.MultiHits[].Unknown2` | 32 | unsigned |
 | `Unknown4.MultiHits[].Absorption` | 32 | unsigned |
@@ -958,7 +958,7 @@ Reports the results of a cast's effects on a target.
 | `TargetUnitId` | 32 | unsigned |
 | `Unknown3 count` | 8 | unsigned |
 | `Unknown3` | | array, counted by `Unknown3 count` |
-| `Unknown3[].RawDamage` | 32 | unsigned |
+| `Unknown3[].Unknown0` | 32 | unsigned |
 | `Unknown3[].Unknown1` | 32 | unsigned |
 | `Unknown3[].Absorption` | 32 | unsigned |
 | `Unknown3[].Shield` | 32 | unsigned |
@@ -970,7 +970,7 @@ Reports the results of a cast's effects on a target.
 | `Unknown3[].DamageType` | 3 | unsigned |
 | `Unknown3[].MultiHits count` | 8 | unsigned |
 | `Unknown3[].MultiHits` | | array, counted by `Unknown3[].MultiHits count` |
-| `Unknown3[].MultiHits[].RawDamage` | 32 | unsigned |
+| `Unknown3[].MultiHits[].Unknown0` | 32 | unsigned |
 | `Unknown3[].MultiHits[].Amount` | 32 | unsigned |
 | `Unknown3[].MultiHits[].Unknown2` | 32 | unsigned |
 | `Unknown3[].MultiHits[].Absorption` | 32 | unsigned |
@@ -1041,7 +1041,7 @@ Confirms a cast the client started, and gives it the server's id.
 | `Unknown5[].Unknown2.Unknown0.Y` | 32 | float |
 | `Unknown5[].Unknown2.Unknown0.Z` | 32 | float |
 | `Unknown5[].Unknown3` | 32 | float |
-| `Unknown5[].Unknown4` | 32 | float |
+| `Unknown5[].Unknown4` | 32 | unsigned |
 | `Unknown6 count` | 8 | unsigned |
 | `Unknown6` | | array, counted by `Unknown6 count` |
 | `Unknown6[].Unknown0` | 16 | unsigned |
@@ -1052,7 +1052,7 @@ Confirms a cast the client started, and gives it the server's id.
 | `Unknown6[].Unknown3.Unknown0.Y` | 32 | float |
 | `Unknown6[].Unknown3.Unknown0.Z` | 32 | float |
 | `Unknown6[].Unknown4` | 32 | float |
-| `Unknown6[].Unknown5` | 32 | float |
+| `Unknown6[].Unknown5` | 32 | unsigned |
 
 ### `0x07FE` SpellFinish
 
@@ -1309,7 +1309,7 @@ The client raises UpdateSpellThreshold with the tier plus one.
 | `Unknown1.Effects[].Unknown5(0).Unknown0` | 1 | unsigned |
 | `Unknown1.Effects[].Unknown5(1)` | | when `Unknown1.Effects[].Unknown4` is 1 |
 | `Unknown1.Effects[].Unknown5(1).Unknown0` | | the fields below |
-| `Unknown1.Effects[].Unknown5(1).Unknown0.RawDamage` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.Unknown0` | 32 | unsigned |
 | `Unknown1.Effects[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
 | `Unknown1.Effects[].Unknown5(1).Unknown0.Absorption` | 32 | unsigned |
 | `Unknown1.Effects[].Unknown5(1).Unknown0.Shield` | 32 | unsigned |
@@ -1321,7 +1321,7 @@ The client raises UpdateSpellThreshold with the tier plus one.
 | `Unknown1.Effects[].Unknown5(1).Unknown0.DamageType` | 3 | unsigned |
 | `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits count` | 8 | unsigned |
 | `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits` | | array, counted by `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits count` |
-| `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].RawDamage` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown0` | 32 | unsigned |
 | `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].Amount` | 32 | unsigned |
 | `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown2` | 32 | unsigned |
 | `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].Absorption` | 32 | unsigned |
