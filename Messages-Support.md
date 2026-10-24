@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b54f220](https://img.shields.io/badge/dev-b54f220-6e7781)](https://github.com/NexusTomorrow/server/commit/b54f220)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 67253ba](https://img.shields.io/badge/dev-67253ba-6e7781)](https://github.com/NexusTomorrow/server/commit/67253ba)
 
 Every message in the Support area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `b54f220` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `67253ba` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -116,12 +116,12 @@ Asks for a stuck player's recall: the GameLib.SupportStuck request, which the cl
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0831` | to server | purpose | |
+| `0x0831` | to server | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Action` | 3 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Action` | 3 | unsigned | The recall the player chose. |
+| `ClientCastId` | 32 | unsigned | The recall's cast, by the client's own id for it. |
 
 ### `0x0833` SuggestionSubmit
 

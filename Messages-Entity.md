@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b54f220](https://img.shields.io/badge/dev-b54f220-6e7781)](https://github.com/NexusTomorrow/server/commit/b54f220)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 67253ba](https://img.shields.io/badge/dev-67253ba-6e7781)](https://github.com/NexusTomorrow/server/commit/67253ba)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `b54f220` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `67253ba` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -276,7 +276,7 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Commands[].Unknown1(3).Positions[].X` | 32 | float |
 | `Commands[].Unknown1(3).Positions[].Y` | 32 | float |
 | `Commands[].Unknown1(3).Positions[].Z` | 32 | float |
-| `Commands[].Unknown1(3).Unknown3` | 2 | unsigned |
+| `Commands[].Unknown1(3).Interpolation` | 2 | unsigned |
 | `Commands[].Unknown1(3).TimeOffset` | 32 | unsigned |
 | `Commands[].Unknown1(3).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(4)` | | when `Commands[].Unknown0` is 4 |
@@ -286,9 +286,9 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Commands[].Unknown1(4).Points[].Y` | 32 | float |
 | `Commands[].Unknown1(4).Points[].Z` | 32 | float |
 | `Commands[].Unknown1(4).Speed` | 16 | packed float |
-| `Commands[].Unknown1(4).Unknown2` | 2 | unsigned |
-| `Commands[].Unknown1(4).Unknown3` | 4 | unsigned |
-| `Commands[].Unknown1(4).Unknown4` | 32 | unsigned |
+| `Commands[].Unknown1(4).Interpolation` | 2 | unsigned |
+| `Commands[].Unknown1(4).PlaybackMode` | 4 | unsigned |
+| `Commands[].Unknown1(4).Offset` | 32 | unsigned |
 | `Commands[].Unknown1(4).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(5)` | | when `Commands[].Unknown0` is 5 |
 | `Commands[].Unknown1(5).SplineId` | 32 | unsigned |
@@ -327,7 +327,7 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Commands[].Unknown1(7).StartPosition.Z` | 32 | float |
 | `Commands[].Unknown1(7).FlightTime` | 32 | unsigned |
 | `Commands[].Unknown1(7).Gravity` | 32 | float |
-| `Commands[].Unknown1(7).Unknown4` | 32 | unsigned |
+| `Commands[].Unknown1(7).Offset` | 32 | unsigned |
 | `Commands[].Unknown1(7).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(8)` | | when `Commands[].Unknown0` is 8 |
 | `Commands[].Unknown1(8).Velocity.X` | 16 | packed float |
@@ -379,11 +379,11 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Commands[].Unknown1(15).Rotations[].Y` | 32 | float |
 | `Commands[].Unknown1(15).Rotations[].Z` | 32 | float |
 | `Commands[].Unknown1(15).Unknown3` | 2 | unsigned |
-| `Commands[].Unknown1(15).Unknown4` | 32 | unsigned |
+| `Commands[].Unknown1(15).Offset` | 32 | unsigned |
 | `Commands[].Unknown1(15).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(16)` | | when `Commands[].Unknown0` is 16 |
 | `Commands[].Unknown1(16).SplineId` | 32 | unsigned |
-| `Commands[].Unknown1(16).Unknown1` | 16 | unsigned |
+| `Commands[].Unknown1(16).Unknown1` | 16 | packed float |
 | `Commands[].Unknown1(16).Unknown2` | 32 | float |
 | `Commands[].Unknown1(16).Unknown3` | 4 | unsigned |
 | `Commands[].Unknown1(16).Unknown4` | 32 | unsigned |
@@ -405,17 +405,17 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Commands[].Unknown1(18).UnitId` | 32 | unsigned |
 | `Commands[].Unknown1(18).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(19)` | | when `Commands[].Unknown0` is 19 |
-| `Commands[].Unknown1(19).Unknown0.X` | 32 | float |
-| `Commands[].Unknown1(19).Unknown0.Y` | 32 | float |
-| `Commands[].Unknown1(19).Unknown0.Z` | 32 | float |
+| `Commands[].Unknown1(19).Position.X` | 32 | float |
+| `Commands[].Unknown1(19).Position.Y` | 32 | float |
+| `Commands[].Unknown1(19).Position.Z` | 32 | float |
 | `Commands[].Unknown1(19).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(20)` | | when `Commands[].Unknown0` is 20 |
-| `Commands[].Unknown1(20).Unknown0.X` | 32 | float |
-| `Commands[].Unknown1(20).Unknown0.Y` | 32 | float |
-| `Commands[].Unknown1(20).Unknown0.Z` | 32 | float |
-| `Commands[].Unknown1(20).Unknown1` | 32 | unsigned |
-| `Commands[].Unknown1(20).Unknown2` | 16 | packed float |
-| `Commands[].Unknown1(20).Unknown3` | 32 | unsigned |
+| `Commands[].Unknown1(20).Rotation.X` | 32 | float |
+| `Commands[].Unknown1(20).Rotation.Y` | 32 | float |
+| `Commands[].Unknown1(20).Rotation.Z` | 32 | float |
+| `Commands[].Unknown1(20).Duration` | 32 | unsigned |
+| `Commands[].Unknown1(20).SpinRate` | 16 | packed float |
+| `Commands[].Unknown1(20).Offset` | 32 | unsigned |
 | `Commands[].Unknown1(20).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(21)` | | when `Commands[].Unknown0` is 21 |
 | `Commands[].Unknown1(21).Blend` | 1 | unsigned |

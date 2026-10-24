@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b54f220](https://img.shields.io/badge/dev-b54f220-6e7781)](https://github.com/NexusTomorrow/server/commit/b54f220)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 67253ba](https://img.shields.io/badge/dev-67253ba-6e7781)](https://github.com/NexusTomorrow/server/commit/67253ba)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `b54f220` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `67253ba` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -15,7 +15,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x003D` | [Message003D](Messages-Pregame#0x003d-message003d) | both ways | unverified | dormant | [Pregame](Messages-Pregame) |
 | `0x0061` | [WorldEntryComplete](Messages-WorldEntry#0x0061-worldentrycomplete) | to client | fields | | [WorldEntry](Messages-WorldEntry) |
 | `0x0068` | [PetSpawned](Messages-Pet#0x0068-petspawned) | to client | purpose | | [Pet](Messages-Pet) |
-| `0x0070` | [Server0070](Messages-Movement#0x0070-server0070) | to client | unverified | | [Movement](Messages-Movement) |
+| `0x0070` | [MovementIntervalChanged](Messages-Movement#0x0070-movementintervalchanged) | to client | fields | | [Movement](Messages-Movement) |
 | `0x0072` | [Client0072](Messages-Unsettled#0x0072-client0072) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x0073` | [Client0073](Messages-Unsettled#0x0073-client0073) | to server | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x0076` | [LoginEnvelope](Messages-Pregame#0x0076-loginenvelope) | to client | fields | | [Pregame](Messages-Pregame) |
@@ -104,7 +104,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00F8` | [ExplorerPowerMapFailed](Messages-PlayerPath#0x00f8-explorerpowermapfailed) | to client | fields | | [PlayerPath](Messages-PlayerPath) |
 | `0x00F9` | [ExplorerPowerMapProgress](Messages-PlayerPath#0x00f9-explorerpowermapprogress) | to server | fields | | [PlayerPath](Messages-PlayerPath) |
 | `0x00FA` | [ExplorerPowerMapWaiting](Messages-PlayerPath#0x00fa-explorerpowermapwaiting) | to client | fields | | [PlayerPath](Messages-PlayerPath) |
-| `0x00FB` | [Client00FB](Messages-Movement#0x00fb-client00fb) | to server | unverified | | [Movement](Messages-Movement) |
+| `0x00FB` | [FallingDamage](Messages-Movement#0x00fb-fallingdamage) | to server | purpose | | [Movement](Messages-Movement) |
 | `0x00FC` | [Client00FC](Messages-Unsettled#0x00fc-client00fc) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x00FD` | [Client00FD](Messages-Unsettled#0x00fd-client00fd) | to server | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x00FE` | [Server00FE](Messages-WorldEntry#0x00fe-server00fe) | to client | unverified | | [WorldEntry](Messages-WorldEntry) |
@@ -163,7 +163,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x013D` | [Server013D](Messages-Pvp#0x013d-server013d) | to client | unverified | | [Pvp](Messages-Pvp) |
 | `0x013E` | [Server013E](Messages-Pvp#0x013e-server013e) | to client | unverified | | [Pvp](Messages-Pvp) |
 | `0x0140` | [Server0140](Messages-Pvp#0x0140-server0140) | to client | unverified | | [Pvp](Messages-Pvp) |
-| `0x0141` | [Client0141](Messages-Movement#0x0141-client0141) | to server | unverified | | [Movement](Messages-Movement) |
+| `0x0141` | [RapidTransportCast](Messages-Movement#0x0141-rapidtransportcast) | to server | fields | | [Movement](Messages-Movement) |
 | `0x0142` | [Client0142](Messages-Unsettled#0x0142-client0142) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x0143` | [Server0143](Messages-Mail#0x0143-server0143) | to client | unverified | | [Mail](Messages-Mail) |
 | `0x0144` | [CharacterCustomizationCommit](Messages-Costume#0x0144-charactercustomizationcommit) | to server | purpose | | [Costume](Messages-Costume) |
@@ -267,7 +267,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x01AC` | [Server01AC](Messages-Progression#0x01ac-server01ac) | to client | unverified | | [Progression](Messages-Progression) |
 | `0x01AD` | [Client01AD](Messages-Loot#0x01ad-client01ad) | to server | unverified | | [Loot](Messages-Loot) |
 | `0x01AE` | [VanityPetLearned](Messages-Pet#0x01ae-vanitypetlearned) | to client | fields | | [Pet](Messages-Pet) |
-| `0x01AF` | [Client01AF](Messages-Movement#0x01af-client01af) | to server | unverified | | [Movement](Messages-Movement) |
+| `0x01AF` | [VehicleDisembark](Messages-Movement#0x01af-vehicledisembark) | to server | fields | | [Movement](Messages-Movement) |
 | `0x01B0` | [Client01B0](Messages-Unsettled#0x01b0-client01b0) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x01B2` | [Server01B2](Messages-Unsettled#0x01b2-server01b2) | to client | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x01B3` | [ResurrectDialogShow](Messages-Spell#0x01b3-resurrectdialogshow) | to client | fields | | [Spell](Messages-Spell) |
@@ -962,7 +962,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x082E` | [Client082E](Messages-Unsettled#0x082e-client082e) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x082F` | [SummonVanityPet](Messages-Pet#0x082f-summonvanitypet) | to server | fields | | [Pet](Messages-Pet) |
 | `0x0830` | [BugReport](Messages-Support#0x0830-bugreport) | to server | purpose | | [Support](Messages-Support) |
-| `0x0831` | [SupportStuck](Messages-Support#0x0831-supportstuck) | to server | purpose | | [Support](Messages-Support) |
+| `0x0831` | [SupportStuck](Messages-Support#0x0831-supportstuck) | to server | fields | | [Support](Messages-Support) |
 | `0x0832` | [Server0832](Messages-Spell#0x0832-server0832) | to client | unverified | layout confirmed | [Spell](Messages-Spell) |
 | `0x0833` | [SuggestionSubmit](Messages-Support#0x0833-suggestionsubmit) | to server | purpose | | [Support](Messages-Support) |
 | `0x0839` | [AccountItemTake](Messages-AccountInventory#0x0839-accountitemtake) | to server | fields | | [AccountInventory](Messages-AccountInventory) |
@@ -1166,7 +1166,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Map](Messages-Map) | 16 | 12 |
 | [Marketplace](Messages-Marketplace) | 32 | 11 |
 | [MatchingGame](Messages-MatchingGame) | 48 | 37 |
-| [Movement](Messages-Movement) | 12 | 6 |
+| [Movement](Messages-Movement) | 12 | 9 |
 | [Option](Messages-Option) | 7 | 0 |
 | [Pet](Messages-Pet) | 12 | 10 |
 | [PlayerPath](Messages-PlayerPath) | 59 | 44 |
@@ -1180,7 +1180,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Spell](Messages-Spell) | 79 | 36 |
 | [Store](Messages-Store) | 13 | 0 |
 | [Story](Messages-Story) | 11 | 1 |
-| [Support](Messages-Support) | 8 | 3 |
+| [Support](Messages-Support) | 8 | 4 |
 | [Trade](Messages-Trade) | 14 | 0 |
 | [Tutorial](Messages-Tutorial) | 1 | 1 |
 | [Unsettled](Messages-Unsettled) | 126 | 0 |
