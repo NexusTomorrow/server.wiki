@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev d7033a9](https://img.shields.io/badge/dev-d7033a9-6e7781)](https://github.com/NexusTomorrow/server/commit/d7033a9)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 8f8d588](https://img.shields.io/badge/dev-8f8d588-6e7781)](https://github.com/NexusTomorrow/server/commit/8f8d588)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `d7033a9` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `8f8d588` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -116,9 +116,9 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0104` | [Server0104](Messages-GalacticArchive#0x0104-server0104) | to client | unverified | | [GalacticArchive](Messages-GalacticArchive) |
 | `0x0105` | [Client0105](Messages-GalacticArchive#0x0105-client0105) | to server | unverified | | [GalacticArchive](Messages-GalacticArchive) |
 | `0x0106` | [GenericErrorNotify](Messages-Info#0x0106-genericerrornotify) | to client | fields | | [Info](Messages-Info) |
-| `0x0109` | [Server0109](Messages-Hazard#0x0109-server0109) | to client | unverified | | [Hazard](Messages-Hazard) |
-| `0x010A` | [Message010A](Messages-Hazard#0x010a-message010a) | to client | unverified | | [Hazard](Messages-Hazard) |
-| `0x010B` | [Message010B](Messages-Hazard#0x010b-message010b) | to client | unverified | | [Hazard](Messages-Hazard) |
+| `0x0109` | [HazardAction](Messages-Hazard#0x0109-hazardaction) | to client | purpose | | [Hazard](Messages-Hazard) |
+| `0x010A` | [HazardStates](Messages-Hazard#0x010a-hazardstates) | to client | purpose | | [Hazard](Messages-Hazard) |
+| `0x010B` | [HazardMaxModifiers](Messages-Hazard#0x010b-hazardmaxmodifiers) | to client | purpose | | [Hazard](Messages-Hazard) |
 | `0x010C` | [GuildSetHolomark](Messages-Guild#0x010c-guildsetholomark) | to server | fields | | [Guild](Messages-Guild) |
 | `0x010D` | [Server010D](Messages-Unsettled#0x010d-server010d) | to client | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x010E` | [HousingBasics](Messages-Housing#0x010e-housingbasics) | to client | purpose | | [Housing](Messages-Housing) |
@@ -213,7 +213,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0176` | [Server0176](Messages-Quest#0x0176-server0176) | to client | unverified | | [Quest](Messages-Quest) |
 | `0x0177` | [WeaponsSheathe](Messages-Spell#0x0177-weaponssheathe) | to server | fields | | [Spell](Messages-Spell) |
 | `0x0178` | [Server0178](Messages-Reputation#0x0178-server0178) | to client | unverified | | [Reputation](Messages-Reputation) |
-| `0x0179` | [Server0179](Messages-Hazard#0x0179-server0179) | to client | unverified | | [Hazard](Messages-Hazard) |
+| `0x0179` | [TutorialShow](Messages-Tutorial#0x0179-tutorialshow) | to client | fields | | [Tutorial](Messages-Tutorial) |
 | `0x017A` | [Client017A](Messages-Abilities#0x017a-client017a) | to server | unverified | | [Abilities](Messages-Abilities) |
 | `0x017B` | [Server017B](Messages-Abilities#0x017b-server017b) | to client | unverified | | [Abilities](Messages-Abilities) |
 | `0x017C` | [Client017C](Messages-Unsettled#0x017c-client017c) | to server | unverified | | [Unsettled](Messages-Unsettled) |
@@ -1154,7 +1154,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [GenericUnlock](Messages-GenericUnlock) | 10 | 0 |
 | [Group](Messages-Group) | 45 | 33 |
 | [Guild](Messages-Guild) | 59 | 49 |
-| [Hazard](Messages-Hazard) | 4 | 0 |
+| [Hazard](Messages-Hazard) | 3 | 0 |
 | [Housing](Messages-Housing) | 47 | 15 |
 | [ICComm](Messages-ICComm) | 9 | 0 |
 | [Info](Messages-Info) | 9 | 5 |
@@ -1182,6 +1182,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Story](Messages-Story) | 11 | 1 |
 | [Support](Messages-Support) | 8 | 3 |
 | [Trade](Messages-Trade) | 14 | 0 |
+| [Tutorial](Messages-Tutorial) | 1 | 1 |
 | [Unsettled](Messages-Unsettled) | 126 | 0 |
 | [Utility](Messages-Utility) | 5 | 0 |
 | [Who](Messages-Who) | 2 | 0 |
