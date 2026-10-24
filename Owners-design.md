@@ -39,7 +39,7 @@ The client's three routing tags read as the account, the realm and the world. Mo
 | **P5** | Account spend | The storefront, account currency |
 | **P6** | Character handoff, realm to map and back | World entry and exit; built, on [Owners realm](Owners-realm#the-hand-off) |
 | **P7** | Map to map, through the realm | Housing donations and placement |
-| **P8** | Realm to account | Presence for account friends, which live on the account owner |
+| **P8** | Realm to account | Presence for account friends, which live on the account owner; and the account requests character select sends under the realm's tag (an account item's take and gift, the account storefront's purchase, the lockbox key, the daily rewards), which reach the realm by their tag and the account's data through this leg |
 | **P9** | Account to a map | Account-level deliveries into the inventory of the map holding the character: grants, claims and storefront items |
 
 Every account change a map asks for, and every account grant a map receives, goes reserve, confirm, apply, commit: the Try-Confirm/Cancel (TCC) pattern.
@@ -65,4 +65,4 @@ None recorded for what's left. The owners' rejected ideas are on [Owners](Owners
 
 ## Open questions
 
-- Which opcode-table rows take the account requests character select sends under the realm's tag (an account item's take and gift, the account storefront's purchase, the lockbox key, the daily rewards), and the leg that carries them to the account owner. Nothing milestone one sends depends on it.
+- None.
