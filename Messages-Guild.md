@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 37afd4f](https://img.shields.io/badge/dev-37afd4f-6e7781)](https://github.com/NexusTomorrow/server/commit/37afd4f)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6800029](https://img.shields.io/badge/dev-6800029-6e7781)](https://github.com/NexusTomorrow/server/commit/6800029)
 
 Every message in the Guild area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `37afd4f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `6800029` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -211,13 +211,11 @@ Fills a guild bank tab with its items.
 
 The client marks the tab loaded and raises GuildBankTab with the tab's 1-based index.
 
-### `0x0480` GuildClassificationChanged
-
-Sends a value for a guild.
+### `0x0480` Server0480
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0480` | to client | purpose | |
+| `0x0480` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -726,13 +724,11 @@ Lists every guild the player belongs to.
 
 The client drops any guild it holds that the list leaves out, then raises GuildChange, and GuildMessageOfTheDay for each guild with a message of the day.
 
-### `0x049F` GuildRecruitmentAvailabilityChanged
-
-Sends a value for a guild member.
+### `0x049F` Server049F
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x049F` | to client | purpose | |
+| `0x049F` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1302,13 +1298,11 @@ Sends a value for a recruiting guild.
 
 The client raises RecruitmentMinLevel.
 
-### `0x076D` GuildRecruitmentRecruiters
-
-Changes what is listed for recruiting guilds.
+### `0x076D` Server076D
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x076D` | to client | purpose | |
+| `0x076D` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|

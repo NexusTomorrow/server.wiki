@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 37afd4f](https://img.shields.io/badge/dev-37afd4f-6e7781)](https://github.com/NexusTomorrow/server/commit/37afd4f)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6800029](https://img.shields.io/badge/dev-6800029-6e7781)](https://github.com/NexusTomorrow/server/commit/6800029)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `37afd4f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `6800029` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -85,7 +85,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00E3` | [Client00E3](Messages-Spell#0x00e3-client00e3) | to server | unverified | | [Spell](Messages-Spell) |
 | `0x00E4` | [ResurrectAbilityCast](Messages-Spell#0x00e4-resurrectabilitycast) | to server | fields | | [Spell](Messages-Spell) |
 | `0x00E6` | [CharacterDeleteResult](Messages-Pregame#0x00e6-characterdeleteresult) | to client | purpose | | [Pregame](Messages-Pregame) |
-| `0x00E7` | [CharacterDisabled](Messages-Pregame#0x00e7-characterdisabled) | to client | purpose | | [Pregame](Messages-Pregame) |
+| `0x00E7` | [Server00E7](Messages-Pregame#0x00e7-server00e7) | to client | unverified | | [Pregame](Messages-Pregame) |
 | `0x00E8` | [Client00E8](Messages-Pvp#0x00e8-client00e8) | to server | unverified | | [Pvp](Messages-Pvp) |
 | `0x00E9` | [Client00E9](Messages-Pvp#0x00e9-client00e9) | to server | unverified | | [Pvp](Messages-Pvp) |
 | `0x00EA` | [Client00EA](Messages-Pvp#0x00ea-client00ea) | to server | unverified | | [Pvp](Messages-Pvp) |
@@ -544,7 +544,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0478` | [GuildBankTabCount](Messages-Guild#0x0478-guildbanktabcount) | to client | fields | | [Guild](Messages-Guild) |
 | `0x0479` | [GuildBankTabNames](Messages-Guild#0x0479-guildbanktabnames) | to client | fields | | [Guild](Messages-Guild) |
 | `0x047A` | [GuildBankTabItems](Messages-Guild#0x047a-guildbanktabitems) | to client | purpose | | [Guild](Messages-Guild) |
-| `0x0480` | [GuildClassificationChanged](Messages-Guild#0x0480-guildclassificationchanged) | to client | purpose | | [Guild](Messages-Guild) |
+| `0x0480` | [Server0480](Messages-Guild#0x0480-server0480) | to client | unverified | | [Guild](Messages-Guild) |
 | `0x0481` | [GuildCreate](Messages-Guild#0x0481-guildcreate) | to server | fields | | [Guild](Messages-Guild) |
 | `0x0487` | [GuildEventLogUpdate](Messages-Guild#0x0487-guildeventlogupdate) | to client | fields | | [Guild](Messages-Guild) |
 | `0x0489` | [GuildEventLog](Messages-Guild#0x0489-guildeventlog) | to client | purpose | | [Guild](Messages-Guild) |
@@ -557,7 +557,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0493` | [GuildJoined](Messages-Guild#0x0493-guildjoined) | to client | purpose | | [Guild](Messages-Guild) |
 | `0x0495` | [GuildRemoved](Messages-Guild#0x0495-guildremoved) | to client | fields | | [Guild](Messages-Guild) |
 | `0x0497` | [GuildMemberships](Messages-Guild#0x0497-guildmemberships) | to client | purpose | | [Guild](Messages-Guild) |
-| `0x049F` | [GuildRecruitmentAvailabilityChanged](Messages-Guild#0x049f-guildrecruitmentavailabilitychanged) | to client | purpose | | [Guild](Messages-Guild) |
+| `0x049F` | [Server049F](Messages-Guild#0x049f-server049f) | to client | unverified | | [Guild](Messages-Guild) |
 | `0x04A0` | [GuildRoster](Messages-Guild#0x04a0-guildroster) | to client | purpose | | [Guild](Messages-Guild) |
 | `0x04A1` | [GuildBankWithdrawalsChanged](Messages-Guild#0x04a1-guildbankwithdrawalschanged) | to client | fields | | [Guild](Messages-Guild) |
 | `0x04A2` | [GuildMemberRemove](Messages-Guild#0x04a2-guildmemberremove) | to client | fields | | [Guild](Messages-Guild) |
@@ -872,7 +872,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x076A` | [GuildRecruitmentDetails](Messages-Guild#0x076a-guildrecruitmentdetails) | to client | purpose | | [Guild](Messages-Guild) |
 | `0x076B` | [GuildRecruitmentListUpdate](Messages-Guild#0x076b-guildrecruitmentlistupdate) | to client | purpose | | [Guild](Messages-Guild) |
 | `0x076C` | [GuildRecruitmentMinLevelChanged](Messages-Guild#0x076c-guildrecruitmentminlevelchanged) | to client | purpose | | [Guild](Messages-Guild) |
-| `0x076D` | [GuildRecruitmentRecruiters](Messages-Guild#0x076d-guildrecruitmentrecruiters) | to client | purpose | | [Guild](Messages-Guild) |
+| `0x076D` | [Server076D](Messages-Guild#0x076d-server076d) | to client | unverified | | [Guild](Messages-Guild) |
 | `0x076E` | [GuildRecruitmentRequestDetails](Messages-Guild#0x076e-guildrecruitmentrequestdetails) | to server | purpose | | [Guild](Messages-Guild) |
 | `0x076F` | [GuildRecruitmentSubscribe](Messages-Guild#0x076f-guildrecruitmentsubscribe) | to server | fields | | [Guild](Messages-Guild) |
 | `0x0770` | [CreddRedeem](Messages-AccountInventory#0x0770-creddredeem) | to server | fields | | [AccountInventory](Messages-AccountInventory) |

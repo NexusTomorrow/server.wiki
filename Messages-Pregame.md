@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 37afd4f](https://img.shields.io/badge/dev-37afd4f-6e7781)](https://github.com/NexusTomorrow/server/commit/37afd4f)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6800029](https://img.shields.io/badge/dev-6800029-6e7781)](https://github.com/NexusTomorrow/server/commit/6800029)
 
 Every message in the Pregame area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `37afd4f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `6800029` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Dormant**: the 16042 client never acts on the message. It never sends the message and does nothing with it when it arrives, so the server never sends or handles it either.
 
@@ -96,20 +96,16 @@ The answer to `CharacterDelete`.
 
 Taken only while a deletion is pending.
 
-### `0x00E7` CharacterDisabled
-
-Names one character of the list on character select.
+### `0x00E7` Server00E7
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x00E7` | to client | purpose | |
+| `0x00E7` | to client | unverified | |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `CharacterId` | 64 | unsigned |
 | `Unknown1` | 1 | unsigned |
-
-Taken on character select, which ignores a character the list does not hold. In the world the client receives it and ignores it.
 
 ### `0x0116` DeletedCharacterList
 
