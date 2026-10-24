@@ -1,6 +1,6 @@
 ![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781)
 
-The design for what's still to build in the command layer: in-game commands, the web console and the player portal, and the roles that decide who may run what. Step 3's first stage built the dispatcher, the audit, the local console and the first commands, described on [Command layer](Command-layer) and its references; this page holds the rest. The web side's own design is on [Server core design](Server-core-design#admin-console-and-player-portal), and [Roadmap](Roadmap) says how far the build has got.
+The design for what's still to build in the command layer: in-game commands, the admin API the web console and player portal reach it through, and the roles that decide who may run what. Step 3's first stage built the dispatcher, the audit, the local console and the first commands, described on [Command layer](Command-layer) and its references; this page holds the rest. The web app is a repository and a process of its own, and its design is on [Server core design](Server-core-design#commands-the-admin-api-and-the-web-app), and [Roadmap](Roadmap) says how far the build has got.
 
 ## The idea
 
@@ -16,7 +16,7 @@ The game client can't do two-factor, so whatever needs it can't be reachable fro
 
 ### Locked
 
-**In-game GM chat, the web console and the player portal dispatch the same commands** as the local console, through the same dispatcher, checks and audit.
+**In-game GM chat and the admin API dispatch the same commands** as the local console, through the same dispatcher, checks and audit. The admin API is an authenticated listener on loopback until it's configured for a private address; it carries the web console's and the player portal's commands from their own process, which never connects to the server's database.
 
 **Permissions are the old role-based set, lifted,** with one dotted key per command. Built-in roles can't be deleted. Commands too dangerous without a second factor (role changes, bulk deletes, settings) are console-only, since the game client can't do two-factor.
 

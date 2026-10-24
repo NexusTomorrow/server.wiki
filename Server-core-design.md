@@ -56,7 +56,9 @@ The client is fixed, and these facts about it shape everything below.
 ```mermaid
 flowchart TD
     CL["Client connections"] --> GW["Gateway"]
-    WEB["Console, portal, CLI"] --> CMD["Command layer"]
+    WEB["Web console and portal, a process of their own"] -->|"authenticated, private address"| API["Admin API"]
+    API --> CMD["Command layer"]
+    CLI["CLI"] --> CMD
     GW -->|account rows| AC["Account owner"]
     GW -->|realm rows| RE["Realm owner"]
     GW -->|map rows| MA["Map owners"]
@@ -74,7 +76,7 @@ flowchart TD
 | **Realm** | Characters at rest, presence, chat, character friends and the rest of social, guilds, groups, housing communities, mail, matching | Its own thread, built as modules |
 | **Map**, one per map instance | The world: its entities, and the characters in it | A shared pool for the long tail of maps, or a dedicated thread for a heavy one; each map runs on one thread at a time, to its own deadline |
 
-The gateway frames, decrypts and unwraps each message, looks up its opcode's row in the opcode table, checks the client's tag against it and posts the message to the owner's message queue. It also runs the login exchange itself, and never touches game state. A message the client sends untagged is routed by its row alone, so login goes to the account owner and character select to the realm. Everything else in the process, the web host and the write-behind queue included, talks to owners by message.
+The gateway frames, decrypts and unwraps each message, looks up its opcode's row in the opcode table, checks the client's tag against it and posts the message to the owner's message queue. It also runs the login exchange itself, and never touches game state. A message the client sends untagged is routed by its row alone, so login goes to the account owner and character select to the realm. Everything else in the process, the admin API and the write-behind queue included, talks to owners by message.
 
 **Ownership follows the client's routing.** The client was built for many realms, so account-level state lives on the account owner and character-level social state on the realm. The realm feeds the account owner the presence its account friends see (P8), and the account owner delivers account-level items into the inventory of the map holding the character (P9).
 
@@ -87,7 +89,7 @@ The gateway frames, decrypts and unwraps each message, looks up its opcode's row
 | **`MaxUnsentBytesPerSession`** | not set yet | The soft limit on a session's unsent backlog |
 | **`UnsentOverLimitSeconds`** | about `10` | How long a backlog may stay over the soft limit |
 | **`HardUnsentBytesPerSession`** | several times the soft limit | The backlog that drops a session at once |
-| **`ConsoleUrl`** | loopback | Where the admin console listens |
+| **`AdminApiUrl`** | loopback | Where the admin API listens for the web app, which signs in to it with a credential of its own |
 
 AOI and sleeping cells have their own settings, listed with them below. The gateway's, the owners', persistence's and the map scheduler's knobs, the tick and the update interval among them, are on each system's own pages.
 
@@ -112,7 +114,7 @@ The core is built as these systems. Each one's design is on this page until the 
 | **Content** | Tables, content files, the importer and validator, trigger volumes | [Content and encounters](#content-and-encounters) |
 | **Encounters** | C# scripts bound by data id, the signal router, waits | [Content and encounters](#content-and-encounters) |
 | **Command layer** | Typed admin commands, permission checks and the audit | [Command layer](Command-layer), [Command layer design](Command-layer-design) |
-| **Web host** | The admin console and the player portal | [Admin console and player portal](#admin-console-and-player-portal) |
+| **Admin API** | The command layer's remote front end, for the web console and player portal in their own process | [Commands, the admin API and the web app](#commands-the-admin-api-and-the-web-app) |
 | **CLI** | The local command front end | [Command layer dispatcher](Command-layer-dispatcher#front-ends), [Host](Host) |
 | **Harness** | The server in-process with headless clients, and its controls | [Harness](Harness), [Harness design](Harness-design) |
 | **Tools** | Bring-up, the content importer and validator, later the geometry bake | [Repository and releases](#repository-and-releases) |
@@ -223,19 +225,23 @@ The settings are the admit and drop radii, the tiers and their update rates, the
 
 **Collision, line of sight and navigation come from an offline bake** of the client's terrain and model files, extending the map generator. Its output is built from the client, so it stays on your machine with the rest of your client data.
 
-### Admin console and player portal
+### Commands, the admin API and the web app
 
 Every admin action is a typed command, whichever front end it comes from; the commands, their permissions and their audit are on [Command layer design](Command-layer-design). This section is the web side.
 
-**The web host is Blazor Server inside the process,** on its own listener, bound to loopback. Exposing it is a TLS reverse proxy and a configuration change, never a code change.
+**The web console and the player portal are a repository and a process of their own,** because nothing that isn't the game shares the game server's failure domain. A portal that goes down is an inconvenience; a game server brought down by something that isn't the game is the bigger failure. So a flood on the web side costs the portal, never a map tick, and the portal can run on another host behind a CDN. The web app reaches the server only through the admin API, and never connects to the server's database.
 
-**Signing in to the web uses the same credential as the game.** Holding any console permission requires an enrolled TOTP second factor, enforced at the admin gate and when a role is granted. Sessions live on the server with expiry and revocation, sign-in attempts are rate-limited, antiforgery is on, and the host refuses to start without a configured Data Protection key.
+**The admin API is the command layer's remote front end:** an authenticated listener in the server process, on loopback until it's configured for a private address, carrying typed commands to the dispatcher and the live feed out. The commands' definitions and permission keys are the contract the two repositories share. The server builds its side (the command layer, permissions, the audit, runtime settings, the live feed and the admin API), and the web app builds its own (sign-in, origin rules, the admin area and the portal) against it.
 
-**The console accepts only its own origin.** `WebSocketOptions.AllowedOrigins` is set, since ASP.NET Core accepts WebSocket connections from any origin by default; CORS is off on the Blazor hub, with a Content Security Policy, `X-Frame-Options` and WebSocket compression off.
+**Signing in to the web uses the same credential as the game,** checked against the account's SRP6 verifier through the admin API. Holding any console permission requires an enrolled TOTP second factor, enforced at the admin gate and when a role is granted. The web app keeps its own sessions, with expiry and revocation; sign-in attempts are rate-limited, antiforgery is on, and it refuses to start without a configured Data Protection key.
+
+**The web console accepts only its own origin.** `WebSocketOptions.AllowedOrigins` is set, since ASP.NET Core accepts WebSocket connections from any origin by default; CORS is off on the Blazor hub, with a Content Security Policy, `X-Frame-Options` and WebSocket compression off.
 
 **Runtime settings are a typed registry** (type, limits, default, description, when a change takes effect). Owners read an immutable snapshot at the start of each tick, swapped by the command layer, and the audit records old and new values.
 
 **The player portal replaces creating accounts by console command.** It covers registration with email verification, password reset (which writes a new SRP6 verifier), account settings, two-factor enrolment, character pages, and a link to the running server's source, which the AGPL's section 13 owes every player. The message of the day carries the same link.
+
+**The admin API and the web app come before a public server.** Until then operators use the server's console and, once they're built, in-game commands, and accounts come from `account create`.
 
 ### Hosting
 
@@ -292,6 +298,7 @@ Every admin action is a typed command, whichever front end it comes from; the co
 | **Default field widths in the codec** | The old models' default 64-bit width for enums caused most of the 70 layout mismatches found against the client |
 | **A tolerance for early casts** | The client sends a queued cast inside a 500 ms window on purpose; a pending slot matches what it does |
 | **Reloading scripts while the server runs, in the first version** | A restart is cheap until it's the bottleneck |
+| **The web console and portal inside the server process** | Anything that isn't the game would share its failure domain: a flood on the portal, or a fault in it, would cost the game |
 
 ## Verification status
 
