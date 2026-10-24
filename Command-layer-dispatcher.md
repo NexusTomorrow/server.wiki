@@ -52,6 +52,7 @@ Every command that resolves leaves one row, denials included: the time, the acto
 | Front end | Holds |
 |---|---|
 | **The local console** | Reads each line from the server's standard input and dispatches it as the actor `console`, which holds every permission. It runs when `Cli:Enabled` is on, the default, and input isn't redirected |
+| **The developer endpoint, in a Debug build** | Runs a command line it's sent as an actor of its own, which holds every permission and is audited under the endpoint's name; a command still running after 10 seconds is cancelled and answered as failed. A Release build has none of it ([Repository layout](Repository-layout)) |
 | **In game, the web** | Known to the dispatcher by name, with no code behind them yet |
 
 ## Known edges

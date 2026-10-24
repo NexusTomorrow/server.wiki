@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 052911f](https://img.shields.io/badge/dev-052911f-6e7781)](https://github.com/NexusTomorrow/server/commit/052911f) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40122583205)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 4fe163d](https://img.shields.io/badge/dev-4fe163d-6e7781)](https://github.com/NexusTomorrow/server/commit/4fe163d) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40122991973)
 
 The order we build the server core in, and where it stands. What each step builds is on [Server core design](Server-core-design); this page is about sequence and progress.
 
@@ -120,7 +120,7 @@ The codec is built and on `main`: the bit reader and writer, the hot-path switch
 
 | Claim | Basis |
 |---|---|
-| **Steps 1 and 2, and step 3's Stage 1, Stage 2a and Stage 2b, build and their tests pass** | The CI run in the header badge: 1,271 of 1,271, step 1's seven among them, and the Release build's checks |
+| **Steps 1 and 2, and step 3's Stage 1, Stage 2a and Stage 2b, build and their tests pass** | The CI run in the header badge: 1,277 of 1,277, step 1's seven among them, and the Release build's checks |
 | **Two players see each other, walk and talk** | The harness's world scenarios, with two headless clients; not yet seen with the real client |
 | **One character alone in the world works with the real client** | Seen against our own server on 2026-10-18: entry at the configured start in the client's order, the map ticking 40 times a second with none skipped, Log Out back to character select, Exit Game, a closed client and a killed one logging back in, and the chosen path shown. Dashing and sprinting don't work yet |
 | **The SRP6 key fix** | A test that fails on the old derivation and passes on the new one |
