@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cbd245](https://img.shields.io/badge/dev-5cbd245-6e7781)](https://github.com/NexusTomorrow/server/commit/5cbd245)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 37afd4f](https://img.shields.io/badge/dev-37afd4f-6e7781)](https://github.com/NexusTomorrow/server/commit/37afd4f)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `5cbd245` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `37afd4f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -1231,7 +1231,7 @@ Resurrects a unit, the player included, the way the player chose.
 |---|---|---|---|
 | `UnitId` | 32 | unsigned | The unit, by unit id. |
 | `RezType` | 7 | unsigned | The way the player chose to resurrect. |
-| `RezData` | 32 | unsigned | The value the resurrection takes; the client sends 0 with `WakeHereServiceToken`. |
+| `Unknown2` | 32 | unsigned | The client gives this value no meaning. Every caller the client ships passes 0, and the wake-here sender writes 0. |
 
 ### `0x0185` TargetSelect
 

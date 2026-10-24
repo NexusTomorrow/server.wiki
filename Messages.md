@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cbd245](https://img.shields.io/badge/dev-5cbd245-6e7781)](https://github.com/NexusTomorrow/server/commit/5cbd245)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 37afd4f](https://img.shields.io/badge/dev-37afd4f-6e7781)](https://github.com/NexusTomorrow/server/commit/37afd4f)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `5cbd245` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `37afd4f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -544,7 +544,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0478` | [GuildBankTabCount](Messages-Guild#0x0478-guildbanktabcount) | to client | fields | | [Guild](Messages-Guild) |
 | `0x0479` | [GuildBankTabNames](Messages-Guild#0x0479-guildbanktabnames) | to client | fields | | [Guild](Messages-Guild) |
 | `0x047A` | [GuildBankTabItems](Messages-Guild#0x047a-guildbanktabitems) | to client | purpose | | [Guild](Messages-Guild) |
-| `0x0480` | [GuildClassificationChanged](Messages-Guild#0x0480-guildclassificationchanged) | to client | fields | | [Guild](Messages-Guild) |
+| `0x0480` | [GuildClassificationChanged](Messages-Guild#0x0480-guildclassificationchanged) | to client | purpose | | [Guild](Messages-Guild) |
 | `0x0481` | [GuildCreate](Messages-Guild#0x0481-guildcreate) | to server | fields | | [Guild](Messages-Guild) |
 | `0x0487` | [GuildEventLogUpdate](Messages-Guild#0x0487-guildeventlogupdate) | to client | fields | | [Guild](Messages-Guild) |
 | `0x0489` | [GuildEventLog](Messages-Guild#0x0489-guildeventlog) | to client | purpose | | [Guild](Messages-Guild) |
@@ -554,14 +554,14 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x048F` | [GuildInfoMessageChanged](Messages-Guild#0x048f-guildinfomessagechanged) | to client | fields | | [Guild](Messages-Guild) |
 | `0x0490` | [GuildInviteAnswer](Messages-Guild#0x0490-guildinviteanswer) | to server | fields | | [Guild](Messages-Guild) |
 | `0x0491` | [GuildInviteReceived](Messages-Guild#0x0491-guildinvitereceived) | to client | purpose | | [Guild](Messages-Guild) |
-| `0x0493` | [GuildJoined](Messages-Guild#0x0493-guildjoined) | to client | fields | | [Guild](Messages-Guild) |
+| `0x0493` | [GuildJoined](Messages-Guild#0x0493-guildjoined) | to client | purpose | | [Guild](Messages-Guild) |
 | `0x0495` | [GuildRemoved](Messages-Guild#0x0495-guildremoved) | to client | fields | | [Guild](Messages-Guild) |
-| `0x0497` | [GuildMemberships](Messages-Guild#0x0497-guildmemberships) | to client | fields | | [Guild](Messages-Guild) |
-| `0x049F` | [GuildRecruitmentAvailabilityChanged](Messages-Guild#0x049f-guildrecruitmentavailabilitychanged) | to client | fields | | [Guild](Messages-Guild) |
-| `0x04A0` | [GuildRoster](Messages-Guild#0x04a0-guildroster) | to client | fields | | [Guild](Messages-Guild) |
+| `0x0497` | [GuildMemberships](Messages-Guild#0x0497-guildmemberships) | to client | purpose | | [Guild](Messages-Guild) |
+| `0x049F` | [GuildRecruitmentAvailabilityChanged](Messages-Guild#0x049f-guildrecruitmentavailabilitychanged) | to client | purpose | | [Guild](Messages-Guild) |
+| `0x04A0` | [GuildRoster](Messages-Guild#0x04a0-guildroster) | to client | purpose | | [Guild](Messages-Guild) |
 | `0x04A1` | [GuildBankWithdrawalsChanged](Messages-Guild#0x04a1-guildbankwithdrawalschanged) | to client | fields | | [Guild](Messages-Guild) |
 | `0x04A2` | [GuildMemberRemove](Messages-Guild#0x04a2-guildmemberremove) | to client | fields | | [Guild](Messages-Guild) |
-| `0x04A3` | [GuildMemberChange](Messages-Guild#0x04a3-guildmemberchange) | to client | fields | | [Guild](Messages-Guild) |
+| `0x04A3` | [GuildMemberChange](Messages-Guild#0x04a3-guildmemberchange) | to client | purpose | | [Guild](Messages-Guild) |
 | `0x04A5` | [GuildMessageOfTheDayChanged](Messages-Guild#0x04a5-guildmessageofthedaychanged) | to client | fields | | [Guild](Messages-Guild) |
 | `0x04A6` | [GuildModifyHolomark](Messages-Guild#0x04a6-guildmodifyholomark) | to server | fields | | [Guild](Messages-Guild) |
 | `0x04A8` | [GuildBankMoneyTransfer](Messages-Guild#0x04a8-guildbankmoneytransfer) | to server | fields | | [Guild](Messages-Guild) |
@@ -577,7 +577,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x04C1` | [GuildPvpRatingChanged](Messages-Guild#0x04c1-guildpvpratingchanged) | to client | fields | | [Guild](Messages-Guild) |
 | `0x04C3` | [GuildQueueStateChanged](Messages-Guild#0x04c3-guildqueuestatechanged) | to client | fields | | [Guild](Messages-Guild) |
 | `0x04C5` | [GuildRanksChanged](Messages-Guild#0x04c5-guildrankschanged) | to client | fields | | [Guild](Messages-Guild) |
-| `0x04C9` | [GuildOperationResult](Messages-Guild#0x04c9-guildoperationresult) | to client | fields | | [Guild](Messages-Guild) |
+| `0x04C9` | [GuildOperationResult](Messages-Guild#0x04c9-guildoperationresult) | to client | purpose | | [Guild](Messages-Guild) |
 | `0x04CA` | [Server04CA](Messages-Guild#0x04ca-server04ca) | to client | unverified | | [Guild](Messages-Guild) |
 | `0x04CF` | [GuildSetStandard](Messages-Guild#0x04cf-guildsetstandard) | to server | purpose | | [Guild](Messages-Guild) |
 | `0x04D0` | [GuildStandardChanged](Messages-Guild#0x04d0-guildstandardchanged) | to client | fields | | [Guild](Messages-Guild) |
@@ -866,12 +866,12 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0762` | [Message0762](Messages-Unsettled#0x0762-message0762) | both ways | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x0763` | [RealmNotices](Messages-Pregame#0x0763-realmnotices) | to client | fields | | [Pregame](Messages-Pregame) |
 | `0x0765` | [RealmTransferResult](Messages-Pregame#0x0765-realmtransferresult) | to client | purpose | | [Pregame](Messages-Pregame) |
-| `0x0767` | [GuildRecruitmentList](Messages-Guild#0x0767-guildrecruitmentlist) | to client | fields | | [Guild](Messages-Guild) |
+| `0x0767` | [GuildRecruitmentList](Messages-Guild#0x0767-guildrecruitmentlist) | to client | purpose | | [Guild](Messages-Guild) |
 | `0x0768` | [GuildRecruitmentDemandsChanged](Messages-Guild#0x0768-guildrecruitmentdemandschanged) | to client | fields | | [Guild](Messages-Guild) |
-| `0x0769` | [GuildRecruitmentDescriptionChanged](Messages-Guild#0x0769-guildrecruitmentdescriptionchanged) | to client | fields | | [Guild](Messages-Guild) |
-| `0x076A` | [GuildRecruitmentDetails](Messages-Guild#0x076a-guildrecruitmentdetails) | to client | fields | | [Guild](Messages-Guild) |
-| `0x076B` | [GuildRecruitmentListUpdate](Messages-Guild#0x076b-guildrecruitmentlistupdate) | to client | fields | | [Guild](Messages-Guild) |
-| `0x076C` | [GuildRecruitmentMinLevelChanged](Messages-Guild#0x076c-guildrecruitmentminlevelchanged) | to client | fields | | [Guild](Messages-Guild) |
+| `0x0769` | [GuildRecruitmentDescriptionChanged](Messages-Guild#0x0769-guildrecruitmentdescriptionchanged) | to client | purpose | | [Guild](Messages-Guild) |
+| `0x076A` | [GuildRecruitmentDetails](Messages-Guild#0x076a-guildrecruitmentdetails) | to client | purpose | | [Guild](Messages-Guild) |
+| `0x076B` | [GuildRecruitmentListUpdate](Messages-Guild#0x076b-guildrecruitmentlistupdate) | to client | purpose | | [Guild](Messages-Guild) |
+| `0x076C` | [GuildRecruitmentMinLevelChanged](Messages-Guild#0x076c-guildrecruitmentminlevelchanged) | to client | purpose | | [Guild](Messages-Guild) |
 | `0x076D` | [GuildRecruitmentRecruiters](Messages-Guild#0x076d-guildrecruitmentrecruiters) | to client | purpose | | [Guild](Messages-Guild) |
 | `0x076E` | [GuildRecruitmentRequestDetails](Messages-Guild#0x076e-guildrecruitmentrequestdetails) | to server | purpose | | [Guild](Messages-Guild) |
 | `0x076F` | [GuildRecruitmentSubscribe](Messages-Guild#0x076f-guildrecruitmentsubscribe) | to server | fields | | [Guild](Messages-Guild) |
@@ -1153,7 +1153,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [GalacticArchive](Messages-GalacticArchive) | 5 | 0 |
 | [GenericUnlock](Messages-GenericUnlock) | 10 | 0 |
 | [Group](Messages-Group) | 45 | 31 |
-| [Guild](Messages-Guild) | 59 | 49 |
+| [Guild](Messages-Guild) | 59 | 37 |
 | [Hazard](Messages-Hazard) | 3 | 0 |
 | [Housing](Messages-Housing) | 47 | 15 |
 | [ICComm](Messages-ICComm) | 9 | 0 |

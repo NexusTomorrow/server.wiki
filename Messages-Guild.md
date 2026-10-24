@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cbd245](https://img.shields.io/badge/dev-5cbd245-6e7781)](https://github.com/NexusTomorrow/server/commit/5cbd245)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 37afd4f](https://img.shields.io/badge/dev-37afd4f-6e7781)](https://github.com/NexusTomorrow/server/commit/37afd4f)
 
 Every message in the Guild area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `5cbd245` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `37afd4f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -213,20 +213,18 @@ The client marks the tab loaded and raises GuildBankTab with the tab's 1-based i
 
 ### `0x0480` GuildClassificationChanged
 
-Sets a guild's classification.
+Sends a value for a guild.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0480` | to client | fields | |
+| `0x0480` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `GuildId` | | the fields below | The guild, by id. |
-| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `Classification` | 3 | unsigned | The guild's classification, a GuildClassification value. |
-
-GuildTypeLib's GetGuildClassification returns it.
+| Field | Bits | Encoding |
+|---|---|---|
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `Unknown1` | 3 | unsigned |
 
 ### `0x0487` GuildEventLogUpdate
 
@@ -369,171 +367,171 @@ Adds a guild the player belongs to.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0493` | to client | fields | |
+| `0x0493` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Guild` | | the fields below | The guild. |
-| `Guild.Id` | 64 | unsigned | The guild, by its id within the realm. |
-| `Guild.Name` | varies | wide string | The guild's name. |
-| `Guild.Flags` | 32 | unsigned | The guild's flags, a bit each as GuildTypeLib's SetFlags sets them. |
-| `Guild.Type` | 4 | unsigned | The kind of guild, a GuildType value. |
-| `Guild.Ranks[0]` | | the fields below | The guild's ten ranks, in rank order. |
-| `Guild.Ranks[0].Name` | varies | wide string | The rank's name. |
-| `Guild.Ranks[0].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guild.Ranks[0].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guild.Ranks[0].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[0].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[1]` | | the fields below | |
-| `Guild.Ranks[1].Name` | varies | wide string | The rank's name. |
-| `Guild.Ranks[1].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guild.Ranks[1].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guild.Ranks[1].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[1].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[2]` | | the fields below | |
-| `Guild.Ranks[2].Name` | varies | wide string | The rank's name. |
-| `Guild.Ranks[2].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guild.Ranks[2].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guild.Ranks[2].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[2].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[3]` | | the fields below | |
-| `Guild.Ranks[3].Name` | varies | wide string | The rank's name. |
-| `Guild.Ranks[3].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guild.Ranks[3].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guild.Ranks[3].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[3].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[4]` | | the fields below | |
-| `Guild.Ranks[4].Name` | varies | wide string | The rank's name. |
-| `Guild.Ranks[4].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guild.Ranks[4].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guild.Ranks[4].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[4].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[5]` | | the fields below | |
-| `Guild.Ranks[5].Name` | varies | wide string | The rank's name. |
-| `Guild.Ranks[5].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guild.Ranks[5].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guild.Ranks[5].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[5].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[6]` | | the fields below | |
-| `Guild.Ranks[6].Name` | varies | wide string | The rank's name. |
-| `Guild.Ranks[6].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guild.Ranks[6].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guild.Ranks[6].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[6].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[7]` | | the fields below | |
-| `Guild.Ranks[7].Name` | varies | wide string | The rank's name. |
-| `Guild.Ranks[7].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guild.Ranks[7].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guild.Ranks[7].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[7].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[8]` | | the fields below | |
-| `Guild.Ranks[8].Name` | varies | wide string | The rank's name. |
-| `Guild.Ranks[8].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guild.Ranks[8].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guild.Ranks[8].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[8].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[9]` | | the fields below | |
-| `Guild.Ranks[9].Name` | varies | wide string | The rank's name. |
-| `Guild.Ranks[9].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guild.Ranks[9].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guild.Ranks[9].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Ranks[9].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guild.Standard` | | the fields below | The guild's standard, laid out as a holomark. |
-| `Guild.Standard.Background` | | the fields below | The background layer. |
-| `Guild.Standard.Background.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
-| `Guild.Standard.Background.Color1` | 14 | unsigned | The part's first color, by id. |
-| `Guild.Standard.Background.Color2` | 14 | unsigned | The part's second color, by id. |
-| `Guild.Standard.Background.Color3` | 14 | unsigned | The part's third color, by id. |
-| `Guild.Standard.Foreground` | | the fields below | The foreground layer. |
-| `Guild.Standard.Foreground.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
-| `Guild.Standard.Foreground.Color1` | 14 | unsigned | The part's first color, by id. |
-| `Guild.Standard.Foreground.Color2` | 14 | unsigned | The part's second color, by id. |
-| `Guild.Standard.Foreground.Color3` | 14 | unsigned | The part's third color, by id. |
-| `Guild.Standard.ScanLines` | | the fields below | The scan lines layer. |
-| `Guild.Standard.ScanLines.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
-| `Guild.Standard.ScanLines.Color1` | 14 | unsigned | The part's first color, by id. |
-| `Guild.Standard.ScanLines.Color2` | 14 | unsigned | The part's second color, by id. |
-| `Guild.Standard.ScanLines.Color3` | 14 | unsigned | The part's third color, by id. |
-| `Guild.MemberCount` | 32 | unsigned | How many members the guild has. |
-| `Guild.OnlineMemberCount` | 32 | unsigned | How many of them are online. |
-| `Guild.Influence` | 32 | unsigned | The guild's influence. |
-| `Guild.BonusInfluenceRemaining` | 32 | unsigned | The bonus influence the guild can still earn. |
-| `Guild.Money` | 64 | unsigned | The money in the guild's bank. |
-| `Guild.WarCoins` | 32 | unsigned | The guild's war coins. |
-| `Guild.BankTabCount` | 32 | unsigned | How many bank tabs the guild has. |
-| `Guild.BankTabNames[0]` | varies | wide string | Each bank tab's name, in tab order. |
-| `Guild.BankTabNames[1]` | varies | wide string | |
-| `Guild.BankTabNames[2]` | varies | wide string | |
-| `Guild.BankTabNames[3]` | varies | wide string | |
-| `Guild.BankTabNames[4]` | varies | wide string | |
-| `Guild.BankTabNames[5]` | varies | wide string | |
-| `Guild.BankTabNames[6]` | varies | wide string | |
-| `Guild.BankTabNames[7]` | varies | wide string | |
-| `Guild.BankTabNames[8]` | varies | wide string | |
-| `Guild.BankTabNames[9]` | varies | wide string | |
-| `Guild.UnlockedPerks[0]` | 8 | unsigned | The perks the guild has unlocked, a bit per perk id. |
-| `Guild.UnlockedPerks[1]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[2]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[3]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[4]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[5]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[6]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[7]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[8]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[9]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[10]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[11]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[12]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[13]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[14]` | 8 | unsigned | |
-| `Guild.UnlockedPerks[15]` | 8 | unsigned | |
-| `Guild.ActivePerks count` | 32 | unsigned | |
-| `Guild.ActivePerks` | | array, counted by `Guild.ActivePerks count` | The perks active now. |
-| `Guild.ActivePerks[].PerkId` | 14 | unsigned | The perk, by id. |
-| `Guild.ActivePerks[].DaysRemaining` | 32 | float | How many days the perk stays active. |
-| `Guild.Status` | | the fields below | The guild's messages, queue state, PvP record and creation date. |
-| `Guild.Status.MessageOfTheDay` | varies | wide string | The guild's message of the day. |
-| `Guild.Status.InfoMessage` | varies | wide string | The guild's info message. |
-| `Guild.Status.QueueState` | 3 | unsigned | The guild's queue state, a GuildQueueState value. |
-| `Guild.Status.Pvp` | | the fields below | The guild's PvP record. |
-| `Guild.Status.Pvp.Wins` | 32 | unsigned | The guild's wins. |
-| `Guild.Status.Pvp.Losses` | 32 | unsigned | The guild's losses. |
-| `Guild.Status.Pvp.Draws` | 32 | unsigned | The guild's draws. |
-| `Guild.Status.Pvp.Rating` | 32 | unsigned | The guild's rating. |
-| `Guild.Status.Pvp.Unknown4` | 32 | unsigned | The client gives this value no meaning. |
-| `Guild.Status.Pvp.Unknown5` | 32 | unsigned | The client gives this value no meaning. |
-| `Guild.Status.CreationDate` | 32 | float | When the guild was created, in days from now. |
-| `Member` | | the fields below | The player's own member record in the guild. |
-| `Member.CharacterId` | | the fields below | The member, by character id. |
-| `Member.CharacterId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `Member.CharacterId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `Member.Rank` | 32 | unsigned | The member's rank, from 0; the roster reports it plus one. |
-| `Member.Name` | varies | wide string | The member's name. |
-| `Member.Sex` | 2 | unsigned | The member's sex; for 1 the roster shows the class's female name. |
-| `Member.Class` | 32 | unsigned | The member's class, a Class table id. |
-| `Member.Path` | 32 | unsigned | The member's path. |
-| `Member.Level` | 32 | unsigned | The member's level. |
-| `Member.LastOnline` | 32 | float | When the member was last online, in days from now. |
-| `Member.PvpWins` | 32 | unsigned | The member's PvP wins. |
-| `Member.PvpLosses` | 32 | unsigned | The member's PvP losses. |
-| `Member.PvpDraws` | 32 | unsigned | The member's PvP draws; GuildTypeLib's GetMyPvpRatings reads them for the player, but the roster shows the losses in their place. |
-| `Member.Note` | varies | wide string | The member's note, which GuildTypeLib's SetMemberNoteSelf sets. |
-| `Member.Flags` | 32 | unsigned | The member's flags; bit 1 marks the member available for recruitment. |
-| `Member.CommunityReservedPlotIndex` | 32 | unsigned | The community plot the member has reserved, from 0. |
-| `Withdrawals` | | the fields below | What the player has withdrawn from the guild's bank today. |
-| `Withdrawals.MoneyToday` | 64 | unsigned | The money withdrawn today. |
-| `Withdrawals.ItemsToday[0]` | 32 | unsigned | The items withdrawn today, a count for each tab in tab order. |
-| `Withdrawals.ItemsToday[1]` | 32 | unsigned | |
-| `Withdrawals.ItemsToday[2]` | 32 | unsigned | |
-| `Withdrawals.ItemsToday[3]` | 32 | unsigned | |
-| `Withdrawals.ItemsToday[4]` | 32 | unsigned | |
-| `Withdrawals.ItemsToday[5]` | 32 | unsigned | |
-| `Withdrawals.ItemsToday[6]` | 32 | unsigned | |
-| `Withdrawals.ItemsToday[7]` | 32 | unsigned | |
-| `Withdrawals.ItemsToday[8]` | 32 | unsigned | |
-| `Withdrawals.ItemsToday[9]` | 32 | unsigned | |
-| `Withdrawals.RepairToday` | 64 | unsigned | The money spent on repairs today; GuildTypeLib's GetBankMoneyRepairRemaining is the rank's repair limit less this. |
-| `IsNameplate` | 1 | unsigned | True when the player shows this guild on their nameplate, which GuildTypeLib's IsNameplate returns. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Guild` | | the fields below |
+| `Guild.Id` | 64 | unsigned |
+| `Guild.Name` | varies | wide string |
+| `Guild.Flags` | 32 | unsigned |
+| `Guild.Type` | 4 | unsigned |
+| `Guild.Ranks[0]` | | the fields below |
+| `Guild.Ranks[0].Name` | varies | wide string |
+| `Guild.Ranks[0].Permissions` | 32 | unsigned |
+| `Guild.Ranks[0].BankTabPermissions` | 64 | unsigned |
+| `Guild.Ranks[0].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guild.Ranks[0].RepairLimit` | 64 | unsigned |
+| `Guild.Ranks[1]` | | the fields below |
+| `Guild.Ranks[1].Name` | varies | wide string |
+| `Guild.Ranks[1].Permissions` | 32 | unsigned |
+| `Guild.Ranks[1].BankTabPermissions` | 64 | unsigned |
+| `Guild.Ranks[1].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guild.Ranks[1].RepairLimit` | 64 | unsigned |
+| `Guild.Ranks[2]` | | the fields below |
+| `Guild.Ranks[2].Name` | varies | wide string |
+| `Guild.Ranks[2].Permissions` | 32 | unsigned |
+| `Guild.Ranks[2].BankTabPermissions` | 64 | unsigned |
+| `Guild.Ranks[2].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guild.Ranks[2].RepairLimit` | 64 | unsigned |
+| `Guild.Ranks[3]` | | the fields below |
+| `Guild.Ranks[3].Name` | varies | wide string |
+| `Guild.Ranks[3].Permissions` | 32 | unsigned |
+| `Guild.Ranks[3].BankTabPermissions` | 64 | unsigned |
+| `Guild.Ranks[3].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guild.Ranks[3].RepairLimit` | 64 | unsigned |
+| `Guild.Ranks[4]` | | the fields below |
+| `Guild.Ranks[4].Name` | varies | wide string |
+| `Guild.Ranks[4].Permissions` | 32 | unsigned |
+| `Guild.Ranks[4].BankTabPermissions` | 64 | unsigned |
+| `Guild.Ranks[4].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guild.Ranks[4].RepairLimit` | 64 | unsigned |
+| `Guild.Ranks[5]` | | the fields below |
+| `Guild.Ranks[5].Name` | varies | wide string |
+| `Guild.Ranks[5].Permissions` | 32 | unsigned |
+| `Guild.Ranks[5].BankTabPermissions` | 64 | unsigned |
+| `Guild.Ranks[5].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guild.Ranks[5].RepairLimit` | 64 | unsigned |
+| `Guild.Ranks[6]` | | the fields below |
+| `Guild.Ranks[6].Name` | varies | wide string |
+| `Guild.Ranks[6].Permissions` | 32 | unsigned |
+| `Guild.Ranks[6].BankTabPermissions` | 64 | unsigned |
+| `Guild.Ranks[6].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guild.Ranks[6].RepairLimit` | 64 | unsigned |
+| `Guild.Ranks[7]` | | the fields below |
+| `Guild.Ranks[7].Name` | varies | wide string |
+| `Guild.Ranks[7].Permissions` | 32 | unsigned |
+| `Guild.Ranks[7].BankTabPermissions` | 64 | unsigned |
+| `Guild.Ranks[7].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guild.Ranks[7].RepairLimit` | 64 | unsigned |
+| `Guild.Ranks[8]` | | the fields below |
+| `Guild.Ranks[8].Name` | varies | wide string |
+| `Guild.Ranks[8].Permissions` | 32 | unsigned |
+| `Guild.Ranks[8].BankTabPermissions` | 64 | unsigned |
+| `Guild.Ranks[8].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guild.Ranks[8].RepairLimit` | 64 | unsigned |
+| `Guild.Ranks[9]` | | the fields below |
+| `Guild.Ranks[9].Name` | varies | wide string |
+| `Guild.Ranks[9].Permissions` | 32 | unsigned |
+| `Guild.Ranks[9].BankTabPermissions` | 64 | unsigned |
+| `Guild.Ranks[9].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guild.Ranks[9].RepairLimit` | 64 | unsigned |
+| `Guild.Standard` | | the fields below |
+| `Guild.Standard.Background` | | the fields below |
+| `Guild.Standard.Background.PartId` | 14 | unsigned |
+| `Guild.Standard.Background.Color1` | 14 | unsigned |
+| `Guild.Standard.Background.Color2` | 14 | unsigned |
+| `Guild.Standard.Background.Color3` | 14 | unsigned |
+| `Guild.Standard.Foreground` | | the fields below |
+| `Guild.Standard.Foreground.PartId` | 14 | unsigned |
+| `Guild.Standard.Foreground.Color1` | 14 | unsigned |
+| `Guild.Standard.Foreground.Color2` | 14 | unsigned |
+| `Guild.Standard.Foreground.Color3` | 14 | unsigned |
+| `Guild.Standard.ScanLines` | | the fields below |
+| `Guild.Standard.ScanLines.PartId` | 14 | unsigned |
+| `Guild.Standard.ScanLines.Color1` | 14 | unsigned |
+| `Guild.Standard.ScanLines.Color2` | 14 | unsigned |
+| `Guild.Standard.ScanLines.Color3` | 14 | unsigned |
+| `Guild.MemberCount` | 32 | unsigned |
+| `Guild.OnlineMemberCount` | 32 | unsigned |
+| `Guild.Influence` | 32 | unsigned |
+| `Guild.BonusInfluenceRemaining` | 32 | unsigned |
+| `Guild.Money` | 64 | unsigned |
+| `Guild.WarCoins` | 32 | unsigned |
+| `Guild.BankTabCount` | 32 | unsigned |
+| `Guild.BankTabNames[0]` | varies | wide string |
+| `Guild.BankTabNames[1]` | varies | wide string |
+| `Guild.BankTabNames[2]` | varies | wide string |
+| `Guild.BankTabNames[3]` | varies | wide string |
+| `Guild.BankTabNames[4]` | varies | wide string |
+| `Guild.BankTabNames[5]` | varies | wide string |
+| `Guild.BankTabNames[6]` | varies | wide string |
+| `Guild.BankTabNames[7]` | varies | wide string |
+| `Guild.BankTabNames[8]` | varies | wide string |
+| `Guild.BankTabNames[9]` | varies | wide string |
+| `Guild.UnlockedPerks[0]` | 8 | unsigned |
+| `Guild.UnlockedPerks[1]` | 8 | unsigned |
+| `Guild.UnlockedPerks[2]` | 8 | unsigned |
+| `Guild.UnlockedPerks[3]` | 8 | unsigned |
+| `Guild.UnlockedPerks[4]` | 8 | unsigned |
+| `Guild.UnlockedPerks[5]` | 8 | unsigned |
+| `Guild.UnlockedPerks[6]` | 8 | unsigned |
+| `Guild.UnlockedPerks[7]` | 8 | unsigned |
+| `Guild.UnlockedPerks[8]` | 8 | unsigned |
+| `Guild.UnlockedPerks[9]` | 8 | unsigned |
+| `Guild.UnlockedPerks[10]` | 8 | unsigned |
+| `Guild.UnlockedPerks[11]` | 8 | unsigned |
+| `Guild.UnlockedPerks[12]` | 8 | unsigned |
+| `Guild.UnlockedPerks[13]` | 8 | unsigned |
+| `Guild.UnlockedPerks[14]` | 8 | unsigned |
+| `Guild.UnlockedPerks[15]` | 8 | unsigned |
+| `Guild.ActivePerks count` | 32 | unsigned |
+| `Guild.ActivePerks` | | array, counted by `Guild.ActivePerks count` |
+| `Guild.ActivePerks[].PerkId` | 14 | unsigned |
+| `Guild.ActivePerks[].DaysRemaining` | 32 | float |
+| `Guild.Status` | | the fields below |
+| `Guild.Status.MessageOfTheDay` | varies | wide string |
+| `Guild.Status.InfoMessage` | varies | wide string |
+| `Guild.Status.QueueState` | 3 | unsigned |
+| `Guild.Status.Pvp` | | the fields below |
+| `Guild.Status.Pvp.Wins` | 32 | unsigned |
+| `Guild.Status.Pvp.Losses` | 32 | unsigned |
+| `Guild.Status.Pvp.Draws` | 32 | unsigned |
+| `Guild.Status.Pvp.Rating` | 32 | unsigned |
+| `Guild.Status.Pvp.Unknown4` | 32 | unsigned |
+| `Guild.Status.Pvp.Unknown5` | 32 | unsigned |
+| `Guild.Status.CreationDate` | 32 | float |
+| `Member` | | the fields below |
+| `Member.CharacterId` | | the fields below |
+| `Member.CharacterId.RealmId` | 14 | unsigned |
+| `Member.CharacterId.Id` | 64 | unsigned |
+| `Member.Rank` | 32 | unsigned |
+| `Member.Name` | varies | wide string |
+| `Member.Sex` | 2 | unsigned |
+| `Member.Class` | 32 | unsigned |
+| `Member.Path` | 32 | unsigned |
+| `Member.Level` | 32 | unsigned |
+| `Member.LastOnline` | 32 | float |
+| `Member.PvpWins` | 32 | unsigned |
+| `Member.PvpLosses` | 32 | unsigned |
+| `Member.PvpDraws` | 32 | unsigned |
+| `Member.Note` | varies | wide string |
+| `Member.Unknown12` | 32 | unsigned |
+| `Member.CommunityReservedPlotIndex` | 32 | unsigned |
+| `Withdrawals` | | the fields below |
+| `Withdrawals.MoneyToday` | 64 | unsigned |
+| `Withdrawals.ItemsToday[0]` | 32 | unsigned |
+| `Withdrawals.ItemsToday[1]` | 32 | unsigned |
+| `Withdrawals.ItemsToday[2]` | 32 | unsigned |
+| `Withdrawals.ItemsToday[3]` | 32 | unsigned |
+| `Withdrawals.ItemsToday[4]` | 32 | unsigned |
+| `Withdrawals.ItemsToday[5]` | 32 | unsigned |
+| `Withdrawals.ItemsToday[6]` | 32 | unsigned |
+| `Withdrawals.ItemsToday[7]` | 32 | unsigned |
+| `Withdrawals.ItemsToday[8]` | 32 | unsigned |
+| `Withdrawals.ItemsToday[9]` | 32 | unsigned |
+| `Withdrawals.RepairToday` | 64 | unsigned |
+| `IsNameplate` | 1 | unsigned |
 
 The client raises GuildChange, and GuildMessageOfTheDay when the guild has a message of the day.
 
@@ -559,194 +557,192 @@ Lists every guild the player belongs to.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0497` | to client | fields | |
+| `0x0497` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `GuildCount` | 32 | unsigned; counts `Guilds`, `Members`, `Withdrawals` | How many guilds each of the three lists holds. |
-| `NameplateIndex` | 32 | unsigned | The guild the player shows on their nameplate, as an index into `Guilds`. |
-| `Guilds` | | array, counted by `GuildCount` | The player's guilds. |
-| `Guilds[].Id` | 64 | unsigned | The guild, by its id within the realm. |
-| `Guilds[].Name` | varies | wide string | The guild's name. |
-| `Guilds[].Flags` | 32 | unsigned | The guild's flags, a bit each as GuildTypeLib's SetFlags sets them. |
-| `Guilds[].Type` | 4 | unsigned | The kind of guild, a GuildType value. |
-| `Guilds[].Ranks[0]` | | the fields below | The guild's ten ranks, in rank order. |
-| `Guilds[].Ranks[0].Name` | varies | wide string | The rank's name. |
-| `Guilds[].Ranks[0].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guilds[].Ranks[0].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guilds[].Ranks[0].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[0].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[1]` | | the fields below | |
-| `Guilds[].Ranks[1].Name` | varies | wide string | The rank's name. |
-| `Guilds[].Ranks[1].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guilds[].Ranks[1].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guilds[].Ranks[1].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[1].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[2]` | | the fields below | |
-| `Guilds[].Ranks[2].Name` | varies | wide string | The rank's name. |
-| `Guilds[].Ranks[2].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guilds[].Ranks[2].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guilds[].Ranks[2].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[2].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[3]` | | the fields below | |
-| `Guilds[].Ranks[3].Name` | varies | wide string | The rank's name. |
-| `Guilds[].Ranks[3].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guilds[].Ranks[3].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guilds[].Ranks[3].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[3].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[4]` | | the fields below | |
-| `Guilds[].Ranks[4].Name` | varies | wide string | The rank's name. |
-| `Guilds[].Ranks[4].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guilds[].Ranks[4].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guilds[].Ranks[4].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[4].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[5]` | | the fields below | |
-| `Guilds[].Ranks[5].Name` | varies | wide string | The rank's name. |
-| `Guilds[].Ranks[5].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guilds[].Ranks[5].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guilds[].Ranks[5].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[5].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[6]` | | the fields below | |
-| `Guilds[].Ranks[6].Name` | varies | wide string | The rank's name. |
-| `Guilds[].Ranks[6].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guilds[].Ranks[6].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guilds[].Ranks[6].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[6].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[7]` | | the fields below | |
-| `Guilds[].Ranks[7].Name` | varies | wide string | The rank's name. |
-| `Guilds[].Ranks[7].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guilds[].Ranks[7].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guilds[].Ranks[7].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[7].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[8]` | | the fields below | |
-| `Guilds[].Ranks[8].Name` | varies | wide string | The rank's name. |
-| `Guilds[].Ranks[8].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guilds[].Ranks[8].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guilds[].Ranks[8].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[8].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[9]` | | the fields below | |
-| `Guilds[].Ranks[9].Name` | varies | wide string | The rank's name. |
-| `Guilds[].Ranks[9].Permissions` | 32 | unsigned | The rank's permissions, a bit each in the order GuildLib.GetPermissions lists them; GetRanks reports bit 0 inverted. |
-| `Guilds[].Ranks[9].BankTabPermissions` | 64 | unsigned | The rank's permissions on each bank tab, six bits a tab: whether it sees the tab, may deposit and needs the authenticator, and its withdrawal limit. |
-| `Guilds[].Ranks[9].MoneyWithdrawLimit` | 64 | unsigned | How much money the rank may withdraw a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Ranks[9].RepairLimit` | 64 | unsigned | How much the rank may spend on repairs a day; 0x7FFFFFFFFFFFFFFF is no limit. |
-| `Guilds[].Standard` | | the fields below | The guild's standard, laid out as a holomark. |
-| `Guilds[].Standard.Background` | | the fields below | The background layer. |
-| `Guilds[].Standard.Background.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
-| `Guilds[].Standard.Background.Color1` | 14 | unsigned | The part's first color, by id. |
-| `Guilds[].Standard.Background.Color2` | 14 | unsigned | The part's second color, by id. |
-| `Guilds[].Standard.Background.Color3` | 14 | unsigned | The part's third color, by id. |
-| `Guilds[].Standard.Foreground` | | the fields below | The foreground layer. |
-| `Guilds[].Standard.Foreground.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
-| `Guilds[].Standard.Foreground.Color1` | 14 | unsigned | The part's first color, by id. |
-| `Guilds[].Standard.Foreground.Color2` | 14 | unsigned | The part's second color, by id. |
-| `Guilds[].Standard.Foreground.Color3` | 14 | unsigned | The part's third color, by id. |
-| `Guilds[].Standard.ScanLines` | | the fields below | The scan lines layer. |
-| `Guilds[].Standard.ScanLines.PartId` | 14 | unsigned | The part, a GuildStandardPart table id. |
-| `Guilds[].Standard.ScanLines.Color1` | 14 | unsigned | The part's first color, by id. |
-| `Guilds[].Standard.ScanLines.Color2` | 14 | unsigned | The part's second color, by id. |
-| `Guilds[].Standard.ScanLines.Color3` | 14 | unsigned | The part's third color, by id. |
-| `Guilds[].MemberCount` | 32 | unsigned | How many members the guild has. |
-| `Guilds[].OnlineMemberCount` | 32 | unsigned | How many of them are online. |
-| `Guilds[].Influence` | 32 | unsigned | The guild's influence. |
-| `Guilds[].BonusInfluenceRemaining` | 32 | unsigned | The bonus influence the guild can still earn. |
-| `Guilds[].Money` | 64 | unsigned | The money in the guild's bank. |
-| `Guilds[].WarCoins` | 32 | unsigned | The guild's war coins. |
-| `Guilds[].BankTabCount` | 32 | unsigned | How many bank tabs the guild has. |
-| `Guilds[].BankTabNames[0]` | varies | wide string | Each bank tab's name, in tab order. |
-| `Guilds[].BankTabNames[1]` | varies | wide string | |
-| `Guilds[].BankTabNames[2]` | varies | wide string | |
-| `Guilds[].BankTabNames[3]` | varies | wide string | |
-| `Guilds[].BankTabNames[4]` | varies | wide string | |
-| `Guilds[].BankTabNames[5]` | varies | wide string | |
-| `Guilds[].BankTabNames[6]` | varies | wide string | |
-| `Guilds[].BankTabNames[7]` | varies | wide string | |
-| `Guilds[].BankTabNames[8]` | varies | wide string | |
-| `Guilds[].BankTabNames[9]` | varies | wide string | |
-| `Guilds[].UnlockedPerks[0]` | 8 | unsigned | The perks the guild has unlocked, a bit per perk id. |
-| `Guilds[].UnlockedPerks[1]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[2]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[3]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[4]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[5]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[6]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[7]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[8]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[9]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[10]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[11]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[12]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[13]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[14]` | 8 | unsigned | |
-| `Guilds[].UnlockedPerks[15]` | 8 | unsigned | |
-| `Guilds[].ActivePerks count` | 32 | unsigned | |
-| `Guilds[].ActivePerks` | | array, counted by `Guilds[].ActivePerks count` | The perks active now. |
-| `Guilds[].ActivePerks[].PerkId` | 14 | unsigned | The perk, by id. |
-| `Guilds[].ActivePerks[].DaysRemaining` | 32 | float | How many days the perk stays active. |
-| `Guilds[].Status` | | the fields below | The guild's messages, queue state, PvP record and creation date. |
-| `Guilds[].Status.MessageOfTheDay` | varies | wide string | The guild's message of the day. |
-| `Guilds[].Status.InfoMessage` | varies | wide string | The guild's info message. |
-| `Guilds[].Status.QueueState` | 3 | unsigned | The guild's queue state, a GuildQueueState value. |
-| `Guilds[].Status.Pvp` | | the fields below | The guild's PvP record. |
-| `Guilds[].Status.Pvp.Wins` | 32 | unsigned | The guild's wins. |
-| `Guilds[].Status.Pvp.Losses` | 32 | unsigned | The guild's losses. |
-| `Guilds[].Status.Pvp.Draws` | 32 | unsigned | The guild's draws. |
-| `Guilds[].Status.Pvp.Rating` | 32 | unsigned | The guild's rating. |
-| `Guilds[].Status.Pvp.Unknown4` | 32 | unsigned | The client gives this value no meaning. |
-| `Guilds[].Status.Pvp.Unknown5` | 32 | unsigned | The client gives this value no meaning. |
-| `Guilds[].Status.CreationDate` | 32 | float | When the guild was created, in days from now. |
-| `Members` | | array, counted by `GuildCount` | The player's own member record in each guild, in the same order. |
-| `Members[].CharacterId` | | the fields below | The member, by character id. |
-| `Members[].CharacterId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `Members[].CharacterId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `Members[].Rank` | 32 | unsigned | The member's rank, from 0; the roster reports it plus one. |
-| `Members[].Name` | varies | wide string | The member's name. |
-| `Members[].Sex` | 2 | unsigned | The member's sex; for 1 the roster shows the class's female name. |
-| `Members[].Class` | 32 | unsigned | The member's class, a Class table id. |
-| `Members[].Path` | 32 | unsigned | The member's path. |
-| `Members[].Level` | 32 | unsigned | The member's level. |
-| `Members[].LastOnline` | 32 | float | When the member was last online, in days from now. |
-| `Members[].PvpWins` | 32 | unsigned | The member's PvP wins. |
-| `Members[].PvpLosses` | 32 | unsigned | The member's PvP losses. |
-| `Members[].PvpDraws` | 32 | unsigned | The member's PvP draws; GuildTypeLib's GetMyPvpRatings reads them for the player, but the roster shows the losses in their place. |
-| `Members[].Note` | varies | wide string | The member's note, which GuildTypeLib's SetMemberNoteSelf sets. |
-| `Members[].Flags` | 32 | unsigned | The member's flags; bit 1 marks the member available for recruitment. |
-| `Members[].CommunityReservedPlotIndex` | 32 | unsigned | The community plot the member has reserved, from 0. |
-| `Withdrawals` | | array, counted by `GuildCount` | What the player has withdrawn today from each guild's bank, in the same order. |
-| `Withdrawals[].MoneyToday` | 64 | unsigned | The money withdrawn today. |
-| `Withdrawals[].ItemsToday[0]` | 32 | unsigned | The items withdrawn today, a count for each tab in tab order. |
-| `Withdrawals[].ItemsToday[1]` | 32 | unsigned | |
-| `Withdrawals[].ItemsToday[2]` | 32 | unsigned | |
-| `Withdrawals[].ItemsToday[3]` | 32 | unsigned | |
-| `Withdrawals[].ItemsToday[4]` | 32 | unsigned | |
-| `Withdrawals[].ItemsToday[5]` | 32 | unsigned | |
-| `Withdrawals[].ItemsToday[6]` | 32 | unsigned | |
-| `Withdrawals[].ItemsToday[7]` | 32 | unsigned | |
-| `Withdrawals[].ItemsToday[8]` | 32 | unsigned | |
-| `Withdrawals[].ItemsToday[9]` | 32 | unsigned | |
-| `Withdrawals[].RepairToday` | 64 | unsigned | The money spent on repairs today; GuildTypeLib's GetBankMoneyRepairRemaining is the rank's repair limit less this. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `GuildCount` | 32 | unsigned; counts `Guilds`, `Members`, `Withdrawals` |
+| `NameplateIndex` | 32 | unsigned |
+| `Guilds` | | array, counted by `GuildCount` |
+| `Guilds[].Id` | 64 | unsigned |
+| `Guilds[].Name` | varies | wide string |
+| `Guilds[].Flags` | 32 | unsigned |
+| `Guilds[].Type` | 4 | unsigned |
+| `Guilds[].Ranks[0]` | | the fields below |
+| `Guilds[].Ranks[0].Name` | varies | wide string |
+| `Guilds[].Ranks[0].Permissions` | 32 | unsigned |
+| `Guilds[].Ranks[0].BankTabPermissions` | 64 | unsigned |
+| `Guilds[].Ranks[0].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guilds[].Ranks[0].RepairLimit` | 64 | unsigned |
+| `Guilds[].Ranks[1]` | | the fields below |
+| `Guilds[].Ranks[1].Name` | varies | wide string |
+| `Guilds[].Ranks[1].Permissions` | 32 | unsigned |
+| `Guilds[].Ranks[1].BankTabPermissions` | 64 | unsigned |
+| `Guilds[].Ranks[1].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guilds[].Ranks[1].RepairLimit` | 64 | unsigned |
+| `Guilds[].Ranks[2]` | | the fields below |
+| `Guilds[].Ranks[2].Name` | varies | wide string |
+| `Guilds[].Ranks[2].Permissions` | 32 | unsigned |
+| `Guilds[].Ranks[2].BankTabPermissions` | 64 | unsigned |
+| `Guilds[].Ranks[2].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guilds[].Ranks[2].RepairLimit` | 64 | unsigned |
+| `Guilds[].Ranks[3]` | | the fields below |
+| `Guilds[].Ranks[3].Name` | varies | wide string |
+| `Guilds[].Ranks[3].Permissions` | 32 | unsigned |
+| `Guilds[].Ranks[3].BankTabPermissions` | 64 | unsigned |
+| `Guilds[].Ranks[3].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guilds[].Ranks[3].RepairLimit` | 64 | unsigned |
+| `Guilds[].Ranks[4]` | | the fields below |
+| `Guilds[].Ranks[4].Name` | varies | wide string |
+| `Guilds[].Ranks[4].Permissions` | 32 | unsigned |
+| `Guilds[].Ranks[4].BankTabPermissions` | 64 | unsigned |
+| `Guilds[].Ranks[4].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guilds[].Ranks[4].RepairLimit` | 64 | unsigned |
+| `Guilds[].Ranks[5]` | | the fields below |
+| `Guilds[].Ranks[5].Name` | varies | wide string |
+| `Guilds[].Ranks[5].Permissions` | 32 | unsigned |
+| `Guilds[].Ranks[5].BankTabPermissions` | 64 | unsigned |
+| `Guilds[].Ranks[5].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guilds[].Ranks[5].RepairLimit` | 64 | unsigned |
+| `Guilds[].Ranks[6]` | | the fields below |
+| `Guilds[].Ranks[6].Name` | varies | wide string |
+| `Guilds[].Ranks[6].Permissions` | 32 | unsigned |
+| `Guilds[].Ranks[6].BankTabPermissions` | 64 | unsigned |
+| `Guilds[].Ranks[6].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guilds[].Ranks[6].RepairLimit` | 64 | unsigned |
+| `Guilds[].Ranks[7]` | | the fields below |
+| `Guilds[].Ranks[7].Name` | varies | wide string |
+| `Guilds[].Ranks[7].Permissions` | 32 | unsigned |
+| `Guilds[].Ranks[7].BankTabPermissions` | 64 | unsigned |
+| `Guilds[].Ranks[7].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guilds[].Ranks[7].RepairLimit` | 64 | unsigned |
+| `Guilds[].Ranks[8]` | | the fields below |
+| `Guilds[].Ranks[8].Name` | varies | wide string |
+| `Guilds[].Ranks[8].Permissions` | 32 | unsigned |
+| `Guilds[].Ranks[8].BankTabPermissions` | 64 | unsigned |
+| `Guilds[].Ranks[8].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guilds[].Ranks[8].RepairLimit` | 64 | unsigned |
+| `Guilds[].Ranks[9]` | | the fields below |
+| `Guilds[].Ranks[9].Name` | varies | wide string |
+| `Guilds[].Ranks[9].Permissions` | 32 | unsigned |
+| `Guilds[].Ranks[9].BankTabPermissions` | 64 | unsigned |
+| `Guilds[].Ranks[9].MoneyWithdrawLimit` | 64 | unsigned |
+| `Guilds[].Ranks[9].RepairLimit` | 64 | unsigned |
+| `Guilds[].Standard` | | the fields below |
+| `Guilds[].Standard.Background` | | the fields below |
+| `Guilds[].Standard.Background.PartId` | 14 | unsigned |
+| `Guilds[].Standard.Background.Color1` | 14 | unsigned |
+| `Guilds[].Standard.Background.Color2` | 14 | unsigned |
+| `Guilds[].Standard.Background.Color3` | 14 | unsigned |
+| `Guilds[].Standard.Foreground` | | the fields below |
+| `Guilds[].Standard.Foreground.PartId` | 14 | unsigned |
+| `Guilds[].Standard.Foreground.Color1` | 14 | unsigned |
+| `Guilds[].Standard.Foreground.Color2` | 14 | unsigned |
+| `Guilds[].Standard.Foreground.Color3` | 14 | unsigned |
+| `Guilds[].Standard.ScanLines` | | the fields below |
+| `Guilds[].Standard.ScanLines.PartId` | 14 | unsigned |
+| `Guilds[].Standard.ScanLines.Color1` | 14 | unsigned |
+| `Guilds[].Standard.ScanLines.Color2` | 14 | unsigned |
+| `Guilds[].Standard.ScanLines.Color3` | 14 | unsigned |
+| `Guilds[].MemberCount` | 32 | unsigned |
+| `Guilds[].OnlineMemberCount` | 32 | unsigned |
+| `Guilds[].Influence` | 32 | unsigned |
+| `Guilds[].BonusInfluenceRemaining` | 32 | unsigned |
+| `Guilds[].Money` | 64 | unsigned |
+| `Guilds[].WarCoins` | 32 | unsigned |
+| `Guilds[].BankTabCount` | 32 | unsigned |
+| `Guilds[].BankTabNames[0]` | varies | wide string |
+| `Guilds[].BankTabNames[1]` | varies | wide string |
+| `Guilds[].BankTabNames[2]` | varies | wide string |
+| `Guilds[].BankTabNames[3]` | varies | wide string |
+| `Guilds[].BankTabNames[4]` | varies | wide string |
+| `Guilds[].BankTabNames[5]` | varies | wide string |
+| `Guilds[].BankTabNames[6]` | varies | wide string |
+| `Guilds[].BankTabNames[7]` | varies | wide string |
+| `Guilds[].BankTabNames[8]` | varies | wide string |
+| `Guilds[].BankTabNames[9]` | varies | wide string |
+| `Guilds[].UnlockedPerks[0]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[1]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[2]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[3]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[4]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[5]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[6]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[7]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[8]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[9]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[10]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[11]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[12]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[13]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[14]` | 8 | unsigned |
+| `Guilds[].UnlockedPerks[15]` | 8 | unsigned |
+| `Guilds[].ActivePerks count` | 32 | unsigned |
+| `Guilds[].ActivePerks` | | array, counted by `Guilds[].ActivePerks count` |
+| `Guilds[].ActivePerks[].PerkId` | 14 | unsigned |
+| `Guilds[].ActivePerks[].DaysRemaining` | 32 | float |
+| `Guilds[].Status` | | the fields below |
+| `Guilds[].Status.MessageOfTheDay` | varies | wide string |
+| `Guilds[].Status.InfoMessage` | varies | wide string |
+| `Guilds[].Status.QueueState` | 3 | unsigned |
+| `Guilds[].Status.Pvp` | | the fields below |
+| `Guilds[].Status.Pvp.Wins` | 32 | unsigned |
+| `Guilds[].Status.Pvp.Losses` | 32 | unsigned |
+| `Guilds[].Status.Pvp.Draws` | 32 | unsigned |
+| `Guilds[].Status.Pvp.Rating` | 32 | unsigned |
+| `Guilds[].Status.Pvp.Unknown4` | 32 | unsigned |
+| `Guilds[].Status.Pvp.Unknown5` | 32 | unsigned |
+| `Guilds[].Status.CreationDate` | 32 | float |
+| `Members` | | array, counted by `GuildCount` |
+| `Members[].CharacterId` | | the fields below |
+| `Members[].CharacterId.RealmId` | 14 | unsigned |
+| `Members[].CharacterId.Id` | 64 | unsigned |
+| `Members[].Rank` | 32 | unsigned |
+| `Members[].Name` | varies | wide string |
+| `Members[].Sex` | 2 | unsigned |
+| `Members[].Class` | 32 | unsigned |
+| `Members[].Path` | 32 | unsigned |
+| `Members[].Level` | 32 | unsigned |
+| `Members[].LastOnline` | 32 | float |
+| `Members[].PvpWins` | 32 | unsigned |
+| `Members[].PvpLosses` | 32 | unsigned |
+| `Members[].PvpDraws` | 32 | unsigned |
+| `Members[].Note` | varies | wide string |
+| `Members[].Unknown12` | 32 | unsigned |
+| `Members[].CommunityReservedPlotIndex` | 32 | unsigned |
+| `Withdrawals` | | array, counted by `GuildCount` |
+| `Withdrawals[].MoneyToday` | 64 | unsigned |
+| `Withdrawals[].ItemsToday[0]` | 32 | unsigned |
+| `Withdrawals[].ItemsToday[1]` | 32 | unsigned |
+| `Withdrawals[].ItemsToday[2]` | 32 | unsigned |
+| `Withdrawals[].ItemsToday[3]` | 32 | unsigned |
+| `Withdrawals[].ItemsToday[4]` | 32 | unsigned |
+| `Withdrawals[].ItemsToday[5]` | 32 | unsigned |
+| `Withdrawals[].ItemsToday[6]` | 32 | unsigned |
+| `Withdrawals[].ItemsToday[7]` | 32 | unsigned |
+| `Withdrawals[].ItemsToday[8]` | 32 | unsigned |
+| `Withdrawals[].ItemsToday[9]` | 32 | unsigned |
+| `Withdrawals[].RepairToday` | 64 | unsigned |
 
 The client drops any guild it holds that the list leaves out, then raises GuildChange, and GuildMessageOfTheDay for each guild with a message of the day.
 
 ### `0x049F` GuildRecruitmentAvailabilityChanged
 
-Sets whether a guild member is available for recruitment.
+Sends a value for a guild member.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x049F` | to client | fields | |
+| `0x049F` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `GuildId` | | the fields below | The guild, by id. |
-| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `MemberId` | | the fields below | The member, by character id. |
-| `MemberId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `MemberId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `Flags` | 32 | unsigned | The member's flags, by bit as `Flags`. |
-
-The client stores it only for the player's own member, where GuildTypeLib's GetMyRecruitmentAvailability returns it.
+| Field | Bits | Encoding |
+|---|---|---|
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `MemberId` | | the fields below |
+| `MemberId.RealmId` | 14 | unsigned |
+| `MemberId.Id` | 64 | unsigned |
+| `Unknown2` | 32 | unsigned |
 
 ### `0x04A0` GuildRoster
 
@@ -754,32 +750,32 @@ Sends members of a guild's roster.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x04A0` | to client | fields | |
+| `0x04A0` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `GuildId` | | the fields below | The guild, by id. |
-| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `Members count` | 32 | unsigned | |
-| `Members` | | array, counted by `Members count` | The members. |
-| `Members[].CharacterId` | | the fields below | The member, by character id. |
-| `Members[].CharacterId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `Members[].CharacterId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `Members[].Rank` | 32 | unsigned | The member's rank, from 0; the roster reports it plus one. |
-| `Members[].Name` | varies | wide string | The member's name. |
-| `Members[].Sex` | 2 | unsigned | The member's sex; for 1 the roster shows the class's female name. |
-| `Members[].Class` | 32 | unsigned | The member's class, a Class table id. |
-| `Members[].Path` | 32 | unsigned | The member's path. |
-| `Members[].Level` | 32 | unsigned | The member's level. |
-| `Members[].LastOnline` | 32 | float | When the member was last online, in days from now. |
-| `Members[].PvpWins` | 32 | unsigned | The member's PvP wins. |
-| `Members[].PvpLosses` | 32 | unsigned | The member's PvP losses. |
-| `Members[].PvpDraws` | 32 | unsigned | The member's PvP draws; GuildTypeLib's GetMyPvpRatings reads them for the player, but the roster shows the losses in their place. |
-| `Members[].Note` | varies | wide string | The member's note, which GuildTypeLib's SetMemberNoteSelf sets. |
-| `Members[].Flags` | 32 | unsigned | The member's flags; bit 1 marks the member available for recruitment. |
-| `Members[].CommunityReservedPlotIndex` | 32 | unsigned | The community plot the member has reserved, from 0. |
-| `Complete` | 1 | unsigned | True when the roster is complete: the client raises GuildRoster and no longer asks for the members. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `Members count` | 32 | unsigned |
+| `Members` | | array, counted by `Members count` |
+| `Members[].CharacterId` | | the fields below |
+| `Members[].CharacterId.RealmId` | 14 | unsigned |
+| `Members[].CharacterId.Id` | 64 | unsigned |
+| `Members[].Rank` | 32 | unsigned |
+| `Members[].Name` | varies | wide string |
+| `Members[].Sex` | 2 | unsigned |
+| `Members[].Class` | 32 | unsigned |
+| `Members[].Path` | 32 | unsigned |
+| `Members[].Level` | 32 | unsigned |
+| `Members[].LastOnline` | 32 | float |
+| `Members[].PvpWins` | 32 | unsigned |
+| `Members[].PvpLosses` | 32 | unsigned |
+| `Members[].PvpDraws` | 32 | unsigned |
+| `Members[].Note` | varies | wide string |
+| `Members[].Unknown12` | 32 | unsigned |
+| `Members[].CommunityReservedPlotIndex` | 32 | unsigned |
+| `Complete` | 1 | unsigned |
 
 ### `0x04A1` GuildBankWithdrawalsChanged
 
@@ -837,32 +833,32 @@ Updates one member of a guild and sets its member counts.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x04A3` | to client | fields | |
+| `0x04A3` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `GuildId` | | the fields below | The guild, by id. |
-| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `Member` | | the fields below | The member. |
-| `Member.CharacterId` | | the fields below | The member, by character id. |
-| `Member.CharacterId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `Member.CharacterId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `Member.Rank` | 32 | unsigned | The member's rank, from 0; the roster reports it plus one. |
-| `Member.Name` | varies | wide string | The member's name. |
-| `Member.Sex` | 2 | unsigned | The member's sex; for 1 the roster shows the class's female name. |
-| `Member.Class` | 32 | unsigned | The member's class, a Class table id. |
-| `Member.Path` | 32 | unsigned | The member's path. |
-| `Member.Level` | 32 | unsigned | The member's level. |
-| `Member.LastOnline` | 32 | float | When the member was last online, in days from now. |
-| `Member.PvpWins` | 32 | unsigned | The member's PvP wins. |
-| `Member.PvpLosses` | 32 | unsigned | The member's PvP losses. |
-| `Member.PvpDraws` | 32 | unsigned | The member's PvP draws; GuildTypeLib's GetMyPvpRatings reads them for the player, but the roster shows the losses in their place. |
-| `Member.Note` | varies | wide string | The member's note, which GuildTypeLib's SetMemberNoteSelf sets. |
-| `Member.Flags` | 32 | unsigned | The member's flags; bit 1 marks the member available for recruitment. |
-| `Member.CommunityReservedPlotIndex` | 32 | unsigned | The community plot the member has reserved, from 0. |
-| `MemberCount` | 16 | unsigned | The guild's member count. |
-| `OnlineMemberCount` | 16 | unsigned | How many of its members are online. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `Member` | | the fields below |
+| `Member.CharacterId` | | the fields below |
+| `Member.CharacterId.RealmId` | 14 | unsigned |
+| `Member.CharacterId.Id` | 64 | unsigned |
+| `Member.Rank` | 32 | unsigned |
+| `Member.Name` | varies | wide string |
+| `Member.Sex` | 2 | unsigned |
+| `Member.Class` | 32 | unsigned |
+| `Member.Path` | 32 | unsigned |
+| `Member.Level` | 32 | unsigned |
+| `Member.LastOnline` | 32 | float |
+| `Member.PvpWins` | 32 | unsigned |
+| `Member.PvpLosses` | 32 | unsigned |
+| `Member.PvpDraws` | 32 | unsigned |
+| `Member.Note` | varies | wide string |
+| `Member.Unknown12` | 32 | unsigned |
+| `Member.CommunityReservedPlotIndex` | 32 | unsigned |
+| `MemberCount` | 16 | unsigned |
+| `OnlineMemberCount` | 16 | unsigned |
 
 The client then raises GuildMemberChange.
 
@@ -1103,16 +1099,16 @@ The result of a guild operation.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x04C9` | to client | fields | |
+| `0x04C9` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `GuildId` | | the fields below | The guild, by id. |
-| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `RankIndex` | 32 | unsigned | A rank, from 0; the event passes it plus one as nRank. |
-| `TargetName` | varies | wide string | The name the event passes as strTarget. |
-| `Result` | 8 | unsigned | The code the event passes as eResult. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `Unknown1` | 32 | unsigned |
+| `TargetName` | varies | wide string |
+| `Result` | 8 | unsigned |
 
 The client raises GuildResult with the guild it holds under `GuildId`, if any, and the three other fields.
 
@@ -1127,7 +1123,7 @@ The client raises GuildResult with the guild it holds under `GuildId`, if any, a
 | `GuildId` | | the fields below |
 | `GuildId.RealmId` | 14 | unsigned |
 | `GuildId.Id` | 64 | unsigned |
-| `RankIndex` | 32 | unsigned |
+| `Unknown1` | 32 | unsigned |
 | `TargetName` | varies | wide string |
 | `Result` | 8 | unsigned |
 
@@ -1169,22 +1165,22 @@ Lists the guilds that are recruiting.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0767` | to client | fields | |
+| `0x0767` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Guilds count` | 32 | unsigned | |
-| `Guilds` | | array, counted by `Guilds count` | The recruiting guilds. |
-| `Guilds[].GuildId` | 64 | unsigned | The guild, by its id within the realm. |
-| `Guilds[].GuildName` | varies | wide string | The guild's name. |
-| `Guilds[].LeaderName` | varies | wide string | The guild master, by name. |
-| `Guilds[].Summary` | | the fields below | The guild's size, perks and classification. |
-| `Guilds[].Summary.MemberCount` | 16 | unsigned | How many members the guild has. |
-| `Guilds[].Summary.PerkCount` | 16 | unsigned | How many perks the guild has. |
-| `Guilds[].Summary.Classification` | 3 | unsigned | The guild's classification, a GuildClassification value. |
-| `Guilds[].Recruiters count` | 32 | unsigned | |
-| `Guilds[].Recruiters` | | array, counted by `Guilds[].Recruiters count` | The guild's recruiters, by name. |
-| `Guilds[].Recruiters[]` | varies | wide string | |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Guilds count` | 32 | unsigned |
+| `Guilds` | | array, counted by `Guilds count` |
+| `Guilds[].GuildId` | 64 | unsigned |
+| `Guilds[].Unknown1` | varies | wide string |
+| `Guilds[].Unknown2` | varies | wide string |
+| `Guilds[].Summary` | | the fields below |
+| `Guilds[].Summary.Unknown0` | 16 | unsigned |
+| `Guilds[].Summary.Unknown1` | 16 | unsigned |
+| `Guilds[].Summary.Unknown2` | 3 | unsigned |
+| `Guilds[].Unknown4 count` | 32 | unsigned |
+| `Guilds[].Unknown4` | | array, counted by `Guilds[].Unknown4 count` |
+| `Guilds[].Unknown4[]` | varies | wide string |
 
 The client replaces its list and raises RecruitmentGuildsList.
 
@@ -1219,20 +1215,20 @@ The client raises RecruitmentDemands.
 
 ### `0x0769` GuildRecruitmentDescriptionChanged
 
-Sets a recruiting guild's description.
+Sends a value for a recruiting guild.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0769` | to client | fields | |
+| `0x0769` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `GuildId` | | the fields below | The guild, by id. |
-| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `Description` | varies | wide string | The guild's recruitment description. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `Unknown1` | varies | wide string |
 
-GuildTypeLib's GetRecruitmentDescription returns it; the client raises RecruitmentDescription.
+The client raises RecruitmentDescription.
 
 ### `0x076A` GuildRecruitmentDetails
 
@@ -1240,32 +1236,32 @@ Sends a recruiting guild's details.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x076A` | to client | fields | |
+| `0x076A` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `GuildId` | | the fields below | The guild, by id. |
-| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `Description` | varies | wide string | The guild's recruitment description. |
-| `CreationDate` | 32 | float | When the guild was created, in days from now. |
-| `Tax` | 1 | unsigned | Whether the guild taxes its members. |
-| `MinLevel` | 32 | unsigned | The lowest level the guild recruits. |
-| `Demands` | | the fields below | What the guild asks for. |
-| `Demands.WarriorAssault` | 8 | unsigned | The guild's demand for assault warriors. |
-| `Demands.WarriorSupport` | 8 | unsigned | The guild's demand for support warriors. |
-| `Demands.EngineerAssault` | 8 | unsigned | The guild's demand for assault engineers. |
-| `Demands.EngineerSupport` | 8 | unsigned | The guild's demand for support engineers. |
-| `Demands.EsperAssault` | 8 | unsigned | The guild's demand for assault espers. |
-| `Demands.EsperSupport` | 8 | unsigned | The guild's demand for support espers. |
-| `Demands.MedicAssault` | 8 | unsigned | The guild's demand for assault medics. |
-| `Demands.MedicSupport` | 8 | unsigned | The guild's demand for support medics. |
-| `Demands.StalkerAssault` | 8 | unsigned | The guild's demand for assault stalkers. |
-| `Demands.StalkerSupport` | 8 | unsigned | The guild's demand for support stalkers. |
-| `Demands.SpellslingerAssault` | 8 | unsigned | The guild's demand for assault spellslingers. |
-| `Demands.SpellslingerSupport` | 8 | unsigned | The guild's demand for support spellslingers. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `Unknown1` | varies | wide string |
+| `Unknown2` | 32 | unsigned |
+| `Unknown3` | 1 | unsigned |
+| `Unknown4` | 32 | unsigned |
+| `Demands` | | the fields below |
+| `Demands.WarriorAssault` | 8 | unsigned |
+| `Demands.WarriorSupport` | 8 | unsigned |
+| `Demands.EngineerAssault` | 8 | unsigned |
+| `Demands.EngineerSupport` | 8 | unsigned |
+| `Demands.EsperAssault` | 8 | unsigned |
+| `Demands.EsperSupport` | 8 | unsigned |
+| `Demands.MedicAssault` | 8 | unsigned |
+| `Demands.MedicSupport` | 8 | unsigned |
+| `Demands.StalkerAssault` | 8 | unsigned |
+| `Demands.StalkerSupport` | 8 | unsigned |
+| `Demands.SpellslingerAssault` | 8 | unsigned |
+| `Demands.SpellslingerSupport` | 8 | unsigned |
 
-The client raises RecruitmentDetailedGuildInfo; RecruitmentGetDetailedGuildInfo reports the details.
+The client raises RecruitmentDetailedGuildInfo.
 
 ### `0x076B` GuildRecruitmentListUpdate
 
@@ -1273,42 +1269,42 @@ Adds or updates recruiting guilds in the client's list.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x076B` | to client | fields | |
+| `0x076B` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `Guilds count` | 32 | unsigned | |
-| `Guilds` | | array, counted by `Guilds count` | The guilds to add or update. |
-| `Guilds[].GuildId` | 64 | unsigned | The guild, by its id within the realm. |
-| `Guilds[].GuildName` | varies | wide string | The guild's name. |
-| `Guilds[].LeaderName` | varies | wide string | The guild master, by name. |
-| `Guilds[].Summary` | | the fields below | The guild's size, perks and classification. |
-| `Guilds[].Summary.MemberCount` | 16 | unsigned | How many members the guild has. |
-| `Guilds[].Summary.PerkCount` | 16 | unsigned | How many perks the guild has. |
-| `Guilds[].Summary.Classification` | 3 | unsigned | The guild's classification, a GuildClassification value. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Guilds count` | 32 | unsigned |
+| `Guilds` | | array, counted by `Guilds count` |
+| `Guilds[].GuildId` | 64 | unsigned |
+| `Guilds[].Unknown1` | varies | wide string |
+| `Guilds[].Unknown2` | varies | wide string |
+| `Guilds[].Summary` | | the fields below |
+| `Guilds[].Summary.Unknown0` | 16 | unsigned |
+| `Guilds[].Summary.Unknown1` | 16 | unsigned |
+| `Guilds[].Summary.Unknown2` | 3 | unsigned |
 
 The client raises RecruitmentGuildsUpdated.
 
 ### `0x076C` GuildRecruitmentMinLevelChanged
 
-Sets the lowest level a recruiting guild takes.
+Sends a value for a recruiting guild.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x076C` | to client | fields | |
+| `0x076C` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `GuildId` | | the fields below | The guild, by id. |
-| `GuildId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `GuildId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `MinLevel` | 32 | unsigned | The lowest level the guild recruits. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `GuildId` | | the fields below |
+| `GuildId.RealmId` | 14 | unsigned |
+| `GuildId.Id` | 64 | unsigned |
+| `Unknown1` | 32 | unsigned |
 
-GuildTypeLib's GetRecruitmentMinLevel returns it; the client raises RecruitmentMinLevel.
+The client raises RecruitmentMinLevel.
 
 ### `0x076D` GuildRecruitmentRecruiters
 
-Changes the recruiters listed for recruiting guilds.
+Changes what is listed for recruiting guilds.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
@@ -1320,9 +1316,9 @@ Changes the recruiters listed for recruiting guilds.
 | `Changes` | | array, counted by `Changes count` |
 | `Changes[].GuildId` | 64 | unsigned |
 | `Changes[].Unknown1` | 1 | unsigned |
-| `Changes[].Unknown2` | 32 | unsigned; counts `Changes[].Names`, `Changes[].Unknown4` |
-| `Changes[].Names` | | array, counted by `Changes[].Unknown2` |
-| `Changes[].Names[]` | varies | wide string |
+| `Changes[].Unknown2` | 32 | unsigned; counts `Changes[].Unknown3`, `Changes[].Unknown4` |
+| `Changes[].Unknown3` | | array, counted by `Changes[].Unknown2` |
+| `Changes[].Unknown3[]` | varies | wide string |
 | `Changes[].Unknown4` | | array, counted by `Changes[].Unknown2` |
 | `Changes[].Unknown4[]` | 1 | unsigned |
 
