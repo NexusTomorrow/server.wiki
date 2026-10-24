@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 5d51533](https://img.shields.io/badge/dev-5d51533-6e7781)](https://github.com/NexusTomorrow/server/commit/5d51533)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev b089b9a](https://img.shields.io/badge/dev-b089b9a-6e7781)](https://github.com/NexusTomorrow/server/commit/b089b9a)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `5d51533` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `b089b9a` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -335,7 +335,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0230` | [CinematicActorFacing](Messages-Cinematic#0x0230-cinematicactorfacing) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
 | `0x0231` | [CinematicActorMode](Messages-Cinematic#0x0231-cinematicactormode) | server to client | purpose | | | [Cinematic](Messages-Cinematic) |
 | `0x0232` | [CinematicNotify](Messages-Cinematic#0x0232-cinematicnotify) | server to client | fields | | | [Cinematic](Messages-Cinematic) |
-| `0x0233` | [Client0233](Messages-AccountInventory#0x0233-client0233) | client to server | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0233` | [AccountPendingItemGroupClaim](Messages-AccountInventory#0x0233-accountpendingitemgroupclaim) | client to server | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x0237` | [InteractionClosed](Messages-Spell#0x0237-interactionclosed) | server to client | fields | | | [Spell](Messages-Spell) |
 | `0x023B` | [Server023B](Messages-Pet#0x023b-server023b) | server to client | unverified | | | [Pet](Messages-Pet) |
 | `0x023C` | [Client023C](Messages-Connection#0x023c-client023c) | client to server | unverified | | | [Connection](Messages-Connection) |
@@ -369,11 +369,11 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0262` | [UnitCreate](Messages-Entity#0x0262-unitcreate) | server to client | purpose | | | [Entity](Messages-Entity) |
 | `0x0263` | [SpellVisualAdded](Messages-Spell#0x0263-spellvisualadded) | server to client | purpose | | | [Spell](Messages-Spell) |
 | `0x0264` | [SpellVisualGroupAdded](Messages-Spell#0x0264-spellvisualgroupadded) | server to client | purpose | | | [Spell](Messages-Spell) |
-| `0x0265` | [Client0265](Messages-AccountInventory#0x0265-client0265) | client to server | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0265` | [CreddExchangeBuy](Messages-AccountInventory#0x0265-creddexchangebuy) | client to server | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x0267` | [CreddExchangeOrderCancel](Messages-Marketplace#0x0267-creddexchangeordercancel) | client to server | purpose | | | [Marketplace](Messages-Marketplace) |
 | `0x0269` | [CreddExchangeInfoRequest](Messages-Marketplace#0x0269-creddexchangeinforequest) | client to server | fields | | | [Marketplace](Messages-Marketplace) |
 | `0x026A` | [CreddExchangeInfo](Messages-Marketplace#0x026a-creddexchangeinfo) | server to client | purpose | | | [Marketplace](Messages-Marketplace) |
-| `0x026B` | [Client026B](Messages-AccountInventory#0x026b-client026b) | client to server | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x026B` | [CreddExchangeSell](Messages-AccountInventory#0x026b-creddexchangesell) | client to server | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x033D` | [SubscriptionState](Messages-Pregame#0x033d-subscriptionstate) | server to client | fields | | | [Pregame](Messages-Pregame) |
 | `0x033E` | [Server033E](Messages-Support#0x033e-server033e) | server to client | unverified | | | [Support](Messages-Support) |
 | `0x033F` | [Client033F](Messages-Support#0x033f-client033f) | client to server | unverified | | | [Support](Messages-Support) |
@@ -479,8 +479,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x03EE` | [TransferDestinationsRequest](Messages-Pregame#0x03ee-transferdestinationsrequest) | client to server | fields | | | [Pregame](Messages-Pregame) |
 | `0x03EF` | [Server03EF](Messages-Unsettled#0x03ef-server03ef) | server to client | unverified | | yes | [Unsettled](Messages-Unsettled) |
 | `0x03F0` | [Client03F0](Messages-Unsettled#0x03f0-client03f0) | client to server | unverified | | yes | [Unsettled](Messages-Unsettled) |
-| `0x03F1` | [Client03F1](Messages-AccountInventory#0x03f1-client03f1) | client to server | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x03F2` | [Client03F2](Messages-AccountInventory#0x03f2-client03f2) | client to server | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x03F1` | [AccountPendingItemGroupGiftToAccount](Messages-AccountInventory#0x03f1-accountpendingitemgroupgifttoaccount) | client to server | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x03F2` | [AccountPendingItemGroupGiftToCharacter](Messages-AccountInventory#0x03f2-accountpendingitemgroupgifttocharacter) | client to server | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x0400` | [Client0400](Messages-GenericUnlock#0x0400-client0400) | client to server | unverified | | | [GenericUnlock](Messages-GenericUnlock) |
 | `0x0405` | [GroupAdd](Messages-Group#0x0405-groupadd) | server to client | purpose | | | [Group](Messages-Group) |
 | `0x0406` | [GroupSetFlags](Messages-Group#0x0406-groupsetflags) | client to server | fields | | | [Group](Messages-Group) |
@@ -875,7 +875,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x076D` | [GuildRecruitmentRecruiters](Messages-Guild#0x076d-guildrecruitmentrecruiters) | server to client | purpose | | | [Guild](Messages-Guild) |
 | `0x076E` | [GuildRecruitmentRequestDetails](Messages-Guild#0x076e-guildrecruitmentrequestdetails) | client to server | purpose | | | [Guild](Messages-Guild) |
 | `0x076F` | [GuildRecruitmentSubscribe](Messages-Guild#0x076f-guildrecruitmentsubscribe) | client to server | fields | | | [Guild](Messages-Guild) |
-| `0x0770` | [Client0770](Messages-AccountInventory#0x0770-client0770) | client to server | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0770` | [CreddRedeem](Messages-AccountInventory#0x0770-creddredeem) | client to server | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x0775` | [Server0775](Messages-Unsettled#0x0775-server0775) | server to client | unverified | | yes | [Unsettled](Messages-Unsettled) |
 | `0x077D` | [MissileRemoved](Messages-Spell#0x077d-missileremoved) | server to client | fields | | | [Spell](Messages-Spell) |
 | `0x077E` | [SpellVisualsRemoved](Messages-Spell#0x077e-spellvisualsremoved) | server to client | fields | | | [Spell](Messages-Spell) |
@@ -886,18 +886,18 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0788` | [HousingRenameCommunity](Messages-Housing#0x0788-housingrenamecommunity) | client to server | purpose | | | [Housing](Messages-Housing) |
 | `0x078C` | [Server078C](Messages-Unsettled#0x078c-server078c) | server to client | unverified | | | [Unsettled](Messages-Unsettled) |
 | `0x078E` | [Client078E](Messages-GenericUnlock#0x078e-client078e) | client to server | unverified | | | [GenericUnlock](Messages-GenericUnlock) |
-| `0x078F` | [Client078F](Messages-AccountInventory#0x078f-client078f) | client to server | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x078F` | [DailyLoginRewardsRequest](Messages-AccountInventory#0x078f-dailyloginrewardsrequest) | client to server | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x0793` | [Client0793](Messages-Fortune#0x0793-client0793) | client to server | unverified | | | [Fortune](Messages-Fortune) |
 | `0x0795` | [Client0795](Messages-Unsettled#0x0795-client0795) | client to server | unverified | | yes | [Unsettled](Messages-Unsettled) |
 | `0x0799` | [Client0799](Messages-Leaderboard#0x0799-client0799) | client to server | unverified | | | [Leaderboard](Messages-Leaderboard) |
 | `0x079A` | [Client079A](Messages-Leaderboard#0x079a-client079a) | client to server | unverified | | | [Leaderboard](Messages-Leaderboard) |
-| `0x079E` | [Client079E](Messages-AccountInventory#0x079e-client079e) | client to server | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x079E` | [PremiumLockboxKeyRequest](Messages-AccountInventory#0x079e-premiumlockboxkeyrequest) | client to server | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x07A1` | [RealmRedirect](Messages-Pregame#0x07a1-realmredirect) | server to client | fields | | | [Pregame](Messages-Pregame) |
 | `0x07A4` | [RealmListRequest](Messages-Pregame#0x07a4-realmlistrequest) | client to server | fields | | | [Pregame](Messages-Pregame) |
 | `0x07A5` | [Client07A5](Messages-Quest#0x07a5-client07a5) | client to server | unverified | | | [Quest](Messages-Quest) |
 | `0x07B4` | [Client07B4](Messages-Instance#0x07b4-client07b4) | client to server | unverified | | | [Instance](Messages-Instance) |
 | `0x07B6` | [Client07B6](Messages-Unsettled#0x07b6-client07b6) | client to server | unverified | | | [Unsettled](Messages-Unsettled) |
-| `0x07C6` | [Client07C6](Messages-AccountInventory#0x07c6-client07c6) | client to server | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x07C6` | [AccountPendingItemGroupReturn](Messages-AccountInventory#0x07c6-accountpendingitemgroupreturn) | client to server | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x07C7` | [Server07C7](Messages-Reward#0x07c7-server07c7) | server to client | unverified | | | [Reward](Messages-Reward) |
 | `0x07C8` | [Server07C8](Messages-Reward#0x07c8-server07c8) | server to client | unverified | | | [Reward](Messages-Reward) |
 | `0x07C9` | [Server07C9](Messages-Reward#0x07c9-server07c9) | server to client | unverified | | | [Reward](Messages-Reward) |
@@ -965,7 +965,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0831` | [Client0831](Messages-Support#0x0831-client0831) | client to server | unverified | | | [Support](Messages-Support) |
 | `0x0832` | [Server0832](Messages-Spell#0x0832-server0832) | server to client | unverified | yes | | [Spell](Messages-Spell) |
 | `0x0833` | [Client0833](Messages-Support#0x0833-client0833) | client to server | unverified | | | [Support](Messages-Support) |
-| `0x0839` | [Client0839](Messages-AccountInventory#0x0839-client0839) | client to server | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0839` | [AccountItemTake](Messages-AccountInventory#0x0839-accountitemtake) | client to server | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x083A` | [Server083A](Messages-Unsettled#0x083a-server083a) | server to client | unverified | | | [Unsettled](Messages-Unsettled) |
 | `0x083C` | [Server083C](Messages-Crafting#0x083c-server083c) | server to client | unverified | | | [Crafting](Messages-Crafting) |
 | `0x0845` | [Server0845](Messages-Info#0x0845-server0845) | server to client | unverified | | | [Info](Messages-Info) |
@@ -1052,7 +1052,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x090B` | [Server090B](Messages-Inventory#0x090b-server090b) | server to client | unverified | | | [Inventory](Messages-Inventory) |
 | `0x090F` | [Client090F](Messages-Costume#0x090f-client090f) | client to server | unverified | | | [Costume](Messages-Costume) |
 | `0x0914` | [SpellCharges](Messages-Spell#0x0914-spellcharges) | server to client | purpose | | | [Spell](Messages-Spell) |
-| `0x0918` | [Server0918](Messages-AccountInventory#0x0918-server0918) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0918` | [CharacterEntitlementChanged](Messages-AccountInventory#0x0918-characterentitlementchanged) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x0919` | [PlayerValueChanged](Messages-Spell#0x0919-playervaluechanged) | server to client | purpose | | | [Spell](Messages-Spell) |
 | `0x091B` | [CooldownList](Messages-Spell#0x091b-cooldownlist) | server to client | purpose | | | [Spell](Messages-Spell) |
 | `0x0928` | [Message0928](Messages-Unsettled#0x0928-message0928) | both ways | unverified | | yes | [Unsettled](Messages-Unsettled) |
@@ -1084,32 +1084,32 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0959` | [Client0959](Messages-Who#0x0959-client0959) | client to server | unverified | | | [Who](Messages-Who) |
 | `0x095A` | [Server095A](Messages-Who#0x095a-server095a) | server to client | unverified | | | [Who](Messages-Who) |
 | `0x0965` | [Server0965](Messages-Map#0x0965-server0965) | server to client | unverified | | | [Map](Messages-Map) |
-| `0x0966` | [Server0966](Messages-AccountInventory#0x0966-server0966) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0966` | [AccountCurrencies](Messages-AccountInventory#0x0966-accountcurrencies) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x0967` | [Server0967](Messages-Loot#0x0967-server0967) | server to client | unverified | | | [Loot](Messages-Loot) |
-| `0x0968` | [Server0968](Messages-AccountInventory#0x0968-server0968) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x0969` | [Server0969](Messages-AccountInventory#0x0969-server0969) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x096A` | [Server096A](Messages-AccountInventory#0x096a-server096a) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x096B` | [Server096B](Messages-AccountInventory#0x096b-server096b) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x096C` | [Server096C](Messages-AccountInventory#0x096c-server096c) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x096D` | [Server096D](Messages-AccountInventory#0x096d-server096d) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x096E` | [Server096E](Messages-AccountInventory#0x096e-server096e) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x096F` | [Server096F](Messages-AccountInventory#0x096f-server096f) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x0970` | [Server0970](Messages-AccountInventory#0x0970-server0970) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x0971` | [Server0971](Messages-AccountInventory#0x0971-server0971) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0968` | [AccountEntitlements](Messages-AccountInventory#0x0968-accountentitlements) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0969` | [AccountItemCooldowns](Messages-AccountInventory#0x0969-accountitemcooldowns) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x096A` | [AccountItemInProgressAdd](Messages-AccountInventory#0x096a-accountiteminprogressadd) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x096B` | [AccountItemsInProgress](Messages-AccountInventory#0x096b-accountitemsinprogress) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x096C` | [AccountItemInProgressRemove](Messages-AccountInventory#0x096c-accountiteminprogressremove) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x096D` | [AccountItems](Messages-AccountInventory#0x096d-accountitems) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x096E` | [DailyLoginStatus](Messages-AccountInventory#0x096e-dailyloginstatus) | server to client | purpose | | | [AccountInventory](Messages-AccountInventory) |
+| `0x096F` | [OmnibitsBonusEarned](Messages-AccountInventory#0x096f-omnibitsbonusearned) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0970` | [AccountOperationResponse](Messages-AccountInventory#0x0970-accountoperationresponse) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0971` | [AccountPrivilegeRestrictionChanged](Messages-AccountInventory#0x0971-accountprivilegerestrictionchanged) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x0972` | [Server0972](Messages-Support#0x0972-server0972) | server to client | unverified | | | [Support](Messages-Support) |
-| `0x0973` | [Server0973](Messages-AccountInventory#0x0973-server0973) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x0974` | [Server0974](Messages-AccountInventory#0x0974-server0974) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x0975` | [Server0975](Messages-AccountInventory#0x0975-server0975) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x0976` | [Server0976](Messages-AccountInventory#0x0976-server0976) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x0977` | [Server0977](Messages-AccountInventory#0x0977-server0977) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0973` | [AccountEntitlementChanged](Messages-AccountInventory#0x0973-accountentitlementchanged) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0974` | [AccountItemCooldownChanged](Messages-AccountInventory#0x0974-accountitemcooldownchanged) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0975` | [AccountItemAdd](Messages-AccountInventory#0x0975-accountitemadd) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0976` | [AccountPendingItemAdd](Messages-AccountInventory#0x0976-accountpendingitemadd) | server to client | purpose | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0977` | [AccountPendingItemsClear](Messages-AccountInventory#0x0977-accountpendingitemsclear) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x0978` | [CreddOperationHistory](Messages-Marketplace#0x0978-creddoperationhistory) | server to client | purpose | | | [Marketplace](Messages-Marketplace) |
-| `0x0979` | [Server0979](Messages-AccountInventory#0x0979-server0979) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x0979` | [AccountPendingItems](Messages-AccountInventory#0x0979-accountpendingitems) | server to client | purpose | | | [AccountInventory](Messages-AccountInventory) |
 | `0x097A` | [Server097A](Messages-Unsettled#0x097a-server097a) | server to client | unverified | | | [Unsettled](Messages-Unsettled) |
 | `0x097B` | [CreddRedeemResult](Messages-Marketplace#0x097b-creddredeemresult) | server to client | fields | | | [Marketplace](Messages-Marketplace) |
-| `0x097C` | [Server097C](Messages-AccountInventory#0x097c-server097c) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x097D` | [Server097D](Messages-AccountInventory#0x097d-server097d) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x097E` | [Server097E](Messages-AccountInventory#0x097e-server097e) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
-| `0x097F` | [Server097F](Messages-AccountInventory#0x097f-server097f) | server to client | unverified | | | [AccountInventory](Messages-AccountInventory) |
+| `0x097C` | [AccountItemRemove](Messages-AccountInventory#0x097c-accountitemremove) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x097D` | [AccountPendingItemGroupRemove](Messages-AccountInventory#0x097d-accountpendingitemgroupremove) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x097E` | [AccountPendingItemRemove](Messages-AccountInventory#0x097e-accountpendingitemremove) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
+| `0x097F` | [AccountPremiumTier](Messages-AccountInventory#0x097f-accountpremiumtier) | server to client | fields | | | [AccountInventory](Messages-AccountInventory) |
 | `0x0980` | [Server0980](Messages-Inventory#0x0980-server0980) | server to client | unverified | | | [Inventory](Messages-Inventory) |
 | `0x0981` | [Server0981](Messages-GenericUnlock#0x0981-server0981) | server to client | unverified | | | [GenericUnlock](Messages-GenericUnlock) |
 | `0x0982` | [Server0982](Messages-GenericUnlock#0x0982-server0982) | server to client | unverified | | | [GenericUnlock](Messages-GenericUnlock) |
@@ -1138,7 +1138,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | Area | Messages | At fields or above |
 |---|---|---|
 | [Abilities](Messages-Abilities) | 21 | 0 |
-| [AccountInventory](Messages-AccountInventory) | 32 | 0 |
+| [AccountInventory](Messages-AccountInventory) | 32 | 29 |
 | [Achievement](Messages-Achievement) | 3 | 0 |
 | [Challenges](Messages-Challenges) | 5 | 0 |
 | [Chat](Messages-Chat) | 27 | 18 |
