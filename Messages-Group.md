@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cfb6f7](https://img.shields.io/badge/dev-5cfb6f7-6e7781)](https://github.com/NexusTomorrow/server/commit/5cfb6f7)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 64f6adc](https://img.shields.io/badge/dev-64f6adc-6e7781)](https://github.com/NexusTomorrow/server/commit/64f6adc)
 
 Every message in the Group area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `5cfb6f7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `64f6adc` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -87,13 +87,13 @@ Sets a group's flags.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0410` | to client | fields | |
+| `0x0410` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `GroupId` | 64 | unsigned | The group, by id. |
-| `Unknown1` | 32 | unsigned | The client gives this value no meaning. |
-| `Flags` | 32 | unsigned | The group's flags, stored whole. 0x1 makes it an instance group (GroupLib.InInstance), and 0x2 a raid (GroupLib.InRaid). 0x8 allows a vote to kick (MatchingGameLib.InitiateVoteToKick). 0x10 and 0x20 open and close join requests, and 0x40 and 0x80 open and close referrals, which GroupLib.GetJoinRequestMethod and GroupLib.GetReferralMethod report as a GroupLib.InvitationMethod. The client works 0x100 out again from the members' factions whenever a member is added. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `GroupId` | 64 | unsigned |
+| `Unknown1` | 32 | unsigned |
+| `Flags` | 32 | unsigned |
 
 For its current group the client then raises Group_FlagsChanged.
 

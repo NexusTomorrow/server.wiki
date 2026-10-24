@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cfb6f7](https://img.shields.io/badge/dev-5cfb6f7-6e7781)](https://github.com/NexusTomorrow/server/commit/5cfb6f7)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 64f6adc](https://img.shields.io/badge/dev-64f6adc-6e7781)](https://github.com/NexusTomorrow/server/commit/64f6adc)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `5cfb6f7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `64f6adc` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -485,7 +485,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0405` | [GroupAdd](Messages-Group#0x0405-groupadd) | to client | purpose | | [Group](Messages-Group) |
 | `0x0406` | [GroupSetFlags](Messages-Group#0x0406-groupsetflags) | to server | fields | | [Group](Messages-Group) |
 | `0x0408` | [GroupSetMemberFlags](Messages-Group#0x0408-groupsetmemberflags) | to server | fields | | [Group](Messages-Group) |
-| `0x0410` | [GroupFlagsChanged](Messages-Group#0x0410-groupflagschanged) | to client | fields | | [Group](Messages-Group) |
+| `0x0410` | [GroupFlagsChanged](Messages-Group#0x0410-groupflagschanged) | to client | purpose | | [Group](Messages-Group) |
 | `0x0411` | [GroupGoToInstance](Messages-Group#0x0411-groupgotoinstance) | to server | fields | | [Group](Messages-Group) |
 | `0x0412` | [GroupSetInstanceDifficulty](Messages-Group#0x0412-groupsetinstancedifficulty) | to server | fields | | [Group](Messages-Group) |
 | `0x0414` | [GroupInstanceDifficultyChanged](Messages-Group#0x0414-groupinstancedifficultychanged) | to client | fields | | [Group](Messages-Group) |
@@ -1152,7 +1152,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Friendship](Messages-Friendship) | 47 | 41 |
 | [GalacticArchive](Messages-GalacticArchive) | 5 | 0 |
 | [GenericUnlock](Messages-GenericUnlock) | 10 | 0 |
-| [Group](Messages-Group) | 44 | 32 |
+| [Group](Messages-Group) | 44 | 31 |
 | [Guild](Messages-Guild) | 59 | 37 |
 | [Hazard](Messages-Hazard) | 3 | 0 |
 | [Housing](Messages-Housing) | 47 | 15 |
