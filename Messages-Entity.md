@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79db3c5](https://img.shields.io/badge/dev-79db3c5-6e7781)](https://github.com/NexusTomorrow/server/commit/79db3c5)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev a23c11b](https://img.shields.io/badge/dev-a23c11b-6e7781)](https://github.com/NexusTomorrow/server/commit/a23c11b)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `79db3c5` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `a23c11b` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -821,15 +821,19 @@ Seats a passenger in a vehicle.
 | `Unknown2` | 3 | unsigned |
 | `PassengerUnitId` | 32 | unsigned |
 
-### `0x0881` Server0881
+### `0x0881` TetherUnitChanged
+
+Sets the tether of the unit the client moves, or last moved: the unit it is tethered to.
 
 | Opcode | Direction | Verified to | Layout confirmed | Dormant |
 |---|---|---|---|---|
-| `0x0881` | server to client | unverified | yes | |
+| `0x0881` | server to client | fields | yes | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `TetherUnitId` | 32 | unsigned | The unit tethered to, by unit id. |
+
+The client keeps the id on the unit it moves, or last moved, and ignores the message while it has neither. That unit's controller looks the tethered unit up by this id and uses the unit it finds. When `MovementControl` hands control to another unit, the client carries the id over to it.
 
 ### `0x088A` UnitMiniMapMarkerChanged
 

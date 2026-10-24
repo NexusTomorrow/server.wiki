@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79db3c5](https://img.shields.io/badge/dev-79db3c5-6e7781)](https://github.com/NexusTomorrow/server/commit/79db3c5) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40044527143)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev a23c11b](https://img.shields.io/badge/dev-a23c11b-6e7781)](https://github.com/NexusTomorrow/server/commit/a23c11b) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40045103917)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area: pregame's are on [Messages-Pregame](Messages-Pregame), and world entry's on [Messages-WorldEntry](Messages-WorldEntry), [Messages-Entity](Messages-Entity), [Messages-Movement](Messages-Movement) and [Messages-PlayerPath](Messages-PlayerPath).
 
@@ -110,7 +110,7 @@ Each answer is taken only while its request is pending.
 | **`DeletedCharacterList`** | `0x0116` | The account's deleted characters |
 | **`CreationLevelLimit`** | `0x0036` | A level that limits the creation options the client offers |
 | **`SubscriptionState`** | `0x033D` | The account's subscription state |
-| **`CharacterDisabled`** | `0x00E7` | Marks one listed character disabled or enabled |
+| **`CharacterDisabled`** | `0x00E7` | Marks one listed character disabled or enabled; in the world the client ignores it |
 | **`LoginQueueStatus`**, **`LoginQueueFinished`** | `0x0717`, `0x0715` | The login queue's progress and its end |
 | **`RealmAnnouncement`** | `0x03E1` | A realm-wide announcement, taken on every screen |
 | **`PtrCopyQueued`** | `0x06EA` | A copy of a character to the test realm was queued |

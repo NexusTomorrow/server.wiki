@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79db3c5](https://img.shields.io/badge/dev-79db3c5-6e7781)](https://github.com/NexusTomorrow/server/commit/79db3c5)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev a23c11b](https://img.shields.io/badge/dev-a23c11b-6e7781)](https://github.com/NexusTomorrow/server/commit/a23c11b)
 
 Every message in the Unsettled area: its opcode, direction, how far it is verified, and its fields.
 
 These messages wait here until the client feature they belong to is found. This page claims nothing about what they do.
 
 > [!NOTE]
-> Generated from the message declarations at dev `79db3c5` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `a23c11b` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Dormant**: the 16042 client never acts on the message. It never sends the message and does nothing with it when it arrives, so the server never sends or handles it either.
 
@@ -76,7 +76,7 @@ These messages wait here until the client feature they belong to is found. This 
 
 | Opcode | Direction | Verified to | Layout confirmed | Dormant |
 |---|---|---|---|---|
-| `0x00D1` | server to client | unverified | | |
+| `0x00D1` | server to client | unverified | | yes |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -202,7 +202,7 @@ These messages wait here until the client feature they belong to is found. This 
 
 | Opcode | Direction | Verified to | Layout confirmed | Dormant |
 |---|---|---|---|---|
-| `0x0181` | server to client | unverified | | |
+| `0x0181` | server to client | unverified | | yes |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -466,7 +466,7 @@ These messages wait here until the client feature they belong to is found. This 
 
 | Opcode | Direction | Verified to | Layout confirmed | Dormant |
 |---|---|---|---|---|
-| `0x03EF` | server to client | unverified | | |
+| `0x03EF` | server to client | unverified | | yes |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -582,7 +582,7 @@ These messages wait here until the client feature they belong to is found. This 
 
 | Opcode | Direction | Verified to | Layout confirmed | Dormant |
 |---|---|---|---|---|
-| `0x05CF` | server to client | unverified | | |
+| `0x05CF` | server to client | unverified | | yes |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -602,7 +602,7 @@ These messages wait here until the client feature they belong to is found. This 
 
 | Opcode | Direction | Verified to | Layout confirmed | Dormant |
 |---|---|---|---|---|
-| `0x06DE` | server to client | unverified | | |
+| `0x06DE` | server to client | unverified | | yes |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -706,7 +706,7 @@ These messages wait here until the client feature they belong to is found. This 
 
 | Opcode | Direction | Verified to | Layout confirmed | Dormant |
 |---|---|---|---|---|
-| `0x0846` | server to client | unverified | | |
+| `0x0846` | server to client | unverified | | yes |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -1577,7 +1577,7 @@ These messages wait here until the client feature they belong to is found. This 
 
 | Opcode | Direction | Verified to | Layout confirmed | Dormant |
 |---|---|---|---|---|
-| `0x07E3` | both ways | unverified | | |
+| `0x07E3` | both ways | unverified | | yes |
 
 | Field | Bits | Encoding |
 |---|---|---|
