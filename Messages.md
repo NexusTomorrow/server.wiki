@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b271d02](https://img.shields.io/badge/dev-b271d02-6e7781)](https://github.com/NexusTomorrow/server/commit/b271d02)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev d7033a9](https://img.shields.io/badge/dev-d7033a9-6e7781)](https://github.com/NexusTomorrow/server/commit/d7033a9)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `b271d02` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `d7033a9` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -375,8 +375,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x026A` | [CreddExchangeInfo](Messages-Marketplace#0x026a-creddexchangeinfo) | to client | purpose | | [Marketplace](Messages-Marketplace) |
 | `0x026B` | [CreddExchangeSell](Messages-AccountInventory#0x026b-creddexchangesell) | to server | fields | | [AccountInventory](Messages-AccountInventory) |
 | `0x033D` | [SubscriptionState](Messages-Pregame#0x033d-subscriptionstate) | to client | fields | | [Pregame](Messages-Pregame) |
-| `0x033E` | [Server033E](Messages-Support#0x033e-server033e) | to client | unverified | | [Support](Messages-Support) |
-| `0x033F` | [Client033F](Messages-Support#0x033f-client033f) | to server | unverified | | [Support](Messages-Support) |
+| `0x033E` | [CustomerSurveyAdded](Messages-Support#0x033e-customersurveyadded) | to client | fields | | [Support](Messages-Support) |
+| `0x033F` | [CustomerSurveyResponse](Messages-Support#0x033f-customersurveyresponse) | to server | fields | | [Support](Messages-Support) |
 | `0x0347` | [Server0347](Messages-Unsettled#0x0347-server0347) | to client | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x0348` | [Server0348](Messages-Unsettled#0x0348-server0348) | to client | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x0349` | [Server0349](Messages-Unsettled#0x0349-server0349) | to client | unverified | dormant | [Unsettled](Messages-Unsettled) |
@@ -809,8 +809,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x06BD` | [PathUnlockRequest](Messages-PlayerPath#0x06bd-pathunlockrequest) | to server | fields | | [PlayerPath](Messages-PlayerPath) |
 | `0x06BE` | [PathUnlockResult](Messages-PlayerPath#0x06be-pathunlockresult) | to client | purpose | | [PlayerPath](Messages-PlayerPath) |
 | `0x06BF` | [PathCurrentEpisodeSet](Messages-PlayerPath#0x06bf-pathcurrentepisodeset) | to client | fields | | [PlayerPath](Messages-PlayerPath) |
-| `0x06C5` | [Client06C5](Messages-Support#0x06c5-client06c5) | to server | unverified | | [Support](Messages-Support) |
-| `0x06D1` | [Client06D1](Messages-Support#0x06d1-client06d1) | to server | unverified | | [Support](Messages-Support) |
+| `0x06C5` | [PlayerReport](Messages-Support#0x06c5-playerreport) | to server | purpose | | [Support](Messages-Support) |
+| `0x06D1` | [SupportTicketSubmit](Messages-Support#0x06d1-supportticketsubmit) | to server | purpose | | [Support](Messages-Support) |
 | `0x06DA` | [CommodityOrderSubmit](Messages-Marketplace#0x06da-commodityordersubmit) | to server | purpose | | [Marketplace](Messages-Marketplace) |
 | `0x06DB` | [CommodityOrderResult](Messages-Marketplace#0x06db-commodityorderresult) | to client | purpose | | [Marketplace](Messages-Marketplace) |
 | `0x06DC` | [ItemAuctionPost](Messages-Marketplace#0x06dc-itemauctionpost) | to server | fields | | [Marketplace](Messages-Marketplace) |
@@ -961,10 +961,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x082D` | [Client082D](Messages-Store#0x082d-client082d) | to server | unverified | | [Store](Messages-Store) |
 | `0x082E` | [Client082E](Messages-Unsettled#0x082e-client082e) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x082F` | [SummonVanityPet](Messages-Pet#0x082f-summonvanitypet) | to server | fields | | [Pet](Messages-Pet) |
-| `0x0830` | [Client0830](Messages-Support#0x0830-client0830) | to server | unverified | | [Support](Messages-Support) |
-| `0x0831` | [Client0831](Messages-Support#0x0831-client0831) | to server | unverified | | [Support](Messages-Support) |
+| `0x0830` | [BugReport](Messages-Support#0x0830-bugreport) | to server | purpose | | [Support](Messages-Support) |
+| `0x0831` | [SupportStuck](Messages-Support#0x0831-supportstuck) | to server | purpose | | [Support](Messages-Support) |
 | `0x0832` | [Server0832](Messages-Spell#0x0832-server0832) | to client | unverified | layout confirmed | [Spell](Messages-Spell) |
-| `0x0833` | [Client0833](Messages-Support#0x0833-client0833) | to server | unverified | | [Support](Messages-Support) |
+| `0x0833` | [SuggestionSubmit](Messages-Support#0x0833-suggestionsubmit) | to server | purpose | | [Support](Messages-Support) |
 | `0x0839` | [AccountItemTake](Messages-AccountInventory#0x0839-accountitemtake) | to server | fields | | [AccountInventory](Messages-AccountInventory) |
 | `0x083A` | [Server083A](Messages-Unsettled#0x083a-server083a) | to client | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x083C` | [Server083C](Messages-Crafting#0x083c-server083c) | to client | unverified | | [Crafting](Messages-Crafting) |
@@ -1096,7 +1096,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x096F` | [OmnibitsBonusEarned](Messages-AccountInventory#0x096f-omnibitsbonusearned) | to client | fields | | [AccountInventory](Messages-AccountInventory) |
 | `0x0970` | [AccountOperationResponse](Messages-AccountInventory#0x0970-accountoperationresponse) | to client | fields | | [AccountInventory](Messages-AccountInventory) |
 | `0x0971` | [AccountPrivilegeRestrictionChanged](Messages-AccountInventory#0x0971-accountprivilegerestrictionchanged) | to client | fields | | [AccountInventory](Messages-AccountInventory) |
-| `0x0972` | [Server0972](Messages-Support#0x0972-server0972) | to client | unverified | | [Support](Messages-Support) |
+| `0x0972` | [SupportTicketResult](Messages-Support#0x0972-supportticketresult) | to client | fields | | [Support](Messages-Support) |
 | `0x0973` | [AccountEntitlementChanged](Messages-AccountInventory#0x0973-accountentitlementchanged) | to client | fields | | [AccountInventory](Messages-AccountInventory) |
 | `0x0974` | [AccountItemCooldownChanged](Messages-AccountInventory#0x0974-accountitemcooldownchanged) | to client | fields | | [AccountInventory](Messages-AccountInventory) |
 | `0x0975` | [AccountItemAdd](Messages-AccountInventory#0x0975-accountitemadd) | to client | fields | | [AccountInventory](Messages-AccountInventory) |
@@ -1180,7 +1180,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Spell](Messages-Spell) | 79 | 36 |
 | [Store](Messages-Store) | 13 | 0 |
 | [Story](Messages-Story) | 11 | 1 |
-| [Support](Messages-Support) | 8 | 0 |
+| [Support](Messages-Support) | 8 | 3 |
 | [Trade](Messages-Trade) | 14 | 0 |
 | [Unsettled](Messages-Unsettled) | 126 | 0 |
 | [Utility](Messages-Utility) | 5 | 0 |

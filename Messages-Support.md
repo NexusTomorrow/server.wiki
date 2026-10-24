@@ -1,148 +1,135 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b271d02](https://img.shields.io/badge/dev-b271d02-6e7781)](https://github.com/NexusTomorrow/server/commit/b271d02)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev d7033a9](https://img.shields.io/badge/dev-d7033a9-6e7781)](https://github.com/NexusTomorrow/server/commit/d7033a9)
 
 Every message in the Support area: its opcode, direction, how far it is verified, and its fields.
 
-This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
-
 > [!NOTE]
-> Generated from the message declarations at dev `b271d02` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `d7033a9` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
-### `0x033E` Server033E
+### `0x033E` CustomerSurveyAdded
+
+Offers the player a customer survey.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x033E` | to client | unverified | |
+| `0x033E` | to client | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 14 | unsigned |
-| `Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `SurveyId` | 14 | unsigned | The survey, as a CustomerSurvey row id; CustomerSurveyLib.CodeEnumCustomerSurvey names 1 to 10. |
+| `ObjectId` | 32 | unsigned | What the survey is about; the client resolves it by the survey's type for the survey's title. |
 
-### `0x0972` Server0972
+The client adds the survey and its object to its pending surveys unless that pair is already pending, keeps at most 50, and raises NewCustomerSurveyRequest with the count. The player answers with `CustomerSurveyResponse`.
+
+### `0x0972` SupportTicketResult
+
+Reports whether the player's support ticket went through; the client raises AccountSupportTicketResult, which the chat log shows.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0972` | to client | unverified | |
+| `0x0972` | to client | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Success` | 1 | unsigned | True when the ticket was submitted, false when it failed. |
 
 ## Client to server
 
-### `0x033F` Client033F
+### `0x033F` CustomerSurveyResponse
+
+The player's answers to a pending customer survey; the client drops the survey from its pending surveys as it sends them.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x033F` | to server | unverified | |
+| `0x033F` | to server | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 14 | unsigned; selects `Unknown1` |
-| `Unknown1` | | union, selected by `Unknown0` |
-| `Unknown1(1)` | | when `Unknown0` is 1 |
-| `Unknown1(1).Unknown0` | 16 | unsigned |
-| `Unknown1(1).Unknown1` | 16 | unsigned |
-| `Unknown1(1).Unknown2` | 8 | unsigned |
-| `Unknown1(1).Unknown3` | 8 | unsigned |
-| `Unknown1(1).Unknown4` | 8 | unsigned |
-| `Unknown1(1).Unknown5` | 8 | unsigned |
-| `Unknown1(2)` | | when `Unknown0` is 2 |
-| `Unknown1(2).Unknown0` | 16 | unsigned |
-| `Unknown1(2).Unknown1` | 16 | unsigned |
-| `Unknown1(2).Unknown2` | 8 | unsigned |
-| `Unknown1(2).Unknown3` | 8 | unsigned |
-| `Unknown1(2).Unknown4` | 8 | unsigned |
-| `Unknown1(2).Unknown5` | 8 | unsigned |
-| `Unknown1(3)` | | when `Unknown0` is 3 |
-| `Unknown1(3).Unknown0` | 16 | unsigned |
-| `Unknown1(3).Unknown1` | 16 | unsigned |
-| `Unknown1(3).Unknown2` | 8 | unsigned |
-| `Unknown1(3).Unknown3` | 8 | unsigned |
-| `Unknown1(3).Unknown4` | 8 | unsigned |
-| `Unknown1(3).Unknown5` | 8 | unsigned |
-| `Unknown1(7)` | | when `Unknown0` is 7 |
-| `Unknown1(7).Unknown0` | 16 | unsigned |
-| `Unknown1(7).Unknown1` | 16 | unsigned |
-| `Unknown1(7).Unknown2` | 8 | unsigned |
-| `Unknown1(7).Unknown3` | 8 | unsigned |
-| `Unknown1(7).Unknown4` | 8 | unsigned |
-| `Unknown1(7).Unknown5` | 8 | unsigned |
-| `Unknown1(8)` | | when `Unknown0` is 8 |
-| `Unknown1(8).Unknown0` | 16 | unsigned |
-| `Unknown1(8).Unknown1` | 16 | unsigned |
-| `Unknown1(8).Unknown2` | 8 | unsigned |
-| `Unknown1(8).Unknown3` | 8 | unsigned |
-| `Unknown1(8).Unknown4` | 8 | unsigned |
-| `Unknown1(8).Unknown5` | 8 | unsigned |
-| `Unknown2` | varies | wide string |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `SurveyId` | 14 | unsigned | The survey, as `SurveyId` gave it. |
+| `ObjectId` | 32 | unsigned | What the survey is about, as `ObjectId` gave it. |
+| `Responses[0]` | 8 | unsigned | Up to four answers, one per question. |
+| `Responses[1]` | 8 | unsigned | |
+| `Responses[2]` | 8 | unsigned | |
+| `Responses[3]` | 8 | unsigned | |
+| `Comment` | varies | wide string | The player's comment. |
 
-### `0x06C5` Client06C5
+The client writes this one layout whatever the survey.
+
+### `0x06C5` PlayerReport
+
+Reports a player: the ReportPlayer confirm action's request, sending the report a PrepareInfractionReport binding built.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x06C5` | to server | unverified | |
+| `0x06C5` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | 3 | unsigned |
-| `Unknown2` | 4 | unsigned |
-| `Unknown3` | varies | wide string |
-| `Unknown4` | 64 | unsigned |
+| `PlayerId` | | the fields below |
+| `PlayerId.RealmId` | 14 | unsigned |
+| `PlayerId.Id` | 64 | unsigned |
+| `Reason` | 3 | unsigned |
+| `Source` | 4 | unsigned |
+| `ReportedText` | varies | wide string |
+| `SourceObjectId` | 64 | unsigned |
 | `Unknown5` | 32 | float |
-| `Unknown6` | 1 | unsigned |
+| `PermanentIgnore` | 1 | unsigned |
 
-### `0x06D1` Client06D1
+### `0x06D1` SupportTicketSubmit
+
+Submits a support ticket: the SubmitSupportTicket confirm action's request, which the client sends only once both categories are set.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x06D1` | to server | unverified | |
+| `0x06D1` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 16 | unsigned |
-| `Unknown1` | 16 | unsigned |
-| `Unknown2.X` | 32 | float |
-| `Unknown2.Y` | 32 | float |
-| `Unknown2.Z` | 32 | float |
+| `CategoryId` | 16 | unsigned |
+| `SubcategoryId` | 16 | unsigned |
+| `Position.X` | 32 | float |
+| `Position.Y` | 32 | float |
+| `Position.Z` | 32 | float |
 | `Unknown3` | varies | wide string |
 | `Unknown4` | varies | wide string |
-| `Unknown5` | 32 | unsigned |
+| `Language` | 32 | unsigned |
 
-### `0x0830` Client0830
+### `0x0830` BugReport
+
+Reports a bug: the GameLib.ReportBug request, with the bug's subcategory and the unit and quest the player picked for it.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0830` | to server | unverified | |
+| `0x0830` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 16 | unsigned |
-| `Unknown1` | 32 | unsigned |
-| `Unknown2` | 32 | unsigned |
+| `SubcategoryId` | 16 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `QuestId` | 32 | unsigned |
 | `Unknown3` | varies | wide string |
 
-### `0x0831` Client0831
+### `0x0831` SupportStuck
+
+Asks for a stuck player's recall: the GameLib.SupportStuck request, which the client sends only once its check finds the action's recall can be cast.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0831` | to server | unverified | |
+| `0x0831` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 3 | unsigned |
+| `Action` | 3 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
-### `0x0833` Client0833
+### `0x0833` SuggestionSubmit
+
+Sends the player's suggestion, the request one of the client's chat commands makes.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0833` | to server | unverified | |
+| `0x0833` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
