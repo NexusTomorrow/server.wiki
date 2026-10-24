@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 18cf1ed](https://img.shields.io/badge/dev-18cf1ed-6e7781)](https://github.com/NexusTomorrow/server/commit/18cf1ed)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 23cf849](https://img.shields.io/badge/dev-23cf849-6e7781)](https://github.com/NexusTomorrow/server/commit/23cf849)
 
 Every message in the GalacticArchive area: its opcode, direction, how far it is verified, and its fields.
 
 This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
 
 > [!NOTE]
-> Generated from the message declarations at dev `18cf1ed` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `23cf849` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 

@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 18cf1ed](https://img.shields.io/badge/dev-18cf1ed-6e7781)](https://github.com/NexusTomorrow/server/commit/18cf1ed) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40130741824)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 23cf849](https://img.shields.io/badge/dev-23cf849-6e7781)](https://github.com/NexusTomorrow/server/commit/23cf849) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40133200491)
 
 The client facts table and the check that holds every declaration to it: the table's format, how two layouts are compared, how a disagreement is pinned, and where the check stands. Why the codec is checked this way is on [Codec](Codec).
 
@@ -24,7 +24,7 @@ One JSON Lines row per wire opcode, 1,119 rows: 366 client to server, 718 server
 | **`sides_without_tree`** | `3`: the client envelopes `ClientEnvelope` (`0x0244`), `NestedMessage` (`0x025C`) and `TaggedMessage` (`0x038C`), checked on the empty path |
 | **`float_fields`** | `417` server to client and `224` client to server: the fields the client reads as IEEE floats |
 | **`half_fields`** | `0` server to client: the fields the client reads as packed floats |
-| **`signed_fields`** | `4` server to client: the fields the client reads as signed integers |
+| **`signed_fields`** | `3` server to client: the fields the client reads as signed integers |
 
 The table is our own numbers, public beside the codec, so public CI checks it with no client data. It holds for both the 64-bit and the 32-bit client of build 16042, whose trees agree on 1,145 of the 1,154 sides. Six, all envelopes, can't be compared between the two, and three differ: in each, the 32-bit client also accepts two selector values far outside the range, and in `0x098B` one arm differs as well, settled when its area is read.
 
@@ -73,10 +73,10 @@ Each run reports the check on its own lines. In the CI run in the header badge:
 
 | Line | Reads |
 |---|---|
-| **The facts check** | "1119 declared messages: 1101 agree with the client facts; 21 disagreements pinned." |
+| **The facts check** | "1119 declared messages: 1104 agree with the client facts; 18 disagreements pinned." |
 | **The split gate** | "484 messages at fields; 10 layout-confirmed; 3 splits settled." |
 
-Most pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked. No pin names a float: every field the client reads as one is declared as one. Three pins name a field the client reads as a signed integer and the declaration as unsigned; each is settled when that field's sign is.
+Most pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked. No pin names an encoding: every field the client facts mark is declared the way the client reads it.
 
 ## Known edges
 

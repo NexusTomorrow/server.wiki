@@ -1,4 +1,4 @@
-![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 18cf1ed](https://img.shields.io/badge/dev-18cf1ed-6e7781)](https://github.com/NexusTomorrow/server/commit/18cf1ed) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40130741824)
+![design, published](https://img.shields.io/badge/design-published-0969da) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 23cf849](https://img.shields.io/badge/dev-23cf849-6e7781)](https://github.com/NexusTomorrow/server/commit/23cf849) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40133200491)
 
 How we establish exactly how to talk to the 16042 client, for every message it registers, before any feature code depends on one. It runs alongside the core skeleton on the [Roadmap](Roadmap), milestone one's messages first, and builds on the declarations and facts check described on [Codec](Codec). What the server does with each message is out of scope: that starts with the core skeleton.
 
@@ -51,7 +51,7 @@ An enum-typed field gets its enum back only once its set of values is confirmed,
 
 ### The test that holds it
 
-`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `18cf1ed`, with pregame, world entry, the tagged wrapper, movement, logout and the areas swept since merged, it reads "1119 declared messages: 484 read to fields; 70 dormant; 565 unverified."
+`RegistryVerificationTests`, beside the facts check and in the same shape, built at `fadf745`. Each run reports how far the audit has got; at `23cf849`, with pregame, world entry, the tagged wrapper, movement, logout and the areas swept since merged, it reads "1119 declared messages: 484 read to fields; 70 dormant; 565 unverified."
 
 - **Every declared message is at `Fields` or above, marked `[Dormant]`, or listed in a pinned `Unverified` set.** A listed message that reaches `Fields` or is marked dormant fails as stale, so the list only ever shrinks. A dormant message below `Fields` counts apart, as dormant. It starts as every declaration and ends empty.
 - **A message at `Purpose` or above has a name of its own and a `<summary>`.** Its neutral `Client`, `Server` or `Message` number gives way to a name for what it does. At `Fields` or above, every wire member of every layout it reaches has a summary, whatever the member's accessibility and whichever model project holds the layout, and a member still named `Unknown<n>`, or `Unknown<n>Bit<m>` and `Unknown<n>Bits<m>To<k>` for one bit or a run of bits of a neutral field split at the client's own field boundaries, begins its summary with "The client gives this value no meaning." One sentence covers both directions: a value the client ignores when it reads, and one it writes with no meaning.
@@ -159,7 +159,7 @@ A message below `Purpose` shows its opcode, direction and layout only, marked un
 | Claim | Basis |
 |---|---|
 | **1,132 registrations, the same in the 64-bit and the 32-bit client:** 366 client to server, 718 server to client, 35 both ways, 13 that aren't wire ids | Established from the client |
-| **The full layout of 1,101 of the 1,119 declared messages** puts the same bits on every path as the client's, and every field the client reads as a float is declared as one. 21 disagreements are pinned, to be settled area by area | The tree check, in the CI run in the header badge |
+| **The full layout of 1,104 of the 1,119 declared messages** puts the same bits on every path as the client's, and every field the client reads as a float is declared as one. 18 disagreements are pinned, to be settled area by area | The tree check, in the CI run in the header badge |
 | **No message at `Fields` or layout-confirmed splits a value the client reads whole, but the settled ones** | The split gate, in the CI run in the header badge: 484 messages at fields, 10 layout-confirmed, 3 splits settled |
 | **The client's full layouts** hold for both the 64-bit and the 32-bit client on 1,145 of 1,154 sides | Established from the client. Of the 9 others, 6 are envelopes, 3 differ in two selector values far out of range, and `0x098B` also in one arm, left for its area |
 | **Names, field meanings, integer or float, value sets** | Not checked yet. The old code's guesses are out of the code since the rename at `86b7f28`. R2 and R3 |
