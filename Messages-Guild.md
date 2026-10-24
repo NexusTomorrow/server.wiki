@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 4f5f579](https://img.shields.io/badge/dev-4f5f579-6e7781)](https://github.com/NexusTomorrow/server/commit/4f5f579)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b790f35](https://img.shields.io/badge/dev-b790f35-6e7781)](https://github.com/NexusTomorrow/server/commit/b790f35)
 
 Every message in the Guild area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `4f5f579` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `b790f35` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -30,7 +30,16 @@ Adds an item to a guild bank tab.
 | `Item.Unknown4` | 32 | unsigned |
 | `Item.Charges` | 32 | unsigned |
 | `Item.Unknown6` | 64 | unsigned |
-| `Item.Unknown7` | 32 | unsigned |
+| `Item.Unknown7` | 7 | unsigned |
+| `Item.RuneSlotElements[0]` | 3 | unsigned |
+| `Item.RuneSlotElements[1]` | 3 | unsigned |
+| `Item.RuneSlotElements[2]` | 3 | unsigned |
+| `Item.RuneSlotElements[3]` | 3 | unsigned |
+| `Item.RuneSlotElements[4]` | 3 | unsigned |
+| `Item.RuneSlotElements[5]` | 3 | unsigned |
+| `Item.RuneSlotElements[6]` | 3 | unsigned |
+| `Item.RuneSlotElements[7]` | 3 | unsigned |
+| `Item.Unknown7Bit31` | 1 | unsigned |
 | `Item.Unknown8` | 64 | unsigned |
 | `Item.Unknown9` | 32 | float |
 | `Item.Unknown10` | 32 | unsigned |
@@ -50,9 +59,9 @@ Adds an item to a guild bank tab.
 | `Item.Unknown17 count` | 3 | unsigned |
 | `Item.Unknown17` | | array, counted by `Item.Unknown17 count` |
 | `Item.Unknown17[]` | 32 | unsigned |
-| `Item.Unknown18 count` | 4 | unsigned |
-| `Item.Unknown18` | | array, counted by `Item.Unknown18 count` |
-| `Item.Unknown18[]` | 32 | unsigned |
+| `Item.RuneItemIds count` | 4 | unsigned |
+| `Item.RuneItemIds` | | array, counted by `Item.RuneItemIds count` |
+| `Item.RuneItemIds[]` | 32 | unsigned |
 | `Item.Unknown19 count` | 6 | unsigned |
 | `Item.Unknown19` | | array, counted by `Item.Unknown19 count` |
 | `Item.Unknown19[].Unknown0` | 14 | unsigned |
@@ -162,7 +171,16 @@ Fills a guild bank tab with its items.
 | `Items[].Unknown4` | 32 | unsigned |
 | `Items[].Charges` | 32 | unsigned |
 | `Items[].Unknown6` | 64 | unsigned |
-| `Items[].Unknown7` | 32 | unsigned |
+| `Items[].Unknown7` | 7 | unsigned |
+| `Items[].RuneSlotElements[0]` | 3 | unsigned |
+| `Items[].RuneSlotElements[1]` | 3 | unsigned |
+| `Items[].RuneSlotElements[2]` | 3 | unsigned |
+| `Items[].RuneSlotElements[3]` | 3 | unsigned |
+| `Items[].RuneSlotElements[4]` | 3 | unsigned |
+| `Items[].RuneSlotElements[5]` | 3 | unsigned |
+| `Items[].RuneSlotElements[6]` | 3 | unsigned |
+| `Items[].RuneSlotElements[7]` | 3 | unsigned |
+| `Items[].Unknown7Bit31` | 1 | unsigned |
 | `Items[].Unknown8` | 64 | unsigned |
 | `Items[].Unknown9` | 32 | float |
 | `Items[].Unknown10` | 32 | unsigned |
@@ -182,9 +200,9 @@ Fills a guild bank tab with its items.
 | `Items[].Unknown17 count` | 3 | unsigned |
 | `Items[].Unknown17` | | array, counted by `Items[].Unknown17 count` |
 | `Items[].Unknown17[]` | 32 | unsigned |
-| `Items[].Unknown18 count` | 4 | unsigned |
-| `Items[].Unknown18` | | array, counted by `Items[].Unknown18 count` |
-| `Items[].Unknown18[]` | 32 | unsigned |
+| `Items[].RuneItemIds count` | 4 | unsigned |
+| `Items[].RuneItemIds` | | array, counted by `Items[].RuneItemIds count` |
+| `Items[].RuneItemIds[]` | 32 | unsigned |
 | `Items[].Unknown19 count` | 6 | unsigned |
 | `Items[].Unknown19` | | array, counted by `Items[].Unknown19 count` |
 | `Items[].Unknown19[].Unknown0` | 14 | unsigned |
