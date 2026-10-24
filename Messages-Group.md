@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2be972](https://img.shields.io/badge/dev-f2be972-6e7781)](https://github.com/NexusTomorrow/server/commit/f2be972)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 052911f](https://img.shields.io/badge/dev-052911f-6e7781)](https://github.com/NexusTomorrow/server/commit/052911f)
 
 Every message in the Group area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `f2be972` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `052911f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -26,7 +26,7 @@ Adds a member to one of the player's groups.
 | `Member.Flags` | 32 | unsigned |
 | `Member.Info` | | the fields below |
 | `Member.Info.Name` | varies | wide string |
-| `Member.Info.Unknown1` | 14 | unsigned |
+| `Member.Info.FactionId` | 14 | unsigned |
 | `Member.Info.RaceId` | 14 | unsigned |
 | `Member.Info.ClassId` | 14 | unsigned |
 | `Member.Info.Unknown4` | 2 | unsigned |
@@ -70,7 +70,7 @@ Adds a member to one of the player's groups.
 | `Member.Info.Unknown26` | 15 | unsigned |
 | `Member.Info.Unknown27` | 32 | unsigned |
 | `Member.Info.Unknown28` | 32 | unsigned |
-| `Member.Info.Unknown29` | 1 | unsigned |
+| `Member.Info.InGroupInstance` | 1 | unsigned |
 | `Member.Info.Unknown30` | 32 | unsigned |
 | `Member.Info.Unknown31` | 32 | unsigned |
 | `Member.Info.Unknown32 count` | 32 | unsigned |
@@ -93,7 +93,7 @@ Sets a group's flags.
 |---|---|---|---|
 | `GroupId` | 64 | unsigned | The group, by id. |
 | `Unknown1` | 32 | unsigned | The client gives this value no meaning. |
-| `Flags` | 32 | unsigned | The group's flags, stored whole. 0x2 makes it a raid (GroupLib.InRaid). 0x10 and 0x20 open and close join requests, and 0x40 and 0x80 open and close referrals, which GroupLib.GetJoinRequestMethod and GroupLib.GetReferralMethod report as a GroupLib.InvitationMethod. The client reads no meaning into 0x1. |
+| `Flags` | 32 | unsigned | The group's flags, stored whole. 0x1 makes it an instance group (GroupLib.InInstance), and 0x2 a raid (GroupLib.InRaid). 0x8 allows a vote to kick (MatchingGameLib.InitiateVoteToKick). 0x10 and 0x20 open and close join requests, and 0x40 and 0x80 open and close referrals, which GroupLib.GetJoinRequestMethod and GroupLib.GetReferralMethod report as a GroupLib.InvitationMethod. The client works 0x100 out again from the members' factions whenever a member is added. |
 
 For its current group the client then raises Group_FlagsChanged.
 
@@ -145,7 +145,7 @@ Invites the player to a group.
 | `Members count` | 32 | unsigned |
 | `Members` | | array, counted by `Members count` |
 | `Members[].Name` | varies | wide string |
-| `Members[].Unknown1` | 14 | unsigned |
+| `Members[].FactionId` | 14 | unsigned |
 | `Members[].RaceId` | 14 | unsigned |
 | `Members[].ClassId` | 14 | unsigned |
 | `Members[].Unknown4` | 2 | unsigned |
@@ -189,7 +189,7 @@ Invites the player to a group.
 | `Members[].Unknown26` | 15 | unsigned |
 | `Members[].Unknown27` | 32 | unsigned |
 | `Members[].Unknown28` | 32 | unsigned |
-| `Members[].Unknown29` | 1 | unsigned |
+| `Members[].InGroupInstance` | 1 | unsigned |
 | `Members[].Unknown30` | 32 | unsigned |
 | `Members[].Unknown31` | 32 | unsigned |
 | `Members[].Unknown32 count` | 32 | unsigned |
@@ -217,7 +217,7 @@ Tells the player that someone asks to join the group.
 | `Requester.Flags` | 32 | unsigned |
 | `Requester.Info` | | the fields below |
 | `Requester.Info.Name` | varies | wide string |
-| `Requester.Info.Unknown1` | 14 | unsigned |
+| `Requester.Info.FactionId` | 14 | unsigned |
 | `Requester.Info.RaceId` | 14 | unsigned |
 | `Requester.Info.ClassId` | 14 | unsigned |
 | `Requester.Info.Unknown4` | 2 | unsigned |
@@ -261,7 +261,7 @@ Tells the player that someone asks to join the group.
 | `Requester.Info.Unknown26` | 15 | unsigned |
 | `Requester.Info.Unknown27` | 32 | unsigned |
 | `Requester.Info.Unknown28` | 32 | unsigned |
-| `Requester.Info.Unknown29` | 1 | unsigned |
+| `Requester.Info.InGroupInstance` | 1 | unsigned |
 | `Requester.Info.Unknown30` | 32 | unsigned |
 | `Requester.Info.Unknown31` | 32 | unsigned |
 | `Requester.Info.Unknown32 count` | 32 | unsigned |
@@ -272,94 +272,98 @@ Tells the player that someone asks to join the group.
 
 The client keeps it as the pending request, which `GroupRequestAnswer` answers, and raises Group_JoinRequest with the requester's name.
 
-### `0x0427` Server0427
+### `0x0427` GroupJoined
+
+Puts the player in a group: the group's members, rules and target marks.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0427` | to client | unverified | |
+| `0x0427` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.RealmId` | 14 | unsigned |
-| `Unknown0.Id` | 64 | unsigned |
-| `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 64 | unsigned |
-| `Unknown1.Unknown1` | 32 | unsigned |
-| `Unknown1.Unknown2` | 32 | unsigned; counts `Unknown1.Unknown8` |
-| `Unknown1.Unknown3` | 32 | unsigned |
-| `Unknown1.Unknown4` | 3 | unsigned |
-| `Unknown1.Unknown5` | 3 | unsigned |
-| `Unknown1.Unknown6` | 4 | unsigned |
-| `Unknown1.Unknown7` | 2 | unsigned |
-| `Unknown1.Unknown8` | | array, counted by `Unknown1.Unknown2` |
-| `Unknown1.Unknown8[].Id` | | the fields below |
-| `Unknown1.Unknown8[].Id.RealmId` | 14 | unsigned |
-| `Unknown1.Unknown8[].Id.Id` | 64 | unsigned |
-| `Unknown1.Unknown8[].Flags` | 32 | unsigned |
-| `Unknown1.Unknown8[].Info` | | the fields below |
-| `Unknown1.Unknown8[].Info.Name` | varies | wide string |
-| `Unknown1.Unknown8[].Info.Unknown1` | 14 | unsigned |
-| `Unknown1.Unknown8[].Info.RaceId` | 14 | unsigned |
-| `Unknown1.Unknown8[].Info.ClassId` | 14 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown4` | 2 | unsigned |
-| `Unknown1.Unknown8[].Info.Level` | 7 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown6` | 7 | unsigned |
-| `Unknown1.Unknown8[].Info.PathType` | 3 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown8` | 17 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown9` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown10[0]` | | the fields below |
-| `Unknown1.Unknown8[].Info.Unknown10[0].Unknown0` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown10[0].Unknown1` | 8 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown10[1]` | | the fields below |
-| `Unknown1.Unknown8[].Info.Unknown10[1].Unknown0` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown10[1].Unknown1` | 8 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown10[2]` | | the fields below |
-| `Unknown1.Unknown8[].Info.Unknown10[2].Unknown0` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown10[2].Unknown1` | 8 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown10[3]` | | the fields below |
-| `Unknown1.Unknown8[].Info.Unknown10[3].Unknown0` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown10[3].Unknown1` | 8 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown10[4]` | | the fields below |
-| `Unknown1.Unknown8[].Info.Unknown10[4].Unknown0` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown10[4].Unknown1` | 8 | unsigned |
-| `Unknown1.Unknown8[].Info.MenteeId` | | the fields below |
-| `Unknown1.Unknown8[].Info.MenteeId.RealmId` | 14 | unsigned |
-| `Unknown1.Unknown8[].Info.MenteeId.Id` | 64 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown12` | 32 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown13` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown14` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown15` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown16` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown17` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown18` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown19` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown20` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown21` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown22` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown23` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown24` | 16 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown25` | 14 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown26` | 15 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown27` | 32 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown28` | 32 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown29` | 1 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown30` | 32 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown31` | 32 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown32 count` | 32 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown32` | | array, counted by `Unknown1.Unknown8[].Info.Unknown32 count` |
-| `Unknown1.Unknown8[].Info.Unknown32[].Unknown0` | 15 | unsigned |
-| `Unknown1.Unknown8[].Info.Unknown32[].Unknown1` | 16 | unsigned |
-| `Unknown1.Unknown8[].Unknown3` | 32 | unsigned |
-| `Unknown1.Unknown9` | | the fields below |
-| `Unknown1.Unknown9.RealmId` | 14 | unsigned |
-| `Unknown1.Unknown9.Id` | 64 | unsigned |
-| `Unknown1.Unknown10` | 14 | unsigned |
-| `Unknown1.Unknown11` | | the fields below |
-| `Unknown1.Unknown11.Unknown0 count` | 32 | unsigned |
-| `Unknown1.Unknown11.Unknown0` | | array, counted by `Unknown1.Unknown11.Unknown0 count` |
-| `Unknown1.Unknown11.Unknown0[].Unknown0` | 32 | unsigned |
-| `Unknown1.Unknown11.Unknown0[].Unknown1` | 32 | unsigned |
+| `PlayerId` | | the fields below |
+| `PlayerId.RealmId` | 14 | unsigned |
+| `PlayerId.Id` | 64 | unsigned |
+| `Group` | | the fields below |
+| `Group.GroupId` | 64 | unsigned |
+| `Group.Flags` | 32 | unsigned |
+| `Group.MemberCount` | 32 | unsigned; counts `Group.Members` |
+| `Group.MaxSize` | 32 | unsigned |
+| `Group.NormalRule` | 3 | unsigned |
+| `Group.ThresholdRule` | 3 | unsigned |
+| `Group.ThresholdQuality` | 4 | unsigned |
+| `Group.HarvestRule` | 2 | unsigned |
+| `Group.Members` | | array, counted by `Group.MemberCount` |
+| `Group.Members[].Id` | | the fields below |
+| `Group.Members[].Id.RealmId` | 14 | unsigned |
+| `Group.Members[].Id.Id` | 64 | unsigned |
+| `Group.Members[].Flags` | 32 | unsigned |
+| `Group.Members[].Info` | | the fields below |
+| `Group.Members[].Info.Name` | varies | wide string |
+| `Group.Members[].Info.FactionId` | 14 | unsigned |
+| `Group.Members[].Info.RaceId` | 14 | unsigned |
+| `Group.Members[].Info.ClassId` | 14 | unsigned |
+| `Group.Members[].Info.Unknown4` | 2 | unsigned |
+| `Group.Members[].Info.Level` | 7 | unsigned |
+| `Group.Members[].Info.Unknown6` | 7 | unsigned |
+| `Group.Members[].Info.PathType` | 3 | unsigned |
+| `Group.Members[].Info.Unknown8` | 17 | unsigned |
+| `Group.Members[].Info.Unknown9` | 16 | unsigned |
+| `Group.Members[].Info.Unknown10[0]` | | the fields below |
+| `Group.Members[].Info.Unknown10[0].Unknown0` | 16 | unsigned |
+| `Group.Members[].Info.Unknown10[0].Unknown1` | 8 | unsigned |
+| `Group.Members[].Info.Unknown10[1]` | | the fields below |
+| `Group.Members[].Info.Unknown10[1].Unknown0` | 16 | unsigned |
+| `Group.Members[].Info.Unknown10[1].Unknown1` | 8 | unsigned |
+| `Group.Members[].Info.Unknown10[2]` | | the fields below |
+| `Group.Members[].Info.Unknown10[2].Unknown0` | 16 | unsigned |
+| `Group.Members[].Info.Unknown10[2].Unknown1` | 8 | unsigned |
+| `Group.Members[].Info.Unknown10[3]` | | the fields below |
+| `Group.Members[].Info.Unknown10[3].Unknown0` | 16 | unsigned |
+| `Group.Members[].Info.Unknown10[3].Unknown1` | 8 | unsigned |
+| `Group.Members[].Info.Unknown10[4]` | | the fields below |
+| `Group.Members[].Info.Unknown10[4].Unknown0` | 16 | unsigned |
+| `Group.Members[].Info.Unknown10[4].Unknown1` | 8 | unsigned |
+| `Group.Members[].Info.MenteeId` | | the fields below |
+| `Group.Members[].Info.MenteeId.RealmId` | 14 | unsigned |
+| `Group.Members[].Info.MenteeId.Id` | 64 | unsigned |
+| `Group.Members[].Info.Unknown12` | 32 | unsigned |
+| `Group.Members[].Info.Unknown13` | 16 | unsigned |
+| `Group.Members[].Info.Unknown14` | 16 | unsigned |
+| `Group.Members[].Info.Unknown15` | 16 | unsigned |
+| `Group.Members[].Info.Unknown16` | 16 | unsigned |
+| `Group.Members[].Info.Unknown17` | 16 | unsigned |
+| `Group.Members[].Info.Unknown18` | 16 | unsigned |
+| `Group.Members[].Info.Unknown19` | 16 | unsigned |
+| `Group.Members[].Info.Unknown20` | 16 | unsigned |
+| `Group.Members[].Info.Unknown21` | 16 | unsigned |
+| `Group.Members[].Info.Unknown22` | 16 | unsigned |
+| `Group.Members[].Info.Unknown23` | 16 | unsigned |
+| `Group.Members[].Info.Unknown24` | 16 | unsigned |
+| `Group.Members[].Info.Unknown25` | 14 | unsigned |
+| `Group.Members[].Info.Unknown26` | 15 | unsigned |
+| `Group.Members[].Info.Unknown27` | 32 | unsigned |
+| `Group.Members[].Info.Unknown28` | 32 | unsigned |
+| `Group.Members[].Info.InGroupInstance` | 1 | unsigned |
+| `Group.Members[].Info.Unknown30` | 32 | unsigned |
+| `Group.Members[].Info.Unknown31` | 32 | unsigned |
+| `Group.Members[].Info.Unknown32 count` | 32 | unsigned |
+| `Group.Members[].Info.Unknown32` | | array, counted by `Group.Members[].Info.Unknown32 count` |
+| `Group.Members[].Info.Unknown32[].Unknown0` | 15 | unsigned |
+| `Group.Members[].Info.Unknown32[].Unknown1` | 16 | unsigned |
+| `Group.Members[].Unknown3` | 32 | unsigned |
+| `Group.LeaderId` | | the fields below |
+| `Group.LeaderId.RealmId` | 14 | unsigned |
+| `Group.LeaderId.Id` | 64 | unsigned |
+| `Group.Unknown10` | 14 | unsigned |
+| `Group.Marks` | | the fields below |
+| `Group.Marks.Marks count` | 32 | unsigned |
+| `Group.Marks.Marks` | | array, counted by `Group.Marks.Marks count` |
+| `Group.Marks.Marks[].MarkerId` | 32 | unsigned |
+| `Group.Marks.Marks[].UnitId` | 32 | unsigned |
+
+The client refuses a group whose id is 0, or whose maximum size is 0 or below its member count. A group flagged as an instance group goes to the instance group's place while the player already has a group.
 
 ### `0x042A` GroupLeaderPhaseChanged
 
@@ -411,19 +415,21 @@ Sets a group's loot rules.
 
 For its current group the client then raises Group_LootRulesChanged.
 
-### `0x0431` Server0431
+### `0x0431` GroupMarksChanged
+
+Sets group target markers: the client accepts it when the id matches one of its two groups, applies the marks to its first group, and raises Group_SetMark for a mark only when that group is the current one and the TargetMarker table holds the marker.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0431` | to client | unverified | |
+| `0x0431` | to client | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 64 | unsigned |
-| `Unknown1 count` | 32 | unsigned |
-| `Unknown1` | | array, counted by `Unknown1 count` |
-| `Unknown1[].Unknown0` | 32 | unsigned |
-| `Unknown1[].Unknown1` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `GroupId` | 64 | unsigned | The group, by id. |
+| `Marks count` | 32 | unsigned | |
+| `Marks` | | array, counted by `Marks count` | The marks to apply, each a marker and the unit it marks. |
+| `Marks[].MarkerId` | 32 | unsigned | The marker, a TargetMarker table id. |
+| `Marks[].UnitId` | 32 | unsigned | The unit marked, by unit id; 0 clears the marker. |
 
 ### `0x0437` GroupMemberFlagsChanged
 
@@ -746,19 +752,6 @@ Lists the player's raid lockouts.
 | `Lockouts[].PrimeLevel` | 32 | unsigned | The instance's prime level. |
 
 The client raises RaidInfoResponse with one entry per lockout.
-
-### `0x088C` Server088C
-
-| Opcode | Direction | Verified to | Mark |
-|---|---|---|---|
-| `0x088C` | to client | unverified | |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 1 | unsigned |
-| `Unknown2` | 5 | unsigned |
-| `Unknown3` | 32 | unsigned |
 
 ### `0x0936` UnitGroupChanged
 

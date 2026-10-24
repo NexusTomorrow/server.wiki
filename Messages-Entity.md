@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2be972](https://img.shields.io/badge/dev-f2be972-6e7781)](https://github.com/NexusTomorrow/server/commit/f2be972)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 052911f](https://img.shields.io/badge/dev-052911f-6e7781)](https://github.com/NexusTomorrow/server/commit/052911f)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `f2be972` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `052911f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -873,6 +873,23 @@ Sets a unit's minimap marker.
 | `MiniMapMarkerId` | 14 | unsigned | The unit's minimap marker, by id. Unit:GetMiniMapMarkers returns it, or else the minimap marker of the creature's TradeskillHarvestingInfo row for a tier the player knows. |
 
 The client keeps the marker where it keeps `Unknown18` and raises UnitMiniMapMarkerChanged.
+
+### `0x088C` UnitDeathStateChanged
+
+Sets whether a unit is dead.
+
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x088C` | to client | fields | |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `IsDead` | 1 | unsigned | Whether the unit is dead, as Unit:IsDead reports. |
+| `Unknown2` | 5 | unsigned | The client gives this value no meaning. Its handler never reads it. |
+| `Health` | 32 | unsigned | The health a unit the client controls takes on revival. The client applies it only when it is nonzero and the unit is alive and controlled, through the unit's health setter, whose value Unit:GetHealth reports. |
+
+For a unit the client controls, a revival with a nonzero `Health` also sets the unit's health.
 
 ### `0x089B` UnitVehicleChanged
 

@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2be972](https://img.shields.io/badge/dev-f2be972-6e7781)](https://github.com/NexusTomorrow/server/commit/f2be972)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 052911f](https://img.shields.io/badge/dev-052911f-6e7781)](https://github.com/NexusTomorrow/server/commit/052911f)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `f2be972` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `052911f` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -495,14 +495,14 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x041F` | [GroupInvited](Messages-Group#0x041f-groupinvited) | to client | purpose | | [Group](Messages-Group) |
 | `0x0422` | [GroupJoin](Messages-Group#0x0422-groupjoin) | to server | fields | | [Group](Messages-Group) |
 | `0x0424` | [GroupJoinRequest](Messages-Group#0x0424-groupjoinrequest) | to client | purpose | | [Group](Messages-Group) |
-| `0x0427` | [Server0427](Messages-Group#0x0427-server0427) | to client | unverified | | [Group](Messages-Group) |
+| `0x0427` | [GroupJoined](Messages-Group#0x0427-groupjoined) | to client | purpose | | [Group](Messages-Group) |
 | `0x0428` | [GroupKick](Messages-Group#0x0428-groupkick) | to server | fields | | [Group](Messages-Group) |
 | `0x042A` | [GroupLeaderPhaseChanged](Messages-Group#0x042a-groupleaderphasechanged) | to client | purpose | | [Group](Messages-Group) |
 | `0x042B` | [GroupLeave](Messages-Group#0x042b-groupleave) | to server | fields | | [Group](Messages-Group) |
 | `0x042D` | [GroupLeft](Messages-Group#0x042d-groupleft) | to client | fields | | [Group](Messages-Group) |
 | `0x042E` | [GroupSetLootRules](Messages-Group#0x042e-groupsetlootrules) | to server | fields | | [Group](Messages-Group) |
 | `0x042F` | [GroupLootRulesChanged](Messages-Group#0x042f-grouplootruleschanged) | to client | fields | | [Group](Messages-Group) |
-| `0x0431` | [Server0431](Messages-Group#0x0431-server0431) | to client | unverified | | [Group](Messages-Group) |
+| `0x0431` | [GroupMarksChanged](Messages-Group#0x0431-groupmarkschanged) | to client | fields | | [Group](Messages-Group) |
 | `0x0432` | [GroupMarkUnit](Messages-Entity#0x0432-groupmarkunit) | to server | fields | | [Entity](Messages-Entity) |
 | `0x0436` | [GroupMemberMatchingPenalties](Messages-MatchingGame#0x0436-groupmembermatchingpenalties) | to client | fields | | [MatchingGame](Messages-MatchingGame) |
 | `0x0437` | [GroupMemberFlagsChanged](Messages-Group#0x0437-groupmemberflagschanged) | to client | fields | | [Group](Messages-Group) |
@@ -1007,7 +1007,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0885` | [Server0885](Messages-Reputation#0x0885-server0885) | to client | unverified | | [Reputation](Messages-Reputation) |
 | `0x0889` | [Server0889](Messages-Unsettled#0x0889-server0889) | to client | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x088A` | [UnitMiniMapMarkerChanged](Messages-Entity#0x088a-unitminimapmarkerchanged) | to client | fields | | [Entity](Messages-Entity) |
-| `0x088C` | [Server088C](Messages-Group#0x088c-server088c) | to client | unverified | | [Group](Messages-Group) |
+| `0x088C` | [UnitDeathStateChanged](Messages-Entity#0x088c-unitdeathstatechanged) | to client | fields | | [Entity](Messages-Entity) |
 | `0x0892` | [Server0892](Messages-Unsettled#0x0892-server0892) | to client | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x0893` | [Server0893](Messages-Pvp#0x0893-server0893) | to client | unverified | | [Pvp](Messages-Pvp) |
 | `0x0894` | [Server0894](Messages-Pvp#0x0894-server0894) | to client | unverified | | [Pvp](Messages-Pvp) |
@@ -1147,12 +1147,12 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Contract](Messages-Contract) | 2 | 0 |
 | [Costume](Messages-Costume) | 12 | 9 |
 | [Crafting](Messages-Crafting) | 29 | 0 |
-| [Entity](Messages-Entity) | 43 | 23 |
+| [Entity](Messages-Entity) | 44 | 24 |
 | [Fortune](Messages-Fortune) | 8 | 0 |
 | [Friendship](Messages-Friendship) | 47 | 41 |
 | [GalacticArchive](Messages-GalacticArchive) | 5 | 0 |
 | [GenericUnlock](Messages-GenericUnlock) | 10 | 0 |
-| [Group](Messages-Group) | 45 | 31 |
+| [Group](Messages-Group) | 44 | 32 |
 | [Guild](Messages-Guild) | 59 | 37 |
 | [Hazard](Messages-Hazard) | 3 | 0 |
 | [Housing](Messages-Housing) | 47 | 15 |
