@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 8cd2e51](https://img.shields.io/badge/dev-8cd2e51-6e7781)](https://github.com/NexusTomorrow/server/commit/8cd2e51)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b271d02](https://img.shields.io/badge/dev-b271d02-6e7781)](https://github.com/NexusTomorrow/server/commit/b271d02)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `8cd2e51` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `b271d02` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -54,7 +54,7 @@ The client raises UpdateGearScore.
 
 ### `0x0262` UnitCreate
 
-Creates a unit in the client's world under an id the client then knows it by: its type and the data that type carries, its stats and other values set by id, the commands applied to it, the spells created on it, its faction, and its display and outfit.
+Creates a unit in the client's world under an id the client then knows it by: its type and the data that type carries, its stats and other values set by id, the commands applied to it, its faction, and its display and outfit.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
@@ -121,8 +121,8 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `TypeData(14).CreatureId` | 18 | unsigned |
 | `TypeData(14).Unknown1` | 32 | unsigned |
 | `TypeData(15)` | | when `UnitType` is 15 |
-| `TypeData(15).Unknown0` | 14 | unsigned |
-| `TypeData(15).Unknown1` | 15 | unsigned |
+| `TypeData(15).WorldSocketId` | 14 | unsigned |
+| `TypeData(15).WorldId` | 15 | unsigned |
 | `TypeData(15).Unknown2` | 6 | unsigned |
 | `TypeData(16)` | | when `UnitType` is 16 |
 | `TypeData(16).CreatureId` | 18 | unsigned |
@@ -132,7 +132,7 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `TypeData(17).WarplotPlugInfoId` | 14 | unsigned |
 | `TypeData(18)` | | when `UnitType` is 18 |
 | `TypeData(18).CreatureId` | 18 | unsigned |
-| `TypeData(18).Unknown1` | 32 | unsigned |
+| `TypeData(18).LootId` | 32 | unsigned |
 | `TypeData(18).Unknown2` | 32 | unsigned |
 | `TypeData(18).Unknown3` | 4 | unsigned |
 | `TypeData(19)` | | when `UnitType` is 19 |
@@ -162,7 +162,7 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `TypeData(21)` | | when `UnitType` is 21 |
 | `TypeData(21).Unknown0` | 18 | unsigned |
 | `TypeData(22)` | | when `UnitType` is 22 |
-| `TypeData(22).Unknown0` | varies | wide string |
+| `TypeData(22).Name` | varies | wide string |
 | `TypeData(22).Unknown1 count` | 8 | unsigned |
 | `TypeData(22).Unknown1` | | array, counted by `TypeData(22).Unknown1 count` |
 | `TypeData(22).Unknown1[].Unknown0` | 2 | unsigned |
@@ -196,7 +196,7 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `TypeData(24).CreatureId` | 18 | unsigned |
 | `TypeData(24).OwnerUnitId` | 32 | unsigned |
 | `TypeData(24).Unknown2` | 15 | unsigned |
-| `TypeData(24).Unknown3` | varies | wide string |
+| `TypeData(24).Name` | varies | wide string |
 | `TypeData(25)` | | when `UnitType` is 25 |
 | `TypeData(25).CreatureId` | 18 | unsigned |
 | `TypeData(25).OwnerUnitId` | 32 | unsigned |
@@ -238,7 +238,7 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Unknown3Bit1` | 1 | unsigned |
 | `IsVendor` | 1 | unsigned |
 | `Unknown3Bit3` | 1 | unsigned |
-| `Unknown3Bit4` | 1 | unsigned |
+| `IsShown` | 1 | unsigned |
 | `Unknown3Bit5` | 1 | unsigned |
 | `Unknown3Bit6` | 1 | unsigned |
 | `Unknown3Bit7` | 1 | unsigned |
@@ -464,73 +464,73 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Items[].DisplayId` | 15 | unsigned |
 | `Items[].ColorSetId` | 14 | unsigned |
 | `Items[].Color` | 32 | unsigned |
-| `Spells count` | 9 | unsigned |
-| `Spells` | | array, counted by `Spells count` |
-| `Spells[].Unknown0` | 32 | unsigned |
-| `Spells[].Unknown1` | 32 | unsigned |
-| `Spells[].Unknown2` | 32 | unsigned |
-| `Spells[].Unknown3` | 18 | unsigned |
-| `Spells[].Unknown4` | 1 | unsigned |
-| `Spells[].Unknown5 count` | 32 | unsigned |
-| `Spells[].Unknown5` | | array, counted by `Spells[].Unknown5 count` |
-| `Spells[].Unknown5[].Unknown0` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown1` | 8 | unsigned |
-| `Spells[].Unknown5[].Unknown2` | 8 | unsigned |
-| `Spells[].Unknown5[].Unknown3` | 16 | unsigned |
-| `Spells[].Unknown5[].Unknown4` | 4 | unsigned |
-| `Spells[].Unknown5[].Unknown5 count` | 8 | unsigned |
-| `Spells[].Unknown5[].Unknown5` | | array, counted by `Spells[].Unknown5[].Unknown5 count` |
-| `Spells[].Unknown5[].Unknown5[].Unknown0` | 19 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown1` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown2` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown3` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown4` | 2 | unsigned; selects `Spells[].Unknown5[].Unknown5[].Unknown5` |
-| `Spells[].Unknown5[].Unknown5[].Unknown5` | | union, selected by `Spells[].Unknown5[].Unknown5[].Unknown4` |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(0)` | | when `Spells[].Unknown5[].Unknown5[].Unknown4` is 0 |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(0).Unknown0` | 1 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1)` | | when `Spells[].Unknown5[].Unknown5[].Unknown4` is 1 |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0` | | the fields below |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown0` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown2` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown3` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown4` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown5` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown6` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown7` | 1 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown8` | 4 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown9` | 3 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10 count` | 8 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10` | | array, counted by `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10 count` |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown0` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown1` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown2` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown3` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown4` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown5` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown6` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown7` | 3 | unsigned |
-| `Spells[].Unknown6 count` | 8 | unsigned |
-| `Spells[].Unknown6` | | array, counted by `Spells[].Unknown6 count` |
-| `Spells[].Unknown6[].Unknown0` | 32 | unsigned |
-| `Spells[].Unknown6[].Unknown1` | 8 | unsigned |
-| `Spells[].Unknown6[].Unknown2` | | the fields below |
-| `Spells[].Unknown6[].Unknown2.Unknown0.X` | 32 | float |
-| `Spells[].Unknown6[].Unknown2.Unknown0.Y` | 32 | float |
-| `Spells[].Unknown6[].Unknown2.Unknown0.Z` | 32 | float |
-| `Spells[].Unknown6[].Unknown3` | 32 | float |
-| `Spells[].Unknown6[].Unknown4` | 32 | float |
-| `Spells[].Unknown7 count` | 8 | unsigned |
-| `Spells[].Unknown7` | | array, counted by `Spells[].Unknown7 count` |
-| `Spells[].Unknown7[].Unknown0` | 16 | unsigned |
-| `Spells[].Unknown7[].Unknown1` | 32 | unsigned |
-| `Spells[].Unknown7[].Unknown2` | 8 | unsigned |
-| `Spells[].Unknown7[].Unknown3` | | the fields below |
-| `Spells[].Unknown7[].Unknown3.Unknown0.X` | 32 | float |
-| `Spells[].Unknown7[].Unknown3.Unknown0.Y` | 32 | float |
-| `Spells[].Unknown7[].Unknown3.Unknown0.Z` | 32 | float |
-| `Spells[].Unknown7[].Unknown4` | 32 | float |
-| `Spells[].Unknown7[].Unknown5` | 32 | float |
+| `Unknown9 count` | 9 | unsigned |
+| `Unknown9` | | array, counted by `Unknown9 count` |
+| `Unknown9[].CasterId` | 32 | unsigned |
+| `Unknown9[].TargetId` | 32 | unsigned |
+| `Unknown9[].CastId` | 32 | unsigned |
+| `Unknown9[].Spell4Id` | 18 | unsigned |
+| `Unknown9[].Unknown4` | 1 | unsigned |
+| `Unknown9[].Targets count` | 32 | unsigned |
+| `Unknown9[].Targets` | | array, counted by `Unknown9[].Targets count` |
+| `Unknown9[].Targets[].UnitId` | 32 | unsigned |
+| `Unknown9[].Targets[].Unknown1` | 8 | unsigned |
+| `Unknown9[].Targets[].Unknown2` | 8 | unsigned |
+| `Unknown9[].Targets[].StackCount` | 16 | unsigned |
+| `Unknown9[].Targets[].Unknown4` | 4 | unsigned |
+| `Unknown9[].Targets[].Effects count` | 8 | unsigned |
+| `Unknown9[].Targets[].Effects` | | array, counted by `Unknown9[].Targets[].Effects count` |
+| `Unknown9[].Targets[].Effects[].Spell4EffectId` | 19 | unsigned |
+| `Unknown9[].Targets[].Effects[].EffectUniqueId` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Delay` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown3` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown4` | 2 | unsigned; selects `Unknown9[].Targets[].Effects[].Unknown5` |
+| `Unknown9[].Targets[].Effects[].Unknown5` | | union, selected by `Unknown9[].Targets[].Effects[].Unknown4` |
+| `Unknown9[].Targets[].Effects[].Unknown5(0)` | | when `Unknown9[].Targets[].Effects[].Unknown4` is 0 |
+| `Unknown9[].Targets[].Effects[].Unknown5(0).Unknown0` | 1 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1)` | | when `Unknown9[].Targets[].Effects[].Unknown4` is 1 |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0` | | the fields below |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.RawDamage` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.Absorption` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.Shield` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.Amount` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.Excess` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.GlanceAmount` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.TargetKilled` | 1 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.CombatResult` | 4 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.DamageType` | 3 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits count` | 8 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits` | | array, counted by `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits count` |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].RawDamage` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Amount` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown2` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Absorption` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Shield` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].GlanceAmount` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Overkill` | 32 | unsigned |
+| `Unknown9[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown7` | 3 | unsigned |
+| `Unknown9[].Unknown6 count` | 8 | unsigned |
+| `Unknown9[].Unknown6` | | array, counted by `Unknown9[].Unknown6 count` |
+| `Unknown9[].Unknown6[].Unknown0` | 32 | unsigned |
+| `Unknown9[].Unknown6[].Unknown1` | 8 | unsigned |
+| `Unknown9[].Unknown6[].Unknown2` | | the fields below |
+| `Unknown9[].Unknown6[].Unknown2.Unknown0.X` | 32 | float |
+| `Unknown9[].Unknown6[].Unknown2.Unknown0.Y` | 32 | float |
+| `Unknown9[].Unknown6[].Unknown2.Unknown0.Z` | 32 | float |
+| `Unknown9[].Unknown6[].Unknown3` | 32 | float |
+| `Unknown9[].Unknown6[].Unknown4` | 32 | float |
+| `Unknown9[].Unknown7 count` | 8 | unsigned |
+| `Unknown9[].Unknown7` | | array, counted by `Unknown9[].Unknown7 count` |
+| `Unknown9[].Unknown7[].Unknown0` | 16 | unsigned |
+| `Unknown9[].Unknown7[].Unknown1` | 32 | unsigned |
+| `Unknown9[].Unknown7[].Unknown2` | 8 | unsigned |
+| `Unknown9[].Unknown7[].Unknown3` | | the fields below |
+| `Unknown9[].Unknown7[].Unknown3.Unknown0.X` | 32 | float |
+| `Unknown9[].Unknown7[].Unknown3.Unknown0.Y` | 32 | float |
+| `Unknown9[].Unknown7[].Unknown3.Unknown0.Z` | 32 | float |
+| `Unknown9[].Unknown7[].Unknown4` | 32 | float |
+| `Unknown9[].Unknown7[].Unknown5` | 32 | float |
 | `SpellId` | 32 | unsigned |
 | `FactionId` | 14 | unsigned |
 | `BaseFactionId` | 14 | unsigned |
@@ -559,7 +559,7 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Unknown17.Unknown1(1)` | | when `Unknown17.Unknown0` is 1 |
 | `Unknown17.Unknown1(1).Unknown0` | 32 | unsigned |
 | `Unknown17.Unknown1(1).Unknown1` | 18 | unsigned |
-| `MiniMapMarkerId` | 14 | unsigned |
+| `Unknown18` | 14 | unsigned |
 | `DisplayInfoId` | 17 | unsigned |
 | `OutfitInfoId` | 15 | unsigned |
 
@@ -855,7 +855,7 @@ Sets a unit's minimap marker.
 | `UnitId` | 32 | unsigned | The unit, by unit id. |
 | `MiniMapMarkerId` | 14 | unsigned | The unit's minimap marker, by id. Unit:GetMiniMapMarkers returns it, or else the minimap marker of the creature's TradeskillHarvestingInfo row for a tier the player knows. |
 
-The client keeps the marker where it keeps `MiniMapMarkerId` and raises UnitMiniMapMarkerChanged.
+The client keeps the marker where it keeps `Unknown18` and raises UnitMiniMapMarkerChanged.
 
 ### `0x089B` UnitVehicleChanged
 

@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 8cd2e51](https://img.shields.io/badge/dev-8cd2e51-6e7781)](https://github.com/NexusTomorrow/server/commit/8cd2e51)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev b271d02](https://img.shields.io/badge/dev-b271d02-6e7781)](https://github.com/NexusTomorrow/server/commit/b271d02)
 
 Every message in the Spell area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `8cd2e51` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `b271d02` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -605,50 +605,50 @@ Creates the player's spells.
 |---|---|---|
 | `Spells count` | 32 | unsigned |
 | `Spells` | | array, counted by `Spells count` |
-| `Spells[].Unknown0` | 32 | unsigned |
-| `Spells[].Unknown1` | 32 | unsigned |
-| `Spells[].Unknown2` | 32 | unsigned |
-| `Spells[].Unknown3` | 18 | unsigned |
+| `Spells[].CasterId` | 32 | unsigned |
+| `Spells[].TargetId` | 32 | unsigned |
+| `Spells[].CastId` | 32 | unsigned |
+| `Spells[].Spell4Id` | 18 | unsigned |
 | `Spells[].Unknown4` | 1 | unsigned |
-| `Spells[].Unknown5 count` | 32 | unsigned |
-| `Spells[].Unknown5` | | array, counted by `Spells[].Unknown5 count` |
-| `Spells[].Unknown5[].Unknown0` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown1` | 8 | unsigned |
-| `Spells[].Unknown5[].Unknown2` | 8 | unsigned |
-| `Spells[].Unknown5[].Unknown3` | 16 | unsigned |
-| `Spells[].Unknown5[].Unknown4` | 4 | unsigned |
-| `Spells[].Unknown5[].Unknown5 count` | 8 | unsigned |
-| `Spells[].Unknown5[].Unknown5` | | array, counted by `Spells[].Unknown5[].Unknown5 count` |
-| `Spells[].Unknown5[].Unknown5[].Unknown0` | 19 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown1` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown2` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown3` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown4` | 2 | unsigned; selects `Spells[].Unknown5[].Unknown5[].Unknown5` |
-| `Spells[].Unknown5[].Unknown5[].Unknown5` | | union, selected by `Spells[].Unknown5[].Unknown5[].Unknown4` |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(0)` | | when `Spells[].Unknown5[].Unknown5[].Unknown4` is 0 |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(0).Unknown0` | 1 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1)` | | when `Spells[].Unknown5[].Unknown5[].Unknown4` is 1 |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0` | | the fields below |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown0` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown2` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown3` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown4` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown5` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown6` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown7` | 1 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown8` | 4 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown9` | 3 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10 count` | 8 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10` | | array, counted by `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10 count` |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown0` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown1` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown2` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown3` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown4` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown5` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown6` | 32 | unsigned |
-| `Spells[].Unknown5[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown7` | 3 | unsigned |
+| `Spells[].Targets count` | 32 | unsigned |
+| `Spells[].Targets` | | array, counted by `Spells[].Targets count` |
+| `Spells[].Targets[].UnitId` | 32 | unsigned |
+| `Spells[].Targets[].Unknown1` | 8 | unsigned |
+| `Spells[].Targets[].Unknown2` | 8 | unsigned |
+| `Spells[].Targets[].StackCount` | 16 | unsigned |
+| `Spells[].Targets[].Unknown4` | 4 | unsigned |
+| `Spells[].Targets[].Effects count` | 8 | unsigned |
+| `Spells[].Targets[].Effects` | | array, counted by `Spells[].Targets[].Effects count` |
+| `Spells[].Targets[].Effects[].Spell4EffectId` | 19 | unsigned |
+| `Spells[].Targets[].Effects[].EffectUniqueId` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Delay` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown3` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown4` | 2 | unsigned; selects `Spells[].Targets[].Effects[].Unknown5` |
+| `Spells[].Targets[].Effects[].Unknown5` | | union, selected by `Spells[].Targets[].Effects[].Unknown4` |
+| `Spells[].Targets[].Effects[].Unknown5(0)` | | when `Spells[].Targets[].Effects[].Unknown4` is 0 |
+| `Spells[].Targets[].Effects[].Unknown5(0).Unknown0` | 1 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1)` | | when `Spells[].Targets[].Effects[].Unknown4` is 1 |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0` | | the fields below |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.RawDamage` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Absorption` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Shield` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Amount` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.Excess` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.GlanceAmount` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.TargetKilled` | 1 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.CombatResult` | 4 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.DamageType` | 3 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits count` | 8 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits` | | array, counted by `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits count` |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].RawDamage` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Amount` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown2` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Absorption` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Shield` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].GlanceAmount` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Overkill` | 32 | unsigned |
+| `Spells[].Targets[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown7` | 3 | unsigned |
 | `Spells[].Unknown6 count` | 8 | unsigned |
 | `Spells[].Unknown6` | | array, counted by `Spells[].Unknown6 count` |
 | `Spells[].Unknown6[].Unknown0` | 32 | unsigned |
@@ -808,43 +808,43 @@ Fires a cast.
 | `Unknown2.Unknown0.Z` | 32 | float |
 | `Unknown3 count` | 8 | unsigned |
 | `Unknown3` | | array, counted by `Unknown3 count` |
-| `Unknown3[].Unknown0` | 32 | unsigned |
+| `Unknown3[].UnitId` | 32 | unsigned |
 | `Unknown3[].Unknown1` | 8 | unsigned |
 | `Unknown3[].Unknown2` | 8 | unsigned |
-| `Unknown3[].Unknown3` | 16 | unsigned |
+| `Unknown3[].StackCount` | 16 | unsigned |
 | `Unknown3[].Unknown4` | 4 | unsigned |
-| `Unknown3[].Unknown5 count` | 8 | unsigned |
-| `Unknown3[].Unknown5` | | array, counted by `Unknown3[].Unknown5 count` |
-| `Unknown3[].Unknown5[].Unknown0` | 19 | unsigned |
-| `Unknown3[].Unknown5[].Unknown1` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown2` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown3` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown4` | 2 | unsigned; selects `Unknown3[].Unknown5[].Unknown5` |
-| `Unknown3[].Unknown5[].Unknown5` | | union, selected by `Unknown3[].Unknown5[].Unknown4` |
-| `Unknown3[].Unknown5[].Unknown5(0)` | | when `Unknown3[].Unknown5[].Unknown4` is 0 |
-| `Unknown3[].Unknown5[].Unknown5(0).Unknown0` | 1 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1)` | | when `Unknown3[].Unknown5[].Unknown4` is 1 |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0` | | the fields below |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown0` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown2` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown3` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown4` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown5` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown6` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown7` | 1 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown8` | 4 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown9` | 3 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown10 count` | 8 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown10` | | array, counted by `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown10 count` |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown0` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown1` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown2` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown3` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown4` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown5` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown6` | 32 | unsigned |
-| `Unknown3[].Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown7` | 3 | unsigned |
+| `Unknown3[].Effects count` | 8 | unsigned |
+| `Unknown3[].Effects` | | array, counted by `Unknown3[].Effects count` |
+| `Unknown3[].Effects[].Spell4EffectId` | 19 | unsigned |
+| `Unknown3[].Effects[].EffectUniqueId` | 32 | unsigned |
+| `Unknown3[].Effects[].Delay` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown3` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown4` | 2 | unsigned; selects `Unknown3[].Effects[].Unknown5` |
+| `Unknown3[].Effects[].Unknown5` | | union, selected by `Unknown3[].Effects[].Unknown4` |
+| `Unknown3[].Effects[].Unknown5(0)` | | when `Unknown3[].Effects[].Unknown4` is 0 |
+| `Unknown3[].Effects[].Unknown5(0).Unknown0` | 1 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1)` | | when `Unknown3[].Effects[].Unknown4` is 1 |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0` | | the fields below |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.RawDamage` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.Absorption` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.Shield` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.Amount` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.Excess` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.GlanceAmount` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.TargetKilled` | 1 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.CombatResult` | 4 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.DamageType` | 3 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits count` | 8 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits` | | array, counted by `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits count` |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].RawDamage` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].Amount` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown2` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].Absorption` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].Shield` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].GlanceAmount` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].Overkill` | 32 | unsigned |
+| `Unknown3[].Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown7` | 3 | unsigned |
 | `Unknown4 count` | 8 | unsigned |
 | `Unknown4` | | array, counted by `Unknown4 count` |
 | `Unknown4[].Unknown0` | 32 | unsigned |
@@ -910,26 +910,26 @@ Reflects a cast.
 | `Unknown2` | 32 | unsigned |
 | `Unknown3` | 32 | unsigned |
 | `Unknown4` | | the fields below |
-| `Unknown4.Unknown0` | 32 | unsigned |
+| `Unknown4.RawDamage` | 32 | unsigned |
 | `Unknown4.Unknown1` | 32 | unsigned |
-| `Unknown4.Unknown2` | 32 | unsigned |
-| `Unknown4.Unknown3` | 32 | unsigned |
-| `Unknown4.Unknown4` | 32 | unsigned |
-| `Unknown4.Unknown5` | 32 | unsigned |
-| `Unknown4.Unknown6` | 32 | unsigned |
-| `Unknown4.Unknown7` | 1 | unsigned |
-| `Unknown4.Unknown8` | 4 | unsigned |
-| `Unknown4.Unknown9` | 3 | unsigned |
-| `Unknown4.Unknown10 count` | 8 | unsigned |
-| `Unknown4.Unknown10` | | array, counted by `Unknown4.Unknown10 count` |
-| `Unknown4.Unknown10[].Unknown0` | 32 | unsigned |
-| `Unknown4.Unknown10[].Unknown1` | 32 | unsigned |
-| `Unknown4.Unknown10[].Unknown2` | 32 | unsigned |
-| `Unknown4.Unknown10[].Unknown3` | 32 | unsigned |
-| `Unknown4.Unknown10[].Unknown4` | 32 | unsigned |
-| `Unknown4.Unknown10[].Unknown5` | 32 | unsigned |
-| `Unknown4.Unknown10[].Unknown6` | 32 | unsigned |
-| `Unknown4.Unknown10[].Unknown7` | 3 | unsigned |
+| `Unknown4.Absorption` | 32 | unsigned |
+| `Unknown4.Shield` | 32 | unsigned |
+| `Unknown4.Amount` | 32 | unsigned |
+| `Unknown4.Excess` | 32 | unsigned |
+| `Unknown4.GlanceAmount` | 32 | unsigned |
+| `Unknown4.TargetKilled` | 1 | unsigned |
+| `Unknown4.CombatResult` | 4 | unsigned |
+| `Unknown4.DamageType` | 3 | unsigned |
+| `Unknown4.MultiHits count` | 8 | unsigned |
+| `Unknown4.MultiHits` | | array, counted by `Unknown4.MultiHits count` |
+| `Unknown4.MultiHits[].RawDamage` | 32 | unsigned |
+| `Unknown4.MultiHits[].Amount` | 32 | unsigned |
+| `Unknown4.MultiHits[].Unknown2` | 32 | unsigned |
+| `Unknown4.MultiHits[].Absorption` | 32 | unsigned |
+| `Unknown4.MultiHits[].Shield` | 32 | unsigned |
+| `Unknown4.MultiHits[].GlanceAmount` | 32 | unsigned |
+| `Unknown4.MultiHits[].Overkill` | 32 | unsigned |
+| `Unknown4.MultiHits[].Unknown7` | 3 | unsigned |
 
 ### `0x07F7` Server07F7
 
@@ -958,26 +958,26 @@ Reports the results of a cast's effects on a target.
 | `TargetUnitId` | 32 | unsigned |
 | `Unknown3 count` | 8 | unsigned |
 | `Unknown3` | | array, counted by `Unknown3 count` |
-| `Unknown3[].Unknown0` | 32 | unsigned |
+| `Unknown3[].RawDamage` | 32 | unsigned |
 | `Unknown3[].Unknown1` | 32 | unsigned |
-| `Unknown3[].Unknown2` | 32 | unsigned |
-| `Unknown3[].Unknown3` | 32 | unsigned |
-| `Unknown3[].Unknown4` | 32 | unsigned |
-| `Unknown3[].Unknown5` | 32 | unsigned |
-| `Unknown3[].Unknown6` | 32 | unsigned |
-| `Unknown3[].Unknown7` | 1 | unsigned |
-| `Unknown3[].Unknown8` | 4 | unsigned |
-| `Unknown3[].Unknown9` | 3 | unsigned |
-| `Unknown3[].Unknown10 count` | 8 | unsigned |
-| `Unknown3[].Unknown10` | | array, counted by `Unknown3[].Unknown10 count` |
-| `Unknown3[].Unknown10[].Unknown0` | 32 | unsigned |
-| `Unknown3[].Unknown10[].Unknown1` | 32 | unsigned |
-| `Unknown3[].Unknown10[].Unknown2` | 32 | unsigned |
-| `Unknown3[].Unknown10[].Unknown3` | 32 | unsigned |
-| `Unknown3[].Unknown10[].Unknown4` | 32 | unsigned |
-| `Unknown3[].Unknown10[].Unknown5` | 32 | unsigned |
-| `Unknown3[].Unknown10[].Unknown6` | 32 | unsigned |
-| `Unknown3[].Unknown10[].Unknown7` | 3 | unsigned |
+| `Unknown3[].Absorption` | 32 | unsigned |
+| `Unknown3[].Shield` | 32 | unsigned |
+| `Unknown3[].Amount` | 32 | unsigned |
+| `Unknown3[].Excess` | 32 | unsigned |
+| `Unknown3[].GlanceAmount` | 32 | unsigned |
+| `Unknown3[].TargetKilled` | 1 | unsigned |
+| `Unknown3[].CombatResult` | 4 | unsigned |
+| `Unknown3[].DamageType` | 3 | unsigned |
+| `Unknown3[].MultiHits count` | 8 | unsigned |
+| `Unknown3[].MultiHits` | | array, counted by `Unknown3[].MultiHits count` |
+| `Unknown3[].MultiHits[].RawDamage` | 32 | unsigned |
+| `Unknown3[].MultiHits[].Amount` | 32 | unsigned |
+| `Unknown3[].MultiHits[].Unknown2` | 32 | unsigned |
+| `Unknown3[].MultiHits[].Absorption` | 32 | unsigned |
+| `Unknown3[].MultiHits[].Shield` | 32 | unsigned |
+| `Unknown3[].MultiHits[].GlanceAmount` | 32 | unsigned |
+| `Unknown3[].MultiHits[].Overkill` | 32 | unsigned |
+| `Unknown3[].MultiHits[].Unknown7` | 3 | unsigned |
 
 ### `0x07FB` SpellTargetResults
 
@@ -1292,43 +1292,43 @@ The client raises UpdateSpellThreshold with the tier plus one.
 |---|---|---|
 | `Unknown0` | 32 | unsigned |
 | `Unknown1` | | the fields below |
-| `Unknown1.Unknown0` | 32 | unsigned |
+| `Unknown1.UnitId` | 32 | unsigned |
 | `Unknown1.Unknown1` | 8 | unsigned |
 | `Unknown1.Unknown2` | 8 | unsigned |
-| `Unknown1.Unknown3` | 16 | unsigned |
+| `Unknown1.StackCount` | 16 | unsigned |
 | `Unknown1.Unknown4` | 4 | unsigned |
-| `Unknown1.Unknown5 count` | 8 | unsigned |
-| `Unknown1.Unknown5` | | array, counted by `Unknown1.Unknown5 count` |
-| `Unknown1.Unknown5[].Unknown0` | 19 | unsigned |
-| `Unknown1.Unknown5[].Unknown1` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown2` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown3` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown4` | 2 | unsigned; selects `Unknown1.Unknown5[].Unknown5` |
-| `Unknown1.Unknown5[].Unknown5` | | union, selected by `Unknown1.Unknown5[].Unknown4` |
-| `Unknown1.Unknown5[].Unknown5(0)` | | when `Unknown1.Unknown5[].Unknown4` is 0 |
-| `Unknown1.Unknown5[].Unknown5(0).Unknown0` | 1 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1)` | | when `Unknown1.Unknown5[].Unknown4` is 1 |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0` | | the fields below |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown0` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown2` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown3` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown4` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown5` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown6` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown7` | 1 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown8` | 4 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown9` | 3 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10 count` | 8 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10` | | array, counted by `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10 count` |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown0` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown1` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown2` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown3` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown4` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown5` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown6` | 32 | unsigned |
-| `Unknown1.Unknown5[].Unknown5(1).Unknown0.Unknown10[].Unknown7` | 3 | unsigned |
+| `Unknown1.Effects count` | 8 | unsigned |
+| `Unknown1.Effects` | | array, counted by `Unknown1.Effects count` |
+| `Unknown1.Effects[].Spell4EffectId` | 19 | unsigned |
+| `Unknown1.Effects[].EffectUniqueId` | 32 | unsigned |
+| `Unknown1.Effects[].Delay` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown3` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown4` | 2 | unsigned; selects `Unknown1.Effects[].Unknown5` |
+| `Unknown1.Effects[].Unknown5` | | union, selected by `Unknown1.Effects[].Unknown4` |
+| `Unknown1.Effects[].Unknown5(0)` | | when `Unknown1.Effects[].Unknown4` is 0 |
+| `Unknown1.Effects[].Unknown5(0).Unknown0` | 1 | unsigned |
+| `Unknown1.Effects[].Unknown5(1)` | | when `Unknown1.Effects[].Unknown4` is 1 |
+| `Unknown1.Effects[].Unknown5(1).Unknown0` | | the fields below |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.RawDamage` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.Unknown1` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.Absorption` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.Shield` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.Amount` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.Excess` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.GlanceAmount` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.TargetKilled` | 1 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.CombatResult` | 4 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.DamageType` | 3 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits count` | 8 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits` | | array, counted by `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits count` |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].RawDamage` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].Amount` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown2` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].Absorption` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].Shield` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].GlanceAmount` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].Overkill` | 32 | unsigned |
+| `Unknown1.Effects[].Unknown5(1).Unknown0.MultiHits[].Unknown7` | 3 | unsigned |
 
 ### `0x0819` SpellAuraCanceled
 
