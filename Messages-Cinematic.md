@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 4211482](https://img.shields.io/badge/dev-4211482-6e7781)](https://github.com/NexusTomorrow/server/commit/4211482)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 8cd2e51](https://img.shields.io/badge/dev-8cd2e51-6e7781)](https://github.com/NexusTomorrow/server/commit/8cd2e51)
 
 Every message in the Cinematic area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `4211482` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `8cd2e51` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -18,7 +18,7 @@ Sets the camera's rotation at once, outside a cinematic's command queue.
 | Field | Bits | Encoding |
 |---|---|---|
 | `Yaw` | 32 | float |
-| `Pitch` | 32 | float |
+| `Unknown1` | 32 | float |
 
 ### `0x0210` CinematicPlay
 
@@ -47,11 +47,11 @@ Puts a unit on a platform unit at the command's time.
 | `TimeMs` | 32 | unsigned |
 | `UnitId` | 32 | unsigned |
 | `PlatformUnitId` | 32 | unsigned |
-| `AttachId` | 32 | unsigned |
+| `Unknown3` | 32 | unsigned |
 
 ### `0x0212` CinematicCameraSubjectPin
 
-Pins the camera subject the client reports to a position: the client reports that position at once, with zero velocity, in `CinematicCameraSubjectPositionVelocity`, and stops its per-frame subject report until the cinematic state resets.
+Pins the camera subject the client reports: the client sends `CinematicCameraSubjectPositionVelocity` at once and stops its per-frame subject report until the cinematic state resets.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
@@ -60,10 +60,10 @@ Pins the camera subject the client reports to a position: the client reports tha
 | Field | Bits | Encoding |
 |---|---|---|
 | `TimeMs` | 32 | unsigned |
-| `Position` | | the fields below |
-| `Position.Unknown0.X` | 32 | float |
-| `Position.Unknown0.Y` | 32 | float |
-| `Position.Unknown0.Z` | 32 | float |
+| `Unknown1` | | the fields below |
+| `Unknown1.Unknown0.X` | 32 | float |
+| `Unknown1.Unknown0.Y` | 32 | float |
+| `Unknown1.Unknown0.Z` | 32 | float |
 
 ### `0x0213` CinematicCameraAttach
 
@@ -75,15 +75,15 @@ Attaches the cinematic camera's position to a unit, from the command's time.
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `AttachKind` | 32 | unsigned |
-| `AttachId` | 32 | unsigned |
+| `Unknown0` | 32 | unsigned |
+| `Unknown1` | 32 | unsigned |
 | `TimeMs` | 32 | unsigned |
 | `UnitId` | 32 | unsigned |
-| `UseAttachFacing` | 1 | unsigned |
+| `Unknown4` | 1 | unsigned |
 
 ### `0x0214` CinematicCameraPositionVelocity
 
-Moves the cinematic camera's position, or the point it looks at, from a position at a constant velocity, from the command's time.
+Drives the cinematic camera from the command's time.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
@@ -92,18 +92,18 @@ Moves the cinematic camera's position, or the point it looks at, from a position
 | Field | Bits | Encoding |
 |---|---|---|
 | `TimeMs` | 32 | unsigned |
-| `Position` | | the fields below |
-| `Position.Unknown0.X` | 32 | float |
-| `Position.Unknown0.Y` | 32 | float |
-| `Position.Unknown0.Z` | 32 | float |
-| `Velocity.X` | 32 | float |
-| `Velocity.Y` | 32 | float |
-| `Velocity.Z` | 32 | float |
-| `LookAt` | 1 | unsigned |
+| `Unknown1` | | the fields below |
+| `Unknown1.Unknown0.X` | 32 | float |
+| `Unknown1.Unknown0.Y` | 32 | float |
+| `Unknown1.Unknown0.Z` | 32 | float |
+| `Unknown2.X` | 32 | float |
+| `Unknown2.Y` | 32 | float |
+| `Unknown2.Z` | 32 | float |
+| `Unknown3` | 1 | unsigned |
 
 ### `0x0215` CinematicCameraSpline
 
-Moves the cinematic camera's position, or the point it looks at, along a spline, from the command's time.
+Drives the cinematic camera along a spline, from the command's time.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
@@ -113,10 +113,10 @@ Moves the cinematic camera's position, or the point it looks at, along a spline,
 |---|---|---|
 | `TimeMs` | 32 | unsigned |
 | `SplineId` | 32 | unsigned |
-| `SplineMode` | 32 | unsigned |
-| `Speed` | 32 | float |
-| `LookAt` | 1 | unsigned |
-| `ReportSpline` | 1 | unsigned |
+| `Unknown2` | 32 | unsigned |
+| `Unknown3` | 32 | float |
+| `Unknown4` | 1 | unsigned |
+| `Unknown5` | 1 | unsigned |
 
 ### `0x0216` CinematicCameraTransition
 
@@ -131,12 +131,12 @@ Runs a transition of the cinematic camera at the command's time, after reporting
 | `TimeMs` | 32 | unsigned |
 | `Kind` | 32 | unsigned |
 | `DurationMs` | 16 | unsigned |
-| `HoldMs` | 16 | unsigned |
+| `Unknown3` | 16 | unsigned |
 | `FadeInMs` | 16 | unsigned |
 
 ### `0x0217` CinematicCameraUnit
 
-Puts the cinematic camera's position, or the point it looks at, on a unit, from the command's time.
+Drives the cinematic camera with a unit, from the command's time.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
@@ -146,7 +146,7 @@ Puts the cinematic camera's position, or the point it looks at, on a unit, from 
 |---|---|---|
 | `TimeMs` | 32 | unsigned |
 | `UnitId` | 32 | unsigned |
-| `LookAt` | 1 | unsigned |
+| `Unknown2` | 1 | unsigned |
 
 ### `0x0218` CinematicCamera
 
@@ -162,7 +162,7 @@ Begins or ends the cinematic camera at the command's time, with the transition i
 | `Flags` | 32 | unsigned |
 | `EndKind` | 32 | unsigned |
 | `EndDurationMs` | 16 | unsigned |
-| `EndHoldMs` | 16 | unsigned |
+| `Unknown4` | 16 | unsigned |
 | `EndFadeInMs` | 16 | unsigned |
 
 The client reports `CameraStarted` when the camera begins and `CameraEnded` when it ends, in `CinematicProgress`.
@@ -227,7 +227,7 @@ Adds a visual effect on a unit or at a position, with its sounds, at the command
 | `Position.Unknown0.X` | 32 | float |
 | `Position.Unknown0.Y` | 32 | float |
 | `Position.Unknown0.Z` | 32 | float |
-| `EndsWithCamera` | 1 | unsigned |
+| `Unknown5` | 1 | unsigned |
 
 ### `0x021D` CinematicActorRemove
 
@@ -275,14 +275,14 @@ Sets which units are drawn during the cinematic, from the command's time.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0220` | to client | fields | |
+| `0x0220` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `TimeMs` | 32 | unsigned | When the client runs the command, in milliseconds after the cinematic's start or after the last `CinematicTimeRebase` it ran. |
-| `UnitId` | 32 | unsigned | The unit, by unit id; 0 for every unit. |
-| `Visible` | 1 | unsigned | Whether the units it names are shown during the cinematic. With `UnitId` 0 it applies to every unit, or to players only when `PlayersOnly` is set: set shows them, and clear hides every unit not kept visible. With a unit, set keeps that unit visible and clear stops keeping it; for a cinematic actor, it shows or hides the actor. |
-| `PlayersOnly` | 1 | unsigned | With `UnitId` 0, limits `Visible` to players. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `TimeMs` | 32 | unsigned |
+| `UnitId` | 32 | unsigned |
+| `Visible` | 1 | unsigned |
+| `Unknown3` | 1 | unsigned |
 
 ### `0x0221` CinematicCameraRotation
 
@@ -296,11 +296,11 @@ Sets the camera's rotation at the command's time.
 |---|---|---|
 | `TimeMs` | 32 | unsigned |
 | `Yaw` | 32 | float |
-| `Pitch` | 32 | float |
+| `Unknown2` | 32 | float |
 
 ### `0x0222` CinematicScreenFade
 
-Fades the screen out, holds the cinematic's commands until the fade-out and the hold have passed, and fades playback back in.
+Fades the screen out, holds the cinematic's commands during the fade, and fades playback back in.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
@@ -310,7 +310,7 @@ Fades the screen out, holds the cinematic's commands until the fade-out and the 
 |---|---|---|
 | `Kind` | 32 | unsigned |
 | `FadeOutMs` | 16 | unsigned |
-| `HoldMs` | 16 | unsigned |
+| `Unknown2` | 16 | unsigned |
 | `FadeInMs` | 16 | unsigned |
 
 ### `0x0223` CinematicFullScreenEffectRemove
@@ -388,15 +388,15 @@ Adds a cinematic actor, a unit the client makes for the cinematic, at the comman
 | Field | Bits | Encoding |
 |---|---|---|
 | `TimeMs` | 32 | unsigned |
-| `Options` | 16 | unsigned |
-| `HeightOffset` | 16 | signed |
+| `Unknown1` | 16 | unsigned |
+| `Unknown2` | 16 | signed |
 | `ActorUnitId` | 32 | unsigned |
 | `CreatureId` | 32 | unsigned |
-| `Mode` | 32 | unsigned |
-| `Position` | | the fields below |
-| `Position.Unknown0.X` | 32 | float |
-| `Position.Unknown0.Y` | 32 | float |
-| `Position.Unknown0.Z` | 32 | float |
+| `Unknown5` | 32 | unsigned |
+| `Unknown6` | | the fields below |
+| `Unknown6.Unknown0.X` | 32 | float |
+| `Unknown6.Unknown0.Y` | 32 | float |
+| `Unknown6.Unknown0.Z` | 32 | float |
 | `Unknown7` | 64 | unsigned |
 | `Unknown8` | 32 | unsigned |
 
@@ -418,13 +418,13 @@ Shows or clears the cinematic's subtitle at the command's time.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x022A` | to client | fields | |
+| `0x022A` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `TimeMs` | 32 | unsigned | When the client runs the command, in milliseconds after the cinematic's start or after the last `CinematicTimeRebase` it ran. |
-| `TextId` | 21 | unsigned | The subtitle, a LocalizedText id: the client shows its text and plays its voice-over. 0 clears the subtitle. |
-| `AlwaysShown` | 1 | unsigned | Shows the subtitle even with its display option off. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `TimeMs` | 32 | unsigned |
+| `TextId` | 21 | unsigned |
+| `Unknown2` | 1 | unsigned |
 
 ### `0x022B` CinematicTextBubbles
 
@@ -441,7 +441,7 @@ Shows or hides units' text bubbles during the cinematic camera, from the command
 
 ### `0x022C` CinematicWhiteOutEnd
 
-Ends the white-out `CinematicWhiteOut` began. When `ApplyRotation` is set it first sets the camera's rotation. After the white-out's time it fades the screen back in; if the client answered the white-out at once because the camera was holding, it instead releases a continue `CinematicContinue` deferred.
+Ends the white-out `CinematicWhiteOut` began. After the white-out's time it fades the screen back in; if the client answered the white-out at once because the camera was holding, it instead releases a continue `CinematicContinue` deferred.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
@@ -449,9 +449,9 @@ Ends the white-out `CinematicWhiteOut` began. When `ApplyRotation` is set it fir
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `ApplyRotation` | 1 | unsigned |
+| `Unknown0` | 1 | unsigned |
 | `Yaw` | 32 | float |
-| `Pitch` | 32 | float |
+| `Unknown2` | 32 | float |
 
 ### `0x022D` CinematicWhiteOut
 
@@ -479,7 +479,7 @@ Enters or leaves the client's cinematic interface mode at the command's time.
 |---|---|---|
 | `TimeMs` | 32 | unsigned |
 | `Entered` | 1 | unsigned |
-| `Animated` | 1 | unsigned |
+| `Unknown2` | 1 | unsigned |
 
 ### `0x022F` CinematicActorSpline
 
@@ -494,14 +494,14 @@ Moves a cinematic actor along a spline from the command's time.
 | `TimeMs` | 32 | unsigned |
 | `ActorUnitId` | 32 | unsigned |
 | `SplineId` | 32 | unsigned |
-| `Speed` | 32 | float |
+| `Unknown3` | 32 | float |
 | `Unknown4` | 32 | unsigned |
 | `Unknown5` | 1 | unsigned |
 | `Unknown6` | 1 | unsigned |
 
 ### `0x0230` CinematicActorFacing
 
-Turns a cinematic actor at the command's time.
+Has the client build an entity command for a cinematic actor at the command's time.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
@@ -511,11 +511,11 @@ Turns a cinematic actor at the command's time.
 |---|---|---|
 | `TimeMs` | 32 | unsigned |
 | `ActorUnitId` | 32 | unsigned |
-| `Facing` | 32 | float |
+| `Unknown2` | 32 | float |
 
 ### `0x0231` CinematicActorMode
 
-Changes a cinematic actor's mode at the command's time.
+Has the client build an entity command for a cinematic actor at the command's time.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
@@ -525,7 +525,7 @@ Changes a cinematic actor's mode at the command's time.
 |---|---|---|
 | `TimeMs` | 32 | unsigned |
 | `ActorUnitId` | 32 | unsigned |
-| `Mode` | 32 | unsigned |
+| `Unknown2` | 32 | unsigned |
 
 ### `0x0232` CinematicNotify
 
@@ -548,7 +548,7 @@ With `Begin` the client resets its cinematic state, keeps the announcement and r
 
 ### `0x071D` CinematicCameraSubjectPositionVelocity
 
-Reports the cinematic camera's subject as a position and a velocity.
+Reports the cinematic camera's subject.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
@@ -556,13 +556,13 @@ Reports the cinematic camera's subject as a position and a velocity.
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Position` | | the fields below |
-| `Position.Unknown0.X` | 32 | float |
-| `Position.Unknown0.Y` | 32 | float |
-| `Position.Unknown0.Z` | 32 | float |
-| `Velocity.X` | 32 | float |
-| `Velocity.Y` | 32 | float |
-| `Velocity.Z` | 32 | float |
+| `Unknown0` | | the fields below |
+| `Unknown0.Unknown0.X` | 32 | float |
+| `Unknown0.Unknown0.Y` | 32 | float |
+| `Unknown0.Unknown0.Z` | 32 | float |
+| `Unknown1.X` | 32 | float |
+| `Unknown1.Y` | 32 | float |
+| `Unknown1.Z` | 32 | float |
 
 ### `0x071E` CinematicCameraSubjectSpline
 
@@ -575,8 +575,8 @@ Reports the cinematic camera's subject as a spline.
 | Field | Bits | Encoding |
 |---|---|---|
 | `SplineId` | 32 | unsigned |
-| `SplineMode` | 32 | unsigned |
-| `Rate` | 32 | float |
+| `Unknown1` | 32 | unsigned |
+| `Unknown2` | 32 | float |
 
 ### `0x071F` CinematicCameraSubjectUnit
 

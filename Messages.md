@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 4211482](https://img.shields.io/badge/dev-4211482-6e7781)](https://github.com/NexusTomorrow/server/commit/4211482)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 8cd2e51](https://img.shields.io/badge/dev-8cd2e51-6e7781)](https://github.com/NexusTomorrow/server/commit/8cd2e51)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `4211482` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `8cd2e51` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -115,7 +115,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0103` | [Client0103](Messages-GalacticArchive#0x0103-client0103) | to server | unverified | | [GalacticArchive](Messages-GalacticArchive) |
 | `0x0104` | [Server0104](Messages-GalacticArchive#0x0104-server0104) | to client | unverified | | [GalacticArchive](Messages-GalacticArchive) |
 | `0x0105` | [Client0105](Messages-GalacticArchive#0x0105-client0105) | to server | unverified | | [GalacticArchive](Messages-GalacticArchive) |
-| `0x0106` | [Server0106](Messages-Info#0x0106-server0106) | to client | unverified | | [Info](Messages-Info) |
+| `0x0106` | [GenericErrorNotify](Messages-Info#0x0106-genericerrornotify) | to client | fields | | [Info](Messages-Info) |
 | `0x0109` | [Server0109](Messages-Hazard#0x0109-server0109) | to client | unverified | | [Hazard](Messages-Hazard) |
 | `0x010A` | [Message010A](Messages-Hazard#0x010a-message010a) | to client | unverified | | [Hazard](Messages-Hazard) |
 | `0x010B` | [Message010B](Messages-Hazard#0x010b-message010b) | to client | unverified | | [Hazard](Messages-Hazard) |
@@ -316,7 +316,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x021D` | [CinematicActorRemove](Messages-Cinematic#0x021d-cinematicactorremove) | to client | fields | | [Cinematic](Messages-Cinematic) |
 | `0x021E` | [CinematicPlatformDetach](Messages-Cinematic#0x021e-cinematicplatformdetach) | to client | fields | | [Cinematic](Messages-Cinematic) |
 | `0x021F` | [CinematicContinue](Messages-Cinematic#0x021f-cinematiccontinue) | to client | fields | | [Cinematic](Messages-Cinematic) |
-| `0x0220` | [CinematicUnitVisibility](Messages-Cinematic#0x0220-cinematicunitvisibility) | to client | fields | | [Cinematic](Messages-Cinematic) |
+| `0x0220` | [CinematicUnitVisibility](Messages-Cinematic#0x0220-cinematicunitvisibility) | to client | purpose | | [Cinematic](Messages-Cinematic) |
 | `0x0221` | [CinematicCameraRotation](Messages-Cinematic#0x0221-cinematiccamerarotation) | to client | purpose | | [Cinematic](Messages-Cinematic) |
 | `0x0222` | [CinematicScreenFade](Messages-Cinematic#0x0222-cinematicscreenfade) | to client | purpose | | [Cinematic](Messages-Cinematic) |
 | `0x0223` | [CinematicFullScreenEffectRemove](Messages-Cinematic#0x0223-cinematicfullscreeneffectremove) | to client | fields | | [Cinematic](Messages-Cinematic) |
@@ -326,7 +326,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0227` | [CinematicSceneVisibility](Messages-Cinematic#0x0227-cinematicscenevisibility) | to client | purpose | | [Cinematic](Messages-Cinematic) |
 | `0x0228` | [CinematicActorAdd](Messages-Cinematic#0x0228-cinematicactoradd) | to client | purpose | | [Cinematic](Messages-Cinematic) |
 | `0x0229` | [CinematicStoryPanelHide](Messages-Cinematic#0x0229-cinematicstorypanelhide) | to client | fields | | [Cinematic](Messages-Cinematic) |
-| `0x022A` | [CinematicSubtitle](Messages-Cinematic#0x022a-cinematicsubtitle) | to client | fields | | [Cinematic](Messages-Cinematic) |
+| `0x022A` | [CinematicSubtitle](Messages-Cinematic#0x022a-cinematicsubtitle) | to client | purpose | | [Cinematic](Messages-Cinematic) |
 | `0x022B` | [CinematicTextBubbles](Messages-Cinematic#0x022b-cinematictextbubbles) | to client | fields | | [Cinematic](Messages-Cinematic) |
 | `0x022C` | [CinematicWhiteOutEnd](Messages-Cinematic#0x022c-cinematicwhiteoutend) | to client | purpose | | [Cinematic](Messages-Cinematic) |
 | `0x022D` | [CinematicWhiteOut](Messages-Cinematic#0x022d-cinematicwhiteout) | to client | fields | | [Cinematic](Messages-Cinematic) |
@@ -406,7 +406,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0363` | [DialogQuestShare](Messages-Quest#0x0363-dialogquestshare) | to client | fields | | [Quest](Messages-Quest) |
 | `0x0364` | [QuestSetTracked](Messages-Quest#0x0364-questsettracked) | to server | fields | | [Quest](Messages-Quest) |
 | `0x0365` | [QuestReaccept](Messages-Quest#0x0365-questreaccept) | to server | fields | | [Quest](Messages-Quest) |
-| `0x0366` | [Server0366](Messages-Info#0x0366-server0366) | to client | unverified | | [Info](Messages-Info) |
+| `0x0366` | [GameplaySystemDisabledChanged](Messages-Info#0x0366-gameplaysystemdisabledchanged) | to client | purpose | | [Info](Messages-Info) |
 | `0x036A` | [Kicked](Messages-Pregame#0x036a-kicked) | to client | fields | | [Pregame](Messages-Pregame) |
 | `0x036F` | [Server036F](Messages-PublicEvent#0x036f-server036f) | to client | unverified | | [PublicEvent](Messages-PublicEvent) |
 | `0x037E` | [Emote](Messages-Entity#0x037e-emote) | to server | purpose | | [Entity](Messages-Entity) |
@@ -582,7 +582,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x04CF` | [GuildSetStandard](Messages-Guild#0x04cf-guildsetstandard) | to server | purpose | | [Guild](Messages-Guild) |
 | `0x04D0` | [GuildStandardChanged](Messages-Guild#0x04d0-guildstandardchanged) | to client | fields | | [Guild](Messages-Guild) |
 | `0x04D4` | [UnitGuildsChanged](Messages-Entity#0x04d4-unitguildschanged) | to client | fields | | [Entity](Messages-Entity) |
-| `0x04DA` | [Server04DA](Messages-Info#0x04da-server04da) | to client | unverified | | [Info](Messages-Info) |
+| `0x04DA` | [HealthyGamingUpdate](Messages-Info#0x04da-healthygamingupdate) | to client | purpose | | [Info](Messages-Info) |
 | `0x04DB` | [Client04DB](Messages-Spell#0x04db-client04db) | to server | unverified | | [Spell](Messages-Spell) |
 | `0x04DD` | [HousingCommunityPlacedResidences](Messages-Housing#0x04dd-housingcommunityplacedresidences) | to client | fields | | [Housing](Messages-Housing) |
 | `0x04DE` | [Server04DE](Messages-Housing#0x04de-server04de) | to client | unverified | | [Housing](Messages-Housing) |
@@ -676,11 +676,11 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0591` | [LoginAccepted](Messages-Pregame#0x0591-loginaccepted) | to client | fields | | [Pregame](Messages-Pregame) |
 | `0x0592` | [LoginRequest](Messages-Pregame#0x0592-loginrequest) | to server | fields | | [Pregame](Messages-Pregame) |
 | `0x0594` | [WorldLogout](Messages-Pregame#0x0594-worldlogout) | to client | fields | | [Pregame](Messages-Pregame) |
-| `0x0597` | [Client0597](Messages-Info#0x0597-client0597) | to server | unverified | | [Info](Messages-Info) |
-| `0x0598` | [Server0598](Messages-Info#0x0598-server0598) | to client | unverified | | [Info](Messages-Info) |
-| `0x0599` | [Server0599](Messages-Info#0x0599-server0599) | to client | unverified | | [Info](Messages-Info) |
-| `0x059C` | [Client059C](Messages-Info#0x059c-client059c) | to server | unverified | | [Info](Messages-Info) |
-| `0x059D` | [Server059D](Messages-Info#0x059d-server059d) | to client | unverified | | [Info](Messages-Info) |
+| `0x0597` | [PlayerInfoRequest](Messages-Info#0x0597-playerinforequest) | to server | fields | | [Info](Messages-Info) |
+| `0x0598` | [PlayerInfoResponse](Messages-Info#0x0598-playerinforesponse) | to client | purpose | | [Info](Messages-Info) |
+| `0x0599` | [PlayerInfoDetailsResponse](Messages-Info#0x0599-playerinfodetailsresponse) | to client | purpose | | [Info](Messages-Info) |
+| `0x059C` | [RealmNameRequest](Messages-Info#0x059c-realmnamerequest) | to server | fields | | [Info](Messages-Info) |
+| `0x059D` | [RealmNameResponse](Messages-Info#0x059d-realmnameresponse) | to client | fields | | [Info](Messages-Info) |
 | `0x059F` | [Client059F](Messages-Unsettled#0x059f-client059f) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x05A0` | [Server05A0](Messages-Unsettled#0x05a0-server05a0) | to client | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x05A1` | [Server05A1](Messages-Unsettled#0x05a1-server05a1) | to client | unverified | | [Unsettled](Messages-Unsettled) |
@@ -689,7 +689,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x05A7` | [UnavailableMail](Messages-Mail#0x05a7-unavailablemail) | to client | fields | | [Mail](Messages-Mail) |
 | `0x05A8` | [MailAttachmentResult](Messages-Mail#0x05a8-mailattachmentresult) | to client | fields | | [Mail](Messages-Mail) |
 | `0x05B0` | [MatchingPartialGroupAllowedChanged](Messages-MatchingGame#0x05b0-matchingpartialgroupallowedchanged) | to client | fields | | [MatchingGame](Messages-MatchingGame) |
-| `0x05B2` | [MatchingRoleCheckResponse](Messages-MatchingGame#0x05b2-matchingrolecheckresponse) | to server | fields | | [MatchingGame](Messages-MatchingGame) |
+| `0x05B2` | [MatchingRoleCheckResponse](Messages-MatchingGame#0x05b2-matchingrolecheckresponse) | to server | purpose | | [MatchingGame](Messages-MatchingGame) |
 | `0x05B4` | [MatchingQueueLeaveAll](Messages-MatchingGame#0x05b4-matchingqueueleaveall) | to server | fields | | [MatchingGame](Messages-MatchingGame) |
 | `0x05B5` | [MatchingQueueLeave](Messages-MatchingGame#0x05b5-matchingqueueleave) | to server | fields | | [MatchingGame](Messages-MatchingGame) |
 | `0x05B6` | [MatchingQueueLeaveAsGroup](Messages-MatchingGame#0x05b6-matchingqueueleaveasgroup) | to server | fields | | [MatchingGame](Messages-MatchingGame) |
@@ -710,7 +710,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x05D9` | [MatchingPenalties](Messages-MatchingGame#0x05d9-matchingpenalties) | to client | fields | | [MatchingGame](Messages-MatchingGame) |
 | `0x05DA` | [MatchLeave](Messages-MatchingGame#0x05da-matchleave) | to server | fields | | [MatchingGame](Messages-MatchingGame) |
 | `0x05DC` | [MatchLeft](Messages-MatchingGame#0x05dc-matchleft) | to client | fields | | [MatchingGame](Messages-MatchingGame) |
-| `0x05DF` | [MatchingQueueJoined](Messages-MatchingGame#0x05df-matchingqueuejoined) | to client | fields | | [MatchingGame](Messages-MatchingGame) |
+| `0x05DF` | [MatchingQueueJoined](Messages-MatchingGame#0x05df-matchingqueuejoined) | to client | purpose | | [MatchingGame](Messages-MatchingGame) |
 | `0x05E1` | [MatchingQueueOperationResult](Messages-MatchingGame#0x05e1-matchingqueueoperationresult) | to client | purpose | | [MatchingGame](Messages-MatchingGame) |
 | `0x05E3` | [MatchingQueueStatusChanged](Messages-MatchingGame#0x05e3-matchingqueuestatuschanged) | to client | purpose | | [MatchingGame](Messages-MatchingGame) |
 | `0x05E5` | [Server05E5](Messages-Pvp#0x05e5-server05e5) | to client | unverified | | [Pvp](Messages-Pvp) |
@@ -721,12 +721,12 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x05EA` | [Server05EA](Messages-Pvp#0x05ea-server05ea) | to client | unverified | | [Pvp](Messages-Pvp) |
 | `0x05ED` | [Server05ED](Messages-Pvp#0x05ed-server05ed) | to client | unverified | | [Pvp](Messages-Pvp) |
 | `0x05EE` | [Server05EE](Messages-Pvp#0x05ee-server05ee) | to client | unverified | | [Pvp](Messages-Pvp) |
-| `0x05EF` | [MatchingQueueJoin](Messages-MatchingGame#0x05ef-matchingqueuejoin) | to server | fields | | [MatchingGame](Messages-MatchingGame) |
+| `0x05EF` | [MatchingQueueJoin](Messages-MatchingGame#0x05ef-matchingqueuejoin) | to server | purpose | | [MatchingGame](Messages-MatchingGame) |
 | `0x05F1` | [MatchingRoleCheckStarted](Messages-MatchingGame#0x05f1-matchingrolecheckstarted) | to client | fields | | [MatchingGame](Messages-MatchingGame) |
 | `0x05F2` | [MatchLookingForReplacements](Messages-MatchingGame#0x05f2-matchlookingforreplacements) | to client | fields | | [MatchingGame](Messages-MatchingGame) |
-| `0x05F3` | [MatchingQueueJoinAsGroup](Messages-MatchingGame#0x05f3-matchingqueuejoinasgroup) | to server | fields | | [MatchingGame](Messages-MatchingGame) |
-| `0x05F8` | [MatchingQueueRandom](Messages-MatchingGame#0x05f8-matchingqueuerandom) | to server | fields | | [MatchingGame](Messages-MatchingGame) |
-| `0x05F9` | [MatchingQueueRandomAsGroup](Messages-MatchingGame#0x05f9-matchingqueuerandomasgroup) | to server | fields | | [MatchingGame](Messages-MatchingGame) |
+| `0x05F3` | [MatchingQueueJoinAsGroup](Messages-MatchingGame#0x05f3-matchingqueuejoinasgroup) | to server | purpose | | [MatchingGame](Messages-MatchingGame) |
+| `0x05F8` | [MatchingQueueRandom](Messages-MatchingGame#0x05f8-matchingqueuerandom) | to server | purpose | | [MatchingGame](Messages-MatchingGame) |
+| `0x05F9` | [MatchingQueueRandomAsGroup](Messages-MatchingGame#0x05f9-matchingqueuerandomasgroup) | to server | purpose | | [MatchingGame](Messages-MatchingGame) |
 | `0x0600` | [Server0600](Messages-Group#0x0600-server0600) | to client | unverified | | [Group](Messages-Group) |
 | `0x0602` | [MatchStopLookingForReplacements](Messages-MatchingGame#0x0602-matchstoplookingforreplacements) | to server | fields | | [MatchingGame](Messages-MatchingGame) |
 | `0x0604` | [MatchStoppedLookingForReplacements](Messages-MatchingGame#0x0604-matchstoppedlookingforreplacements) | to client | fields | | [MatchingGame](Messages-MatchingGame) |
@@ -968,7 +968,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0839` | [AccountItemTake](Messages-AccountInventory#0x0839-accountitemtake) | to server | fields | | [AccountInventory](Messages-AccountInventory) |
 | `0x083A` | [Server083A](Messages-Unsettled#0x083a-server083a) | to client | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x083C` | [Server083C](Messages-Crafting#0x083c-server083c) | to client | unverified | | [Crafting](Messages-Crafting) |
-| `0x0845` | [Server0845](Messages-Info#0x0845-server0845) | to client | unverified | | [Info](Messages-Info) |
+| `0x0845` | [TimeOfDayChanged](Messages-Info#0x0845-timeofdaychanged) | to client | fields | | [Info](Messages-Info) |
 | `0x0846` | [Server0846](Messages-Unsettled#0x0846-server0846) | to client | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x0848` | [MapTrackedUnitRemoved](Messages-Map#0x0848-maptrackedunitremoved) | to client | fields | | [Map](Messages-Map) |
 | `0x0849` | [MapTrackedUnitUpdated](Messages-Map#0x0849-maptrackedunitupdated) | to client | fields | | [Map](Messages-Map) |
@@ -1142,7 +1142,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Achievement](Messages-Achievement) | 3 | 0 |
 | [Challenges](Messages-Challenges) | 5 | 0 |
 | [Chat](Messages-Chat) | 27 | 18 |
-| [Cinematic](Messages-Cinematic) | 41 | 19 |
+| [Cinematic](Messages-Cinematic) | 41 | 17 |
 | [Connection](Messages-Connection) | 6 | 1 |
 | [Contract](Messages-Contract) | 2 | 0 |
 | [Costume](Messages-Costume) | 12 | 9 |
@@ -1157,7 +1157,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Hazard](Messages-Hazard) | 4 | 0 |
 | [Housing](Messages-Housing) | 47 | 15 |
 | [ICComm](Messages-ICComm) | 9 | 0 |
-| [Info](Messages-Info) | 9 | 0 |
+| [Info](Messages-Info) | 9 | 5 |
 | [Instance](Messages-Instance) | 12 | 11 |
 | [Inventory](Messages-Inventory) | 27 | 12 |
 | [Leaderboard](Messages-Leaderboard) | 4 | 0 |
@@ -1165,7 +1165,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Mail](Messages-Mail) | 14 | 10 |
 | [Map](Messages-Map) | 16 | 12 |
 | [Marketplace](Messages-Marketplace) | 32 | 11 |
-| [MatchingGame](Messages-MatchingGame) | 48 | 43 |
+| [MatchingGame](Messages-MatchingGame) | 48 | 37 |
 | [Movement](Messages-Movement) | 12 | 6 |
 | [Option](Messages-Option) | 7 | 0 |
 | [Pet](Messages-Pet) | 12 | 10 |

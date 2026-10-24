@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 4211482](https://img.shields.io/badge/dev-4211482-6e7781)](https://github.com/NexusTomorrow/server/commit/4211482)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 8cd2e51](https://img.shields.io/badge/dev-8cd2e51-6e7781)](https://github.com/NexusTomorrow/server/commit/8cd2e51)
 
 Every message in the Marketplace area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `4211482` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `8cd2e51` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -24,8 +24,8 @@ Reports a commodity order partly filled; the client raises CommodityAuctionFille
 | `Order.PricePerUnit` | 64 | unsigned |
 | `Order.Unknown4` | 64 | unsigned |
 | `Order.IsBuy` | 1 | unsigned |
-| `Order.IsForceImmediate` | 1 | unsigned |
-| `Order.ListTime` | 64 | unsigned |
+| `Order.Unknown6` | 1 | unsigned |
+| `Order.Unknown7` | 64 | unsigned |
 | `Order.ExpirationTime` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
@@ -46,8 +46,8 @@ Reports a commodity order removed; the client raises CommodityAuctionRemoved fro
 | `Order.PricePerUnit` | 64 | unsigned |
 | `Order.Unknown4` | 64 | unsigned |
 | `Order.IsBuy` | 1 | unsigned |
-| `Order.IsForceImmediate` | 1 | unsigned |
-| `Order.ListTime` | 64 | unsigned |
+| `Order.Unknown6` | 1 | unsigned |
+| `Order.Unknown7` | 64 | unsigned |
 | `Order.ExpirationTime` | 64 | unsigned |
 | `Unknown1` | 32 | unsigned |
 
@@ -78,8 +78,8 @@ One item's commodity market: its order counts, its average prices and its orders
 | `Orders[].PricePerUnit` | 64 | unsigned |
 | `Orders[].Unknown4` | 64 | unsigned |
 | `Orders[].IsBuy` | 1 | unsigned |
-| `Orders[].IsForceImmediate` | 1 | unsigned |
-| `Orders[].ListTime` | 64 | unsigned |
+| `Orders[].Unknown6` | 1 | unsigned |
+| `Orders[].Unknown7` | 64 | unsigned |
 | `Orders[].ExpirationTime` | 64 | unsigned |
 
 ### `0x026A` CreddExchangeInfo
@@ -105,7 +105,7 @@ The CREDD exchange's order counts and average prices, and CREDD orders; the clie
 | `Orders[].OrderId` | 64 | unsigned |
 | `Orders[].Price` | 64 | unsigned |
 | `Orders[].IsBuy` | 1 | unsigned |
-| `Orders[].ListTime` | 64 | unsigned |
+| `Orders[].Unknown3` | 64 | unsigned |
 | `Orders[].ExpirationTime` | 64 | unsigned |
 
 ### `0x055F` ItemAuctionBidPosted
@@ -348,8 +348,8 @@ The player's own commodity orders; the client raises OwnedCommodityOrders with t
 | `Orders[].PricePerUnit` | 64 | unsigned |
 | `Orders[].Unknown4` | 64 | unsigned |
 | `Orders[].IsBuy` | 1 | unsigned |
-| `Orders[].IsForceImmediate` | 1 | unsigned |
-| `Orders[].ListTime` | 64 | unsigned |
+| `Orders[].Unknown6` | 1 | unsigned |
+| `Orders[].Unknown7` | 64 | unsigned |
 | `Orders[].ExpirationTime` | 64 | unsigned |
 
 ### `0x064D` OwnedItemAuctions
@@ -420,8 +420,8 @@ The result of posting a commodity order; the client raises PostCommodityOrderRes
 | `Order.PricePerUnit` | 64 | unsigned |
 | `Order.Unknown4` | 64 | unsigned |
 | `Order.IsBuy` | 1 | unsigned |
-| `Order.IsForceImmediate` | 1 | unsigned |
-| `Order.ListTime` | 64 | unsigned |
+| `Order.Unknown6` | 1 | unsigned |
+| `Order.Unknown7` | 64 | unsigned |
 | `Order.ExpirationTime` | 64 | unsigned |
 | `Unknown2` | 64 | unsigned |
 
@@ -468,7 +468,7 @@ The account's CREDD history; the client keeps its entries and raises CREDDOperat
 | `Entries count` | 32 | unsigned |
 | `Entries` | | array, counted by `Entries count` |
 | `Entries[].Operation` | 32 | unsigned |
-| `Entries[].IsInitiator` | 1 | unsigned |
+| `Entries[].Unknown1` | 1 | unsigned |
 | `Entries[].AgeMinutes` | 32 | unsigned |
 | `Entries[].Unknown3` | | the fields below |
 | `Entries[].Unknown3.RealmId` | 14 | unsigned |
@@ -634,8 +634,8 @@ Posts a commodity order, to buy or to sell by `IsBuy`.
 | `Order.PricePerUnit` | 64 | unsigned |
 | `Order.Unknown4` | 64 | unsigned |
 | `Order.IsBuy` | 1 | unsigned |
-| `Order.IsForceImmediate` | 1 | unsigned |
-| `Order.ListTime` | 64 | unsigned |
+| `Order.Unknown6` | 1 | unsigned |
+| `Order.Unknown7` | 64 | unsigned |
 | `Order.ExpirationTime` | 64 | unsigned |
 
 The client sends it only for an order it can post, with the whole order as the add-on built it.

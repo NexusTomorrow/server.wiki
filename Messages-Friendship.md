@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 4211482](https://img.shields.io/badge/dev-4211482-6e7781)](https://github.com/NexusTomorrow/server/commit/4211482)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 8cd2e51](https://img.shields.io/badge/dev-8cd2e51-6e7781)](https://github.com/NexusTomorrow/server/commit/8cd2e51)
 
 Every message in the Friendship area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `4211482` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `8cd2e51` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -415,7 +415,7 @@ Sets the level of a friendship's character.
 | `CharacterId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
 | `Level` | 32 | unsigned | The character's level, which add-ons read as nLevel. |
 
-The client raises FriendshipUpdate. Any answer to the client's player-info request (`Client0597`) overwrites the friend's level and last-online time, so this level must agree with what the server answers there.
+The client raises FriendshipUpdate. Any answer to the client's player-info request (`PlayerInfoRequest`) overwrites the friend's level and last-online time, so this level must agree with what the server answers there.
 
 ### `0x03C9` FriendshipNoteUpdate
 
@@ -447,7 +447,7 @@ Sets when a friendship's character was last online.
 | `CharacterId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
 | `LastOnlineDays` | 32 | float | When the friend was last online, in days from now, which add-ons read as fLastOnline: 0 clears it and a negative value is that many days ago. |
 
-The client stores the time and then asks for the character's player info (`Client0597`); the answer raises FriendshipUpdate and FriendshipUpdateOnline. Any answer to that request overwrites the friend's level and last-online time, so this time must agree with what the server answers there.
+The client stores the time and then asks for the character's player info (`PlayerInfoRequest`); the answer raises FriendshipUpdate and FriendshipUpdateOnline. Any answer to that request overwrites the friend's level and last-online time, so this time must agree with what the server answers there.
 
 ### `0x03CB` FriendshipTypeUpdate
 
