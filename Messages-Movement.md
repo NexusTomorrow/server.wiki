@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c9e4f31](https://img.shields.io/badge/dev-c9e4f31-6e7781)](https://github.com/NexusTomorrow/server/commit/c9e4f31)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev b0e85ca](https://img.shields.io/badge/dev-b0e85ca-6e7781)](https://github.com/NexusTomorrow/server/commit/b0e85ca)
 
 Every message in the Movement area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `c9e4f31` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `b0e85ca` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -52,14 +52,14 @@ Moves a unit the client does not move, by commands stamped with the sender's clo
 | `Unknown4[].Unknown0` | 5 | unsigned; selects `Unknown4[].Unknown1` |
 | `Unknown4[].Unknown1` | | union, selected by `Unknown4[].Unknown0` |
 | `Unknown4[].Unknown1(0)` | | when `Unknown4[].Unknown0` is 0 |
-| `Unknown4[].Unknown1(0).Unknown0` | 32 | unsigned |
+| `Unknown4[].Unknown1(0).Time` | 32 | unsigned |
 | `Unknown4[].Unknown1(1)` | | when `Unknown4[].Unknown0` is 1 |
-| `Unknown4[].Unknown1(1).Unknown0` | 32 | unsigned |
+| `Unknown4[].Unknown1(1).PlatformUnitId` | 32 | unsigned |
 | `Unknown4[].Unknown1(2)` | | when `Unknown4[].Unknown0` is 2 |
-| `Unknown4[].Unknown1(2).Unknown0.X` | 32 | float |
-| `Unknown4[].Unknown1(2).Unknown0.Y` | 32 | float |
-| `Unknown4[].Unknown1(2).Unknown0.Z` | 32 | float |
-| `Unknown4[].Unknown1(2).Unknown1` | 1 | unsigned |
+| `Unknown4[].Unknown1(2).Position.X` | 32 | float |
+| `Unknown4[].Unknown1(2).Position.Y` | 32 | float |
+| `Unknown4[].Unknown1(2).Position.Z` | 32 | float |
+| `Unknown4[].Unknown1(2).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(3)` | | when `Unknown4[].Unknown0` is 3 |
 | `Unknown4[].Unknown1(3).Unknown0` | 10 | unsigned; counts `Unknown4[].Unknown1(3).Unknown1`, `Unknown4[].Unknown1(3).Unknown2` |
 | `Unknown4[].Unknown1(3).Unknown1` | | array, counted by `Unknown4[].Unknown1(3).Unknown0` |
@@ -122,10 +122,10 @@ Moves a unit the client does not move, by commands stamped with the sender's clo
 | `Unknown4[].Unknown1(7).Unknown4` | 32 | unsigned |
 | `Unknown4[].Unknown1(7).Unknown5` | 1 | unsigned |
 | `Unknown4[].Unknown1(8)` | | when `Unknown4[].Unknown0` is 8 |
-| `Unknown4[].Unknown1(8).Unknown0.X` | 16 | packed float |
-| `Unknown4[].Unknown1(8).Unknown0.Y` | 16 | packed float |
-| `Unknown4[].Unknown1(8).Unknown0.Z` | 16 | packed float |
-| `Unknown4[].Unknown1(8).Unknown1` | 1 | unsigned |
+| `Unknown4[].Unknown1(8).Velocity.X` | 16 | packed float |
+| `Unknown4[].Unknown1(8).Velocity.Y` | 16 | packed float |
+| `Unknown4[].Unknown1(8).Velocity.Z` | 16 | packed float |
+| `Unknown4[].Unknown1(8).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(9)` | | when `Unknown4[].Unknown0` is 9 |
 | `Unknown4[].Unknown1(9).Unknown0` | 10 | unsigned; counts `Unknown4[].Unknown1(9).Unknown1`, `Unknown4[].Unknown1(9).Unknown2` |
 | `Unknown4[].Unknown1(9).Unknown1` | | array, counted by `Unknown4[].Unknown1(9).Unknown0` |
@@ -140,10 +140,10 @@ Moves a unit the client does not move, by commands stamped with the sender's clo
 | `Unknown4[].Unknown1(10)` | | when `Unknown4[].Unknown0` is 10 |
 | `Unknown4[].Unknown1(10).Unknown0` | 1 | unsigned |
 | `Unknown4[].Unknown1(11)` | | when `Unknown4[].Unknown0` is 11 |
-| `Unknown4[].Unknown1(11).Unknown0.X` | 16 | packed float |
-| `Unknown4[].Unknown1(11).Unknown0.Y` | 16 | packed float |
-| `Unknown4[].Unknown1(11).Unknown0.Z` | 16 | packed float |
-| `Unknown4[].Unknown1(11).Unknown1` | 1 | unsigned |
+| `Unknown4[].Unknown1(11).CommandedVelocity.X` | 16 | packed float |
+| `Unknown4[].Unknown1(11).CommandedVelocity.Y` | 16 | packed float |
+| `Unknown4[].Unknown1(11).CommandedVelocity.Z` | 16 | packed float |
+| `Unknown4[].Unknown1(11).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(12)` | | when `Unknown4[].Unknown0` is 12 |
 | `Unknown4[].Unknown1(12).Unknown0` | 10 | unsigned; counts `Unknown4[].Unknown1(12).Unknown1`, `Unknown4[].Unknown1(12).Unknown2` |
 | `Unknown4[].Unknown1(12).Unknown1` | | array, counted by `Unknown4[].Unknown1(12).Unknown0` |
@@ -158,10 +158,10 @@ Moves a unit the client does not move, by commands stamped with the sender's clo
 | `Unknown4[].Unknown1(13)` | | when `Unknown4[].Unknown0` is 13 |
 | `Unknown4[].Unknown1(13).Unknown0` | 1 | unsigned |
 | `Unknown4[].Unknown1(14)` | | when `Unknown4[].Unknown0` is 14 |
-| `Unknown4[].Unknown1(14).Unknown0.X` | 32 | float |
-| `Unknown4[].Unknown1(14).Unknown0.Y` | 32 | float |
-| `Unknown4[].Unknown1(14).Unknown0.Z` | 32 | float |
-| `Unknown4[].Unknown1(14).Unknown1` | 1 | unsigned |
+| `Unknown4[].Unknown1(14).Rotation.X` | 32 | float |
+| `Unknown4[].Unknown1(14).Rotation.Y` | 32 | float |
+| `Unknown4[].Unknown1(14).Rotation.Z` | 32 | float |
+| `Unknown4[].Unknown1(14).Blend` | 1 | unsigned |
 | `Unknown4[].Unknown1(15)` | | when `Unknown4[].Unknown0` is 15 |
 | `Unknown4[].Unknown1(15).Unknown0` | 10 | unsigned; counts `Unknown4[].Unknown1(15).Unknown1`, `Unknown4[].Unknown1(15).Unknown2` |
 | `Unknown4[].Unknown1(15).Unknown1` | | array, counted by `Unknown4[].Unknown1(15).Unknown0` |
@@ -224,7 +224,7 @@ Moves a unit the client does not move, by commands stamped with the sender's clo
 | `Unknown4[].Unknown1(23).Unknown4` | 32 | unsigned |
 | `Unknown4[].Unknown1(23).Unknown5` | 1 | unsigned |
 | `Unknown4[].Unknown1(24)` | | when `Unknown4[].Unknown0` is 24 |
-| `Unknown4[].Unknown1(24).Unknown0` | 32 | unsigned |
+| `Unknown4[].Unknown1(24).State` | 32 | unsigned |
 | `Unknown4[].Unknown1(25)` | | when `Unknown4[].Unknown0` is 25 |
 | `Unknown4[].Unknown1(25).Unknown0` | 8 | unsigned; counts `Unknown4[].Unknown1(25).Unknown1`, `Unknown4[].Unknown1(25).Unknown2` |
 | `Unknown4[].Unknown1(25).Unknown1` | | array, counted by `Unknown4[].Unknown1(25).Unknown0` |
@@ -235,7 +235,7 @@ Moves a unit the client does not move, by commands stamped with the sender's clo
 | `Unknown4[].Unknown1(26)` | | when `Unknown4[].Unknown0` is 26 |
 | `Unknown4[].Unknown1(26).Unknown0` | 1 | unsigned |
 | `Unknown4[].Unknown1(27)` | | when `Unknown4[].Unknown0` is 27 |
-| `Unknown4[].Unknown1(27).Unknown0` | 32 | unsigned |
+| `Unknown4[].Unknown1(27).Mode` | 32 | unsigned |
 | `Unknown4[].Unknown1(28)` | | when `Unknown4[].Unknown0` is 28 |
 | `Unknown4[].Unknown1(28).Unknown0` | 8 | unsigned; counts `Unknown4[].Unknown1(28).Unknown1`, `Unknown4[].Unknown1(28).Unknown2` |
 | `Unknown4[].Unknown1(28).Unknown1` | | array, counted by `Unknown4[].Unknown1(28).Unknown0` |
@@ -339,7 +339,7 @@ The client registers a reader for it as well, but does nothing with one it recei
 
 ### `0x0637` ClientMovement
 
-The movement of the unit the client moves, as commands in batches the client stamps with its own clock.
+The movement of the unit the client moves, as commands in batches the client stamps with its own clock. Every one opens with a `SetTimeCommand`, and the client puts no command in it other than `SetTimeCommand`, `SetPlatformCommand`, `SetPositionCommand`, `SetVelocityCommand`, `SetMoveCommand`, `SetRotationCommand`, `SetStateCommand`, `SetModeCommand` and commands 10, 13, 18 and 20. Walking forward brings a `SetPositionCommand`, a `SetVelocityCommand`, a `SetMoveCommand` and a `SetStateCommand`; walking back brings a `SetVelocityCommand`, a `SetMoveCommand` and a `SetStateCommand`; turning in place brings a `SetRotationCommand`.
 
 | Opcode | Direction | Verified to | Layout confirmed | Dormant |
 |---|---|---|---|---|
@@ -347,20 +347,20 @@ The movement of the unit the client moves, as commands in batches the client sta
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
+| `ClientTime` | 32 | unsigned |
 | `Unknown1 count` | 32 | unsigned |
 | `Unknown1` | | array, counted by `Unknown1 count` |
 | `Unknown1[].Unknown0` | 5 | unsigned; selects `Unknown1[].Unknown1` |
 | `Unknown1[].Unknown1` | | union, selected by `Unknown1[].Unknown0` |
 | `Unknown1[].Unknown1(0)` | | when `Unknown1[].Unknown0` is 0 |
-| `Unknown1[].Unknown1(0).Unknown0` | 32 | unsigned |
+| `Unknown1[].Unknown1(0).Time` | 32 | unsigned |
 | `Unknown1[].Unknown1(1)` | | when `Unknown1[].Unknown0` is 1 |
-| `Unknown1[].Unknown1(1).Unknown0` | 32 | unsigned |
+| `Unknown1[].Unknown1(1).PlatformUnitId` | 32 | unsigned |
 | `Unknown1[].Unknown1(2)` | | when `Unknown1[].Unknown0` is 2 |
-| `Unknown1[].Unknown1(2).Unknown0.X` | 32 | float |
-| `Unknown1[].Unknown1(2).Unknown0.Y` | 32 | float |
-| `Unknown1[].Unknown1(2).Unknown0.Z` | 32 | float |
-| `Unknown1[].Unknown1(2).Unknown1` | 1 | unsigned |
+| `Unknown1[].Unknown1(2).Position.X` | 32 | float |
+| `Unknown1[].Unknown1(2).Position.Y` | 32 | float |
+| `Unknown1[].Unknown1(2).Position.Z` | 32 | float |
+| `Unknown1[].Unknown1(2).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(3)` | | when `Unknown1[].Unknown0` is 3 |
 | `Unknown1[].Unknown1(3).Unknown0` | 10 | unsigned; counts `Unknown1[].Unknown1(3).Unknown1`, `Unknown1[].Unknown1(3).Unknown2` |
 | `Unknown1[].Unknown1(3).Unknown1` | | array, counted by `Unknown1[].Unknown1(3).Unknown0` |
@@ -423,10 +423,10 @@ The movement of the unit the client moves, as commands in batches the client sta
 | `Unknown1[].Unknown1(7).Unknown4` | 32 | unsigned |
 | `Unknown1[].Unknown1(7).Unknown5` | 1 | unsigned |
 | `Unknown1[].Unknown1(8)` | | when `Unknown1[].Unknown0` is 8 |
-| `Unknown1[].Unknown1(8).Unknown0.X` | 16 | packed float |
-| `Unknown1[].Unknown1(8).Unknown0.Y` | 16 | packed float |
-| `Unknown1[].Unknown1(8).Unknown0.Z` | 16 | packed float |
-| `Unknown1[].Unknown1(8).Unknown1` | 1 | unsigned |
+| `Unknown1[].Unknown1(8).Velocity.X` | 16 | packed float |
+| `Unknown1[].Unknown1(8).Velocity.Y` | 16 | packed float |
+| `Unknown1[].Unknown1(8).Velocity.Z` | 16 | packed float |
+| `Unknown1[].Unknown1(8).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(9)` | | when `Unknown1[].Unknown0` is 9 |
 | `Unknown1[].Unknown1(9).Unknown0` | 10 | unsigned; counts `Unknown1[].Unknown1(9).Unknown1`, `Unknown1[].Unknown1(9).Unknown2` |
 | `Unknown1[].Unknown1(9).Unknown1` | | array, counted by `Unknown1[].Unknown1(9).Unknown0` |
@@ -441,10 +441,10 @@ The movement of the unit the client moves, as commands in batches the client sta
 | `Unknown1[].Unknown1(10)` | | when `Unknown1[].Unknown0` is 10 |
 | `Unknown1[].Unknown1(10).Unknown0` | 1 | unsigned |
 | `Unknown1[].Unknown1(11)` | | when `Unknown1[].Unknown0` is 11 |
-| `Unknown1[].Unknown1(11).Unknown0.X` | 16 | packed float |
-| `Unknown1[].Unknown1(11).Unknown0.Y` | 16 | packed float |
-| `Unknown1[].Unknown1(11).Unknown0.Z` | 16 | packed float |
-| `Unknown1[].Unknown1(11).Unknown1` | 1 | unsigned |
+| `Unknown1[].Unknown1(11).CommandedVelocity.X` | 16 | packed float |
+| `Unknown1[].Unknown1(11).CommandedVelocity.Y` | 16 | packed float |
+| `Unknown1[].Unknown1(11).CommandedVelocity.Z` | 16 | packed float |
+| `Unknown1[].Unknown1(11).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(12)` | | when `Unknown1[].Unknown0` is 12 |
 | `Unknown1[].Unknown1(12).Unknown0` | 10 | unsigned; counts `Unknown1[].Unknown1(12).Unknown1`, `Unknown1[].Unknown1(12).Unknown2` |
 | `Unknown1[].Unknown1(12).Unknown1` | | array, counted by `Unknown1[].Unknown1(12).Unknown0` |
@@ -459,10 +459,10 @@ The movement of the unit the client moves, as commands in batches the client sta
 | `Unknown1[].Unknown1(13)` | | when `Unknown1[].Unknown0` is 13 |
 | `Unknown1[].Unknown1(13).Unknown0` | 1 | unsigned |
 | `Unknown1[].Unknown1(14)` | | when `Unknown1[].Unknown0` is 14 |
-| `Unknown1[].Unknown1(14).Unknown0.X` | 32 | float |
-| `Unknown1[].Unknown1(14).Unknown0.Y` | 32 | float |
-| `Unknown1[].Unknown1(14).Unknown0.Z` | 32 | float |
-| `Unknown1[].Unknown1(14).Unknown1` | 1 | unsigned |
+| `Unknown1[].Unknown1(14).Rotation.X` | 32 | float |
+| `Unknown1[].Unknown1(14).Rotation.Y` | 32 | float |
+| `Unknown1[].Unknown1(14).Rotation.Z` | 32 | float |
+| `Unknown1[].Unknown1(14).Blend` | 1 | unsigned |
 | `Unknown1[].Unknown1(15)` | | when `Unknown1[].Unknown0` is 15 |
 | `Unknown1[].Unknown1(15).Unknown0` | 10 | unsigned; counts `Unknown1[].Unknown1(15).Unknown1`, `Unknown1[].Unknown1(15).Unknown2` |
 | `Unknown1[].Unknown1(15).Unknown1` | | array, counted by `Unknown1[].Unknown1(15).Unknown0` |
@@ -525,7 +525,7 @@ The movement of the unit the client moves, as commands in batches the client sta
 | `Unknown1[].Unknown1(23).Unknown4` | 32 | unsigned |
 | `Unknown1[].Unknown1(23).Unknown5` | 1 | unsigned |
 | `Unknown1[].Unknown1(24)` | | when `Unknown1[].Unknown0` is 24 |
-| `Unknown1[].Unknown1(24).Unknown0` | 32 | unsigned |
+| `Unknown1[].Unknown1(24).State` | 32 | unsigned |
 | `Unknown1[].Unknown1(25)` | | when `Unknown1[].Unknown0` is 25 |
 | `Unknown1[].Unknown1(25).Unknown0` | 8 | unsigned; counts `Unknown1[].Unknown1(25).Unknown1`, `Unknown1[].Unknown1(25).Unknown2` |
 | `Unknown1[].Unknown1(25).Unknown1` | | array, counted by `Unknown1[].Unknown1(25).Unknown0` |
@@ -536,7 +536,7 @@ The movement of the unit the client moves, as commands in batches the client sta
 | `Unknown1[].Unknown1(26)` | | when `Unknown1[].Unknown0` is 26 |
 | `Unknown1[].Unknown1(26).Unknown0` | 1 | unsigned |
 | `Unknown1[].Unknown1(27)` | | when `Unknown1[].Unknown0` is 27 |
-| `Unknown1[].Unknown1(27).Unknown0` | 32 | unsigned |
+| `Unknown1[].Unknown1(27).Mode` | 32 | unsigned |
 | `Unknown1[].Unknown1(28)` | | when `Unknown1[].Unknown0` is 28 |
 | `Unknown1[].Unknown1(28).Unknown0` | 8 | unsigned; counts `Unknown1[].Unknown1(28).Unknown1`, `Unknown1[].Unknown1(28).Unknown2` |
 | `Unknown1[].Unknown1(28).Unknown1` | | array, counted by `Unknown1[].Unknown1(28).Unknown0` |
@@ -547,7 +547,7 @@ The movement of the unit the client moves, as commands in batches the client sta
 | `Unknown1[].Unknown1(29)` | | when `Unknown1[].Unknown0` is 29 |
 | `Unknown1[].Unknown1(29).Unknown0` | 1 | unsigned |
 
-The client sends it while it moves a unit: `MovementControl` starts it and `MovementControlEnd` stops it. The first one after the client takes a unit over carries only a time and a position whose flag is clear. After that the client sends from its movement timer, whose period is `MovementInterval`, and also at once at some moments, such as just before `0x00FB`. Each batch opens with a time: the client's clock when it gathered the batch, plus two periods of `MovementInterval`.
+The client sends it while it moves a unit: `MovementControl` starts it and `MovementControlEnd` stops it. The first one after the client takes a unit over carries only a `SetTimeCommand` and a `SetPositionCommand` whose `Blend` is clear. After that the client sends from its movement timer, whose period is `MovementInterval`, and also at once at some moments, such as just before `0x00FB`. Each batch opens with a `SetTimeCommand` whose time is the client's clock when it gathered the batch, plus two periods of `MovementInterval`. After a `MovementControlEnd` has taken control away and a `MovementControl` grants it back, the first batch the client sends from its movement timer for that grant carries one `SetPlatformCommand` and one `SetModeCommand`.
 
 ### `0x063A` ZoneChange
 

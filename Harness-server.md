@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified YYYY-MM-DD](https://img.shields.io/badge/verified-YYYY--MM--DD-6e7781) [![dev 1a27ee7](https://img.shields.io/badge/dev-1a27ee7-6e7781)](https://github.com/NexusTomorrow/server/commit/1a27ee7) [![run YYYY-MM-DD](https://img.shields.io/badge/run-YYYY--MM--DD-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39998957267)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified YYYY-MM-DD](https://img.shields.io/badge/verified-YYYY--MM--DD-6e7781) [![dev b0e85ca](https://img.shields.io/badge/dev-b0e85ca-6e7781)](https://github.com/NexusTomorrow/server/commit/b0e85ca) [![run YYYY-MM-DD](https://img.shields.io/badge/run-YYYY--MM--DD-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40050515962)
 
 The harness's moving parts: the harness server and its overrides, the stepped map scheduler, the headless client, and the test database. The scenarios that use them are on [Harness scenarios](Harness-scenarios), and why the harness is built this way on [Harness](Harness).
 

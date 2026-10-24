@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c9e4f31](https://img.shields.io/badge/dev-c9e4f31-6e7781)](https://github.com/NexusTomorrow/server/commit/c9e4f31)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev b0e85ca](https://img.shields.io/badge/dev-b0e85ca-6e7781)](https://github.com/NexusTomorrow/server/commit/b0e85ca)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `c9e4f31` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `b0e85ca` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -66,77 +66,77 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `UnitType` | 6 | unsigned; selects `TypeData` |
 | `TypeData` | | union, selected by `UnitType` |
 | `TypeData(0)` | | when `UnitType` is 0 |
-| `TypeData(0).Unknown0` | 18 | unsigned |
+| `TypeData(0).CreatureId` | 18 | unsigned |
 | `TypeData(0).Unknown1` | 8 | unsigned |
 | `TypeData(1)` | | when `UnitType` is 1 |
-| `TypeData(1).Unknown0` | 18 | unsigned |
+| `TypeData(1).CreatureId` | 18 | unsigned |
 | `TypeData(2)` | | when `UnitType` is 2 |
-| `TypeData(2).Unknown0` | 18 | unsigned |
+| `TypeData(2).CreatureId` | 18 | unsigned |
 | `TypeData(3)` | | when `UnitType` is 3 |
-| `TypeData(3).Unknown0` | 18 | unsigned |
-| `TypeData(3).Unknown1` | 14 | unsigned |
+| `TypeData(3).CreatureId` | 18 | unsigned |
+| `TypeData(3).UnitVehicleId` | 14 | unsigned |
 | `TypeData(3).Unknown2 count` | 3 | unsigned |
 | `TypeData(3).Unknown2` | | array, counted by `TypeData(3).Unknown2 count` |
 | `TypeData(3).Unknown2[].Unknown0` | 2 | unsigned |
 | `TypeData(3).Unknown2[].Unknown1` | 3 | unsigned |
-| `TypeData(3).Unknown2[].Unknown2` | 32 | unsigned |
+| `TypeData(3).Unknown2[].UnitId` | 32 | unsigned |
 | `TypeData(4)` | | when `UnitType` is 4 |
-| `TypeData(4).Unknown0` | 18 | unsigned |
+| `TypeData(4).CreatureId` | 18 | unsigned |
 | `TypeData(5)` | | when `UnitType` is 5 |
-| `TypeData(5).Unknown0` | 18 | unsigned |
+| `TypeData(5).CreatureId` | 18 | unsigned |
 | `TypeData(6)` | | when `UnitType` is 6 |
-| `TypeData(6).Unknown0` | 18 | unsigned |
+| `TypeData(6).CreatureId` | 18 | unsigned |
 | `TypeData(7)` | | when `UnitType` is 7 |
-| `TypeData(7).Unknown0` | 18 | unsigned |
-| `TypeData(7).Unknown1` | 14 | unsigned |
+| `TypeData(7).CreatureId` | 18 | unsigned |
+| `TypeData(7).UnitVehicleId` | 14 | unsigned |
 | `TypeData(7).Unknown2` | 32 | unsigned |
 | `TypeData(7).Unknown3 count` | 3 | unsigned |
 | `TypeData(7).Unknown3` | | array, counted by `TypeData(7).Unknown3 count` |
 | `TypeData(7).Unknown3[].Unknown0` | 2 | unsigned |
 | `TypeData(7).Unknown3[].Unknown1` | 3 | unsigned |
-| `TypeData(7).Unknown3[].Unknown2` | 32 | unsigned |
+| `TypeData(7).Unknown3[].UnitId` | 32 | unsigned |
 | `TypeData(8)` | | when `UnitType` is 8 |
-| `TypeData(8).Unknown0` | 18 | unsigned |
+| `TypeData(8).CreatureId` | 18 | unsigned |
 | `TypeData(8).Unknown1` | 8 | unsigned |
 | `TypeData(9)` | | when `UnitType` is 9 |
-| `TypeData(9).Unknown0` | 18 | unsigned |
-| `TypeData(9).Unknown1` | 14 | unsigned |
+| `TypeData(9).CreatureId` | 18 | unsigned |
+| `TypeData(9).UnitVehicleId` | 14 | unsigned |
 | `TypeData(9).Unknown2 count` | 3 | unsigned |
 | `TypeData(9).Unknown2` | | array, counted by `TypeData(9).Unknown2 count` |
 | `TypeData(9).Unknown2[].Unknown0` | 2 | unsigned |
 | `TypeData(9).Unknown2[].Unknown1` | 3 | unsigned |
-| `TypeData(9).Unknown2[].Unknown2` | 32 | unsigned |
+| `TypeData(9).Unknown2[].UnitId` | 32 | unsigned |
 | `TypeData(10)` | | when `UnitType` is 10 |
-| `TypeData(10).Unknown0` | 18 | unsigned |
+| `TypeData(10).CreatureId` | 18 | unsigned |
 | `TypeData(10).Unknown1` | 8 | unsigned |
 | `TypeData(11)` | | when `UnitType` is 11 |
-| `TypeData(11).Unknown0` | 18 | unsigned |
+| `TypeData(11).CreatureId` | 18 | unsigned |
 | `TypeData(11).Unknown1` | 8 | unsigned |
 | `TypeData(12)` | | when `UnitType` is 12 |
-| `TypeData(12).Unknown0` | 18 | unsigned |
+| `TypeData(12).CreatureId` | 18 | unsigned |
 | `TypeData(13)` | | when `UnitType` is 13 |
-| `TypeData(13).Unknown0` | 18 | unsigned |
+| `TypeData(13).CreatureId` | 18 | unsigned |
 | `TypeData(13).Unknown1` | 8 | unsigned |
 | `TypeData(14)` | | when `UnitType` is 14 |
-| `TypeData(14).Unknown0` | 18 | unsigned |
+| `TypeData(14).CreatureId` | 18 | unsigned |
 | `TypeData(14).Unknown1` | 32 | unsigned |
 | `TypeData(15)` | | when `UnitType` is 15 |
 | `TypeData(15).Unknown0` | 14 | unsigned |
 | `TypeData(15).Unknown1` | 15 | unsigned |
 | `TypeData(15).Unknown2` | 6 | unsigned |
 | `TypeData(16)` | | when `UnitType` is 16 |
-| `TypeData(16).Unknown0` | 18 | unsigned |
+| `TypeData(16).CreatureId` | 18 | unsigned |
 | `TypeData(17)` | | when `UnitType` is 17 |
-| `TypeData(17).Unknown0` | 18 | unsigned |
-| `TypeData(17).Unknown1` | 2 | unsigned |
-| `TypeData(17).Unknown2` | 14 | unsigned |
+| `TypeData(17).CreatureId` | 18 | unsigned |
+| `TypeData(17).WarplotTier` | 2 | unsigned |
+| `TypeData(17).WarplotPlugInfoId` | 14 | unsigned |
 | `TypeData(18)` | | when `UnitType` is 18 |
-| `TypeData(18).Unknown0` | 18 | unsigned |
+| `TypeData(18).CreatureId` | 18 | unsigned |
 | `TypeData(18).Unknown1` | 32 | unsigned |
 | `TypeData(18).Unknown2` | 32 | unsigned |
 | `TypeData(18).Unknown3` | 4 | unsigned |
 | `TypeData(19)` | | when `UnitType` is 19 |
-| `TypeData(19).Unknown0` | 18 | unsigned |
+| `TypeData(19).CreatureId` | 18 | unsigned |
 | `TypeData(20)` | | when `UnitType` is 20 |
 | `TypeData(20).CharacterId` | 64 | unsigned |
 | `TypeData(20).RealmId` | 14 | unsigned |
@@ -193,48 +193,55 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `TypeData(23).ModelValues[]` | 32 | float |
 | `TypeData(23).TitleId` | 14 | unsigned |
 | `TypeData(24)` | | when `UnitType` is 24 |
-| `TypeData(24).Unknown0` | 18 | unsigned |
-| `TypeData(24).Unknown1` | 32 | unsigned |
+| `TypeData(24).CreatureId` | 18 | unsigned |
+| `TypeData(24).OwnerUnitId` | 32 | unsigned |
 | `TypeData(24).Unknown2` | 15 | unsigned |
 | `TypeData(24).Unknown3` | varies | wide string |
 | `TypeData(25)` | | when `UnitType` is 25 |
-| `TypeData(25).Unknown0` | 18 | unsigned |
-| `TypeData(25).Unknown1` | 32 | unsigned |
+| `TypeData(25).CreatureId` | 18 | unsigned |
+| `TypeData(25).OwnerUnitId` | 32 | unsigned |
 | `TypeData(25).Unknown2` | 15 | unsigned |
 | `TypeData(26)` | | when `UnitType` is 26 |
 | `TypeData(26).Unknown0` | 1 | unsigned |
 | `TypeData(27)` | | when `UnitType` is 27 |
-| `TypeData(27).Unknown0` | 18 | unsigned |
+| `TypeData(27).CreatureId` | 18 | unsigned |
 | `TypeData(27).Unknown1` | 32 | unsigned |
 | `TypeData(27).Unknown2` | varies | wide string |
 | `TypeData(28)` | | when `UnitType` is 28 |
 | `TypeData(28).Unknown0` | 1 | unsigned |
 | `TypeData(29)` | | when `UnitType` is 29 |
-| `TypeData(29).Unknown0` | 18 | unsigned |
+| `TypeData(29).CreatureId` | 18 | unsigned |
 | `TypeData(29).Unknown1` | 32 | unsigned |
 | `TypeData(30)` | | when `UnitType` is 30 |
-| `TypeData(30).Unknown0` | 18 | unsigned |
+| `TypeData(30).CreatureId` | 18 | unsigned |
 | `TypeData(31)` | | when `UnitType` is 31 |
-| `TypeData(31).Unknown0` | 18 | unsigned |
+| `TypeData(31).CreatureId` | 18 | unsigned |
 | `TypeData(31).Unknown1` | 32 | unsigned |
 | `TypeData(31).Unknown2` | 32 | unsigned |
 | `TypeData(32)` | | when `UnitType` is 32 |
-| `TypeData(32).Unknown0` | 18 | unsigned |
+| `TypeData(32).CreatureId` | 18 | unsigned |
 | `TypeData(32).Unknown1` | 8 | unsigned |
 | `TypeData(33)` | | when `UnitType` is 33 |
-| `TypeData(33).Unknown0` | 18 | unsigned |
+| `TypeData(33).CreatureId` | 18 | unsigned |
 | `TypeData(34)` | | when `UnitType` is 34 |
-| `TypeData(34).Unknown0` | 18 | unsigned |
+| `TypeData(34).CreatureId` | 18 | unsigned |
 | `TypeData(34).Unknown1` | 14 | unsigned |
 | `TypeData(35)` | | when `UnitType` is 35 |
-| `TypeData(35).Unknown0` | 18 | unsigned |
+| `TypeData(35).CreatureId` | 18 | unsigned |
 | `TypeData(35).Unknown1` | 14 | unsigned |
 | `TypeData(36)` | | when `UnitType` is 36 |
-| `TypeData(36).Unknown0` | 18 | unsigned |
+| `TypeData(36).CreatureId` | 18 | unsigned |
 | `TypeData(36).Unknown1 count` | 16 | unsigned |
 | `TypeData(36).Unknown1` | | array, counted by `TypeData(36).Unknown1 count` |
 | `TypeData(36).Unknown1[].Unknown0` | 32 | unsigned |
-| `Unknown3` | 8 | unsigned |
+| `Unknown3Bit0` | 1 | unsigned |
+| `Unknown3Bit1` | 1 | unsigned |
+| `IsVendor` | 1 | unsigned |
+| `Unknown3Bit3` | 1 | unsigned |
+| `Unknown3Bit4` | 1 | unsigned |
+| `Unknown3Bit5` | 1 | unsigned |
+| `Unknown3Bit6` | 1 | unsigned |
+| `Unknown3Bit7` | 1 | unsigned |
 | `Stats count` | 5 | unsigned |
 | `Stats` | | array, counted by `Stats count` |
 | `Stats[].Unknown0` | 5 | unsigned |
@@ -247,20 +254,20 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Stats[].Unknown2(2)` | | when `Stats[].Unknown1` is 2 |
 | `Stats[].Unknown2(2).Unknown0` | 32 | unsigned |
 | `Stats[].Unknown2(2).Unknown1` | 32 | unsigned |
-| `Unknown5` | 32 | unsigned |
+| `SenderTime` | 32 | unsigned |
 | `Commands count` | 5 | unsigned |
 | `Commands` | | array, counted by `Commands count` |
 | `Commands[].Unknown0` | 5 | unsigned; selects `Commands[].Unknown1` |
 | `Commands[].Unknown1` | | union, selected by `Commands[].Unknown0` |
 | `Commands[].Unknown1(0)` | | when `Commands[].Unknown0` is 0 |
-| `Commands[].Unknown1(0).Unknown0` | 32 | unsigned |
+| `Commands[].Unknown1(0).Time` | 32 | unsigned |
 | `Commands[].Unknown1(1)` | | when `Commands[].Unknown0` is 1 |
-| `Commands[].Unknown1(1).Unknown0` | 32 | unsigned |
+| `Commands[].Unknown1(1).PlatformUnitId` | 32 | unsigned |
 | `Commands[].Unknown1(2)` | | when `Commands[].Unknown0` is 2 |
-| `Commands[].Unknown1(2).Unknown0.X` | 32 | float |
-| `Commands[].Unknown1(2).Unknown0.Y` | 32 | float |
-| `Commands[].Unknown1(2).Unknown0.Z` | 32 | float |
-| `Commands[].Unknown1(2).Unknown1` | 1 | unsigned |
+| `Commands[].Unknown1(2).Position.X` | 32 | float |
+| `Commands[].Unknown1(2).Position.Y` | 32 | float |
+| `Commands[].Unknown1(2).Position.Z` | 32 | float |
+| `Commands[].Unknown1(2).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(3)` | | when `Commands[].Unknown0` is 3 |
 | `Commands[].Unknown1(3).Unknown0` | 10 | unsigned; counts `Commands[].Unknown1(3).Unknown1`, `Commands[].Unknown1(3).Unknown2` |
 | `Commands[].Unknown1(3).Unknown1` | | array, counted by `Commands[].Unknown1(3).Unknown0` |
@@ -323,10 +330,10 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Commands[].Unknown1(7).Unknown4` | 32 | unsigned |
 | `Commands[].Unknown1(7).Unknown5` | 1 | unsigned |
 | `Commands[].Unknown1(8)` | | when `Commands[].Unknown0` is 8 |
-| `Commands[].Unknown1(8).Unknown0.X` | 16 | packed float |
-| `Commands[].Unknown1(8).Unknown0.Y` | 16 | packed float |
-| `Commands[].Unknown1(8).Unknown0.Z` | 16 | packed float |
-| `Commands[].Unknown1(8).Unknown1` | 1 | unsigned |
+| `Commands[].Unknown1(8).Velocity.X` | 16 | packed float |
+| `Commands[].Unknown1(8).Velocity.Y` | 16 | packed float |
+| `Commands[].Unknown1(8).Velocity.Z` | 16 | packed float |
+| `Commands[].Unknown1(8).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(9)` | | when `Commands[].Unknown0` is 9 |
 | `Commands[].Unknown1(9).Unknown0` | 10 | unsigned; counts `Commands[].Unknown1(9).Unknown1`, `Commands[].Unknown1(9).Unknown2` |
 | `Commands[].Unknown1(9).Unknown1` | | array, counted by `Commands[].Unknown1(9).Unknown0` |
@@ -341,10 +348,10 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Commands[].Unknown1(10)` | | when `Commands[].Unknown0` is 10 |
 | `Commands[].Unknown1(10).Unknown0` | 1 | unsigned |
 | `Commands[].Unknown1(11)` | | when `Commands[].Unknown0` is 11 |
-| `Commands[].Unknown1(11).Unknown0.X` | 16 | packed float |
-| `Commands[].Unknown1(11).Unknown0.Y` | 16 | packed float |
-| `Commands[].Unknown1(11).Unknown0.Z` | 16 | packed float |
-| `Commands[].Unknown1(11).Unknown1` | 1 | unsigned |
+| `Commands[].Unknown1(11).CommandedVelocity.X` | 16 | packed float |
+| `Commands[].Unknown1(11).CommandedVelocity.Y` | 16 | packed float |
+| `Commands[].Unknown1(11).CommandedVelocity.Z` | 16 | packed float |
+| `Commands[].Unknown1(11).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(12)` | | when `Commands[].Unknown0` is 12 |
 | `Commands[].Unknown1(12).Unknown0` | 10 | unsigned; counts `Commands[].Unknown1(12).Unknown1`, `Commands[].Unknown1(12).Unknown2` |
 | `Commands[].Unknown1(12).Unknown1` | | array, counted by `Commands[].Unknown1(12).Unknown0` |
@@ -359,10 +366,10 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Commands[].Unknown1(13)` | | when `Commands[].Unknown0` is 13 |
 | `Commands[].Unknown1(13).Unknown0` | 1 | unsigned |
 | `Commands[].Unknown1(14)` | | when `Commands[].Unknown0` is 14 |
-| `Commands[].Unknown1(14).Unknown0.X` | 32 | float |
-| `Commands[].Unknown1(14).Unknown0.Y` | 32 | float |
-| `Commands[].Unknown1(14).Unknown0.Z` | 32 | float |
-| `Commands[].Unknown1(14).Unknown1` | 1 | unsigned |
+| `Commands[].Unknown1(14).Rotation.X` | 32 | float |
+| `Commands[].Unknown1(14).Rotation.Y` | 32 | float |
+| `Commands[].Unknown1(14).Rotation.Z` | 32 | float |
+| `Commands[].Unknown1(14).Blend` | 1 | unsigned |
 | `Commands[].Unknown1(15)` | | when `Commands[].Unknown0` is 15 |
 | `Commands[].Unknown1(15).Unknown0` | 10 | unsigned; counts `Commands[].Unknown1(15).Unknown1`, `Commands[].Unknown1(15).Unknown2` |
 | `Commands[].Unknown1(15).Unknown1` | | array, counted by `Commands[].Unknown1(15).Unknown0` |
@@ -425,7 +432,7 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Commands[].Unknown1(23).Unknown4` | 32 | unsigned |
 | `Commands[].Unknown1(23).Unknown5` | 1 | unsigned |
 | `Commands[].Unknown1(24)` | | when `Commands[].Unknown0` is 24 |
-| `Commands[].Unknown1(24).Unknown0` | 32 | unsigned |
+| `Commands[].Unknown1(24).State` | 32 | unsigned |
 | `Commands[].Unknown1(25)` | | when `Commands[].Unknown0` is 25 |
 | `Commands[].Unknown1(25).Unknown0` | 8 | unsigned; counts `Commands[].Unknown1(25).Unknown1`, `Commands[].Unknown1(25).Unknown2` |
 | `Commands[].Unknown1(25).Unknown1` | | array, counted by `Commands[].Unknown1(25).Unknown0` |
@@ -436,7 +443,7 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `Commands[].Unknown1(26)` | | when `Commands[].Unknown0` is 26 |
 | `Commands[].Unknown1(26).Unknown0` | 1 | unsigned |
 | `Commands[].Unknown1(27)` | | when `Commands[].Unknown0` is 27 |
-| `Commands[].Unknown1(27).Unknown0` | 32 | unsigned |
+| `Commands[].Unknown1(27).Mode` | 32 | unsigned |
 | `Commands[].Unknown1(28)` | | when `Commands[].Unknown0` is 28 |
 | `Commands[].Unknown1(28).Unknown0` | 8 | unsigned; counts `Commands[].Unknown1(28).Unknown1`, `Commands[].Unknown1(28).Unknown2` |
 | `Commands[].Unknown1(28).Unknown1` | | array, counted by `Commands[].Unknown1(28).Unknown0` |
@@ -529,13 +536,13 @@ Creates a unit in the client's world under an id the client then knows it by: it
 | `BaseFactionId` | 14 | unsigned |
 | `TaggedByUnitId` | 32 | unsigned |
 | `TaggedByGroupId` | 64 | unsigned |
-| `Unknown15` | | the fields below |
-| `Unknown15.Unknown0` | 2 | unsigned; selects `Unknown15.Unknown1` |
-| `Unknown15.Unknown1` | | union, selected by `Unknown15.Unknown0` |
-| `Unknown15.Unknown1(0)` | | when `Unknown15.Unknown0` is 0 |
-| `Unknown15.Unknown1(0).Unknown0` | 1 | unsigned |
-| `Unknown15.Unknown1(1)` | | when `Unknown15.Unknown0` is 1 |
-| `Unknown15.Unknown1(1).Unknown0` | 17 | unsigned |
+| `VendorPrerequisite` | | the fields below |
+| `VendorPrerequisite.Unknown0` | 2 | unsigned; selects `VendorPrerequisite.Unknown1` |
+| `VendorPrerequisite.Unknown1` | | union, selected by `VendorPrerequisite.Unknown0` |
+| `VendorPrerequisite.Unknown1(0)` | | when `VendorPrerequisite.Unknown0` is 0 |
+| `VendorPrerequisite.Unknown1(0).Unknown0` | 1 | unsigned |
+| `VendorPrerequisite.Unknown1(1)` | | when `VendorPrerequisite.Unknown0` is 1 |
+| `VendorPrerequisite.Unknown1(1).PrerequisiteId` | 17 | unsigned |
 | `Unknown16` | | the fields below |
 | `Unknown16.Unknown0` | 2 | unsigned; selects `Unknown16.Unknown1` |
 | `Unknown16.Unknown1` | | union, selected by `Unknown16.Unknown0` |
