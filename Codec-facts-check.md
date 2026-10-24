@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev f4331e1](https://img.shields.io/badge/dev-f4331e1-6e7781)](https://github.com/NexusTomorrow/server/commit/f4331e1) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40055382745)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 29c1fb1](https://img.shields.io/badge/dev-29c1fb1-6e7781)](https://github.com/NexusTomorrow/server/commit/29c1fb1) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40055972591)
 
 The client facts table and the check that holds every declaration to it: the table's format, how two layouts are compared, how a disagreement is pinned, and where the check stands. Why the codec is checked this way is on [Codec](Codec).
 
@@ -41,11 +41,11 @@ Every declared message's full tree is compared with the client's, node by node. 
 
 ### The split gate
 
-**A message at `Fields` may not split a value the client reads whole.** The check fails a verified declaration that draws one client field as several unless the split is listed as settled, and the list starts empty. One declared field over several the client reads doesn't trip it. It can't see a split past the first node of a sequence that doesn't line up, which is a reported disagreement anyway, on a side with no client tree, or in an arm only one side has.
+**A message at `Fields`, or one whose layout is confirmed, may not split a value the client reads whole.** The check fails such a declaration that draws one client field as several unless the split is listed as settled. Two are: in two arms of `UnitMovement` (`0x0638`), each element of a packed vector list is one 48-bit field to the client, which holds three packed floats, and the declaration holds it as those three 16-bit floats. One declared field over several the client reads doesn't trip it. It can't see a split past the first node of a sequence that doesn't line up, which is a reported disagreement anyway, on a side with no client tree, or in an arm only one side has.
 
 ### A confirmed layout
 
-**A message marked `[LayoutConfirmed]` agrees with the client facts on every side it travels,** field for field, with no split of one field into several and no pinned disagreement on it, and the facts give a layout for each of those sides. The marker check fails otherwise, so a confirmed layout can't drift from the table. The marked messages read "layout confirmed" in the Mark column on [Messages](Messages).
+**A message marked `[LayoutConfirmed]` agrees with the client facts on every side it travels,** field for field, with no split of one field into several but a settled one, and no pinned disagreement on it, and the facts give a layout for each of those sides. The marker check fails otherwise, so a confirmed layout can't drift from the table. The marked messages read "layout confirmed" in the Mark column on [Messages](Messages).
 
 ### What's compared, and what isn't
 
@@ -67,7 +67,7 @@ Each run reports the check on its own lines. In the CI run in the header badge:
 | Line | Reads |
 |---|---|
 | **The facts check** | "1119 declared messages: 1103 agree with the client facts; 19 disagreements pinned." |
-| **The split gate** | "478 messages at fields; 0 splits settled." |
+| **The split gate** | "478 messages at fields; 2 splits settled." |
 
 Most pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked.
 
