@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 8f8d588](https://img.shields.io/badge/dev-8f8d588-6e7781)](https://github.com/NexusTomorrow/server/commit/8f8d588)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 1ac55c2](https://img.shields.io/badge/dev-1ac55c2-6e7781)](https://github.com/NexusTomorrow/server/commit/1ac55c2)
 
 Every message in the Group area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `8f8d588` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `1ac55c2` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -77,7 +77,7 @@ Adds a member to one of the player's groups.
 | `Member.Info.Unknown32` | | array, counted by `Member.Info.Unknown32 count` |
 | `Member.Info.Unknown32[].Unknown0` | 15 | unsigned |
 | `Member.Info.Unknown32[].Unknown1` | 16 | unsigned |
-| `Member.Order` | 32 | unsigned |
+| `Member.Unknown3` | 32 | unsigned |
 
 For its current group the client raises Group_Add with the member's name.
 
@@ -209,7 +209,7 @@ Tells the player that someone asks to join the group.
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `RequestId` | 64 | unsigned |
+| `Unknown0` | 64 | unsigned |
 | `Requester` | | the fields below |
 | `Requester.Id` | | the fields below |
 | `Requester.Id.RealmId` | 14 | unsigned |
@@ -268,7 +268,7 @@ Tells the player that someone asks to join the group.
 | `Requester.Info.Unknown32` | | array, counted by `Requester.Info.Unknown32 count` |
 | `Requester.Info.Unknown32[].Unknown0` | 15 | unsigned |
 | `Requester.Info.Unknown32[].Unknown1` | 16 | unsigned |
-| `Requester.Order` | 32 | unsigned |
+| `Requester.Unknown3` | 32 | unsigned |
 
 The client keeps it as the pending request, which `GroupRequestAnswer` answers, and raises Group_JoinRequest with the requester's name.
 
@@ -350,7 +350,7 @@ The client keeps it as the pending request, which `GroupRequestAnswer` answers, 
 | `Unknown1.Unknown8[].Info.Unknown32` | | array, counted by `Unknown1.Unknown8[].Info.Unknown32 count` |
 | `Unknown1.Unknown8[].Info.Unknown32[].Unknown0` | 15 | unsigned |
 | `Unknown1.Unknown8[].Info.Unknown32[].Unknown1` | 16 | unsigned |
-| `Unknown1.Unknown8[].Order` | 32 | unsigned |
+| `Unknown1.Unknown8[].Unknown3` | 32 | unsigned |
 | `Unknown1.Unknown9` | | the fields below |
 | `Unknown1.Unknown9.RealmId` | 14 | unsigned |
 | `Unknown1.Unknown9.Id` | 64 | unsigned |
@@ -451,18 +451,18 @@ Sets the order of a group's members.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0438` | to client | fields | |
+| `0x0438` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `GroupId` | 64 | unsigned | The group, by id. |
-| `Unknown1` | 32 | unsigned | The client gives this value no meaning. |
-| `MemberCount` | 32 | unsigned; counts `MemberIds`, `Orders` | How many members the two lists hold. |
-| `MemberIds` | | array, counted by `MemberCount` | The members, by id. |
-| `MemberIds[].RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `MemberIds[].Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `Orders` | | array, counted by `MemberCount` | Each member's order, in the same position; GroupLib.GetGroupMember reports it plus one as nOrder. |
-| `Orders[]` | 32 | unsigned | |
+| Field | Bits | Encoding |
+|---|---|---|
+| `GroupId` | 64 | unsigned |
+| `Unknown1` | 32 | unsigned |
+| `MemberCount` | 32 | unsigned; counts `MemberIds`, `Unknown4` |
+| `MemberIds` | | array, counted by `MemberCount` |
+| `MemberIds[].RealmId` | 14 | unsigned |
+| `MemberIds[].Id` | 64 | unsigned |
+| `Unknown4` | | array, counted by `MemberCount` |
+| `Unknown4[]` | 32 | unsigned |
 
 For its current group the client then raises Group_MemberOrderChanged.
 
@@ -567,7 +567,7 @@ Tells the player that a group member asks for another player to be invited.
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `RequestId` | 64 | unsigned |
+| `Unknown0` | 64 | unsigned |
 | `Unknown1` | | the fields below |
 | `Unknown1.RealmId` | 14 | unsigned |
 | `Unknown1.Id` | 64 | unsigned |
@@ -678,14 +678,14 @@ Updates a group member's level, vitals and path.
 | `HealthMax` | 16 | packed float |
 | `Shield` | 16 | packed float |
 | `ShieldMax` | 16 | packed float |
-| `InterruptArmor` | 16 | packed float |
-| `InterruptArmorMax` | 16 | packed float |
+| `Unknown11` | 16 | packed float |
+| `Unknown12` | 16 | packed float |
 | `Absorption` | 16 | packed float |
 | `AbsorptionMax` | 16 | packed float |
 | `Mana` | 16 | packed float |
 | `ManaMax` | 16 | packed float |
 | `HealingAbsorb` | 16 | packed float |
-| `HealingAbsorbMax` | 16 | packed float |
+| `Unknown18` | 16 | packed float |
 | `Unknown19` | 32 | unsigned |
 | `Unknown20` | 32 | unsigned |
 | `PathType` | 3 | unsigned |
@@ -1006,14 +1006,14 @@ Answers a request to join the group: the request GroupLib.AcceptRequest and Grou
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0453` | to server | fields | |
+| `0x0453` | to server | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `RequestId` | 64 | unsigned | The request's id, as the request gave it. |
-| `Accepted` | 1 | unsigned | True from GroupLib.AcceptRequest, false from GroupLib.DenyRequest. |
-| `RequesterName` | varies | wide string | The name the request carried: the player asking to join, or the player referred. |
-| `IsJoinRequest` | 1 | unsigned | True when it answers a `GroupJoinRequest`, false when it answers a `GroupReferral`. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `Unknown0` | 64 | unsigned |
+| `Accepted` | 1 | unsigned |
+| `RequesterName` | varies | wide string |
+| `IsJoinRequest` | 1 | unsigned |
 
 It answers the pending request the client keeps from the last `GroupJoinRequest` or `GroupReferral`, whose other fields it sends back unchanged.
 

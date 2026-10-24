@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 4211482](https://img.shields.io/badge/dev-4211482-6e7781)](https://github.com/NexusTomorrow/server/commit/4211482) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40063539459)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 1ac55c2](https://img.shields.io/badge/dev-1ac55c2-6e7781)](https://github.com/NexusTomorrow/server/commit/1ac55c2) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40067297738)
 
 The limits the gateway holds at its ports, and what it logs. Each limit's setting is on [Host settings](Host-settings#gateway), and a message's own rate limit is on [Gateway gate](Gateway-gate#the-rate-limit).
 

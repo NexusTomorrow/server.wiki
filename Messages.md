@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 8f8d588](https://img.shields.io/badge/dev-8f8d588-6e7781)](https://github.com/NexusTomorrow/server/commit/8f8d588)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 1ac55c2](https://img.shields.io/badge/dev-1ac55c2-6e7781)](https://github.com/NexusTomorrow/server/commit/1ac55c2)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `8f8d588` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `1ac55c2` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -129,7 +129,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0113` | [Server0113](Messages-PublicEvent#0x0113-server0113) | to client | unverified | | [PublicEvent](Messages-PublicEvent) |
 | `0x0114` | [Server0114](Messages-Pvp#0x0114-server0114) | to client | unverified | | [Pvp](Messages-Pvp) |
 | `0x0116` | [DeletedCharacterList](Messages-Pregame#0x0116-deletedcharacterlist) | to client | fields | | [Pregame](Messages-Pregame) |
-| `0x0117` | [CharacterList](Messages-Pregame#0x0117-characterlist) | to client | fields | | [Pregame](Messages-Pregame) |
+| `0x0117` | [CharacterList](Messages-Pregame#0x0117-characterlist) | to client | purpose | | [Pregame](Messages-Pregame) |
 | `0x011B` | [Client011B](Messages-Unsettled#0x011b-client011b) | to server | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x011C` | [Server011C](Messages-Loot#0x011c-server011c) | to client | unverified | | [Loot](Messages-Loot) |
 | `0x011D` | [Client011D](Messages-Unsettled#0x011d-client011d) | to server | unverified | dormant | [Unsettled](Messages-Unsettled) |
@@ -506,7 +506,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0432` | [GroupMarkUnit](Messages-Entity#0x0432-groupmarkunit) | to server | fields | | [Entity](Messages-Entity) |
 | `0x0436` | [GroupMemberMatchingPenalties](Messages-MatchingGame#0x0436-groupmembermatchingpenalties) | to client | fields | | [MatchingGame](Messages-MatchingGame) |
 | `0x0437` | [GroupMemberFlagsChanged](Messages-Group#0x0437-groupmemberflagschanged) | to client | fields | | [Group](Messages-Group) |
-| `0x0438` | [GroupMemberOrderChanged](Messages-Group#0x0438-groupmemberorderchanged) | to client | fields | | [Group](Messages-Group) |
+| `0x0438` | [GroupMemberOrderChanged](Messages-Group#0x0438-groupmemberorderchanged) | to client | purpose | | [Group](Messages-Group) |
 | `0x0439` | [GroupCloseMentoringRangeWarning](Messages-Group#0x0439-groupclosementoringrangewarning) | to server | fields | | [Group](Messages-Group) |
 | `0x043A` | [GroupMentoringRangeWarning](Messages-Group#0x043a-groupmentoringrangewarning) | to client | fields | | [Group](Messages-Group) |
 | `0x043B` | [GroupCancelMentoring](Messages-Group#0x043b-groupcancelmentoring) | to server | fields | | [Group](Messages-Group) |
@@ -519,7 +519,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x044C` | [GroupReadyCheck](Messages-Group#0x044c-groupreadycheck) | to client | fields | | [Group](Messages-Group) |
 | `0x044F` | [GroupReferral](Messages-Group#0x044f-groupreferral) | to client | purpose | | [Group](Messages-Group) |
 | `0x0450` | [GroupRemove](Messages-Group#0x0450-groupremove) | to client | fields | | [Group](Messages-Group) |
-| `0x0453` | [GroupRequestAnswer](Messages-Group#0x0453-grouprequestanswer) | to server | fields | | [Group](Messages-Group) |
+| `0x0453` | [GroupRequestAnswer](Messages-Group#0x0453-grouprequestanswer) | to server | purpose | | [Group](Messages-Group) |
 | `0x0456` | [GroupRequestResult](Messages-Group#0x0456-grouprequestresult) | to client | fields | | [Group](Messages-Group) |
 | `0x0459` | [Client0459](Messages-Unsettled#0x0459-client0459) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x045A` | [Server045A](Messages-Unsettled#0x045a-server045a) | to client | unverified | | [Unsettled](Messages-Unsettled) |
@@ -1152,7 +1152,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Friendship](Messages-Friendship) | 47 | 41 |
 | [GalacticArchive](Messages-GalacticArchive) | 5 | 0 |
 | [GenericUnlock](Messages-GenericUnlock) | 10 | 0 |
-| [Group](Messages-Group) | 45 | 33 |
+| [Group](Messages-Group) | 45 | 31 |
 | [Guild](Messages-Guild) | 59 | 49 |
 | [Hazard](Messages-Hazard) | 3 | 0 |
 | [Housing](Messages-Housing) | 47 | 15 |
@@ -1170,7 +1170,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Option](Messages-Option) | 7 | 0 |
 | [Pet](Messages-Pet) | 12 | 10 |
 | [PlayerPath](Messages-PlayerPath) | 59 | 44 |
-| [Pregame](Messages-Pregame) | 43 | 41 |
+| [Pregame](Messages-Pregame) | 43 | 40 |
 | [Progression](Messages-Progression) | 2 | 0 |
 | [PublicEvent](Messages-PublicEvent) | 27 | 0 |
 | [Pvp](Messages-Pvp) | 24 | 0 |

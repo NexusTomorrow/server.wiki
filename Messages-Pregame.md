@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 8f8d588](https://img.shields.io/badge/dev-8f8d588-6e7781)](https://github.com/NexusTomorrow/server/commit/8f8d588)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 1ac55c2](https://img.shields.io/badge/dev-1ac55c2-6e7781)](https://github.com/NexusTomorrow/server/commit/1ac55c2)
 
 Every message in the Pregame area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `8f8d588` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `1ac55c2` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Dormant**: the 16042 client never acts on the message. It never sends the message and does nothing with it when it arrives, so the server never sends or handles it either.
 
@@ -144,69 +144,69 @@ The account's characters and its character creation options, the answer to `Char
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0117` | to client | fields | |
+| `0x0117` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `ServerTime` | 64 | unsigned | The server's clock, as a Windows file time. The client keeps its difference from its own clock. |
-| `Characters count` | 32 | unsigned | |
-| `Characters` | | array, counted by `Characters count` | The account's characters. |
-| `Characters[].CharacterId` | 64 | unsigned | The character's id, which the client sends back to select, delete or rename it. |
-| `Characters[].Name` | varies | wide string | The character's name. |
-| `Characters[].GenderId` | 2 | unsigned | The character's gender id. |
-| `Characters[].RaceId` | 5 | unsigned | The character's race id. |
-| `Characters[].ClassId` | 5 | unsigned | The character's class id. |
-| `Characters[].FactionId` | 32 | unsigned | The character's faction id. |
-| `Characters[].Level` | 32 | unsigned | The character's level. |
-| `Characters[].PlainItems count` | 32 | unsigned | |
-| `Characters[].PlainItems` | | array, counted by `Characters[].PlainItems count` | Items that set a slot's look only: the client reads each item's slot and display id here, and neither colour field. |
-| `Characters[].PlainItems[].Slot` | 7 | unsigned | The item slot, 0 to 71. |
-| `Characters[].PlainItems[].DisplayId` | 15 | unsigned | The look to show in the slot, as an id in the ItemDisplay table. |
-| `Characters[].PlainItems[].ColorSetId` | 14 | unsigned | A colour set, as an id in the ItemColorSet table. |
-| `Characters[].PlainItems[].Color` | 32 | unsigned | The slot's colour: a top bit and three 10-bit channels below it. In the character list, 0 takes the whole colour from `ColorSetId`'s set and any other value is used as sent. On a unit, a colour with the top bit clear takes the whole colour from the set, or 0 when there is no set; with the top bit set, each channel left at 0 takes the set's when `ColorSetId` is not 0. |
-| `Characters[].ColoredItems count` | 32 | unsigned | |
-| `Characters[].ColoredItems` | | array, counted by `Characters[].ColoredItems count` | Items that set a slot's look and colour, applied after `PlainItems` and over it for the same slot. |
-| `Characters[].ColoredItems[].Slot` | 7 | unsigned | The item slot, 0 to 71. |
-| `Characters[].ColoredItems[].DisplayId` | 15 | unsigned | The look to show in the slot, as an id in the ItemDisplay table. |
-| `Characters[].ColoredItems[].ColorSetId` | 14 | unsigned | A colour set, as an id in the ItemColorSet table. |
-| `Characters[].ColoredItems[].Color` | 32 | unsigned | The slot's colour: a top bit and three 10-bit channels below it. In the character list, 0 takes the whole colour from `ColorSetId`'s set and any other value is used as sent. On a unit, a colour with the top bit clear takes the whole colour from the set, or 0 when there is no set; with the top bit set, each channel left at 0 takes the set's when `ColorSetId` is not 0. |
-| `Characters[].WorldId` | 15 | unsigned | The world the character is in. |
-| `Characters[].ZoneId` | 15 | unsigned | A zone id the client uses, with `WorldId` and `Position`, to pick the zone whose name it hands to its interface. |
-| `Characters[].Unknown11` | 14 | unsigned | The client gives this value no meaning. |
-| `Characters[].Position.X` | 32 | float | A point the client uses, x and z only, with `WorldId` and `ZoneId`, to pick the zone whose name it hands to its interface. |
-| `Characters[].Position.Y` | 32 | float | |
-| `Characters[].Position.Z` | 32 | float | |
-| `Characters[].Unknown13` | 32 | float | The client gives this value no meaning. |
-| `Characters[].Unknown14` | 32 | float | The client gives this value no meaning. |
-| `Characters[].PathId` | 3 | unsigned | The character's path id. |
-| `Characters[].Disabled` | 1 | unsigned | Whether the character is disabled; `CharacterDisabled` updates it. |
-| `Characters[].RequiresRename` | 1 | unsigned | Whether the character must be renamed; a successful rename clears it. |
-| `Characters[].CostumeMask` | 32 | unsigned | Which costume entries the character shows: bit i set shows entry i of `CostumeItems`, clear empties its slot. Entries 0 to 5 are item slots 1 to 6 and entry 6 is slot 20. |
-| `Characters[].CostumeCount` | 4 | unsigned; counts `Characters[].CostumeItems`, `Characters[].CostumeColors` | How many costume entries follow; the client uses at most seven. |
-| `Characters[].CostumeItems` | | array, counted by `Characters[].CostumeCount` | The costume's items, one per entry, as ids in the Item2 table. |
-| `Characters[].CostumeItems[]` | 32 | unsigned | |
-| `Characters[].CostumeColors` | | array, counted by `Characters[].CostumeCount` | A colour per costume entry, laid over its item's own colour. |
-| `Characters[].CostumeColors[]` | 32 | unsigned | |
-| `Characters[].Bones count` | 32 | unsigned | |
-| `Characters[].Bones` | | array, counted by `Characters[].Bones count` | Values the client applies to the character's model. |
-| `Characters[].Bones[]` | 32 | float | |
-| `Characters[].LastLoggedOutDays` | 32 | float | Days relative to when the list arrives, negative in the past; 0 hands nothing over. The client hands it to its interface as the character's last logout, and the interface first selects the character with the largest value. |
-| `OfferedCreationIds count` | 32 | unsigned | |
-| `OfferedCreationIds` | | array, counted by `OfferedCreationIds count` | Character creation options to add to those the client considers, as ids in the CharacterCreation table. |
-| `OfferedCreationIds[]` | 32 | unsigned | |
-| `WithheldCreationIds count` | 32 | unsigned | |
-| `WithheldCreationIds` | | array, counted by `WithheldCreationIds count` | Character creation options to withhold, as ids in the CharacterCreation table. |
-| `WithheldCreationIds[]` | 32 | unsigned | |
-| `RealmId` | 14 | unsigned | A realm id; the client takes it as its current realm when a character is selected. |
-| `Removal` | | the fields below | A listed character, by its realm and its id as in `Characters`, that the client hands to its interface with `RemovalTime`, when both parts are not 0 and the character is listed. |
-| `Removal.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `Removal.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `RemovalTime` | 32 | unsigned | Milliseconds left before the character in `Removal` is removed. |
-| `Reservations` | 32 | unsigned | The number of character reservations, which the client hands to its interface. |
-| `Unknown8` | 32 | unsigned | The client gives this value no meaning. It hands it to its interface with the list. |
-| `Unknown9` | 32 | unsigned | The client gives this value no meaning. |
-| `FactionRestriction` | 14 | unsigned | The faction the interface shows the account locked to: 166 Dominion, 167 Exile, 0 none. The client hands it to its interface, which applies it only on a realm that keeps characters to one faction. |
-| `FreeLevel50` | 1 | unsigned | Whether the account may create characters at level 50 for free: it gates the interface's count of those and lets character creation skip an entitlement check for one type of creation option. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `ServerTime` | 64 | unsigned |
+| `Characters count` | 32 | unsigned |
+| `Characters` | | array, counted by `Characters count` |
+| `Characters[].CharacterId` | 64 | unsigned |
+| `Characters[].Name` | varies | wide string |
+| `Characters[].GenderId` | 2 | unsigned |
+| `Characters[].RaceId` | 5 | unsigned |
+| `Characters[].ClassId` | 5 | unsigned |
+| `Characters[].FactionId` | 32 | unsigned |
+| `Characters[].Level` | 32 | unsigned |
+| `Characters[].PlainItems count` | 32 | unsigned |
+| `Characters[].PlainItems` | | array, counted by `Characters[].PlainItems count` |
+| `Characters[].PlainItems[].Slot` | 7 | unsigned |
+| `Characters[].PlainItems[].DisplayId` | 15 | unsigned |
+| `Characters[].PlainItems[].ColorSetId` | 14 | unsigned |
+| `Characters[].PlainItems[].Color` | 32 | unsigned |
+| `Characters[].ColoredItems count` | 32 | unsigned |
+| `Characters[].ColoredItems` | | array, counted by `Characters[].ColoredItems count` |
+| `Characters[].ColoredItems[].Slot` | 7 | unsigned |
+| `Characters[].ColoredItems[].DisplayId` | 15 | unsigned |
+| `Characters[].ColoredItems[].ColorSetId` | 14 | unsigned |
+| `Characters[].ColoredItems[].Color` | 32 | unsigned |
+| `Characters[].WorldId` | 15 | unsigned |
+| `Characters[].ZoneId` | 15 | unsigned |
+| `Characters[].Unknown11` | 14 | unsigned |
+| `Characters[].Position.X` | 32 | float |
+| `Characters[].Position.Y` | 32 | float |
+| `Characters[].Position.Z` | 32 | float |
+| `Characters[].Unknown13` | 32 | float |
+| `Characters[].Unknown14` | 32 | float |
+| `Characters[].PathId` | 3 | unsigned |
+| `Characters[].Disabled` | 1 | unsigned |
+| `Characters[].RequiresRename` | 1 | unsigned |
+| `Characters[].CostumeMask` | 32 | unsigned |
+| `Characters[].CostumeCount` | 4 | unsigned; counts `Characters[].CostumeItems`, `Characters[].CostumeColors` |
+| `Characters[].CostumeItems` | | array, counted by `Characters[].CostumeCount` |
+| `Characters[].CostumeItems[]` | 32 | unsigned |
+| `Characters[].CostumeColors` | | array, counted by `Characters[].CostumeCount` |
+| `Characters[].CostumeColors[]` | 32 | unsigned |
+| `Characters[].Bones count` | 32 | unsigned |
+| `Characters[].Bones` | | array, counted by `Characters[].Bones count` |
+| `Characters[].Bones[]` | 32 | float |
+| `Characters[].LastLoggedOutDays` | 32 | float |
+| `OfferedCreationIds count` | 32 | unsigned |
+| `OfferedCreationIds` | | array, counted by `OfferedCreationIds count` |
+| `OfferedCreationIds[]` | 32 | unsigned |
+| `WithheldCreationIds count` | 32 | unsigned |
+| `WithheldCreationIds` | | array, counted by `WithheldCreationIds count` |
+| `WithheldCreationIds[]` | 32 | unsigned |
+| `RealmId` | 14 | unsigned |
+| `Removal` | | the fields below |
+| `Removal.RealmId` | 14 | unsigned |
+| `Removal.Id` | 64 | unsigned |
+| `RemovalTime` | 32 | unsigned |
+| `Unknown7` | 32 | unsigned |
+| `Unknown8` | 32 | unsigned |
+| `Unknown9` | 32 | unsigned |
+| `FactionRestriction` | 14 | unsigned |
+| `FreeLevel50` | 1 | unsigned |
 
 Taken while character select is active.
 
@@ -587,7 +587,7 @@ The client's greeting on a world connection, its answer to `ServerHello` there.
 
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
-| `Echo` | 32 | unsigned | The value `RealmHandoff` (0x03DB) gave the client to send back, unchanged. |
+| `AccountId` | 32 | unsigned | The player's account id, as `RealmHandoff` (0x03DB) gave it to the client, sent back unchanged. The client compares the account id of `FriendshipAccountDisplayName`, `FriendshipAccountPresence` and `FriendshipAccountPublicNote` with it to recognize the player's own account. |
 | `SessionKey` | | the fields below | The session key the client was handed, sent back unchanged, in the GUID layout. |
 | `SessionKey.Data1` | 32 | signed | The first 32 bits. |
 | `SessionKey.Data2` | 16 | signed | The next 16 bits. |

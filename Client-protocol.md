@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 8f8d588](https://img.shields.io/badge/dev-8f8d588-6e7781)](https://github.com/NexusTomorrow/server/commit/8f8d588) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40067026212)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 1ac55c2](https://img.shields.io/badge/dev-1ac55c2-6e7781)](https://github.com/NexusTomorrow/server/commit/1ac55c2) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40067297738)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area: pregame's are on [Messages-Pregame](Messages-Pregame), and world entry's on [Messages-WorldEntry](Messages-WorldEntry), [Messages-Entity](Messages-Entity), [Messages-Movement](Messages-Movement) and [Messages-PlayerPath](Messages-PlayerPath).
 
@@ -84,7 +84,7 @@ The exchange moves through fixed states, and the server accepts each request onl
 
 ### Handing off to the world server
 
-**`RealmHandoff` tells the client where to go next:** the world server's address and port, the session key, a value to echo back, and the realm's name, flags and PvP type.
+**`RealmHandoff` tells the client where to go next:** the world server's address and port, the session key, a value the client sends back and takes as the player's account id, and the realm's name, flags and PvP type.
 
 1. The client opens a connection to that world server and waits there for its `ServerHello`. The login connection stays open.
 2. It answers with `WorldHello` (`0x058F`): the echo value and the session key, both sent back unchanged, and the account name the login server accepted.
@@ -186,8 +186,8 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 
 | Part | Basis |
 |---|---|
-| **Every message named here but `UnitCreate`, `PlayerState`, `ClientMovement`, `UnitMovement` and `LogoutCountdown`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
-| **`UnitCreate` (`0x0262`), `PlayerState` (`0x025E`), `ClientMovement` (`0x0637`), `UnitMovement` (`0x0638`) and `LogoutCountdown` (`0x0092`)** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields. The server may send the four it sends once every member it sets is verified, and handle the client's `ClientMovement` once every member its handler reads is |
+| **Every message named here but `CharacterList`, `UnitCreate`, `PlayerState`, `ClientMovement`, `UnitMovement` and `LogoutCountdown`** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
+| **`CharacterList` (`0x0117`), `UnitCreate` (`0x0262`), `PlayerState` (`0x025E`), `ClientMovement` (`0x0637`), `UnitMovement` (`0x0638`) and `LogoutCountdown` (`0x0092`)** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields. The server may send the five it sends once every member it sets is verified, and handle the client's `ClientMovement` once every member its handler reads is |
 | **The order and the conditions on each step** | Established from the client, and seen with the real client against our own server from login through entering the world, moving and logging out |
 | **Sign-on** | Our own server's, and a real client signs on through it; a text exchange, outside the audit |
 | **The conversation from login to logging out** | Seen with the real client against our own server: logging in, character select and creation, entering the world, moving, logging out and exiting |
