@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev e2591ae](https://img.shields.io/badge/dev-e2591ae-6e7781)](https://github.com/NexusTomorrow/server/commit/e2591ae)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev ae8eda1](https://img.shields.io/badge/dev-ae8eda1-6e7781)](https://github.com/NexusTomorrow/server/commit/ae8eda1)
 
 Every setting a Release build reads: its default, what the host checks at start-up, and what it sets. A setting that fails its check stops the server before it listens, naming the setting, never its value ([Host lifecycle](Host-lifecycle#settings)).
 
 A setting can also come from the environment, its name with `__` for each `:`, such as `Maps__TickMs`.
 
 > [!NOTE]
-> Generated from the settings classes at dev `e2591ae` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the setting's documentation or its rule and regenerate.
+> Generated from the settings classes at dev `ae8eda1` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the setting's documentation or its rule and regenerate.
 
 ## Gateway
 
