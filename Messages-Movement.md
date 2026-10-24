@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6800029](https://img.shields.io/badge/dev-6800029-6e7781)](https://github.com/NexusTomorrow/server/commit/6800029)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev e346700](https://img.shields.io/badge/dev-e346700-6e7781)](https://github.com/NexusTomorrow/server/commit/e346700)
 
 Every message in the Movement area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `6800029` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `e346700` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -34,7 +34,7 @@ Gives the client control of a unit's movement.
 | Field | Bits | Encoding | Meaning |
 |---|---|---|---|
 | `Ticket` | 32 | unsigned | A value the client sends straight back in `MovementControlReceipt`. |
-| `RebuildMovement` | 1 | unsigned | When set, the client rebuilds the movement state of the unit it moves from that unit's current state, at the current time. |
+| `RebuildMovement` | 1 | unsigned | When set, the client restarts the movement of the unit it moves from that unit's current values, at the current time: a motion the server was playing on the unit, such as a turn, stops where it stood when the message arrived. When clear, such a motion carries on. |
 | `UnitId` | 32 | unsigned | The unit to move. If it is not the unit the client moves, the client switches to it, or waits for that unit's `UnitCreate`. |
 
 Taken only after `PlayerUnit`; before it the client ignores it. The client answers at once with `MovementControlReceipt`. Unless it already moves the unit, it then takes the unit over and starts sending its movement (`ClientMovement`) and its zone changes (`ZoneChange`). When the message names the player's own unit while the unit the client moves, or last moved, carries the mark `ServerMoved` describes, as on the client's first takeover of that unit and after a `MovementControlEnd`, the client also sends a `ZoneChange` at once. The client registers a writer for it as well.

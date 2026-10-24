@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6800029](https://img.shields.io/badge/dev-6800029-6e7781)](https://github.com/NexusTomorrow/server/commit/6800029)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev e346700](https://img.shields.io/badge/dev-e346700-6e7781)](https://github.com/NexusTomorrow/server/commit/e346700)
 
 Every message in the Marketplace area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `6800029` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `e346700` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -381,26 +381,6 @@ The player's own item auctions; the client raises OwnedItemAuctions with them.
 | `Auctions[].Unknown12` | 32 | unsigned |
 | `Auctions[].Unknown13` | 64 | unsigned |
 | `Auctions[].Unknown14` | 32 | unsigned |
-
-### `0x0687` Server0687
-
-| Opcode | Direction | Verified to | Mark |
-|---|---|---|---|
-| `0x0687` | to client | unverified | |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
-
-### `0x0688` Server0688
-
-| Opcode | Direction | Verified to | Mark |
-|---|---|---|---|
-| `0x0688` | to client | unverified | |
-
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
 
 ### `0x06DB` CommodityOrderResult
 

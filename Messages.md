@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6800029](https://img.shields.io/badge/dev-6800029-6e7781)](https://github.com/NexusTomorrow/server/commit/6800029)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev e346700](https://img.shields.io/badge/dev-e346700-6e7781)](https://github.com/NexusTomorrow/server/commit/e346700)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `6800029` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `e346700` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -69,7 +69,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00D1` | [Server00D1](Messages-Unsettled#0x00d1-server00d1) | to client | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x00D2` | [InstanceSettingsClosed](Messages-Instance#0x00d2-instancesettingsclosed) | to server | fields | | [Instance](Messages-Instance) |
 | `0x00D3` | [InstanceGameModeDialogHide](Messages-Instance#0x00d3-instancegamemodedialoghide) | to client | fields | | [Instance](Messages-Instance) |
-| `0x00D5` | [Client00D5](Messages-Option#0x00d5-client00d5) | to server | unverified | | [Option](Messages-Option) |
+| `0x00D5` | [OptionsSync](Messages-Option#0x00d5-optionssync) | to server | fields | | [Option](Messages-Option) |
 | `0x00D6` | [Server00D6](Messages-PublicEvent#0x00d6-server00d6) | to client | unverified | | [PublicEvent](Messages-PublicEvent) |
 | `0x00D7` | [Client00D7](Messages-Unsettled#0x00d7-client00d7) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x00D8` | [CostumeUpdate](Messages-Costume#0x00d8-costumeupdate) | to client | fields | | [Costume](Messages-Costume) |
@@ -107,7 +107,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00FB` | [FallingDamage](Messages-Movement#0x00fb-fallingdamage) | to server | purpose | | [Movement](Messages-Movement) |
 | `0x00FC` | [Client00FC](Messages-Unsettled#0x00fc-client00fc) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x00FD` | [Client00FD](Messages-Unsettled#0x00fd-client00fd) | to server | unverified | dormant | [Unsettled](Messages-Unsettled) |
-| `0x00FE` | [Server00FE](Messages-WorldEntry#0x00fe-server00fe) | to client | unverified | | [WorldEntry](Messages-WorldEntry) |
+| `0x00FE` | [CharacterFlagsUpdated](Messages-WorldEntry#0x00fe-characterflagsupdated) | to client | fields | | [WorldEntry](Messages-WorldEntry) |
 | `0x00FF` | [Client00FF](Messages-Unsettled#0x00ff-client00ff) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x0100` | [ResurrectionState](Messages-Spell#0x0100-resurrectionstate) | to client | purpose | | [Spell](Messages-Spell) |
 | `0x0101` | [ForceResurrect](Messages-Spell#0x0101-forceresurrect) | to client | fields | | [Spell](Messages-Spell) |
@@ -142,7 +142,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0127` | [MailTakeMoney](Messages-Mail#0x0127-mailtakemoney) | to server | fields | | [Mail](Messages-Mail) |
 | `0x0129` | [Server0129](Messages-GenericUnlock#0x0129-server0129) | to client | unverified | | [GenericUnlock](Messages-GenericUnlock) |
 | `0x012A` | [ItemMoveToSupplySatchel](Messages-Inventory#0x012a-itemmovetosupplysatchel) | to server | fields | | [Inventory](Messages-Inventory) |
-| `0x012B` | [Client012B](Messages-Option#0x012b-client012b) | to server | unverified | | [Option](Messages-Option) |
+| `0x012B` | [OptionSet](Messages-Option#0x012b-optionset) | to server | fields | | [Option](Messages-Option) |
 | `0x012C` | [Server012C](Messages-Quest#0x012c-server012c) | to client | unverified | | [Quest](Messages-Quest) |
 | `0x012D` | [Client012D](Messages-Unsettled#0x012d-client012d) | to server | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x012E` | [PetCustomizationList](Messages-Pet#0x012e-petcustomizationlist) | to client | fields | | [Pet](Messages-Pet) |
@@ -338,16 +338,16 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0233` | [AccountPendingItemGroupClaim](Messages-AccountInventory#0x0233-accountpendingitemgroupclaim) | to server | fields | | [AccountInventory](Messages-AccountInventory) |
 | `0x0237` | [InteractionClosed](Messages-Spell#0x0237-interactionclosed) | to client | fields | | [Spell](Messages-Spell) |
 | `0x023B` | [PetFlairCleared](Messages-Pet#0x023b-petflaircleared) | to client | fields | | [Pet](Messages-Pet) |
-| `0x023C` | [Client023C](Messages-Connection#0x023c-client023c) | to server | unverified | | [Connection](Messages-Connection) |
+| `0x023C` | [ClientIntegrityReport](Messages-Connection#0x023c-clientintegrityreport) | to server | purpose | | [Connection](Messages-Connection) |
 | `0x023D` | [Client023D](Messages-Connection#0x023d-client023d) | to server | unverified | | [Connection](Messages-Connection) |
-| `0x023E` | [Client023E](Messages-Connection#0x023e-client023e) | to server | unverified | | [Connection](Messages-Connection) |
-| `0x023F` | [Client023F](Messages-Connection#0x023f-client023f) | to server | unverified | | [Connection](Messages-Connection) |
+| `0x023E` | [GraphicsStatsReport](Messages-Connection#0x023e-graphicsstatsreport) | to server | purpose | | [Connection](Messages-Connection) |
+| `0x023F` | [ConnectionStatsReport](Messages-Connection#0x023f-connectionstatsreport) | to server | purpose | | [Connection](Messages-Connection) |
 | `0x0240` | [FrameTimeReport](Messages-Connection#0x0240-frametimereport) | to server | purpose | | [Connection](Messages-Connection) |
 | `0x0241` | [PregameKeepAlive](Messages-Pregame#0x0241-pregamekeepalive) | to server | fields | | [Pregame](Messages-Pregame) |
 | `0x0244` | [ClientEnvelope](Messages-Pregame#0x0244-clientenvelope) | to server | fields | | [Pregame](Messages-Pregame) |
 | `0x0247` | [CombatLog](Messages-Spell#0x0247-combatlog) | to client | purpose | | [Spell](Messages-Spell) |
-| `0x0248` | [Client0248](Messages-Option#0x0248-client0248) | to server | unverified | | [Option](Messages-Option) |
-| `0x0249` | [Client0249](Messages-Option#0x0249-client0249) | to server | unverified | | [Option](Messages-Option) |
+| `0x0248` | [CombatLogOtherPlayersSet](Messages-Option#0x0248-combatlogotherplayersset) | to server | fields | | [Option](Messages-Option) |
+| `0x0249` | [CombatLogTypesSet](Messages-Option#0x0249-combatlogtypesset) | to server | fields | | [Option](Messages-Option) |
 | `0x024A` | [CommodityOrderFilledPartial](Messages-Marketplace#0x024a-commodityorderfilledpartial) | to client | purpose | | [Marketplace](Messages-Marketplace) |
 | `0x024B` | [CommodityOrderRemoved](Messages-Marketplace#0x024b-commodityorderremoved) | to client | purpose | | [Marketplace](Messages-Marketplace) |
 | `0x024C` | [CommodityInfoResults](Messages-Marketplace#0x024c-commodityinforesults) | to client | purpose | | [Marketplace](Messages-Marketplace) |
@@ -469,7 +469,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x03D4` | [Client03D4](Messages-Fortune#0x03d4-client03d4) | to server | unverified | | [Fortune](Messages-Fortune) |
 | `0x03DB` | [RealmHandoff](Messages-Pregame#0x03db-realmhandoff) | to client | fields | | [Pregame](Messages-Pregame) |
 | `0x03DC` | [WorldEnvelope](Messages-Pregame#0x03dc-worldenvelope) | to client | fields | | [Pregame](Messages-Pregame) |
-| `0x03E0` | [Client03E0](Messages-Utility#0x03e0-client03e0) | to server | unverified | | [Utility](Messages-Utility) |
+| `0x03E0` | [ServerCommand](Messages-Utility#0x03e0-servercommand) | to server | fields | | [Utility](Messages-Utility) |
 | `0x03E1` | [RealmAnnouncement](Messages-Pregame#0x03e1-realmannouncement) | to client | fields | | [Pregame](Messages-Pregame) |
 | `0x03E6` | [CommodityInfoRequest](Messages-Marketplace#0x03e6-commodityinforequest) | to server | fields | | [Marketplace](Messages-Marketplace) |
 | `0x03E7` | [CreddHistoryRequest](Messages-Marketplace#0x03e7-creddhistoryrequest) | to server | fields | | [Marketplace](Messages-Marketplace) |
@@ -664,9 +664,9 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x056C` | [Server056C](Messages-Inventory#0x056c-server056c) | to client | unverified | | [Inventory](Messages-Inventory) |
 | `0x056D` | [Server056D](Messages-Inventory#0x056d-server056d) | to client | unverified | | [Inventory](Messages-Inventory) |
 | `0x056E` | [Client056E](Messages-Unsettled#0x056e-client056e) | to server | unverified | dormant | [Unsettled](Messages-Unsettled) |
-| `0x056F` | [Message056F](Messages-Option#0x056f-message056f) | both ways | unverified | | [Option](Messages-Option) |
-| `0x0570` | [Client0570](Messages-Option#0x0570-client0570) | to server | unverified | | [Option](Messages-Option) |
-| `0x0571` | [Client0571](Messages-Option#0x0571-client0571) | to server | unverified | | [Option](Messages-Option) |
+| `0x056F` | [InputKeySet](Messages-Option#0x056f-inputkeyset) | both ways | fields | | [Option](Messages-Option) |
+| `0x0570` | [InputKeySetRequest](Messages-Option#0x0570-inputkeysetrequest) | to server | fields | | [Option](Messages-Option) |
+| `0x0571` | [InputKeySetSelect](Messages-Option#0x0571-inputkeysetselect) | to server | fields | | [Option](Messages-Option) |
 | `0x0579` | [Server0579](Messages-Leaderboard#0x0579-server0579) | to client | unverified | | [Leaderboard](Messages-Leaderboard) |
 | `0x057A` | [Server057A](Messages-Leaderboard#0x057a-server057a) | to client | unverified | | [Leaderboard](Messages-Leaderboard) |
 | `0x057B` | [Client057B](Messages-Unsettled#0x057b-client057b) | to server | unverified | dormant | [Unsettled](Messages-Unsettled) |
@@ -784,17 +784,17 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x067F` | [SoldierHoldoutDeath](Messages-PlayerPath#0x067f-soldierholdoutdeath) | to client | fields | | [PlayerPath](Messages-PlayerPath) |
 | `0x0680` | [SoldierBuildCredits](Messages-PlayerPath#0x0680-soldierbuildcredits) | to client | fields | | [PlayerPath](Messages-PlayerPath) |
 | `0x0681` | [SoldierImprovementBuilt](Messages-PlayerPath#0x0681-soldierimprovementbuilt) | to client | fields | | [PlayerPath](Messages-PlayerPath) |
-| `0x0687` | [Server0687](Messages-Marketplace#0x0687-server0687) | to client | unverified | | [Marketplace](Messages-Marketplace) |
-| `0x0688` | [Server0688](Messages-Marketplace#0x0688-server0688) | to client | unverified | | [Marketplace](Messages-Marketplace) |
-| `0x0689` | [Server0689](Messages-WorldEntry#0x0689-server0689) | to client | unverified | | [WorldEntry](Messages-WorldEntry) |
+| `0x0687` | [WorldRemovalWarningCleared](Messages-WorldEntry#0x0687-worldremovalwarningcleared) | to client | fields | | [WorldEntry](Messages-WorldEntry) |
+| `0x0688` | [WorldRemovalCancelled](Messages-WorldEntry#0x0688-worldremovalcancelled) | to client | fields | | [WorldEntry](Messages-WorldEntry) |
+| `0x0689` | [WorldRemovalWarning](Messages-WorldEntry#0x0689-worldremovalwarning) | to client | purpose | | [WorldEntry](Messages-WorldEntry) |
 | `0x068A` | [Client068A](Messages-Unsettled#0x068a-client068a) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x068B` | [PetCustomizationFailed](Messages-Pet#0x068b-petcustomizationfailed) | to client | purpose | | [Pet](Messages-Pet) |
 | `0x068C` | [ScanbotRename](Messages-PlayerPath#0x068c-scanbotrename) | to server | purpose | | [PlayerPath](Messages-PlayerPath) |
 | `0x068D` | [PetFlairUnlocked](Messages-Pet#0x068d-petflairunlocked) | to client | fields | | [Pet](Messages-Pet) |
 | `0x068E` | [PetSetStance](Messages-Pet#0x068e-petsetstance) | to server | fields | | [Pet](Messages-Pet) |
 | `0x068F` | [PetStanceChanged](Messages-Pet#0x068f-petstancechanged) | to client | fields | | [Pet](Messages-Pet) |
-| `0x0693` | [Client0693](Messages-Utility#0x0693-client0693) | to server | unverified | | [Utility](Messages-Utility) |
-| `0x0694` | [Server0694](Messages-Utility#0x0694-server0694) | to client | unverified | | [Utility](Messages-Utility) |
+| `0x0693` | [PlayedTimeRequest](Messages-Utility#0x0693-playedtimerequest) | to server | fields | | [Utility](Messages-Utility) |
+| `0x0694` | [PlayedTime](Messages-Utility#0x0694-playedtime) | to client | fields | | [Utility](Messages-Utility) |
 | `0x06B2` | [PathChangeRequest](Messages-PlayerPath#0x06b2-pathchangerequest) | to server | purpose | | [PlayerPath](Messages-PlayerPath) |
 | `0x06B3` | [PathChangeResult](Messages-PlayerPath#0x06b3-pathchangeresult) | to client | fields | | [PlayerPath](Messages-PlayerPath) |
 | `0x06B4` | [PathRefresh](Messages-PlayerPath#0x06b4-pathrefresh) | to client | fields | | [PlayerPath](Messages-PlayerPath) |
@@ -838,8 +838,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0718` | [Server0718](Messages-Unsettled#0x0718-server0718) | to client | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x0719` | [RaidInfoRequest](Messages-Instance#0x0719-raidinforequest) | to server | fields | | [Instance](Messages-Instance) |
 | `0x071A` | [RaidLockouts](Messages-Group#0x071a-raidlockouts) | to client | fields | | [Group](Messages-Group) |
-| `0x071B` | [Client071B](Messages-Utility#0x071b-client071b) | to server | unverified | | [Utility](Messages-Utility) |
-| `0x071C` | [Message071C](Messages-Utility#0x071c-message071c) | to client | unverified | | [Utility](Messages-Utility) |
+| `0x071B` | [RandomRollRequest](Messages-Utility#0x071b-randomrollrequest) | to server | fields | | [Utility](Messages-Utility) |
+| `0x071C` | [RandomRollResult](Messages-Utility#0x071c-randomrollresult) | to client | purpose | | [Utility](Messages-Utility) |
 | `0x071D` | [CinematicCameraSubjectPositionVelocity](Messages-Cinematic#0x071d-cinematiccamerasubjectpositionvelocity) | to server | purpose | | [Cinematic](Messages-Cinematic) |
 | `0x071E` | [CinematicCameraSubjectSpline](Messages-Cinematic#0x071e-cinematiccamerasubjectspline) | to server | purpose | | [Cinematic](Messages-Cinematic) |
 | `0x071F` | [CinematicCameraSubjectUnit](Messages-Cinematic#0x071f-cinematiccamerasubjectunit) | to server | fields | | [Cinematic](Messages-Cinematic) |
@@ -1164,10 +1164,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Loot](Messages-Loot) | 15 | 0 |
 | [Mail](Messages-Mail) | 14 | 10 |
 | [Map](Messages-Map) | 16 | 12 |
-| [Marketplace](Messages-Marketplace) | 32 | 11 |
+| [Marketplace](Messages-Marketplace) | 30 | 11 |
 | [MatchingGame](Messages-MatchingGame) | 48 | 37 |
 | [Movement](Messages-Movement) | 12 | 9 |
-| [Option](Messages-Option) | 7 | 0 |
+| [Option](Messages-Option) | 7 | 7 |
 | [Pet](Messages-Pet) | 12 | 10 |
 | [PlayerPath](Messages-PlayerPath) | 59 | 44 |
 | [Pregame](Messages-Pregame) | 43 | 29 |
@@ -1184,9 +1184,9 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Trade](Messages-Trade) | 14 | 0 |
 | [Tutorial](Messages-Tutorial) | 1 | 1 |
 | [Unsettled](Messages-Unsettled) | 126 | 0 |
-| [Utility](Messages-Utility) | 5 | 0 |
+| [Utility](Messages-Utility) | 5 | 4 |
 | [Who](Messages-Who) | 2 | 0 |
-| [WorldEntry](Messages-WorldEntry) | 10 | 4 |
+| [WorldEntry](Messages-WorldEntry) | 12 | 7 |
 
 ## Where the code lives
 

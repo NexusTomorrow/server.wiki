@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6800029](https://img.shields.io/badge/dev-6800029-6e7781)](https://github.com/NexusTomorrow/server/commit/6800029) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40090503045)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev e346700](https://img.shields.io/badge/dev-e346700-6e7781)](https://github.com/NexusTomorrow/server/commit/e346700) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40091921509)
 
 The client facts table and the check that holds every declaration to it: the table's format, how two layouts are compared, how a disagreement is pinned, and where the check stands. Why the codec is checked this way is on [Codec](Codec).
 
@@ -41,7 +41,7 @@ Every declared message's full tree is compared with the client's, node by node. 
 
 ### The split gate
 
-**A message at `Fields`, or one whose layout is confirmed, may not split a value the client reads whole.** The check fails such a declaration that draws one client field as several unless the split is listed as settled. Two are: in two arms of `UnitMovement` (`0x0638`), each element of a packed vector list is one 48-bit field to the client, which holds three packed floats, and the declaration holds it as those three 16-bit floats. One declared field over several the client reads doesn't trip it. It can't see a split past the first node of a sequence that doesn't line up, which is a reported disagreement anyway, on a side with no client tree, or in an arm only one side has.
+**A message at `Fields`, or one whose layout is confirmed, may not split a value the client reads whole.** The check fails such a declaration that draws one client field as several unless the split is listed as settled. Three are. In two arms of `UnitMovement` (`0x0638`), each element of a packed vector list is one 48-bit field to the client, which holds three packed floats, and the declaration holds it as those three 16-bit floats. In `CombatLogOtherPlayersSet` (`0x0248`), the declaration takes the one bit with a meaning apart from the 31 the client reads with it. One declared field over several the client reads doesn't trip it. It can't see a split past the first node of a sequence that doesn't line up, which is a reported disagreement anyway, on a side with no client tree, or in an arm only one side has.
 
 ### A confirmed layout
 
@@ -67,7 +67,7 @@ Each run reports the check on its own lines. In the CI run in the header badge:
 | Line | Reads |
 |---|---|
 | **The facts check** | "1119 declared messages: 1104 agree with the client facts; 18 disagreements pinned." |
-| **The split gate** | "466 messages at fields; 10 layout-confirmed; 2 splits settled." |
+| **The split gate** | "480 messages at fields; 10 layout-confirmed; 3 splits settled." |
 
 Most pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked.
 

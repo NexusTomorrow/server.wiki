@@ -1,17 +1,19 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6800029](https://img.shields.io/badge/dev-6800029-6e7781)](https://github.com/NexusTomorrow/server/commit/6800029)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev e346700](https://img.shields.io/badge/dev-e346700-6e7781)](https://github.com/NexusTomorrow/server/commit/e346700)
 
 Every message in the Connection area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `6800029` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `e346700` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Client to server
 
-### `0x023C` Client023C
+### `0x023C` ClientIntegrityReport
+
+The client's report on its own integrity: a check of the player unit's properties and of the rate of the client's clock, sent on a timer of the client's own. Nothing on the client reads it back, and it needs no reply.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x023C` | to server | unverified | |
+| `0x023C` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -41,11 +43,13 @@ Every message in the Connection area: its opcode, direction, how far it is verif
 | `Unknown7` | 64 | unsigned |
 | `Unknown8` | varies | wide string |
 
-### `0x023E` Client023E
+### `0x023E` GraphicsStatsReport
+
+Reports figures from the client's renderer: the client samples them every 15 seconds and sends one report every eighth sample. Nothing on the client reads them back, and the report needs no reply.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x023E` | to server | unverified | |
+| `0x023E` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
@@ -58,11 +62,13 @@ Every message in the Connection area: its opcode, direction, how far it is verif
 | `Unknown6` | 32 | float |
 | `Unknown7` | 32 | float |
 
-### `0x023F` Client023F
+### `0x023F` ConnectionStatsReport
+
+Reports figures on the client's world connection, once a minute while it is connected to a world. Nothing on the client reads them back, and the report needs no reply.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x023F` | to server | unverified | |
+| `0x023F` | to server | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|

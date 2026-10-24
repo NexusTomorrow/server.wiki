@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 6800029](https://img.shields.io/badge/dev-6800029-6e7781)](https://github.com/NexusTomorrow/server/commit/6800029)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev e346700](https://img.shields.io/badge/dev-e346700-6e7781)](https://github.com/NexusTomorrow/server/commit/e346700)
 
 Every message in the WorldEntry area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `6800029` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `e346700` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -23,7 +23,7 @@ The client completes its world-entry checklist, which the loading screen waits o
 
 ### `0x0092` LogoutCountdown
 
-Starts the countdown before a logout completes, or cancels the pending request.
+Starts the countdown before a logout completes.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
@@ -32,44 +32,44 @@ Starts the countdown before a logout completes, or cancels the pending request.
 | Field | Bits | Encoding |
 |---|---|---|
 | `Duration` | 32 | unsigned |
-| `Cancel` | 1 | unsigned |
-| `Unknown2` | | the fields below |
-| `Unknown2.Unknown0` | 32 | unsigned |
-| `Unknown2.Unknown1` | 32 | unsigned |
-| `Unknown2.Unknown2[0]` | 64 | unsigned |
-| `Unknown2.Unknown2[1]` | 64 | unsigned |
-| `Unknown2.Unknown2[2]` | 64 | unsigned |
-| `Unknown2.Unknown2[3]` | 64 | unsigned |
-| `Unknown2.Unknown2[4]` | 64 | unsigned |
-| `Unknown2.Unknown2[5]` | 64 | unsigned |
-| `Unknown2.Unknown2[6]` | 64 | unsigned |
-| `Unknown2.Unknown2[7]` | 64 | unsigned |
-| `Unknown2.Unknown2[8]` | 64 | unsigned |
-| `Unknown2.Unknown2[9]` | 64 | unsigned |
-| `Unknown2.Unknown2[10]` | 64 | unsigned |
-| `Unknown2.Unknown2[11]` | 64 | unsigned |
-| `Unknown2.Unknown2[12]` | 64 | unsigned |
-| `Unknown2.Unknown2[13]` | 64 | unsigned |
-| `Unknown2.Unknown2[14]` | 64 | unsigned |
-| `Unknown2.Unknown3[0]` | 64 | unsigned |
-| `Unknown2.Unknown3[1]` | 64 | unsigned |
-| `Unknown2.Unknown3[2]` | 64 | unsigned |
-| `Unknown2.Unknown3[3]` | 64 | unsigned |
-| `Unknown2.Unknown3[4]` | 64 | unsigned |
-| `Unknown2.Unknown3[5]` | 64 | unsigned |
-| `Unknown2.Unknown3[6]` | 64 | unsigned |
-| `Unknown2.Unknown3[7]` | 64 | unsigned |
-| `Unknown2.Unknown3[8]` | 64 | unsigned |
-| `Unknown2.Unknown3[9]` | 64 | unsigned |
-| `Unknown2.Unknown3[10]` | 64 | unsigned |
-| `Unknown2.Unknown3[11]` | 64 | unsigned |
-| `Unknown2.Unknown3[12]` | 64 | unsigned |
-| `Unknown2.Unknown3[13]` | 64 | unsigned |
-| `Unknown2.Unknown3[14]` | 64 | unsigned |
-| `Unknown2.Unknown3[15]` | 64 | unsigned |
-| `Unknown2.Unknown3[16]` | 64 | unsigned |
-| `Unknown2.Unknown3[17]` | 64 | unsigned |
-| `Unknown2.Unknown3[18]` | 64 | unsigned |
+| `Unknown1` | 1 | unsigned |
+| `SignatureBonuses` | | the fields below |
+| `SignatureBonuses.Experience` | 32 | unsigned |
+| `SignatureBonuses.ElderPoints` | 32 | unsigned |
+| `SignatureBonuses.Currencies[0]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[1]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[2]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[3]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[4]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[5]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[6]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[7]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[8]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[9]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[10]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[11]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[12]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[13]` | 64 | unsigned |
+| `SignatureBonuses.Currencies[14]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[0]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[1]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[2]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[3]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[4]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[5]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[6]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[7]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[8]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[9]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[10]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[11]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[12]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[13]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[14]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[15]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[16]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[17]` | 64 | unsigned |
+| `SignatureBonuses.AccountCurrencies[18]` | 64 | unsigned |
 
 ### `0x00F1` WorldSettings
 
@@ -83,20 +83,29 @@ The settings of the world the client is entering.
 |---|---|---|
 | `Difficulty` | 2 | unsigned |
 | `PrimeLevel` | 32 | unsigned |
-| `Flags` | 8 | unsigned |
+| `ForcesLevelScaling` | 1 | unsigned |
+| `Unknown2Bit1` | 1 | unsigned |
+| `Unknown2Bit2` | 1 | unsigned |
+| `Unknown2Bit3` | 1 | unsigned |
+| `Unknown2Bit4` | 1 | unsigned |
+| `Unknown2Bit5` | 1 | unsigned |
+| `Unknown2Bit6` | 1 | unsigned |
+| `Unknown2Bit7` | 1 | unsigned |
 | `MovementInterval` | 32 | unsigned |
 
-Taken in any state, after `EnterWorld`, which clears the difficulty and the readiness this message grants. On arrival the client sends `0x00D5` and `0x063B`. The client needs it to finish entering the world: it sends `WorldReady` only after it.
+Taken in any state, after `EnterWorld`, which clears the difficulty and the readiness this message grants. On arrival the client sends `OptionsSync` and `0x063B`. The client needs it to finish entering the world: it sends `WorldReady` only after it.
 
-### `0x00FE` Server00FE
+### `0x00FE` CharacterFlagsUpdated
+
+The character's settings for the friendship block, ignoring duel requests and the guild holomark's display, as the server keeps them. The client keeps the mask and raises CharacterFlagsUpdated for its add-ons. Its setters for these settings test the mask before they ask the server for a change.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x00FE` | to client | unverified | |
+| `0x00FE` | to client | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Flags` | 32 | unsigned | The settings, a `CharacterFlag` mask. The client reads no bit that `CharacterFlag` does not name. |
 
 ### `0x025E` PlayerState
 
@@ -724,15 +733,47 @@ The player's own state: the amount of each currency, experience, item proficienc
 
 Taken only after `PlayerUnit`; before it the client refuses it and keeps none of it. The client sends nothing in reply, and does not need it to finish entering the world.
 
-### `0x0689` Server0689
+### `0x0687` WorldRemovalWarningCleared
+
+Takes down the warning `WorldRemovalWarning` put up. The client stops the warning's countdown and raises PendingWorldRemovalCancel, on which its interface closes the warning.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0689` | to client | unverified | |
+| `0x0687` | to client | fields | |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
+
+The client handles it exactly as it handles `WorldRemovalCancelled`; the two names keep apart what the server means by each.
+
+### `0x0688` WorldRemovalCancelled
+
+Calls off the removal from the world that `WorldRemovalWarning` announced. The client stops the warning's countdown and raises PendingWorldRemovalCancel, on which its interface closes the warning.
+
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0688` | to client | fields | |
+
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
+
+The client handles it exactly as it handles `WorldRemovalWarningCleared`; the two names keep apart what the server means by each.
+
+### `0x0689` WorldRemovalWarning
+
+Warns the player of a coming removal from the world. The client starts a countdown of its own and raises PendingWorldRemovalWarning for its add-ons, whose interface shows the time left; when the countdown ends, the client takes the warning down.
+
+| Opcode | Direction | Verified to | Mark |
+|---|---|---|---|
+| `0x0689` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
 | `Unknown0` | 3 | unsigned |
+
+The client removes no one itself: the removal is the server's to make when its own time runs out, and `WorldRemovalCancelled` calls it off.
 
 ## Client to server
 
