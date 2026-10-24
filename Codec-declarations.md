@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev c1cc898](https://img.shields.io/badge/dev-c1cc898-6e7781)](https://github.com/NexusTomorrow/server/commit/c1cc898) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40043910347)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79db3c5](https://img.shields.io/badge/dev-79db3c5-6e7781)](https://github.com/NexusTomorrow/server/commit/79db3c5) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40044527143)
 
 The declaration language: the attributes a message is declared in, how they combine, how the irregular shapes are declared, and what the source generator writes or refuses. How the pieces hook together is on [Codec](Codec).
 
@@ -41,7 +41,7 @@ public sealed partial class Client0360
 | **`[LayoutConfirmed]`** | A message | Nothing on the wire: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached; a test holds it to the client facts with no pinned disagreement |
 | **`[Dormant]`** | A message | Nothing on the wire: the 16042 client never acts on the message, so the server never sends or handles it. The message keeps its rung, and below `Fields` it counts apart from the messages still to be read |
 | **`[VerifiedMember]`** | A member | Nothing on the wire: its meaning is established twice and written in its summary, so the server may set it |
-| **`[WireSecret]`** | A member | Nothing on the wire: the member carries a secret, such as a session key, so a tool that records messages leaves out the body of any message that has one |
+| **`[WireSecret]`** | A member | Nothing on the wire: the member carries a secret, a session key, a login token or a password, so a tool that records messages leaves out the body of any message that has one |
 
 ### How they combine
 
