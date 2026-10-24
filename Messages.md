@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 29c1fb1](https://img.shields.io/badge/dev-29c1fb1-6e7781)](https://github.com/NexusTomorrow/server/commit/29c1fb1)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 4211482](https://img.shields.io/badge/dev-4211482-6e7781)](https://github.com/NexusTomorrow/server/commit/4211482)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `29c1fb1` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `4211482` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -14,7 +14,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0036` | [CreationLevelLimit](Messages-Pregame#0x0036-creationlevellimit) | to client | fields | | [Pregame](Messages-Pregame) |
 | `0x003D` | [Message003D](Messages-Pregame#0x003d-message003d) | both ways | unverified | dormant | [Pregame](Messages-Pregame) |
 | `0x0061` | [WorldEntryComplete](Messages-WorldEntry#0x0061-worldentrycomplete) | to client | fields | | [WorldEntry](Messages-WorldEntry) |
-| `0x0068` | [Server0068](Messages-Pet#0x0068-server0068) | to client | unverified | | [Pet](Messages-Pet) |
+| `0x0068` | [PetSpawned](Messages-Pet#0x0068-petspawned) | to client | purpose | | [Pet](Messages-Pet) |
 | `0x0070` | [Server0070](Messages-Movement#0x0070-server0070) | to client | unverified | | [Movement](Messages-Movement) |
 | `0x0072` | [Client0072](Messages-Unsettled#0x0072-client0072) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x0073` | [Client0073](Messages-Unsettled#0x0073-client0073) | to server | unverified | dormant | [Unsettled](Messages-Unsettled) |
@@ -145,8 +145,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x012B` | [Client012B](Messages-Option#0x012b-client012b) | to server | unverified | | [Option](Messages-Option) |
 | `0x012C` | [Server012C](Messages-Quest#0x012c-server012c) | to client | unverified | | [Quest](Messages-Quest) |
 | `0x012D` | [Client012D](Messages-Unsettled#0x012d-client012d) | to server | unverified | dormant | [Unsettled](Messages-Unsettled) |
-| `0x012E` | [Server012E](Messages-Pet#0x012e-server012e) | to client | unverified | | [Pet](Messages-Pet) |
-| `0x012F` | [Server012F](Messages-Pet#0x012f-server012f) | to client | unverified | | [Pet](Messages-Pet) |
+| `0x012E` | [PetCustomizationList](Messages-Pet#0x012e-petcustomizationlist) | to client | fields | | [Pet](Messages-Pet) |
+| `0x012F` | [PetCustomizationUpdated](Messages-Pet#0x012f-petcustomizationupdated) | to client | fields | | [Pet](Messages-Pet) |
 | `0x0130` | [Server0130](Messages-PublicEvent#0x0130-server0130) | to client | unverified | | [PublicEvent](Messages-PublicEvent) |
 | `0x0131` | [Server0131](Messages-PublicEvent#0x0131-server0131) | to client | unverified | | [PublicEvent](Messages-PublicEvent) |
 | `0x0132` | [Server0132](Messages-PublicEvent#0x0132-server0132) | to client | unverified | | [PublicEvent](Messages-PublicEvent) |
@@ -266,7 +266,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x01AB` | [ResurrectDialogUpdate](Messages-Spell#0x01ab-resurrectdialogupdate) | to client | fields | | [Spell](Messages-Spell) |
 | `0x01AC` | [Server01AC](Messages-Progression#0x01ac-server01ac) | to client | unverified | | [Progression](Messages-Progression) |
 | `0x01AD` | [Client01AD](Messages-Loot#0x01ad-client01ad) | to server | unverified | | [Loot](Messages-Loot) |
-| `0x01AE` | [Server01AE](Messages-Pet#0x01ae-server01ae) | to client | unverified | | [Pet](Messages-Pet) |
+| `0x01AE` | [VanityPetLearned](Messages-Pet#0x01ae-vanitypetlearned) | to client | fields | | [Pet](Messages-Pet) |
 | `0x01AF` | [Client01AF](Messages-Movement#0x01af-client01af) | to server | unverified | | [Movement](Messages-Movement) |
 | `0x01B0` | [Client01B0](Messages-Unsettled#0x01b0-client01b0) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x01B2` | [Server01B2](Messages-Unsettled#0x01b2-server01b2) | to client | unverified | | [Unsettled](Messages-Unsettled) |
@@ -337,7 +337,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0232` | [CinematicNotify](Messages-Cinematic#0x0232-cinematicnotify) | to client | fields | | [Cinematic](Messages-Cinematic) |
 | `0x0233` | [AccountPendingItemGroupClaim](Messages-AccountInventory#0x0233-accountpendingitemgroupclaim) | to server | fields | | [AccountInventory](Messages-AccountInventory) |
 | `0x0237` | [InteractionClosed](Messages-Spell#0x0237-interactionclosed) | to client | fields | | [Spell](Messages-Spell) |
-| `0x023B` | [Server023B](Messages-Pet#0x023b-server023b) | to client | unverified | | [Pet](Messages-Pet) |
+| `0x023B` | [PetFlairCleared](Messages-Pet#0x023b-petflaircleared) | to client | fields | | [Pet](Messages-Pet) |
 | `0x023C` | [Client023C](Messages-Connection#0x023c-client023c) | to server | unverified | | [Connection](Messages-Connection) |
 | `0x023D` | [Client023D](Messages-Connection#0x023d-client023d) | to server | unverified | | [Connection](Messages-Connection) |
 | `0x023E` | [Client023E](Messages-Connection#0x023e-client023e) | to server | unverified | | [Connection](Messages-Connection) |
@@ -788,11 +788,11 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0688` | [Server0688](Messages-Marketplace#0x0688-server0688) | to client | unverified | | [Marketplace](Messages-Marketplace) |
 | `0x0689` | [Server0689](Messages-WorldEntry#0x0689-server0689) | to client | unverified | | [WorldEntry](Messages-WorldEntry) |
 | `0x068A` | [Client068A](Messages-Unsettled#0x068a-client068a) | to server | unverified | | [Unsettled](Messages-Unsettled) |
-| `0x068B` | [Server068B](Messages-Pet#0x068b-server068b) | to client | unverified | | [Pet](Messages-Pet) |
+| `0x068B` | [PetCustomizationFailed](Messages-Pet#0x068b-petcustomizationfailed) | to client | purpose | | [Pet](Messages-Pet) |
 | `0x068C` | [ScanbotRename](Messages-PlayerPath#0x068c-scanbotrename) | to server | purpose | | [PlayerPath](Messages-PlayerPath) |
-| `0x068D` | [Server068D](Messages-Pet#0x068d-server068d) | to client | unverified | | [Pet](Messages-Pet) |
-| `0x068E` | [Client068E](Messages-Pet#0x068e-client068e) | to server | unverified | | [Pet](Messages-Pet) |
-| `0x068F` | [Server068F](Messages-Pet#0x068f-server068f) | to client | unverified | | [Pet](Messages-Pet) |
+| `0x068D` | [PetFlairUnlocked](Messages-Pet#0x068d-petflairunlocked) | to client | fields | | [Pet](Messages-Pet) |
+| `0x068E` | [PetSetStance](Messages-Pet#0x068e-petsetstance) | to server | fields | | [Pet](Messages-Pet) |
+| `0x068F` | [PetStanceChanged](Messages-Pet#0x068f-petstancechanged) | to client | fields | | [Pet](Messages-Pet) |
 | `0x0693` | [Client0693](Messages-Utility#0x0693-client0693) | to server | unverified | | [Utility](Messages-Utility) |
 | `0x0694` | [Server0694](Messages-Utility#0x0694-server0694) | to client | unverified | | [Utility](Messages-Utility) |
 | `0x06B2` | [PathChangeRequest](Messages-PlayerPath#0x06b2-pathchangerequest) | to server | purpose | | [PlayerPath](Messages-PlayerPath) |
@@ -879,7 +879,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0775` | [Server0775](Messages-Unsettled#0x0775-server0775) | to client | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x077D` | [MissileRemoved](Messages-Spell#0x077d-missileremoved) | to client | fields | | [Spell](Messages-Spell) |
 | `0x077E` | [SpellVisualsRemoved](Messages-Spell#0x077e-spellvisualsremoved) | to client | fields | | [Spell](Messages-Spell) |
-| `0x077F` | [Server077F](Messages-Pet#0x077f-server077f) | to client | unverified | | [Pet](Messages-Pet) |
+| `0x077F` | [PetDespawned](Messages-Pet#0x077f-petdespawned) | to client | fields | | [Pet](Messages-Pet) |
 | `0x0784` | [SpellVisualRemoved](Messages-Spell#0x0784-spellvisualremoved) | to client | fields | | [Spell](Messages-Spell) |
 | `0x0785` | [UnitSpellVisualsRemoved](Messages-Spell#0x0785-unitspellvisualsremoved) | to client | fields | | [Spell](Messages-Spell) |
 | `0x0786` | [CharacterRename](Messages-Pregame#0x0786-characterrename) | to server | fields | | [Pregame](Messages-Pregame) |
@@ -919,7 +919,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x07E4` | [DestinationMarkerCleared](Messages-Map#0x07e4-destinationmarkercleared) | to client | fields | | [Map](Messages-Map) |
 | `0x07E5` | [DestinationMarkerSet](Messages-Map#0x07e5-destinationmarkerset) | to client | purpose | | [Map](Messages-Map) |
 | `0x07EA` | [UnitInteract](Messages-Entity#0x07ea-unitinteract) | to server | fields | | [Entity](Messages-Entity) |
-| `0x07ED` | [Client07ED](Messages-Pet#0x07ed-client07ed) | to server | unverified | | [Pet](Messages-Pet) |
+| `0x07ED` | [PetCustomize](Messages-Pet#0x07ed-petcustomize) | to server | fields | | [Pet](Messages-Pet) |
 | `0x07F2` | [Server07F2](Messages-Loot#0x07f2-server07f2) | to client | unverified | | [Loot](Messages-Loot) |
 | `0x07F4` | [SpellGo](Messages-Spell#0x07f4-spellgo) | to client | purpose | | [Spell](Messages-Spell) |
 | `0x07F5` | [SpellEffectExecute](Messages-Spell#0x07f5-spelleffectexecute) | to client | fields | | [Spell](Messages-Spell) |
@@ -960,7 +960,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x082C` | [Client082C](Messages-Unsettled#0x082c-client082c) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x082D` | [Client082D](Messages-Store#0x082d-client082d) | to server | unverified | | [Store](Messages-Store) |
 | `0x082E` | [Client082E](Messages-Unsettled#0x082e-client082e) | to server | unverified | | [Unsettled](Messages-Unsettled) |
-| `0x082F` | [Client082F](Messages-Pet#0x082f-client082f) | to server | unverified | | [Pet](Messages-Pet) |
+| `0x082F` | [SummonVanityPet](Messages-Pet#0x082f-summonvanitypet) | to server | fields | | [Pet](Messages-Pet) |
 | `0x0830` | [Client0830](Messages-Support#0x0830-client0830) | to server | unverified | | [Support](Messages-Support) |
 | `0x0831` | [Client0831](Messages-Support#0x0831-client0831) | to server | unverified | | [Support](Messages-Support) |
 | `0x0832` | [Server0832](Messages-Spell#0x0832-server0832) | to client | unverified | layout confirmed | [Spell](Messages-Spell) |
@@ -1168,7 +1168,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [MatchingGame](Messages-MatchingGame) | 48 | 43 |
 | [Movement](Messages-Movement) | 12 | 6 |
 | [Option](Messages-Option) | 7 | 0 |
-| [Pet](Messages-Pet) | 12 | 0 |
+| [Pet](Messages-Pet) | 12 | 10 |
 | [PlayerPath](Messages-PlayerPath) | 59 | 44 |
 | [Pregame](Messages-Pregame) | 43 | 41 |
 | [Progression](Messages-Progression) | 2 | 0 |
