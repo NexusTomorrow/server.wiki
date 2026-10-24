@@ -45,7 +45,7 @@ The client is fixed, and these facts about it shape everything below.
 | **The client runs only a shape check on a character name, and no check on a channel chat line** | The server is the only text filter |
 | **The client copies some lists into fixed arrays with no bound:** `0x010B`'s 260 and 5, `PlayerState`'s 54 | Each list the server sends declares the client's capacity, and the writer refuses to write past it |
 | **A unit's path is kept only from `UnitPathTypeChanged` (`0x08B8`)**, and reads 2147483647 without it | World entry sends it for the player |
-| **An entitlement's count is the character's plus the account's,** capped at its table row's maximum, and the trade money limit applies only under `0x092C`'s reward property 20 | Entitlements live on the account owner, and the account's base set goes before character select |
+| **An entitlement's count is the character's plus the account's,** capped at its table row's maximum, and the trade money limit applies only under reward property 20 of `RewardPropertiesChanged` (`0x092C`) | Entitlements live on the account owner, and the account's base set goes before character select |
 | **The client confirms a logout countdown at its deadline, whether or not it asked for one** | The server sends `LogoutCountdown` only in answer to a request, and ends any countdown it starts by sending one of 0 |
 | **Revoking movement control also switches off the client's knockdown-break dash** | Stun and root revoke nothing until the spells and combat wave is designed |
 
@@ -174,7 +174,7 @@ The settings are the admit and drop radii, the tiers and their update rates, the
 
 **Prerequisites read a pushed read model.** Of 273 prerequisite types, 170 can be answered from the map's own state and 38 need data the realm or account pushes as refreshes, such as guild membership and entitlements. The other 65 are unknown or deprecated, and fail closed.
 
-**An entitlement counts the character's and the account's together:** a character's count of one is its character count plus its account count, capped at the table row's maximum. The base set (10 and 14 to 19) is the account's, sent before character select, and the trade money limit is a gate of its own, needing `0x092C`'s reward property 20 at world entry.
+**An entitlement counts the character's and the account's together:** a character's count of one is its character count plus its account count, capped at the table row's maximum. The base set (10 and 14 to 19) is the account's, sent before character select, and the trade money limit is a gate of its own, needing reward property 20 of `RewardPropertiesChanged` (`0x092C`) at world entry.
 
 **Every collection check goes through one interface:** mounts, pets, flair, costumes, dyes and titles. Each type declares whether it's per character or per account, as data, and storage follows that scope.
 

@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 729e9f7](https://img.shields.io/badge/dev-729e9f7-6e7781)](https://github.com/NexusTomorrow/server/commit/729e9f7)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev c855a84](https://img.shields.io/badge/dev-c855a84-6e7781)](https://github.com/NexusTomorrow/server/commit/c855a84)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `729e9f7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c855a84` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -1056,7 +1056,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0919` | [PlayerValueChanged](Messages-Spell#0x0919-playervaluechanged) | to client | purpose | | [Spell](Messages-Spell) |
 | `0x091B` | [CooldownList](Messages-Spell#0x091b-cooldownlist) | to client | purpose | | [Spell](Messages-Spell) |
 | `0x0928` | [Message0928](Messages-Unsettled#0x0928-message0928) | both ways | unverified | dormant | [Unsettled](Messages-Unsettled) |
-| `0x092C` | [Server092C](Messages-Reward#0x092c-server092c) | to client | unverified | | [Reward](Messages-Reward) |
+| `0x092C` | [RewardPropertiesChanged](Messages-Reward#0x092c-rewardpropertieschanged) | to client | purpose | | [Reward](Messages-Reward) |
 | `0x092F` | [PlayerHealthChanged](Messages-Spell#0x092f-playerhealthchanged) | to client | purpose | | [Spell](Messages-Spell) |
 | `0x0931` | [Server0931](Messages-Entity#0x0931-server0931) | to client | unverified | layout confirmed | [Entity](Messages-Entity) |
 | `0x0932` | [Server0932](Messages-Unsettled#0x0932-server0932) | to client | unverified | | [Unsettled](Messages-Unsettled) |

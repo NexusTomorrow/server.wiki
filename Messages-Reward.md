@@ -1,11 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 729e9f7](https://img.shields.io/badge/dev-729e9f7-6e7781)](https://github.com/NexusTomorrow/server/commit/729e9f7)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev c855a84](https://img.shields.io/badge/dev-c855a84-6e7781)](https://github.com/NexusTomorrow/server/commit/c855a84)
 
 Every message in the Reward area: its opcode, direction, how far it is verified, and its fields.
 
-This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
-
 > [!NOTE]
-> Generated from the message declarations at dev `729e9f7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `c855a84` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -156,38 +154,40 @@ This area groups messages by the client feature they belong to; a message may si
 | `Unknown3` | 32 | unsigned |
 | `Unknown4` | 1 | unsigned |
 
-### `0x092C` Server092C
+### `0x092C` RewardPropertiesChanged
+
+Sets the player's reward properties. The client answers a reward property query only from these entries; for a property it never received, it reads 0 for a Discrete value and 1.0 for a scalar one.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x092C` | to client | unverified | |
+| `0x092C` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0 count` | 8 | unsigned |
-| `Unknown0` | | array, counted by `Unknown0 count` |
-| `Unknown0[].Unknown0` | 6 | unsigned |
-| `Unknown0[].Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown2` | 2 | unsigned; selects `Unknown0[].Unknown3` |
-| `Unknown0[].Unknown3` | | union, selected by `Unknown0[].Unknown2` |
-| `Unknown0[].Unknown3(0)` | | when `Unknown0[].Unknown2` is 0 |
-| `Unknown0[].Unknown3(0).Unknown0` | 32 | float |
-| `Unknown0[].Unknown3(1)` | | when `Unknown0[].Unknown2` is 1 |
-| `Unknown0[].Unknown3(1).Unknown0` | 32 | unsigned |
-| `Unknown0[].Unknown3(2)` | | when `Unknown0[].Unknown2` is 2 |
-| `Unknown0[].Unknown3(2).Unknown0` | 32 | float |
-| `Unknown0[].Unknown4 count` | 8 | unsigned |
-| `Unknown0[].Unknown4` | | array, counted by `Unknown0[].Unknown4 count` |
-| `Unknown0[].Unknown4[].Unknown0` | 4 | unsigned |
-| `Unknown0[].Unknown4[].Unknown1` | 32 | unsigned |
-| `Unknown0[].Unknown4[].Unknown2` | 2 | unsigned; selects `Unknown0[].Unknown4[].Unknown3` |
-| `Unknown0[].Unknown4[].Unknown3` | | union, selected by `Unknown0[].Unknown4[].Unknown2` |
-| `Unknown0[].Unknown4[].Unknown3(0)` | | when `Unknown0[].Unknown4[].Unknown2` is 0 |
-| `Unknown0[].Unknown4[].Unknown3(0).Unknown0` | 32 | float |
-| `Unknown0[].Unknown4[].Unknown3(1)` | | when `Unknown0[].Unknown4[].Unknown2` is 1 |
-| `Unknown0[].Unknown4[].Unknown3(1).Unknown0` | 32 | unsigned |
-| `Unknown0[].Unknown4[].Unknown3(2)` | | when `Unknown0[].Unknown4[].Unknown2` is 2 |
-| `Unknown0[].Unknown4[].Unknown3(2).Unknown0` | 32 | float |
+| `Properties count` | 8 | unsigned |
+| `Properties` | | array, counted by `Properties count` |
+| `Properties[].Property` | 6 | unsigned |
+| `Properties[].Data` | 32 | unsigned |
+| `Properties[].ValueType` | 2 | unsigned; selects `Properties[].Value` |
+| `Properties[].Value` | | union, selected by `Properties[].ValueType` |
+| `Properties[].Value(0)` | | when `Properties[].ValueType` is 0 |
+| `Properties[].Value(0).Value` | 32 | float |
+| `Properties[].Value(1)` | | when `Properties[].ValueType` is 1 |
+| `Properties[].Value(1).Value` | 32 | unsigned |
+| `Properties[].Value(2)` | | when `Properties[].ValueType` is 2 |
+| `Properties[].Value(2).Value` | 32 | float |
+| `Properties[].Unknown4 count` | 8 | unsigned |
+| `Properties[].Unknown4` | | array, counted by `Properties[].Unknown4 count` |
+| `Properties[].Unknown4[].Unknown0` | 4 | unsigned |
+| `Properties[].Unknown4[].Unknown1` | 32 | unsigned |
+| `Properties[].Unknown4[].Unknown2` | 2 | unsigned; selects `Properties[].Unknown4[].Unknown3` |
+| `Properties[].Unknown4[].Unknown3` | | union, selected by `Properties[].Unknown4[].Unknown2` |
+| `Properties[].Unknown4[].Unknown3(0)` | | when `Properties[].Unknown4[].Unknown2` is 0 |
+| `Properties[].Unknown4[].Unknown3(0).Value` | 32 | float |
+| `Properties[].Unknown4[].Unknown3(1)` | | when `Properties[].Unknown4[].Unknown2` is 1 |
+| `Properties[].Unknown4[].Unknown3(1).Value` | 32 | unsigned |
+| `Properties[].Unknown4[].Unknown3(2)` | | when `Properties[].Unknown4[].Unknown2` is 2 |
+| `Properties[].Unknown4[].Unknown3(2).Value` | 32 | float |
 
 ## Client to server
 
