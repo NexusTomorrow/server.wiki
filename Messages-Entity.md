@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 4fe163d](https://img.shields.io/badge/dev-4fe163d-6e7781)](https://github.com/NexusTomorrow/server/commit/4fe163d)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cfb6f7](https://img.shields.io/badge/dev-5cfb6f7-6e7781)](https://github.com/NexusTomorrow/server/commit/5cfb6f7)
 
 Every message in the Entity area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `4fe163d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `5cfb6f7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 **Layout confirmed**: the client takes the message's layout as declared, every member's width and order, whatever rung its meaning has reached.
 
@@ -1013,28 +1013,30 @@ The client raises UnitNameChanged.
 
 ### `0x0905` UnitVisualsChanged
 
-Changes a unit's look: its race, gender, creature and display.
+Changes a unit's look: its race, gender, creature, display, outfit and the items it shows.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0905` | to client | purpose | |
+| `0x0905` | to client | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `UnitId` | 32 | unsigned |
-| `Race` | 5 | unsigned |
-| `Gender` | 2 | unsigned |
-| `CreatureId` | 18 | unsigned |
-| `DisplayInfoId` | 17 | unsigned |
-| `Unknown5` | 15 | unsigned |
-| `Unknown6` | 32 | float |
-| `Unknown7` | 1 | unsigned |
-| `Items count` | 32 | unsigned |
-| `Items` | | array, counted by `Items count` |
-| `Items[].Slot` | 7 | unsigned |
-| `Items[].DisplayId` | 15 | unsigned |
-| `Items[].ColorSetId` | 14 | unsigned |
-| `Items[].Color` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `Race` | 5 | unsigned | The unit's race. |
+| `Gender` | 2 | unsigned | The unit's gender. |
+| `CreatureId` | 18 | unsigned | The creature, a Creature2 table id. |
+| `DisplayInfoId` | 17 | unsigned | The unit's look, a Creature2DisplayInfo table id. |
+| `OutfitInfoId` | 15 | unsigned | The unit's outfit, as an id in the client's Creature2OutfitInfo table, or 0 for none. The client ignores an id the table lacks. |
+| `Unknown6` | 32 | float | The client gives this value no meaning. |
+| `IsTemporaryAppearance` | 1 | unsigned | Whether this look is laid over the unit's own. Set, the unit keeps its own race and gender, its own bone values stop applying, and a cinematic copy of the unit carries the look. Clear, the race and gender also become the unit's own. |
+| `Items count` | 32 | unsigned | |
+| `Items` | | array, counted by `Items count` | The items the unit shows, each giving one slot of its model its look and colour as `Items` does. |
+| `Items[].Slot` | 7 | unsigned | The item slot, 0 to 71. |
+| `Items[].DisplayId` | 15 | unsigned | The look to show in the slot, as an id in the ItemDisplay table. |
+| `Items[].ColorSetId` | 14 | unsigned | A colour set, as an id in the ItemColorSet table. |
+| `Items[].Color` | 32 | unsigned | The slot's colour: a top bit and three 10-bit channels below it, ramp indices which the client maps to DyeColorRamp rows by the table's ramp index. In the character list, 0 takes the whole colour from `ColorSetId`'s set and any other value is used as sent. On a unit, a colour with the top bit clear takes the whole colour from the set, or 0 when there is no set; with the top bit set, each channel left at 0 takes the set's when `ColorSetId` is not 0. On a unit, nothing reads bit 30. |
+
+When the unit is the player, the client also raises AppearanceChanged.
 
 ### `0x0908` UnitTargetChanged
 
@@ -1064,18 +1066,22 @@ The client raises TargetedByUnit or UnTargetedByUnit.
 | `Unknown1` | 32 | unsigned |
 | `Unknown2` | 32 | unsigned |
 
-### `0x0931` Server0931
+### `0x0931` UnitBonesChanged
+
+Replaces a unit's bone values.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0931` | to client | unverified | layout confirmed |
+| `0x0931` | to client | fields | layout confirmed |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1 count` | 32 | unsigned |
-| `Unknown1` | | array, counted by `Unknown1 count` |
-| `Unknown1[]` | 32 | float |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `UnitId` | 32 | unsigned | The unit, by unit id. |
+| `BoneValues count` | 32 | unsigned | |
+| `BoneValues` | | array, counted by `BoneValues count` | The unit's bone values, which replace its own. While the unit shows its own look, the client applies them to its model with the bone set of its race and gender, whose count they must match; the costume preview takes them too. |
+| `BoneValues[]` | 32 | float | |
+
+The client applies them to the unit's model while the unit shows its own look (`IsTemporaryAppearance` clear), the costume preview takes them, and a cinematic copy of the unit carries them. It raises no event.
 
 ### `0x0933` UnitItemVisualsChanged
 
@@ -1093,7 +1099,7 @@ Sets the look and colour of items a unit shows, slot by slot.
 | `Items[].Slot` | 7 | unsigned | The item slot, 0 to 71. |
 | `Items[].DisplayId` | 15 | unsigned | The look to show in the slot, as an id in the ItemDisplay table. |
 | `Items[].ColorSetId` | 14 | unsigned | A colour set, as an id in the ItemColorSet table. |
-| `Items[].Color` | 32 | unsigned | The slot's colour: a top bit and three 10-bit channels below it. In the character list, 0 takes the whole colour from `ColorSetId`'s set and any other value is used as sent. On a unit, a colour with the top bit clear takes the whole colour from the set, or 0 when there is no set; with the top bit set, each channel left at 0 takes the set's when `ColorSetId` is not 0. |
+| `Items[].Color` | 32 | unsigned | The slot's colour: a top bit and three 10-bit channels below it, ramp indices which the client maps to DyeColorRamp rows by the table's ramp index. In the character list, 0 takes the whole colour from `ColorSetId`'s set and any other value is used as sent. On a unit, a colour with the top bit clear takes the whole colour from the set, or 0 when there is no set; with the top bit set, each channel left at 0 takes the set's when `ColorSetId` is not 0. On a unit, nothing reads bit 30. |
 
 ### `0x0934` UnitFactionChanged
 

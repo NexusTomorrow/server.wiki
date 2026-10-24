@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 4fe163d](https://img.shields.io/badge/dev-4fe163d-6e7781)](https://github.com/NexusTomorrow/server/commit/4fe163d)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5cfb6f7](https://img.shields.io/badge/dev-5cfb6f7-6e7781)](https://github.com/NexusTomorrow/server/commit/5cfb6f7)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `4fe163d` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `5cfb6f7` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -1045,7 +1045,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x08F5` | [Server08F5](Messages-Unsettled#0x08f5-server08f5) | to client | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x08F6` | [Server08F6](Messages-Unsettled#0x08f6-server08f6) | to client | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x0902` | [Server0902](Messages-Unsettled#0x0902-server0902) | to client | unverified | | [Unsettled](Messages-Unsettled) |
-| `0x0905` | [UnitVisualsChanged](Messages-Entity#0x0905-unitvisualschanged) | to client | purpose | | [Entity](Messages-Entity) |
+| `0x0905` | [UnitVisualsChanged](Messages-Entity#0x0905-unitvisualschanged) | to client | fields | | [Entity](Messages-Entity) |
 | `0x0908` | [UnitTargetChanged](Messages-Entity#0x0908-unittargetchanged) | to client | purpose | | [Entity](Messages-Entity) |
 | `0x0909` | [ThreatListChanged](Messages-Spell#0x0909-threatlistchanged) | to client | fields | | [Spell](Messages-Spell) |
 | `0x090A` | [Server090A](Messages-Entity#0x090a-server090a) | to client | unverified | layout confirmed | [Entity](Messages-Entity) |
@@ -1058,7 +1058,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0928` | [Message0928](Messages-Unsettled#0x0928-message0928) | both ways | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x092C` | [RewardPropertiesChanged](Messages-Reward#0x092c-rewardpropertieschanged) | to client | purpose | | [Reward](Messages-Reward) |
 | `0x092F` | [PlayerHealthChanged](Messages-Spell#0x092f-playerhealthchanged) | to client | purpose | | [Spell](Messages-Spell) |
-| `0x0931` | [Server0931](Messages-Entity#0x0931-server0931) | to client | unverified | layout confirmed | [Entity](Messages-Entity) |
+| `0x0931` | [UnitBonesChanged](Messages-Entity#0x0931-unitboneschanged) | to client | fields | layout confirmed | [Entity](Messages-Entity) |
 | `0x0932` | [Server0932](Messages-Unsettled#0x0932-server0932) | to client | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x0933` | [UnitItemVisualsChanged](Messages-Entity#0x0933-unititemvisualschanged) | to client | fields | | [Entity](Messages-Entity) |
 | `0x0934` | [UnitFactionChanged](Messages-Entity#0x0934-unitfactionchanged) | to client | fields | | [Entity](Messages-Entity) |
@@ -1147,7 +1147,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Contract](Messages-Contract) | 2 | 0 |
 | [Costume](Messages-Costume) | 12 | 9 |
 | [Crafting](Messages-Crafting) | 29 | 0 |
-| [Entity](Messages-Entity) | 44 | 24 |
+| [Entity](Messages-Entity) | 44 | 26 |
 | [Fortune](Messages-Fortune) | 8 | 0 |
 | [Friendship](Messages-Friendship) | 47 | 41 |
 | [GalacticArchive](Messages-GalacticArchive) | 5 | 0 |

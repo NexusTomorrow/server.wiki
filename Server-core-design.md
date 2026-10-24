@@ -49,6 +49,8 @@ The client is fixed, and these facts about it shape everything below.
 | **The client confirms a logout countdown at its deadline, whether or not it asked for one** | The server sends `LogoutCountdown` only in answer to a request, and ends any countdown it starts by sending one of 0 |
 | **Revoking movement control also switches off the client's knockdown-break dash** | Stun and root revoke nothing until the spells and combat wave is designed |
 | **An action set's ability slots name spells the client already holds,** from `AbilityBookChanged` (`0x01A0`), and `ActionSetChanged` (`0x019D`) reads result 1 as Ok, showing an error for any other | The ability book goes out before any action set, and an accepted change answers with result 1 |
+| **A unit's look is laid over its own only when `UnitVisualsChanged` (`0x0905`) sets its temporary bit;** clear, its race and gender become the unit's own and its bone values apply | A real look change goes out with the bit at 0 |
+| **The client fills underwear into an empty chest or legs slot itself** | The server sends no item for either; an empty slot is enough |
 
 ## How it fits together
 
