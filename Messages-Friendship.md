@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 35a9574](https://img.shields.io/badge/dev-35a9574-6e7781)](https://github.com/NexusTomorrow/server/commit/35a9574)
 
 Every message in the Friendship area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `35a9574` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -13,24 +13,24 @@ Sets an account friend's presence and merges in its characters.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0399` | to client | fields | |
+| `0x0399` | to client | purpose | |
 
-| Field | Bits | Encoding | Meaning |
-|---|---|---|---|
-| `AccountId` | 32 | unsigned | The account friend, by `AccountId`. |
-| `Presence` | 3 | unsigned | The friend's presence, which add-ons read as nPresenceState. |
-| `Characters count` | 32 | unsigned | |
-| `Characters` | | array, counted by `Characters count` | The friend's characters, merged into those the client holds; `FriendshipAccountCharacterRemoved` removes one. |
-| `Characters[].Name` | varies | wide string | The character's name. |
-| `Characters[].CharacterId` | | the fields below | The character, by realm and character id. `FriendshipAccountCharacterRemoved`, `FriendshipAccountCharacterLevel` and `FriendshipAccountCharacterZones` name the character by it. |
-| `Characters[].CharacterId.RealmId` | 14 | unsigned | The realm the id belongs to. |
-| `Characters[].CharacterId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
-| `Characters[].ClassId` | 14 | unsigned | The character's class id, which add-ons read as nClassId. |
-| `Characters[].RaceId` | 14 | unsigned | The character's race id, which add-ons read as nRaceId. |
-| `Characters[].PathId` | 32 | unsigned | The character's path id, which add-ons read as nPathId. |
-| `Characters[].Level` | 32 | unsigned | The character's level, which add-ons read as nLevel. |
-| `Characters[].WorldZoneId` | 15 | unsigned | The zone the character is in, a WorldZone table id, which add-ons see as strWorldZone. |
-| `Characters[].FactionId` | 14 | unsigned | The character's faction id, which add-ons read as nFactionId. |
+| Field | Bits | Encoding |
+|---|---|---|
+| `AccountId` | 32 | unsigned |
+| `Presence` | 3 | unsigned |
+| `Characters count` | 32 | unsigned |
+| `Characters` | | array, counted by `Characters count` |
+| `Characters[].Name` | varies | wide string |
+| `Characters[].CharacterId` | | the fields below |
+| `Characters[].CharacterId.RealmId` | 14 | unsigned |
+| `Characters[].CharacterId.Id` | 64 | unsigned |
+| `Characters[].ClassId` | 14 | unsigned |
+| `Characters[].Unknown3` | 14 | unsigned |
+| `Characters[].PathId` | 32 | unsigned |
+| `Characters[].Level` | 32 | unsigned |
+| `Characters[].WorldZoneId` | 15 | unsigned |
+| `Characters[].FactionId` | 14 | unsigned |
 
 The client merges `Characters` into the characters it holds for the friend: one it already holds, matched on `CharacterId`, has its level and zone refreshed, a new one is added, and none is dropped. It then raises FriendshipAccountDataUpdate.
 
@@ -116,7 +116,7 @@ Lists the player's account friends.
 | `Accounts[].AccountId` | 32 | unsigned |
 | `Accounts[].Id` | 64 | unsigned |
 | `Accounts[].PublicNote` | varies | wide string |
-| `Accounts[].LastOnline` | 32 | float |
+| `Accounts[].LastOnlineDays` | 32 | float |
 | `Accounts[].PrivateNote` | varies | wide string |
 | `Accounts[].DisplayName` | varies | wide string |
 | `Accounts[].Presence` | 3 | unsigned |
@@ -127,7 +127,7 @@ Lists the player's account friends.
 | `Accounts[].Characters[].CharacterId.RealmId` | 14 | unsigned |
 | `Accounts[].Characters[].CharacterId.Id` | 64 | unsigned |
 | `Accounts[].Characters[].ClassId` | 14 | unsigned |
-| `Accounts[].Characters[].RaceId` | 14 | unsigned |
+| `Accounts[].Characters[].Unknown3` | 14 | unsigned |
 | `Accounts[].Characters[].PathId` | 32 | unsigned |
 | `Accounts[].Characters[].Level` | 32 | unsigned |
 | `Accounts[].Characters[].WorldZoneId` | 15 | unsigned |
@@ -245,12 +245,12 @@ Sets when an account friend was last online.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x03B1` | to client | purpose | |
+| `0x03B1` | to client | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `AccountId` | 32 | unsigned |
-| `LastOnline` | 32 | float |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `AccountId` | 32 | unsigned | The account friend, by `AccountId`; the client looks the id up only among the account friends. |
+| `LastOnlineDays` | 32 | float | When the account was last online, in days from now, which add-ons read as an account friend's fLastOnline: 0 clears it and a negative value is that many days ago. |
 
 A nonzero time marks the friend offline: the client clears its characters, sets its presence to `Invisible` and raises FriendshipAccountDataUpdate.
 
@@ -438,14 +438,14 @@ Sets when a friendship's character was last online.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x03CA` | to client | purpose | |
+| `0x03CA` | to client | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `CharacterId` | | the fields below |
-| `CharacterId.RealmId` | 14 | unsigned |
-| `CharacterId.Id` | 64 | unsigned |
-| `LastOnline` | 32 | float |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `CharacterId` | | the fields below | The friendship, by `CharacterId`. |
+| `CharacterId.RealmId` | 14 | unsigned | The realm the id belongs to. |
+| `CharacterId.Id` | 64 | unsigned | The id within its realm. What it identifies, a character or a residence, depends on the member that holds it. |
+| `LastOnlineDays` | 32 | float | When the friend was last online, in days from now, which add-ons read as fLastOnline: 0 clears it and a negative value is that many days ago. |
 
 The client stores the time and then asks for the character's player info (`Client0597`); the answer raises FriendshipUpdate and FriendshipUpdateOnline. Any answer to that request overwrites the friend's level and last-online time, so this time must agree with what the server answers there.
 

@@ -1,4 +1,4 @@
-![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev b0e85ca](https://img.shields.io/badge/dev-b0e85ca-6e7781)](https://github.com/NexusTomorrow/server/commit/b0e85ca) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40050515962)
+![design, superseded](https://img.shields.io/badge/design-superseded-6e7781) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 35a9574](https://img.shields.io/badge/dev-35a9574-6e7781)](https://github.com/NexusTomorrow/server/commit/35a9574) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40055001813)
 
 The design the codec was built to, build step 2 on the [Roadmap](Roadmap), and the record of how it was built: the conversion from the old message models, the order of the work, and the facts check's counts along the way. What's built is on [Codec](Codec) and its reference pages.
 
@@ -66,6 +66,7 @@ The check began on the empty path alone, and compared whole trees from `d3aa2dd`
 | **`112e7b0`** | [40022180021](https://github.com/NexusTomorrow/server/actions/runs/40022180021) | 1,098 | 25 | Reading the combat log, `0x0247`, arm by arm settled its five pins: a missing arm 34, arm 5's sixth field widened to 32 bits, and arms 11, 15 and 35 ending with the action |
 | **`b355a2e`** | [40032720577](https://github.com/NexusTomorrow/server/actions/runs/40032720577) | 1,100 | 22 | Reading matchmaking gave each queued-players entry in `0x060A` its 2-bit sixth value and `0x05E7`'s killer union its arm 2, settling three pins |
 | **`79d6838`** | [40043259323](https://github.com/NexusTomorrow/server/actions/runs/40043259323) | 1,102 | 20 | Reading the marketplace dropped the trailing 32-bit value from each CREDD history entry in `0x0978` and gave an auction search's rune slot filter in `0x07DC` its 32-bit minimum, settling both pins |
+| **`35a9574`** | [40055001813](https://github.com/NexusTomorrow/server/actions/runs/40055001813) | 1,103 | 19 | Reading the map declared `0x01B4`'s explored hexes as bytes behind a 32-bit count, where a blob stood, settling its pin |
 
 Most of the tree comparison's pins read "the client's full layout differs; settled when its area is read", because the [message audit](Message-audit-design) redeclares each message as its feature area is checked.
 

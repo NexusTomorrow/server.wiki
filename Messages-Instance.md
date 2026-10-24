@@ -1,149 +1,189 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 4933089](https://img.shields.io/badge/dev-4933089-6e7781)](https://github.com/NexusTomorrow/server/commit/4933089)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 35a9574](https://img.shields.io/badge/dev-35a9574-6e7781)](https://github.com/NexusTomorrow/server/commit/35a9574)
 
 Every message in the Instance area: its opcode, direction, how far it is verified, and its fields.
 
-This area groups messages by the client feature they belong to; a message may sit here provisionally until its reading confirms the area. None is verified to its purpose yet, so this page claims nothing about what they do.
-
 > [!NOTE]
-> Generated from the message declarations at dev `4933089` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `35a9574` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
-### `0x00D3` Server00D3
+### `0x00D3` InstanceGameModeDialogHide
+
+Closes the instance settings window.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x00D3` | to client | unverified | |
+| `0x00D3` | to client | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Unknown0` | 32 | unsigned | The client gives this value no meaning. Its handler never reads it. |
 
-### `0x0154` Server0154
+The client raises HideInstanceGameModeDialog with false, so the add-ons close the window and send nothing back. The client's own hides pass true, and then `InstanceSettingsClosed` follows: among them, when the portal interaction ends or another replaces it, and when the player answers a group invite.
+
+### `0x0154` InstanceResetFailed
+
+Reports that an instance reset failed: the client raises OnInstanceResetResult with false.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0154` | to client | unverified | |
+| `0x0154` | to client | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Unknown0` | 32 | unsigned | The client gives this value no meaning. Its handler never reads it. |
 
-### `0x0155` Server0155
+### `0x0155` InstanceResetResult
+
+Reports an instance reset's result: the client raises OnInstanceResetResult with `Success`.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0155` | to client | unverified | |
+| `0x0155` | to client | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 15 | unsigned |
-| `Unknown1` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Unknown0` | 15 | unsigned | The client gives this value no meaning. Its handler reads only `Success`. |
+| `Success` | 1 | unsigned | Whether the instance was reset. |
 
-### `0x0158` Server0158
+### `0x0158` InstanceRestrictedDialogShow
+
+Opens the instance restricted window: the client raises ShowInstanceRestrictedDialog.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0158` | to client | unverified | |
+| `0x0158` | to client | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Unknown0` | 32 | unsigned | The client gives this value no meaning. Its handler never reads it. |
 
-### `0x0164` Server0164
+It leaves the client's kept portal as it was, so closing the window sends `InstanceSettingsClosed` with whatever portal the client holds.
+
+### `0x0164` InstanceGameModeDialogShow
+
+Opens the instance settings window for a portal.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0164` | to client | unverified | |
+| `0x0164` | to client | purpose | |
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 2 | unsigned |
-| `Unknown2` | 11 | unsigned |
-| `Unknown3` | 2 | unsigned |
-| `Unknown4` | 8 | unsigned |
-| `Unknown5` | 8 | unsigned |
+| `PortalUnitId` | 32 | unsigned |
+| `AllowedDifficulties` | 2 | unsigned |
+| `Flags` | 11 | unsigned |
+| `ExistingDifficulty` | 2 | unsigned |
+| `MaxPrimeLevelWorld` | 8 | unsigned |
+| `MaxPrimeLevelGroup` | 8 | unsigned |
 | `Unknown6` | 8 | unsigned |
-| `Unknown7` | 1 | unsigned |
-| `Unknown8` | 8 | unsigned |
-| `Unknown9` | 1 | unsigned |
-| `Unknown10` | 1 | unsigned |
+| `ExistingScaling` | 1 | unsigned |
+| `ExistingPrimeLevel` | 8 | unsigned |
+| `IsRaid` | 1 | unsigned |
+| `PrimeAllowed` | 1 | unsigned |
 
-### `0x0555` Server0555
+The client keeps the portal's id, starts interacting with the portal when its InstancePortal row is of type 1, and raises ShowInstanceGameModeDialog with the other fields.
+
+### `0x0555` InstanceBusy
+
+Marks the player's instance busy or not busy: the client raises InstanceSetBusy with `Busy`.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0555` | to client | unverified | |
+| `0x0555` | to client | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 1 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `Busy` | 1 | unsigned | Whether the instance is busy. |
+
+While busy, the client withholds its overhead anchor and quest callout markers on units, which it otherwise shows only under the world's resurrection-at-caster option.
 
 ## Client to server
 
-### `0x00D2` Client00D2
+### `0x00D2` InstanceSettingsClosed
+
+Tells the server the instance settings window closed: the request GameLib.OnClosedInstanceSettings sends.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x00D2` | to server | unverified | |
+| `0x00D2` | to server | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `PortalUnitId` | 32 | unsigned | The portal, by unit id: the one `InstanceGameModeDialogShow` gave, which the client keeps while the settings window is open. |
 
-### `0x0153` Client0153
+The client sends it only when the call's argument is true, and clears its kept portal either way. The shipped add-ons pass true when the player closes the window, and otherwise the flag HideInstanceGameModeDialog carries: false after `InstanceGameModeDialogHide`, true after the client's own hides.
+
+### `0x0153` InstanceResetRequest
+
+Asks to reset the instance behind the open settings window: the request GameLib.ResetSingleInstance sends.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0153` | to server | unverified | |
+| `0x0153` | to server | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `PortalUnitId` | 32 | unsigned | The portal, by unit id: the one `InstanceGameModeDialogShow` gave, which the client keeps while the settings window is open. |
 
-### `0x0163` Client0163
+The client keeps its portal after sending it.
+
+### `0x0163` InstanceSettingsSet
+
+Chooses the settings for the instance behind the open settings window: the request GameLib.SetInstanceSettings sends.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0163` | to server | unverified | |
+| `0x0163` | to server | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| `Unknown0` | 32 | unsigned |
-| `Unknown1` | 2 | unsigned |
-| `Unknown2` | 8 | unsigned |
-| `Unknown3` | 11 | unsigned |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| `PortalUnitId` | 32 | unsigned | The portal, by unit id: the one `InstanceGameModeDialogShow` gave, which the client keeps while the settings window is open. |
+| `Difficulty` | 2 | unsigned | The difficulty chosen; the client sends nothing for a value of 2 or more. |
+| `PrimeLevel` | 8 | unsigned | The prime level chosen, 0 when none. |
+| `Flags` | 11 | unsigned | Bit 0 asks for level scaling, from the call's second argument. The client sends every other bit as 0. |
 
-### `0x057C` Client057C
+The client clears its kept portal after sending it.
+
+### `0x057C` PendingRemovalInstanceLeave
+
+Asks to leave an instance the player is about to be removed from: the request GameLib.LeavePendingRemovalInstance sends.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x057C` | to server | unverified | |
+| `0x057C` | to server | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
 
-### `0x0719` Client0719
+The client sends it only while the removal warning's timer runs.
+
+### `0x0719` RaidInfoRequest
+
+Asks for the player's raid lockouts: the request a chat command sends.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x0719` | to server | unverified | |
+| `0x0719` | to server | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
 
-### `0x07B4` Client07B4
+The server answers with `RaidLockouts`.
+
+### `0x07B4` InstanceResetAll
+
+Asks to reset the player's instances: the request a chat command sends.
 
 | Opcode | Direction | Verified to | Mark |
 |---|---|---|---|
-| `0x07B4` | to server | unverified | |
+| `0x07B4` | to server | fields | |
 
-| Field | Bits | Encoding |
-|---|---|---|
-| (none) | 0 | |
+| Field | Bits | Encoding | Meaning |
+|---|---|---|---|
+| (none) | 0 | | |
 
 ## Where the code lives
 
