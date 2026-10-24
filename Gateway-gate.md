@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 729e9f7](https://img.shields.io/badge/dev-729e9f7-6e7781)](https://github.com/NexusTomorrow/server/commit/729e9f7) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40094465213)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40118426194)
 
 The checks every client message passes before it reaches a handler, the rate limit among them, and the gate on every message the server sends. The opcode table the gate reads is generated on [Gateway opcode table](Gateway-opcode-table), and how the gate fits the gateway is on [Gateway](Gateway).
 
@@ -38,17 +38,17 @@ Each session keeps a token bucket per opcode. A row's bucket refills at the row'
 
 ### Rows read by their verified members
 
-A row may be marked to read only verified members. A message under it is admitted once its declaration is at `Purpose`, because its handler reads only members whose meaning is verified, and the list of those members sits beside the code that reads them, held to the marks by a test. The client's own movement, `ClientMovement` (`0x0637`), is the first.
+A row may be marked to read only verified members. A message under it is admitted once its declaration is at `Purpose`, because its handler reads only members whose meaning is verified, and the list of those members sits beside the code that reads them, held to the marks by a test. The client's own movement, `ClientMovement` (`0x0637`), and its chat line, `ChatSend` (`0x01C3`), are the two.
 
 ## Going out
 
-**Every message the server sends passes the send gate** before it's serialized. A dormant message never passes, whatever its rung, though a message that holds one as a member is judged on its own. Otherwise a message at `Fields` or beyond passes. One at `Purpose` passes only when every member it sets to anything but its default is marked verified, and the rest stay at their defaults; a marked union passes when its chosen arm's set members are verified, and may choose only its first arm while its selector isn't marked; an unmarked union has to hold its first arm at its defaults. Anything else is refused, and a refused send is an error in our own code: it throws, naming the member that isn't verified, or the message as dormant. A Debug build's developer tools can send below the gate for testing; a Release build carries none of them, and CI checks that no send there skips the gate.
+**Every message the server sends passes the send gate** before it's serialized, once for a message many sessions take. A dormant message never passes, whatever its rung, though a message that holds one as a member is judged on its own. Otherwise a message at `Fields` or beyond passes. One at `Purpose` passes only when every member it sets to anything but its default is marked verified, and the rest stay at their defaults; a marked union passes when its chosen arm's set members are verified, and may choose only its first arm while its selector isn't marked; an unmarked union has to hold its first arm at its defaults. Anything else is refused, and a refused send is an error in our own code: it throws, naming the member that isn't verified, or the message as dormant. A Debug build's developer tools can send below the gate for testing; a Release build carries none of them, and CI checks that no send there skips the gate. A list longer than the client holds is refused too, by the codec as it writes ([Codec declarations](Codec-declarations)).
 
 How a member is marked is on [Codec declarations](Codec-declarations#verified-members).
 
 ## Known edges
 
-- The opcode table holds only the rows the server handles so far: pregame, world entry, movement and logout.
+- The opcode table holds only the rows the server handles so far: pregame, world entry, movement, logout and `/say`.
 - `DisabledOpcodes` is read when the server starts, so switching an opcode off takes a restart.
 - Past its rate, a row can only drop or disconnect; logging and banning are on [Gateway design](Gateway-design).
 
@@ -57,7 +57,7 @@ How a member is marked is on [Codec declarations](Codec-declarations#verified-me
 | Piece | Path |
 |---|---|
 | The catalog, the opcode table, the decoder and the rate gate | `Source/NexusTomorrow.Gateway/Catalog/` |
-| The members a movement handler reads | `Source/NexusTomorrow.Gateway/World/MovementReads.cs` |
+| The members the movement and chat handlers read | `Source/NexusTomorrow.Gateway/World/` |
 | The send gate's check, generated per declaration | `Source/NexusTomorrow.Network.Codec.Generator/` |
 | The kill switch | `Source/NexusTomorrow.Gateway/GatewayOptions.cs` |
 | Tests | `Tests/NexusTomorrow.Gateway.Tests/` |

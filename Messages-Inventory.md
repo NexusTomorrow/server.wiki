@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5159bb1](https://img.shields.io/badge/dev-5159bb1-6e7781)](https://github.com/NexusTomorrow/server/commit/5159bb1)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749)
 
 Every message in the Inventory area: its opcode, direction, how far it is verified, and its fields.
 
 > [!NOTE]
-> Generated from the message declarations at dev `5159bb1` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `f2ad749` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Server to client
 
@@ -190,55 +190,63 @@ Adds an item to the client's inventory.
 
 | Field | Bits | Encoding |
 |---|---|---|
-| `Unknown0` | | the fields below |
-| `Unknown0.Unknown0` | | the fields below |
-| `Unknown0.Unknown0.Unknown0` | 64 | unsigned |
-| `Unknown0.Unknown0.Unknown1` | 64 | unsigned |
-| `Unknown0.Unknown0.Unknown2` | 18 | unsigned |
-| `Unknown0.Unknown0.Unknown3` | | the fields below |
-| `Unknown0.Unknown0.Unknown3.Location` | 9 | unsigned |
-| `Unknown0.Unknown0.Unknown3.Slot` | 32 | unsigned |
-| `Unknown0.Unknown0.Unknown4` | 32 | unsigned |
-| `Unknown0.Unknown0.Charges` | 32 | unsigned |
-| `Unknown0.Unknown0.Unknown6` | 64 | unsigned |
-| `Unknown0.Unknown0.Unknown7` | 7 | unsigned |
-| `Unknown0.Unknown0.RuneSlotElements[0]` | 3 | unsigned |
-| `Unknown0.Unknown0.RuneSlotElements[1]` | 3 | unsigned |
-| `Unknown0.Unknown0.RuneSlotElements[2]` | 3 | unsigned |
-| `Unknown0.Unknown0.RuneSlotElements[3]` | 3 | unsigned |
-| `Unknown0.Unknown0.RuneSlotElements[4]` | 3 | unsigned |
-| `Unknown0.Unknown0.RuneSlotElements[5]` | 3 | unsigned |
-| `Unknown0.Unknown0.RuneSlotElements[6]` | 3 | unsigned |
-| `Unknown0.Unknown0.RuneSlotElements[7]` | 3 | unsigned |
-| `Unknown0.Unknown0.Unknown7Bit31` | 1 | unsigned |
-| `Unknown0.Unknown0.Unknown8` | 64 | unsigned |
-| `Unknown0.Unknown0.Unknown9` | 32 | float |
-| `Unknown0.Unknown0.Unknown10` | 32 | unsigned |
-| `Unknown0.Unknown0.Unknown11` | 8 | unsigned |
-| `Unknown0.Unknown0.Unknown12` | 32 | unsigned |
-| `Unknown0.Unknown0.Unknown13` | 32 | unsigned |
-| `Unknown0.Unknown0.Unknown14` | 32 | unsigned |
-| `Unknown0.Unknown0.Unknown15[0]` | | the fields below |
-| `Unknown0.Unknown0.Unknown15[0].Unknown0` | 3 | unsigned |
-| `Unknown0.Unknown0.Unknown15[0].Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown0.Unknown15[0].Unknown2` | 32 | unsigned |
-| `Unknown0.Unknown0.Unknown15[1]` | | the fields below |
-| `Unknown0.Unknown0.Unknown15[1].Unknown0` | 3 | unsigned |
-| `Unknown0.Unknown0.Unknown15[1].Unknown1` | 32 | unsigned |
-| `Unknown0.Unknown0.Unknown15[1].Unknown2` | 32 | unsigned |
-| `Unknown0.Unknown0.PowerCoreItem2Id` | 18 | unsigned |
-| `Unknown0.Unknown0.Unknown17 count` | 3 | unsigned |
-| `Unknown0.Unknown0.Unknown17` | | array, counted by `Unknown0.Unknown0.Unknown17 count` |
-| `Unknown0.Unknown0.Unknown17[]` | 32 | unsigned |
-| `Unknown0.Unknown0.RuneItemIds count` | 4 | unsigned |
-| `Unknown0.Unknown0.RuneItemIds` | | array, counted by `Unknown0.Unknown0.RuneItemIds count` |
-| `Unknown0.Unknown0.RuneItemIds[]` | 32 | unsigned |
-| `Unknown0.Unknown0.Unknown19 count` | 6 | unsigned |
-| `Unknown0.Unknown0.Unknown19` | | array, counted by `Unknown0.Unknown0.Unknown19 count` |
-| `Unknown0.Unknown0.Unknown19[].Unknown0` | 14 | unsigned |
-| `Unknown0.Unknown0.Unknown19[].Unknown1` | 64 | unsigned |
-| `Unknown0.Unknown0.Unknown20` | 32 | unsigned |
-| `Unknown0.Unknown1` | 6 | unsigned |
+| `Update` | | the fields below |
+| `Update.Item` | | the fields below |
+| `Update.Item.ItemId` | 64 | unsigned |
+| `Update.Item.MakerCharacterId` | 64 | unsigned |
+| `Update.Item.Item2Id` | 18 | unsigned |
+| `Update.Item.Location` | | the fields below |
+| `Update.Item.Location.Location` | 9 | unsigned |
+| `Update.Item.Location.Slot` | 32 | unsigned |
+| `Update.Item.StackCount` | 32 | unsigned |
+| `Update.Item.Charges` | 32 | unsigned |
+| `Update.Item.Unknown6` | 64 | unsigned |
+| `Update.Item.Unknown7Bits0To2` | 3 | unsigned |
+| `Update.Item.Unknown7Bits3To5` | 3 | unsigned |
+| `Update.Item.Unknown7Bit6` | 1 | unsigned |
+| `Update.Item.RuneSlotElements[0]` | 3 | unsigned |
+| `Update.Item.RuneSlotElements[1]` | 3 | unsigned |
+| `Update.Item.RuneSlotElements[2]` | 3 | unsigned |
+| `Update.Item.RuneSlotElements[3]` | 3 | unsigned |
+| `Update.Item.RuneSlotElements[4]` | 3 | unsigned |
+| `Update.Item.RuneSlotElements[5]` | 3 | unsigned |
+| `Update.Item.RuneSlotElements[6]` | 3 | unsigned |
+| `Update.Item.RuneSlotElements[7]` | 3 | unsigned |
+| `Update.Item.Unknown7Bit31` | 1 | unsigned |
+| `Update.Item.CompletedImbuements` | 4 | unsigned |
+| `Update.Item.Unknown8Bits4To13` | 10 | unsigned |
+| `Update.Item.Unknown8Bits14To23` | 10 | unsigned |
+| `Update.Item.Unknown8Bits24To33` | 10 | unsigned |
+| `Update.Item.Unknown8Bits34To63` | 30 | unsigned |
+| `Update.Item.Durability` | 32 | float |
+| `Update.Item.Unknown10` | 32 | unsigned |
+| `Update.Item.Flags` | 8 | unsigned |
+| `Update.Item.ReturnTimeRemainingMs` | 32 | unsigned |
+| `Update.Item.DurationRemainingMs` | 32 | unsigned |
+| `Update.Item.SoulboundTradeTimeRemainingMs` | 32 | unsigned |
+| `Update.Item.ReturnPrices[0]` | | the fields below |
+| `Update.Item.ReturnPrices[0].Unknown0` | 3 | unsigned |
+| `Update.Item.ReturnPrices[0].Amount` | 32 | unsigned |
+| `Update.Item.ReturnPrices[0].Unknown2` | 32 | unsigned |
+| `Update.Item.ReturnPrices[1]` | | the fields below |
+| `Update.Item.ReturnPrices[1].Unknown0` | 3 | unsigned |
+| `Update.Item.ReturnPrices[1].Amount` | 32 | unsigned |
+| `Update.Item.ReturnPrices[1].Unknown2` | 32 | unsigned |
+| `Update.Item.PowerCoreItem2Id` | 18 | unsigned |
+| `Update.Item.Unknown17 count` | 3 | unsigned |
+| `Update.Item.Unknown17` | | array, counted by `Update.Item.Unknown17 count` |
+| `Update.Item.Unknown17[]` | 32 | unsigned |
+| `Update.Item.RuneItemIds count` | 4 | unsigned |
+| `Update.Item.RuneItemIds` | | array, counted by `Update.Item.RuneItemIds count` |
+| `Update.Item.RuneItemIds[]` | 32 | unsigned |
+| `Update.Item.SoulboundTradeAllowedTo count` | 6 | unsigned |
+| `Update.Item.SoulboundTradeAllowedTo` | | array, counted by `Update.Item.SoulboundTradeAllowedTo count` |
+| `Update.Item.SoulboundTradeAllowedTo[].RealmId` | 14 | unsigned |
+| `Update.Item.SoulboundTradeAllowedTo[].Id` | 64 | unsigned |
+| `Update.Item.ItemLevel` | 16 | unsigned |
+| `Update.Item.Quality` | 8 | unsigned |
+| `Update.Item.PrimeTier` | 8 | unsigned |
+| `Update.Reason` | 6 | unsigned |
 
 Unless the item's location is 4, the client then raises ItemAdded.
 

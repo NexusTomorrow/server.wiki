@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified YYYY-MM-DD](https://img.shields.io/badge/verified-YYYY--MM--DD-6e7781) [![dev 4f5f579](https://img.shields.io/badge/dev-4f5f579-6e7781)](https://github.com/NexusTomorrow/server/commit/4f5f579) [![run YYYY-MM-DD](https://img.shields.io/badge/run-YYYY--MM--DD-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40085201298)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40118426194)
 
 The harness's moving parts: the harness server and its overrides, the stepped map scheduler, the headless client, and the test database. The scenarios that use them are on [Harness scenarios](Harness-scenarios), and why the harness is built this way on [Harness](Harness).
 
@@ -14,6 +14,8 @@ The harness server runs the real [host](Host) in the test process with these ove
 | **The unknown-account secret** | A random one |
 | **Randomness** | One seeded source, seed 1 unless a scenario passes another |
 | **Creation options** | Three, with made-up values: one offered and one disabled for faction 166, one offered for faction 167 |
+| **Reward properties** | Our own fixture: the top tier and one made-up value, so world entry ends with them |
+| **Client tables** | None, so the store licences, whose caps come from the `Entitlement` table, aren't sent, and the word filter allows every text |
 | **Worlds** | World 1 open, world 2 held |
 | **Start locations** | Faction 166 in world 1, zone 3, at (100, 10, -200); faction 167 in held world 2 |
 | **The save interval** | One hour, so a scenario saves only when it means to |
@@ -40,8 +42,10 @@ A scenario's maps run on a stepped scheduler instead of the real one, so the tes
 
 - **A scripted login** signs on, logs in and enters character select in one call.
 - **A world session** lists, creates, deletes and selects characters, and waits for any message it expects.
-- **Entering the world** is one call: select the character, read the entry messages in the client's order, take control, report the zone, and wait for the end of the loading screen.
-- **Moving** sends one movement message: a position and a facing.
+- **The account's block** arrives before the first list: the entitlements, premium tier and creation level limit the grant sent are kept on the world session.
+- **Entering the world** is one call: select the character, read the nine entry messages in the client's order, take control, report the zone, and wait for the end of the loading screen.
+- **Moving** sends one movement message: the client's time, a position and a facing.
+- **Saying a line** sends one `ChatSend` on the Say channel, under the realm's tag, with the client's id for the line.
 - **Logging out** sends the request, takes the countdown, confirms, and waits for the return to character select.
 - **Its side of each message** comes from the same declarations as the server's, and a tagged message goes inside `TaggedMessage` (`0x038C`) under its row's tag.
 

@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5159bb1](https://img.shields.io/badge/dev-5159bb1-6e7781)](https://github.com/NexusTomorrow/server/commit/5159bb1)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749)
 
 Every diagnostic the codec's source generator reports: when it fires and how severe it is. How a declaration is written is on [Codec declarations](Codec-declarations).
 
 > [!NOTE]
-> Generated from the source generator's diagnostics at dev `5159bb1` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the diagnostic's description and regenerate.
+> Generated from the source generator's diagnostics at dev `f2ad749` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the diagnostic's description and regenerate.
 
 The generator refuses to emit code for a type that breaks a rule, and the build fails. A type with any error gets no generated code, and neither does a type that nests or derives from it.
 
@@ -22,5 +22,6 @@ The generator refuses to emit code for a type that breaks a rule, and the build 
 | **`NTC011`** | error | An aligned blob outside a `[WireMessage]`, the only kind of type that starts on a byte boundary |
 | **`NTC012`** | error | The type itself is misdeclared: a record, generic or nested in a generic type, both `[WireStruct]` and `[WireMessage]`, an abstract message, a non-abstract type with no public or internal parameterless constructor, a bad `[UnionCase]` value, opcode or direction, or a union arm holding an aligned blob |
 | **`NTC013`** | error | A `[UnionCase]` value its selector can't carry, so that arm could never be read back |
+| **`NTC014`** | error | An `[Array]` `Capacity` larger than its own count's width can carry, so the bound could never be reached |
 
 Each diagnostic sits on its declaration's syntax tree, so `.editorconfig` severities and `#pragma` reach it exactly as they reach the compiler's own.

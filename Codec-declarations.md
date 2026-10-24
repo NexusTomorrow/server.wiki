@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79db3c5](https://img.shields.io/badge/dev-79db3c5-6e7781)](https://github.com/NexusTomorrow/server/commit/79db3c5) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40044527143)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40118426194)
 
 The declaration language: the attributes a message is declared in, how they combine, how the irregular shapes are declared, and what the source generator writes or refuses. How the pieces hook together is on [Codec](Codec).
 
@@ -30,7 +30,7 @@ public sealed partial class Client0360
 | **`[UInt(n)]`**, **`[SInt(n)]`** | Integers, `bool`, enums | Zero-extended or sign-extended, 1 to 64 bits; `[SInt(n)]` is two's complement in n bits |
 | **`[Float32]`**, **`[Float64]`**, **`[PackedFloat]`** | `float`, `double`, 2D and 3D vectors, quaternions | IEEE bits per component, or the client's 16-bit packed float; a quaternion is four floats in X, Y, Z, W order |
 | **`[WideString]`**, **`[NarrowString]`**, **`[TerminatedWideString]`** | `string` | The client's three string encodings |
-| **`[Array(CountBits = n)]`**, **`[Array(CountFrom = ...)]`** | Lists and arrays | A count of n bits just before the elements, or elements counted by an earlier field |
+| **`[Array(CountBits = n)]`**, **`[Array(CountFrom = ...)]`** | Lists and arrays | A count of n bits just before the elements, or elements counted by an earlier field. `Capacity = n` adds the most elements the client holds, which a write may not pass |
 | **`[Count]`** | An integer field | A count shared by every array that names it |
 | **`[FixedArray(n)]`** | Arrays | Exactly n elements, no count on the wire |
 | **`[Union(Selector = ...)]`**, **`[UnionCase(value)]`** | An interface property, and each arm | A payload picked by an earlier field |
@@ -50,7 +50,7 @@ public sealed partial class Client0360
 - **A layout may derive from another `[WireStruct]`,** and a message from another message; either way, the base's fields come first.
 - **A message can sit inside another layout,** as a member or a list element, since the client nests whole message bodies in lists (`0x0260` carries a list of `0x025F` bodies), unless it holds an aligned blob, which needs the byte boundary only a message's start guarantees.
 - **A union's selector comes from its arm.** The writer takes the selector value from the arm's `[UnionCase]` and sets the selector to match, so the two can't disagree. A `[UInt(n)]` selector carries its cases' unsigned bits even on a signed type; an `[SInt(n)]` selector compares its cases as signed numbers. One selector serves exactly one union.
-- **A value or count that doesn't fit its field throws a `CodecException`,** and so does a read past the end of a message's body or an unknown selector.
+- **A value or count that doesn't fit its field throws a `CodecException`,** and so does a read past the end of a message's body or an unknown selector, and a write of a list longer than its `Capacity`. Reading isn't held to the capacity, since the frame already bounds what the client sends. A capacity larger than its count's bits can carry is a build error, `NTC014` ([Codec diagnostics](Codec-diagnostics)).
 
 ### Verified members
 

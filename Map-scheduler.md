@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 8fd4714](https://img.shields.io/badge/dev-8fd4714-6e7781)](https://github.com/NexusTomorrow/server/commit/8fd4714) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40023849605)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40118426194)
 
 How the map scheduler works as built, and why: every map ticked to its own deadline, on a shared pool or a thread of its own. The facts to look up are on [Map scheduler ticks](Map-scheduler-ticks) and [Map scheduler metrics](Map-scheduler-metrics); what a map does inside a tick is on [Owners map](Owners-map), and what's still to build is on [Map scheduler design](Map-scheduler-design).
 
@@ -39,7 +39,7 @@ Every house is an instance, so a server holds far more maps than cores, and most
 
 The scheduler's settings, with their defaults and what the host checks, are on [Host settings](Host-settings#maps).
 
-`Maps:PoolThreads` is the shared pool that runs every map without a thread of its own; by default it leaves three logical processors for the gateway, the realm and account owners and the garbage collector. `Maps:DedicatedThreads` is how many heavy maps may each hold a thread; a placement past that runs in the pool. `Maps:TickMs` is the tick, 25, 50, 125 or 250 ms, each dividing 250 so an effect timed on a multiple of 250 ms lands on a tick. The tick times `Maps:ReplicationEveryTicks` is the update interval, the one the client is told to send its movement at, and it has to fall within 25 to 1,000 ms.
+`Maps:PoolThreads` is the shared pool that runs every map without a thread of its own; by default it leaves three logical processors for the gateway, the realm and account owners and the garbage collector. `Maps:DedicatedThreads` is how many heavy maps may each hold a thread; a placement past that runs in the pool. `Maps:TickMs` is the tick, 25, 50, 125 or 250 ms, each dividing 250 so an effect timed on a multiple of 250 ms lands on a tick. The tick times `Maps:ReplicationEveryTicks` is the update interval, the one the client is told to send its movement at, and it has to fall within 25 to 1,000 ms. A map runs its replication flush, who sees whom and the movement relay, once per interval; the settings for those, and for how far `/say` carries, are on [Owners map](Owners-map#other-players).
 
 ## Known edges
 

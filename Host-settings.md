@@ -1,11 +1,11 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5159bb1](https://img.shields.io/badge/dev-5159bb1-6e7781)](https://github.com/NexusTomorrow/server/commit/5159bb1)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749)
 
 Every setting a Release build reads: its default, what the host checks at start-up, and what it sets. A setting that fails its check stops the server before it listens, naming the setting, never its value ([Host lifecycle](Host-lifecycle#settings)).
 
 A setting can also come from the environment, its name with `__` for each `:`, such as `Maps__TickMs`.
 
 > [!NOTE]
-> Generated from the settings classes at dev `5159bb1` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the setting's documentation or its rule and regenerate.
+> Generated from the settings classes at dev `f2ad749` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the setting's documentation or its rule and regenerate.
 
 ## Gateway
 
@@ -72,8 +72,15 @@ A setting can also come from the environment, its name with `__` for each `:`, s
 | **`Maps:SaveInterval`** | 60 s | At least 1 s | How often a character that changed is saved in a map; each character's first save falls at random within one interval of its arrival |
 | **`Maps:NormalDrainBudget`** | 5 ms | Positive | How long a tick keeps handling normal-priority messages once it has handled `NormalDrainFloor` of them |
 | **`Maps:NormalDrainFloor`** | 32 | At least 1 | How many normal-priority messages a tick handles at least, however long that takes |
+| **`Maps:AdmitRadius`** | 128 | At least 1 | How near, in world units, another player must come before a player sees it: the map creates it for the viewer at its next replication flush |
+| **`Maps:DropRadius`** | 160 | At least 1 | How far, in world units, a seen player may go before the map destroys it for the viewer; beyond `AdmitRadius`, so a player near the edge is not created and destroyed over and over |
+| **`Maps:VisibleCap`** | 256 | At least 1 | The most other players one player sees at once; past it, the nearest are created first |
+| **`Maps:SwapsPerCheck`** | 32 | At least 1 | The most players created for one viewer at one replication flush, so a crowd fills in over a few flushes |
+| **`Maps:SayRange`** | 155 | At least 1 | How near, in world units, a player must stand to hear another's `/say` line, measured in three dimensions from the speaker; a server policy figure, not the client's |
 
 `Maps:TickMs` times `Maps:ReplicationEveryTicks` must be from 25 to 1,000 ms.
+
+`Maps:AdmitRadius` must not exceed `Maps:DropRadius`.
 
 ## Persistence
 
@@ -104,3 +111,15 @@ A setting can also come from the environment, its name with `__` for each `:`, s
 | Setting | Default | Must be | Sets |
 |---|---|---|---|
 | **`Content:ClientDataPath`** | none | | The folder MapGenerator extracted the operator's own client data into, which holds `tbl\`; never in the repository |
+
+## AccountDefaults
+
+[Owners](Owners#knobs) explains these.
+
+| Setting | Default | Must be | Sets |
+|---|---|---|---|
+| **`AccountDefaults:Entitlements`** | the full game's set: 4, 10, 14 to 22, 61 and 62, one of each, and the store licenses 12, 3, 27, 23, 25, 26, 36, 71, 74, 75, 42 and 43 at their caps | Each entitlement once, by a nonzero id, with a count of at least 1 when one is given | The entitlements every account holds, sent with the world grant before character select; unset, the full game's set (`FullGame`). A list given here replaces that set whole |
+| **`AccountDefaults:Entitlements:<n>:Id`** | 0 | | The entitlement, an Entitlement table id |
+| **`AccountDefaults:Entitlements:<n>:Count`** | none | | How many of it the account holds; unset, the Entitlement row's maxCount, the most the client counts |
+| **`AccountDefaults:PremiumTier`** | 1 | 0 to 31 | The premium tier every account holds, sent with the world grant (`AccountPremiumTier`) and on every player's unit; 1 is the top tier of the premium system the client runs, the full game |
+| **`AccountDefaults:CreationLevelLimit`** | 3 | At least 1 | The creation level limit sent with the world grant: of the creation options that need no entitlement, the client offers those starting at this level or below (`CreationLevelLimit.Level`), and the realm creates only those |

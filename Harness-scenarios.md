@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified YYYY-MM-DD](https://img.shields.io/badge/verified-YYYY--MM--DD-6e7781) [![dev 729e9f7](https://img.shields.io/badge/dev-729e9f7-6e7781)](https://github.com/NexusTomorrow/server/commit/729e9f7) [![run YYYY-MM-DD](https://img.shields.io/badge/run-YYYY--MM--DD-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40094465213)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40118426194)
 
 Every scenario the harness runs, and what each proves. The parts they run on are on [Harness server](Harness-server).
 
@@ -7,6 +7,7 @@ Every scenario the harness runs, and what each proves. The parts they run on are
 | Scenario | Proves |
 |---|---|
 | **A scripted login reaches an empty character list** | Sign-on, login and world in one go, on the configured realm |
+| **The greeting is followed by the entitlements and the limit before the list** | `AccountEntitlements`, `AccountPremiumTier` and `CreationLevelLimit`, in that order, ahead of the first list; with no client tables, the store licences aren't among them |
 | **A mixed-case email logs in to the account** | Case doesn't matter at any step |
 | **A created character appears in the next list** | Create, then the list |
 | **A character survives a restart** | A second host on the same database lists it |
@@ -35,6 +36,12 @@ Every scenario the harness runs, and what each proves. The parts they run on are
 | **A steady-state map tick allocates nothing** | A hundred paused steps, none allocating |
 | **A tick that applies the client's movement allocates nothing** | Once warm, applying movement allocates nothing, and the hand-back saves the last position |
 | **A logged-out character can be selected again** | The countdown, the return to character select, and entering again |
+| **Two players entering the same world see each other** | Each takes the other's create, with its name, and its path |
+| **A move reaches the other player** | The mover's time, position and facing arrive in the other's `UnitMovement`, with `Reset` set on the first relay |
+| **A `/say` line reaches the player in range and is accepted for the speaker** | The speaker takes `ChatSendAccepted` with its id for the line and its name; the listener takes `ChatMessageReceived` on the Say channel, with the speaker's name, the line and its unit |
+| **A logout removes the player from the other's world** | The player still in the world takes the destroy |
+| **Walking out of range removes, and walking back restores** | 200 units away the other takes the destroy; back within 50, the create, the path, then movement with `Reset` |
+| **A steady-state tick with two players moving allocates nothing** | Ten seconds of 125 ms intervals, both players moving every interval, nothing allocated once the first ten have warmed the pools |
 
 The stepped scheduler has a test of its own: a map whose tick throws fails the next step with that fault, while the other maps keep ticking.
 

@@ -1,15 +1,16 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 5159bb1](https://img.shields.io/badge/dev-5159bb1-6e7781)](https://github.com/NexusTomorrow/server/commit/5159bb1)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749)
 
 Every client message the gateway admits, with the owner it goes to and its limits.
 
 > [!NOTE]
-> Generated from the opcode table at dev `5159bb1` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the table and regenerate.
+> Generated from the opcode table at dev `f2ad749` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the table and regenerate.
 
 | Opcode | Message | Owner | Tag | Priority | Rate per second | Past the limit | Largest body | Admitted at |
 |---|---|---|---|---|---|---|---|---|
 | `0x00BF` | [LogoutRequest](Messages-WorldEntry#0x00bf-logoutrequest) | Map | `0x03` | normal | 2 | drop | the frame limit | fields |
 | `0x00C0` | [LogoutConfirm](Messages-WorldEntry#0x00c0-logoutconfirm) | Map | `0x03` | normal | 2 | drop | the frame limit | fields |
 | `0x00F2` | [WorldReady](Messages-WorldEntry#0x00f2-worldready) | Map | `0x03` | normal | 2 | drop | the frame limit | fields |
+| `0x01C3` | [ChatSend](Messages-Chat#0x01c3-chatsend) | Realm | `0x0B` | normal | 4 | drop | 4,096 bytes | purpose |
 | `0x0241` | [PregameKeepAlive](Messages-Pregame#0x0241-pregamekeepalive) | Gateway | untagged | normal | 1 | drop | the frame limit | fields |
 | `0x025B` | [CharacterCreate](Messages-Pregame#0x025b-charactercreate) | Realm | untagged | normal | 1 | drop | the frame limit | fields |
 | `0x0352` | [CharacterDelete](Messages-Pregame#0x0352-characterdelete) | Realm | untagged | normal | 1 | drop | the frame limit | fields |

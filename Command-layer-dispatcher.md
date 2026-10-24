@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-18](https://img.shields.io/badge/verified-2026--10--18-6e7781) [![dev c3409ba](https://img.shields.io/badge/dev-c3409ba-6e7781)](https://github.com/NexusTomorrow/server/commit/c3409ba) [![run 2026-10-18](https://img.shields.io/badge/run-2026--10--18-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/39100555948)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40118426194)
 
 The dispatcher: the checks it runs on every command line, the four ways a command ends, the audit it writes, and the limits on the first commands' arguments. Every command is listed on the generated [Command layer commands](Command-layer-commands), and how the layer fits the server is on [Command layer](Command-layer).
 
@@ -41,8 +41,11 @@ Every command that resolves leaves one row, denials included: the time, the acto
 | **A password** | 1 to 128 characters; quote one that has spaces |
 | **A suspension's length** | A number of hours, or `forever` |
 | **A suspension's reason** | At most 200 characters |
+| **A character id** | A whole number |
+| **A position** | Three finite numbers: x, y and z |
+| **A facing** | A finite number of radians, the yaw; 0 when left out |
 
-`account create` stores a random salt and an SRP6 verifier from the email in lower case, and `account suspend` kicks the account's session if it's online. Each command's answer waits for the owner, and for its commit where it writes.
+`account create` stores a random salt and an SRP6 verifier from the email in lower case, and `account suspend` kicks the account's session if it's online. `character relocate` goes through the realm to the map holding the character, which takes the client's movement back, places the unit and grants movement again ([Owners map](Owners-map#relocating-a-character)). Each command's answer waits for the owner, and for its commit where it writes.
 
 ## Front ends
 
@@ -62,7 +65,7 @@ Every command that resolves leaves one row, denials included: the time, the acto
 | Piece | Path |
 |---|---|
 | The dispatcher, definitions, actors and the line splitter | `Source/NexusTomorrow.Commands/` |
-| The account and server commands, and the list the server registers (`BuiltinCommands.cs`) | `Source/NexusTomorrow.Commands/Builtin/` |
+| The account, character and server commands, and the list the server registers (`BuiltinCommands.cs`) | `Source/NexusTomorrow.Commands/Builtin/` |
 | The console front end | `Source/NexusTomorrow.Server/ConsoleFrontEnd.cs` |
 | The audit row | `Source/NexusTomorrow.Persistence/Ops/` |
 | Tests | `Tests/NexusTomorrow.Commands.Tests/` |

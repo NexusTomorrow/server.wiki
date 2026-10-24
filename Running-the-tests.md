@@ -1,4 +1,4 @@
-![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e77816e7781) [![dev 56352a6](https://img.shields.io/badge/dev-56352a6-6e7781)](https://github.com/NexusTomorrow/server/commit/56352a6)
+![guide, committed](https://img.shields.io/badge/guide-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749)
 
 Running the test suite on your own machine, and running it in CI on GitHub's runners if you have write access to the repository. Why CI runs only when dispatched is on [Branches and workflow](Branches-and-workflow).
 
@@ -11,7 +11,7 @@ Every test project's results, either in your terminal or as a `.trx` file from a
 ### What you need
 
 - The .NET 10 SDK from the 10.0.4xx band. `global.json` pins `10.0.400` and takes the latest patch in that band.
-- For the database tests: PostgreSQL 18, and `NEXUSTOMORROW_TEST_PG` set to a connection string for a role that can create databases. Each test makes its own database and drops it afterwards. Without the variable those tests skip; set `NEXUSTOMORROW_TEST_PG_REQUIRED=1` to make them fail instead, as CI does.
+- For the database tests: PostgreSQL 18, and `NEXUSTOMORROW_TEST_PG` set to a connection string for a role that can create databases and holds `pg_signal_backend`. Each test makes its own database and drops it afterwards, ending every connection to it first, an autovacuum worker's included, which only `pg_signal_backend` lets the role do. Without the variable those tests skip; set `NEXUSTOMORROW_TEST_PG_REQUIRED=1` to make them fail instead, as CI does.
 - For CI runs: write access to [`NexusTomorrow/server`](https://github.com/NexusTomorrow/server) and the [GitHub CLI](https://cli.github.com/), signed in.
 
 ### How it works
@@ -145,7 +145,7 @@ The output shows `Zero tests ran` for each test application the filter left empt
 
 ### The database tests skip locally
 
-`NEXUSTOMORROW_TEST_PG` isn't set, or doesn't reach a PostgreSQL 18 server. Set it to a connection string for a role that can create databases, and set `NEXUSTOMORROW_TEST_PG_REQUIRED=1` if you'd rather they fail than skip.
+`NEXUSTOMORROW_TEST_PG` isn't set, or doesn't reach a PostgreSQL 18 server. Set it to a connection string for a role that can create databases and holds `pg_signal_backend`, and set `NEXUSTOMORROW_TEST_PG_REQUIRED=1` if you'd rather they fail than skip.
 
 ### My pull request shows no checks
 

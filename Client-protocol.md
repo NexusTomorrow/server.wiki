@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev 41dbd56](https://img.shields.io/badge/dev-41dbd56-6e7781)](https://github.com/NexusTomorrow/server/commit/41dbd56) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40105052365)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40118426194)
 
 How the 16042 client talks to a server: its connections, the envelopes and keys every message travels in, and the conversation from logging in to the end of the loading screen. It covers what the [message audit](Message-audit-design) has verified so far; world messages join it as their areas are checked. Each message's fields, with their widths and meanings, are in the generated [message reference](Messages), which lists every message by opcode and links the page for its area: pregame's are on [Messages-Pregame](Messages-Pregame), and world entry's on [Messages-WorldEntry](Messages-WorldEntry), [Messages-Entity](Messages-Entity), [Messages-Movement](Messages-Movement) and [Messages-PlayerPath](Messages-PlayerPath).
 
@@ -108,11 +108,15 @@ Each answer is taken only while its request is pending.
 | Message | Opcode | Does |
 |---|---|---|
 | **`DeletedCharacterList`** | `0x0116` | The account's deleted characters |
+| **`AccountEntitlements`** | `0x0968` | The account's entitlements, and how many of each it holds; the create screen offers an option that needs one only when the account holds it |
+| **`AccountPremiumTier`** | `0x097F` | The account's premium tier |
 | **`CreationLevelLimit`** | `0x0036` | A level that limits the creation options the client offers |
 | **`SubscriptionState`** | `0x033D` | The account's subscription state |
 | **`LoginQueueStatus`**, **`LoginQueueFinished`** | `0x0717`, `0x0715` | The login queue's progress and its end |
 | **`RealmAnnouncement`** | `0x03E1` | A realm-wide announcement, taken on every screen |
 | **`PtrCopyQueued`** | `0x06EA` | A copy of a character to the test realm was queued |
+
+Character select reads the account's entitlements, premium tier and creation level limit from these three messages alone, so a server sends them before the first `CharacterList`.
 
 While the client sits on character select or realm select, it sends `PregameKeepAlive` (`0x0241`) at most about once a minute.
 
@@ -160,6 +164,8 @@ sequenceDiagram
 
 Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathState` and refuses `PlayerState`, keeping none of it, so those three always follow it.
 
+**Reward properties come from the server alone.** The client never works out a player's reward properties itself: one it hasn't been sent in `RewardPropertiesChanged` (`0x092C`) reads as 0, or as 1.0 for a scalar.
+
 **Moving.** The client stamps its movement with its own clock, never the server's. Each time its movement timer runs it checks the zone of the unit it moves, and sends a `ZoneChange` when that changes; the zone id is the same one `WorldReady` carries. A `MovementControlEnd` (`0x0639`) takes control back: the client sends no more movement until the next `MovementControl`, and drops what it gathered but hadn't sent. Other units' movement reaches it in `UnitMovement` (`0x0638`). What comes after, from the movement messages' fields to chatting, belongs to the areas the audit checks next; milestone one's list of messages is on the [Roadmap](Roadmap#milestone-one-exactly).
 
 ### Leaving
@@ -187,7 +193,7 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 | Part | Basis |
 |---|---|
 | **Every message named here but those in the next row** | Verified to the `Fields` rung: two independent readings of the client agree on every stated fact, and the area was reviewed |
-| **`CharacterList`, `CharacterSelectFailed`, `CharacterDeleteResult`, `DeletedCharacterList`, `SubscriptionState`, `LoginQueueStatus`, `RealmList`, `RealmRedirect`, `TransferDestinationsRequest`, `TransferDestinationList`, `RealmTransferResult`, `Kicked`, `WorldLogout`, `UnitCreate`, `PlayerState`, `WorldSettings`, `ClientMovement`, `UnitMovement` and `LogoutCountdown`** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields. The server may send one once every member it sets is verified, and handle the client's `ClientMovement` once every member its handler reads is |
+| **`CharacterList`, `CharacterSelectFailed`, `CharacterDeleteResult`, `DeletedCharacterList`, `SubscriptionState`, `LoginQueueStatus`, `RealmList`, `RealmRedirect`, `TransferDestinationsRequest`, `TransferDestinationList`, `RealmTransferResult`, `Kicked`, `WorldLogout`, `UnitCreate`, `PlayerState`, `WorldSettings`, `ClientMovement`, `UnitMovement`, `LogoutCountdown` and `RewardPropertiesChanged`** | Verified to `Purpose`: what each is for is settled, but not yet all of its fields. The server may send one once every member it sets is verified, and handle the client's `ClientMovement` once every member its handler reads is |
 | **The order and the conditions on each step** | Established from the client, and seen with the real client against our own server from login through entering the world, moving and logging out |
 | **Sign-on** | Our own server's, and a real client signs on through it; a text exchange, outside the audit |
 | **The conversation from login to logging out** | Seen with the real client against our own server: logging in, character select and creation, entering the world, moving, logging out and exiting |

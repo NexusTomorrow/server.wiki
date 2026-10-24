@@ -1,4 +1,4 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 0a9d0de](https://img.shields.io/badge/dev-0a9d0de-6e7781)](https://github.com/NexusTomorrow/server/commit/0a9d0de) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40030879739)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40118426194)
 
 The layout tree: one line of text for any layout, a declaration's or the client's, which the facts check compares node by node. How it's used is on [Codec](Codec) and [Codec facts check](Codec-facts-check).
 
@@ -10,7 +10,8 @@ A tree is a sequence of nodes in wire order, separated by one space. The codec r
 
 | Text | Node | Empty path |
 |---|---|---|
-| **`32`** | A field of 32 bits, 1 to 64. Selectors and counts are fields too | `32` |
+| **`32`** | A field of 32 bits, 1 to 64, read as an integer. Selectors and counts are fields too | `32` |
+| **`32s`**, **`32f`**, **`16h`** | A field read as a signed integer, an IEEE float or the client's 16-bit packed float. The client facts mark only the fields the client reads as IEEE floats ([Codec facts check](Codec-facts-check#floats)) | The width alone, `32` |
 | **`w`** | A wide string: a 1-bit form flag, a 7 or 15-bit length, then UTF-16 units | `1 7` |
 | **`n`** | A narrow string: the same header, then bytes | `1 7` |
 | **`t`** | A terminated wide string: a 16-bit count including the terminator, then the units | `16 16` written, `16` read |
@@ -36,6 +37,7 @@ Only arrays and unions nest, because only they hold a sequence of their own. Eve
 |---|---|
 | **`0x009A`**, four fixed fields | `32 16 32 1` |
 | **Three strings, one of each kind** | `w n t` |
+| **`0x0091`, server to client**, two floats | `32f 32f` |
 | **A test layout with a union inside each array element** | `14 64 w 5 [3:4 16 16 {0:0=(1),2=(18)}] 16` |
 | **A byte-aligned envelope** | `5 b32a` |
 | **A `NetworkGuid`, dissolved into its holder** | `32 16 16 8 8 8 8 8 8 8 8` |

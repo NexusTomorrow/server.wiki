@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified YYYY-MM-DD](https://img.shields.io/badge/verified-YYYY--MM--DD-6e7781) [![dev 729e9f7](https://img.shields.io/badge/dev-729e9f7-6e7781)](https://github.com/NexusTomorrow/server/commit/729e9f7) [![run YYYY-MM-DD](https://img.shields.io/badge/run-YYYY--MM--DD-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40094465213)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-24](https://img.shields.io/badge/verified-2026--10--24-6e7781) [![dev f2ad749](https://img.shields.io/badge/dev-f2ad749-6e7781)](https://github.com/NexusTomorrow/server/commit/f2ad749) [![run 2026-10-24](https://img.shields.io/badge/run-2026--10--24-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40118426194)
 
 How the test harness works as built, and why: the real server run in-process, headless clients that speak the client's protocol over real sockets, maps the test steps by hand, and scenarios that drive it the way an admin and a player would. The facts to look up are on [Harness server](Harness-server) and [Harness scenarios](Harness-scenarios); what's still to build is on [Harness design](Harness-design).
 
@@ -19,7 +19,7 @@ flowchart TD
 
 **It sets up through the command layer.** A scenario creates accounts and changes them as an admin would, through the [command layer](Command-layer), never by reaching into an owner.
 
-**Its clients speak the client's protocol.** A headless client's side of each message comes from the same declarations as the server's, so the two can't drift apart, and it talks over real sockets, from sign-on to standing in the world.
+**Its clients speak the client's protocol.** A headless client's side of each message comes from the same declarations as the server's, so the two can't drift apart, and it talks over real sockets, from sign-on to standing in the world beside another player, walking and saying a line.
 
 **The test says when the world moves.** Maps run on a stepped scheduler in 25 ms steps of test time, in the order they registered, so a scenario can pause the world, hold a map mid-flow, and step it on exactly when it means to.
 
@@ -31,7 +31,7 @@ The checks that matter are the ones a real client would notice, and a scenario i
 
 ## Known edges
 
-- The seed a scenario runs with isn't logged yet, and there's no allocation check per flush until replication exists ([Harness design](Harness-design)).
+- The seed a scenario runs with isn't logged yet ([Harness design](Harness-design)).
 
 ## Where the code lives
 
