@@ -24,7 +24,9 @@ The client's three routing tags read as the account, the realm and the world. Mo
 
 **A map update that throws skips that entity for the tick and counts the fault; repeated faults stop the map,** disconnecting its players with their state as of the last confirmed save. No catch hides an error.
 
-**Maps feed the realm a location record** for `/who`, friends and local chat.
+**Ownership follows the client's routing.** The client was built for many realms, so account-level state, account friends and their presence among it, lives on the account owner, and character-level social state, character friends among it, on the realm.
+
+**Maps feed the realm a location record** for `/who`, friends and local chat, and the realm feeds the account owner the presence its account friends see (P8).
 
 **Request-and-reply protocols carry every message whose first check and owner differ.** The client tags a message by where its first check runs, not by who owns the result, so forwarding is normal and the boundary doesn't move. Nine are designed, the character hand-off among them is built, and the set grows as the message audit finds flows; if a busy flow ever crosses owners, the owner split is revisited rather than the protocols stretched.
 
@@ -37,8 +39,8 @@ The client's three routing tags read as the account, the realm and the world. Mo
 | **P5** | Account spend | The storefront, account currency |
 | **P6** | Character handoff, realm to map and back | World entry and exit; built, on [Owners realm](Owners-realm#the-hand-off) |
 | **P7** | Map to map, through the realm | Housing donations and placement |
-| **P8** | Account to realm | Account-wide friends and presence, for the realm's social module |
-| **P9** | Account grant to a map | Claims and character purchases from the storefront, into the inventory of the map holding the character |
+| **P8** | Realm to account | Presence for account friends, which live on the account owner |
+| **P9** | Account to a map | Account-level deliveries into the inventory of the map holding the character: grants, claims and storefront items |
 
 Every account change a map asks for, and every account grant a map receives, goes reserve, confirm, apply, commit: the Try-Confirm/Cancel (TCC) pattern.
 
@@ -63,4 +65,4 @@ None recorded for what's left. The owners' rejected ideas are on [Owners](Owners
 
 ## Open questions
 
-- Whether character select needs the account messages the old server sent with the list (`0x0968` and its neighbours) for the client to offer every creation option, the Expert start and the level-50 entry among them. A real login shows it.
+- Which opcode-table rows take the account requests character select sends under the realm's tag (an account item's take and gift, the account storefront's purchase, the lockbox key, the daily rewards), and the leg that carries them to the account owner. Nothing milestone one sends depends on it.

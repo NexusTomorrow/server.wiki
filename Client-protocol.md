@@ -139,6 +139,7 @@ sequenceDiagram
     Note over C: loading screen, loads the world
     W->>C: UnitCreate 0x0262, the player's unit
     W->>C: PlayerUnit 0x019B
+    W->>C: UnitPathTypeChanged 0x08B8
     W->>C: WorldSettings 0x00F1
     W->>C: MovementControl 0x0636
     C->>W: MovementControlReceipt 0x0635
@@ -150,7 +151,7 @@ sequenceDiagram
     Note over C: leaves the loading screen
 ```
 
-1. The player's own unit arrives in a `UnitCreate` (`0x0262`), and `PlayerUnit` (`0x019B`) names it as the player: the unit the client moves. The client refuses `PlayerUnit` when no unit has its id, so the create comes first. It also refuses one whose unit has no base faction, but only after taking that unit as the player, and the refusal undoes nothing: the client keeps that player and refuses every later `PlayerUnit` while it has it. So the player's unit carries its base faction from the start.
+1. The player's own unit arrives in a `UnitCreate` (`0x0262`), and `PlayerUnit` (`0x019B`) names it as the player: the unit the client moves. The client refuses `PlayerUnit` when no unit has its id, so the create comes first. It also refuses one whose unit has no base faction, but only after taking that unit as the player, and the refusal undoes nothing: the client keeps that player and refuses every later `PlayerUnit` while it has it. So the player's unit carries its base faction from the start. `UnitPathTypeChanged` (`0x08B8`) follows the player's own `UnitCreate` with its path type: it's the client's only store of a unit's path, which reads 2147483647 without it.
 2. `WorldSettings` (`0x00F1`) can come any time after `EnterWorld`. It carries the world's difficulty and prime level for the interface, and the period of the client's movement timer.
 3. `MovementControl` (`0x0636`) hands the client a unit to move. The client sends the message's ticket straight back in a `MovementControlReceipt` (`0x0635`), takes the unit over and starts sending its movement (`ClientMovement`, `0x0637`). On some takeovers of the player's own unit it also sends a `ZoneChange` (`0x063A`) at once: always the first, and typically one after a `MovementControlEnd`. A mark on the unit the client last moved decides it: a `MovementControlEnd` sets the mark, a new unit starts with it, and taking a unit over clears it.
 4. `PathState` (`0x06BC`) sets the player's path: the active one, each path's XP and which paths are unlocked. `PlayerState` (`0x025E`) follows with the player's own values, kept apart from the unit: the amount of each currency, experience, item proficiencies, entitlements and the like. The client sends nothing back, and doesn't need it to finish entering the world.
@@ -163,7 +164,7 @@ Until `PlayerUnit` arrives, the client ignores `MovementControl`, drops `PathSta
 
 ### Leaving
 
-**Logging out.** The client asks to leave the world with `LogoutRequest` (`0x00BF`), the same request however the player chose to leave: whether it was logging out or exiting the game, the client keeps to itself. It can cancel the request with another while it's still counting down. The server's `LogoutCountdown` (`0x0092`) starts the countdown. While a request is pending, the client sends `LogoutConfirm` (`0x00C0`) once: when the countdown ends, or at once when the player confirms. Seen with the real client against our own server: after the same exchange, the client goes back to character select when the player chose to log out, and closes when they chose to exit the game.
+**Logging out.** The client asks to leave the world with `LogoutRequest` (`0x00BF`), the same request however the player chose to leave: whether it was logging out or exiting the game, the client keeps to itself. It can cancel the request with another while it's still counting down. The server's `LogoutCountdown` (`0x0092`) starts the countdown, and the client confirms a countdown at its deadline whether or not it asked for one. While a request is pending, the client sends `LogoutConfirm` (`0x00C0`) once: when the countdown ends, or at once when the player confirms. Seen with the real client against our own server: after the same exchange, the client goes back to character select when the player chose to log out, and closes when they chose to exit the game.
 
 | Message | Opcode | Taken on | The client |
 |---|---|---|---|

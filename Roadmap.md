@@ -38,6 +38,7 @@ The conversation that leads up to it, from logging in to the end of the loading 
 | **`0x00AD`** `EnterWorld` | Moves the client into a world, with a point for the world to load around. The character's own position comes later, from the world | First. The client accepts it only once a character is selected |
 | **`0x0262`** `UnitCreate` | Creates the player's own unit | Verified to its purpose; its fields aren't yet |
 | **`0x019B`** `PlayerUnit` | Names that unit as the player, the unit the client moves | Refused if the unit doesn't exist yet or has no base faction; a faction refusal can't be retried |
+| **`0x08B8`** `UnitPathTypeChanged` | The player's path type, the client's only store of a unit's path | After the player's own `UnitCreate`. Without it the path reads 2147483647 |
 | **`0x00F1`** `WorldSettings` | The world's settings, among them the period of the client's movement timer | Sent on every world entry. Verified to its purpose, and the timer's period to its meaning |
 | **`0x0636`** `MovementControl` | Gives the client control of the unit's movement | The only way to grant it; without it the player can't move |
 | **`0x06BC`** `PathState` | The player's path | The one message whose absence shows an add-on error |
@@ -46,6 +47,8 @@ The conversation that leads up to it, from logging in to the end of the loading 
 | **`0x0061`** `WorldEntryComplete` | Ends the loading screen | The answer to `WorldReady`, and the only way to end it |
 
 Seeing others adds their `UnitCreate` (`0x0262`), their movement relayed in `UnitMovement` (`0x0638`), and `0x0355` `UnitDestroyed` when they leave. `/say` is the client's `0x01C3` `ChatSend`; it adds `0x01C2` `ChatSendAccepted` to the sender, which is how it sees its own line, and `0x01C8` `ChatMessageReceived` to listeners, on the client's built-in Say channel (type 4, id 0).
+
+**Milestone one's pregame offers the full create screen.** Before character select the server sends `AccountEntitlements` (`0x0968`) with entitlements 61 and 62 and the account's base set (10 and 14 to 19), and `CreationLevelLimit` (`0x0036`) at 3 or more, which offers the Expert start. Logging out sends `LogoutCountdown` (`0x0092`) only in answer to a request, and ends any countdown it starts by sending one of 0.
 
 The core sends a message once its purpose is verified and every member it sets is too, the rest going as defaults, and handles a client message once its fields are verified, or, on a row marked for it, once its purpose is and every member its handler reads is too ([Message audit design](Message-audit-design#the-test-that-holds-it); both decided 2026-10-18, built with step 3's second stage). So the audit's path to milestone one is done: every member world entry and seeing others set in `UnitCreate` (`0x0262`), `PlayerState` (`0x025E`) and `UnitMovement` (`0x0638`) is verified, as is every member the server reads from the client's own `ClientMovement` (`0x0637`). The tagged wrapper the client sends many of its messages in, `TaggedMessage` (`0x038C`), the control messages around movement and chat's channel messages are verified to their fields, and chat's lines, `ChatSendAccepted` (`0x01C2`) and `ChatMessageReceived` (`0x01C8`), to their purpose with every member but a last byte, which the server leaves at its default, the client's `ChatSend` (`0x01C3`) to its purpose with its text and channel verified, and `UnitDestroyed` (`0x0355`) to its purpose with the unit id it names verified.
 
@@ -115,7 +118,7 @@ The codec is built and on `main`: the bit reader and writer, the hot-path switch
 
 ## Open questions
 
-- Whether character select needs the account messages the old server sent with the list (`0x0968` and its neighbours) for the client to offer every creation option, the Expert start and the level-50 entry among them.
+- What enables the level-50 entry on the create screen.
 - Which systems in step 6 come after events and the read model, beyond the order above.
 
 ## Where the code lives
