@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 35a9574](https://img.shields.io/badge/dev-35a9574-6e7781)](https://github.com/NexusTomorrow/server/commit/35a9574)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev f4331e1](https://img.shields.io/badge/dev-f4331e1-6e7781)](https://github.com/NexusTomorrow/server/commit/f4331e1)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `35a9574` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `f4331e1` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -72,8 +72,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x00D5` | [Client00D5](Messages-Option#0x00d5-client00d5) | to server | unverified | | [Option](Messages-Option) |
 | `0x00D6` | [Server00D6](Messages-PublicEvent#0x00d6-server00d6) | to client | unverified | | [PublicEvent](Messages-PublicEvent) |
 | `0x00D7` | [Client00D7](Messages-Unsettled#0x00d7-client00d7) | to server | unverified | | [Unsettled](Messages-Unsettled) |
-| `0x00D8` | [Server00D8](Messages-Costume#0x00d8-server00d8) | to client | unverified | | [Costume](Messages-Costume) |
-| `0x00D9` | [Server00D9](Messages-Costume#0x00d9-server00d9) | to client | unverified | | [Costume](Messages-Costume) |
+| `0x00D8` | [CostumeUpdate](Messages-Costume#0x00d8-costumeupdate) | to client | fields | | [Costume](Messages-Costume) |
+| `0x00D9` | [CostumeList](Messages-Costume#0x00d9-costumelist) | to client | fields | | [Costume](Messages-Costume) |
 | `0x00DA` | [Client00DA](Messages-Unsettled#0x00da-client00da) | to server | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x00DC` | [CharacterCreateResult](Messages-Pregame#0x00dc-charactercreateresult) | to client | fields | | [Pregame](Messages-Pregame) |
 | `0x00DD` | [Server00DD](Messages-Loot#0x00dd-server00dd) | to client | unverified | | [Loot](Messages-Loot) |
@@ -166,8 +166,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0141` | [Client0141](Messages-Movement#0x0141-client0141) | to server | unverified | | [Movement](Messages-Movement) |
 | `0x0142` | [Client0142](Messages-Unsettled#0x0142-client0142) | to server | unverified | | [Unsettled](Messages-Unsettled) |
 | `0x0143` | [Server0143](Messages-Mail#0x0143-server0143) | to client | unverified | | [Mail](Messages-Mail) |
-| `0x0144` | [Client0144](Messages-Costume#0x0144-client0144) | to server | unverified | | [Costume](Messages-Costume) |
-| `0x0145` | [Server0145](Messages-Costume#0x0145-server0145) | to client | unverified | | [Costume](Messages-Costume) |
+| `0x0144` | [CharacterCustomizationCommit](Messages-Costume#0x0144-charactercustomizationcommit) | to server | purpose | | [Costume](Messages-Costume) |
+| `0x0145` | [CharacterRecustomizationResult](Messages-Costume#0x0145-characterrecustomizationresult) | to client | purpose | | [Costume](Messages-Costume) |
 | `0x0148` | [ItemRemoved](Messages-Inventory#0x0148-itemremoved) | to client | fields | | [Inventory](Messages-Inventory) |
 | `0x0149` | [ItemDelete](Messages-Inventory#0x0149-itemdelete) | to server | fields | | [Inventory](Messages-Inventory) |
 | `0x014A` | [Server014A](Messages-Abilities#0x014a-server014a) | to client | unverified | | [Abilities](Messages-Abilities) |
@@ -354,12 +354,12 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x024D` | [HousingCommunityRenameResult](Messages-Housing#0x024d-housingcommunityrenameresult) | to client | fields | | [Housing](Messages-Housing) |
 | `0x0252` | [Server0252](Messages-Contract#0x0252-server0252) | to client | unverified | | [Contract](Messages-Contract) |
 | `0x0253` | [Client0253](Messages-Unsettled#0x0253-client0253) | to server | unverified | dormant | [Unsettled](Messages-Unsettled) |
-| `0x0255` | [Client0255](Messages-Costume#0x0255-client0255) | to server | unverified | | [Costume](Messages-Costume) |
-| `0x0256` | [Client0256](Messages-Costume#0x0256-client0256) | to server | unverified | | [Costume](Messages-Costume) |
-| `0x0257` | [Server0257](Messages-Costume#0x0257-server0257) | to client | unverified | | [Costume](Messages-Costume) |
-| `0x0258` | [Server0258](Messages-Costume#0x0258-server0258) | to client | unverified | | [Costume](Messages-Costume) |
-| `0x0259` | [Server0259](Messages-Costume#0x0259-server0259) | to client | unverified | | [Costume](Messages-Costume) |
-| `0x025A` | [Server025A](Messages-Costume#0x025a-server025a) | to client | unverified | | [Costume](Messages-Costume) |
+| `0x0255` | [CostumeSave](Messages-Costume#0x0255-costumesave) | to server | purpose | | [Costume](Messages-Costume) |
+| `0x0256` | [CostumeIndexSet](Messages-Costume#0x0256-costumeindexset) | to server | fields | | [Costume](Messages-Costume) |
+| `0x0257` | [CostumeSaveResponse](Messages-Costume#0x0257-costumesaveresponse) | to client | fields | | [Costume](Messages-Costume) |
+| `0x0258` | [CostumeItemResultList](Messages-Costume#0x0258-costumeitemresultlist) | to client | fields | | [Costume](Messages-Costume) |
+| `0x0259` | [CostumeItemResult](Messages-Costume#0x0259-costumeitemresult) | to client | fields | | [Costume](Messages-Costume) |
+| `0x025A` | [CostumeItemList](Messages-Costume#0x025a-costumeitemlist) | to client | fields | | [Costume](Messages-Costume) |
 | `0x025B` | [CharacterCreate](Messages-Pregame#0x025b-charactercreate) | to server | fields | | [Pregame](Messages-Pregame) |
 | `0x025C` | [NestedMessage](Messages-Pregame#0x025c-nestedmessage) | to server | fields | | [Pregame](Messages-Pregame) |
 | `0x025E` | [PlayerState](Messages-WorldEntry#0x025e-playerstate) | to client | purpose | | [WorldEntry](Messages-WorldEntry) |
@@ -411,7 +411,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x036F` | [Server036F](Messages-PublicEvent#0x036f-server036f) | to client | unverified | | [PublicEvent](Messages-PublicEvent) |
 | `0x037E` | [Emote](Messages-Entity#0x037e-emote) | to server | purpose | | [Entity](Messages-Entity) |
 | `0x037F` | [UnitEmote](Messages-Entity#0x037f-unitemote) | to client | purpose | | [Entity](Messages-Entity) |
-| `0x038B` | [Client038B](Messages-Costume#0x038b-client038b) | to server | unverified | | [Costume](Messages-Costume) |
+| `0x038B` | [CostumeItemForget](Messages-Costume#0x038b-costumeitemforget) | to server | fields | | [Costume](Messages-Costume) |
 | `0x038C` | [TaggedMessage](Messages-Connection#0x038c-taggedmessage) | to server | fields | | [Connection](Messages-Connection) |
 | `0x038F` | [Message038F](Messages-Unsettled#0x038f-message038f) | both ways | unverified | dormant | [Unsettled](Messages-Unsettled) |
 | `0x0397` | [FriendshipAccountAddByEmail](Messages-Friendship#0x0397-friendshipaccountaddbyemail) | to server | fields | | [Friendship](Messages-Friendship) |
@@ -1050,7 +1050,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0909` | [ThreatListChanged](Messages-Spell#0x0909-threatlistchanged) | to client | fields | | [Spell](Messages-Spell) |
 | `0x090A` | [Server090A](Messages-Entity#0x090a-server090a) | to client | unverified | layout confirmed | [Entity](Messages-Entity) |
 | `0x090B` | [Server090B](Messages-Inventory#0x090b-server090b) | to client | unverified | | [Inventory](Messages-Inventory) |
-| `0x090F` | [Client090F](Messages-Costume#0x090f-client090f) | to server | unverified | | [Costume](Messages-Costume) |
+| `0x090F` | [CostumeItemUnlock](Messages-Costume#0x090f-costumeitemunlock) | to server | fields | | [Costume](Messages-Costume) |
 | `0x0914` | [SpellCharges](Messages-Spell#0x0914-spellcharges) | to client | purpose | | [Spell](Messages-Spell) |
 | `0x0918` | [CharacterEntitlementChanged](Messages-AccountInventory#0x0918-characterentitlementchanged) | to client | fields | | [AccountInventory](Messages-AccountInventory) |
 | `0x0919` | [PlayerValueChanged](Messages-Spell#0x0919-playervaluechanged) | to client | purpose | | [Spell](Messages-Spell) |
@@ -1145,7 +1145,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Cinematic](Messages-Cinematic) | 41 | 19 |
 | [Connection](Messages-Connection) | 6 | 1 |
 | [Contract](Messages-Contract) | 2 | 0 |
-| [Costume](Messages-Costume) | 12 | 0 |
+| [Costume](Messages-Costume) | 12 | 9 |
 | [Crafting](Messages-Crafting) | 29 | 0 |
 | [Entity](Messages-Entity) | 43 | 24 |
 | [Fortune](Messages-Fortune) | 8 | 0 |
