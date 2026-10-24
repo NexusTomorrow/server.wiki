@@ -1,9 +1,9 @@
-![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev ae8eda1](https://img.shields.io/badge/dev-ae8eda1-6e7781)](https://github.com/NexusTomorrow/server/commit/ae8eda1)
+![reference, committed](https://img.shields.io/badge/reference-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838)
 
 Every client message by opcode, with its direction, how far it is verified, and the page that describes it.
 
 > [!NOTE]
-> Generated from the message declarations at dev `ae8eda1` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
+> Generated from the message declarations at dev `79d6838` by `Tools/NexusTomorrow.ProtocolReference`. Don't edit it by hand: change the declaration's documentation and regenerate.
 
 ## Messages by opcode
 
@@ -22,8 +22,8 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x007E` | [Server007E](Messages-Abilities#0x007e-server007e) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x0091` | [Server0091](Messages-Cinematic#0x0091-server0091) | server to client | unverified | [Cinematic](Messages-Cinematic) |
 | `0x0092` | [LogoutCountdown](Messages-WorldEntry#0x0092-logoutcountdown) | server to client | purpose | [WorldEntry](Messages-WorldEntry) |
-| `0x0093` | [Client0093](Messages-Marketplace#0x0093-client0093) | client to server | unverified | [Marketplace](Messages-Marketplace) |
-| `0x0094` | [Client0094](Messages-Marketplace#0x0094-client0094) | client to server | unverified | [Marketplace](Messages-Marketplace) |
+| `0x0093` | [CommodityOrderCancel](Messages-Marketplace#0x0093-commodityordercancel) | client to server | fields | [Marketplace](Messages-Marketplace) |
+| `0x0094` | [ItemAuctionCancel](Messages-Marketplace#0x0094-itemauctioncancel) | client to server | fields | [Marketplace](Messages-Marketplace) |
 | `0x0096` | [SpellCast](Messages-Spell#0x0096-spellcast) | client to server | purpose | [Spell](Messages-Spell) |
 | `0x0097` | [UnitActivationCast](Messages-Spell#0x0097-unitactivationcast) | client to server | fields | [Spell](Messages-Spell) |
 | `0x0098` | [BindPointCast](Messages-Spell#0x0098-bindpointcast) | client to server | fields | [Spell](Messages-Spell) |
@@ -348,9 +348,9 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0247` | [CombatLog](Messages-Spell#0x0247-combatlog) | server to client | purpose | [Spell](Messages-Spell) |
 | `0x0248` | [Client0248](Messages-Option#0x0248-client0248) | client to server | unverified | [Option](Messages-Option) |
 | `0x0249` | [Client0249](Messages-Option#0x0249-client0249) | client to server | unverified | [Option](Messages-Option) |
-| `0x024A` | [Server024A](Messages-Marketplace#0x024a-server024a) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x024B` | [Server024B](Messages-Marketplace#0x024b-server024b) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x024C` | [Server024C](Messages-Marketplace#0x024c-server024c) | server to client | unverified | [Marketplace](Messages-Marketplace) |
+| `0x024A` | [CommodityOrderFilledPartial](Messages-Marketplace#0x024a-commodityorderfilledpartial) | server to client | purpose | [Marketplace](Messages-Marketplace) |
+| `0x024B` | [CommodityOrderRemoved](Messages-Marketplace#0x024b-commodityorderremoved) | server to client | purpose | [Marketplace](Messages-Marketplace) |
+| `0x024C` | [CommodityInfoResults](Messages-Marketplace#0x024c-commodityinforesults) | server to client | purpose | [Marketplace](Messages-Marketplace) |
 | `0x024D` | [HousingCommunityRenameResult](Messages-Housing#0x024d-housingcommunityrenameresult) | server to client | fields | [Housing](Messages-Housing) |
 | `0x0252` | [Server0252](Messages-Contract#0x0252-server0252) | server to client | unverified | [Contract](Messages-Contract) |
 | `0x0253` | [Client0253](Messages-Unsettled#0x0253-client0253) | client to server | unverified | [Unsettled](Messages-Unsettled) |
@@ -370,9 +370,9 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0263` | [SpellVisualAdded](Messages-Spell#0x0263-spellvisualadded) | server to client | purpose | [Spell](Messages-Spell) |
 | `0x0264` | [SpellVisualGroupAdded](Messages-Spell#0x0264-spellvisualgroupadded) | server to client | purpose | [Spell](Messages-Spell) |
 | `0x0265` | [Client0265](Messages-AccountInventory#0x0265-client0265) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
-| `0x0267` | [Client0267](Messages-Marketplace#0x0267-client0267) | client to server | unverified | [Marketplace](Messages-Marketplace) |
-| `0x0269` | [Client0269](Messages-Marketplace#0x0269-client0269) | client to server | unverified | [Marketplace](Messages-Marketplace) |
-| `0x026A` | [Server026A](Messages-Marketplace#0x026a-server026a) | server to client | unverified | [Marketplace](Messages-Marketplace) |
+| `0x0267` | [CreddExchangeOrderCancel](Messages-Marketplace#0x0267-creddexchangeordercancel) | client to server | purpose | [Marketplace](Messages-Marketplace) |
+| `0x0269` | [CreddExchangeInfoRequest](Messages-Marketplace#0x0269-creddexchangeinforequest) | client to server | fields | [Marketplace](Messages-Marketplace) |
+| `0x026A` | [CreddExchangeInfo](Messages-Marketplace#0x026a-creddexchangeinfo) | server to client | purpose | [Marketplace](Messages-Marketplace) |
 | `0x026B` | [Client026B](Messages-AccountInventory#0x026b-client026b) | client to server | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x033D` | [SubscriptionState](Messages-Pregame#0x033d-subscriptionstate) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x033E` | [Server033E](Messages-Support#0x033e-server033e) | server to client | unverified | [Support](Messages-Support) |
@@ -471,11 +471,11 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x03DC` | [WorldEnvelope](Messages-Pregame#0x03dc-worldenvelope) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x03E0` | [Client03E0](Messages-Utility#0x03e0-client03e0) | client to server | unverified | [Utility](Messages-Utility) |
 | `0x03E1` | [RealmAnnouncement](Messages-Pregame#0x03e1-realmannouncement) | server to client | fields | [Pregame](Messages-Pregame) |
-| `0x03E6` | [Client03E6](Messages-Marketplace#0x03e6-client03e6) | client to server | unverified | [Marketplace](Messages-Marketplace) |
-| `0x03E7` | [Client03E7](Messages-Marketplace#0x03e7-client03e7) | client to server | unverified | [Marketplace](Messages-Marketplace) |
+| `0x03E6` | [CommodityInfoRequest](Messages-Marketplace#0x03e6-commodityinforequest) | client to server | fields | [Marketplace](Messages-Marketplace) |
+| `0x03E7` | [CreddHistoryRequest](Messages-Marketplace#0x03e7-creddhistoryrequest) | client to server | fields | [Marketplace](Messages-Marketplace) |
 | `0x03E8` | [Client03E8](Messages-Unsettled#0x03e8-client03e8) | client to server | unverified | [Unsettled](Messages-Unsettled) |
-| `0x03EC` | [Client03EC](Messages-Marketplace#0x03ec-client03ec) | client to server | unverified | [Marketplace](Messages-Marketplace) |
-| `0x03ED` | [Client03ED](Messages-Marketplace#0x03ed-client03ed) | client to server | unverified | [Marketplace](Messages-Marketplace) |
+| `0x03EC` | [OwnedCommodityOrdersRequest](Messages-Marketplace#0x03ec-ownedcommodityordersrequest) | client to server | fields | [Marketplace](Messages-Marketplace) |
+| `0x03ED` | [OwnedItemAuctionsRequest](Messages-Marketplace#0x03ed-owneditemauctionsrequest) | client to server | fields | [Marketplace](Messages-Marketplace) |
 | `0x03EE` | [TransferDestinationsRequest](Messages-Pregame#0x03ee-transferdestinationsrequest) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x03EF` | [Server03EF](Messages-Unsettled#0x03ef-server03ef) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x03F0` | [Client03F0](Messages-Unsettled#0x03f0-client03f0) | client to server | unverified | [Unsettled](Messages-Unsettled) |
@@ -647,14 +647,14 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0553` | [InspectResponse](Messages-Entity#0x0553-inspectresponse) | server to client | purpose | [Entity](Messages-Entity) |
 | `0x0554` | [Server0554](Messages-Unsettled#0x0554-server0554) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x0555` | [Server0555](Messages-Instance#0x0555-server0555) | server to client | unverified | [Instance](Messages-Instance) |
-| `0x055E` | [Client055E](Messages-Marketplace#0x055e-client055e) | client to server | unverified | [Marketplace](Messages-Marketplace) |
-| `0x055F` | [Server055F](Messages-Marketplace#0x055f-server055f) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x0560` | [Server0560](Messages-Marketplace#0x0560-server0560) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x0561` | [Server0561](Messages-Marketplace#0x0561-server0561) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x0562` | [Server0562](Messages-Marketplace#0x0562-server0562) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x0563` | [Server0563](Messages-Marketplace#0x0563-server0563) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x0564` | [Server0564](Messages-Marketplace#0x0564-server0564) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x0565` | [Server0565](Messages-Marketplace#0x0565-server0565) | server to client | unverified | [Marketplace](Messages-Marketplace) |
+| `0x055E` | [ItemAuctionBid](Messages-Marketplace#0x055e-itemauctionbid) | client to server | fields | [Marketplace](Messages-Marketplace) |
+| `0x055F` | [ItemAuctionBidPosted](Messages-Marketplace#0x055f-itemauctionbidposted) | server to client | purpose | [Marketplace](Messages-Marketplace) |
+| `0x0560` | [ItemAuctionBidResult](Messages-Marketplace#0x0560-itemauctionbidresult) | server to client | purpose | [Marketplace](Messages-Marketplace) |
+| `0x0561` | [ItemAuctionExpired](Messages-Marketplace#0x0561-itemauctionexpired) | server to client | purpose | [Marketplace](Messages-Marketplace) |
+| `0x0562` | [ItemAuctionOutbid](Messages-Marketplace#0x0562-itemauctionoutbid) | server to client | purpose | [Marketplace](Messages-Marketplace) |
+| `0x0563` | [ItemAuctionSearchResults](Messages-Marketplace#0x0563-itemauctionsearchresults) | server to client | purpose | [Marketplace](Messages-Marketplace) |
+| `0x0564` | [ItemAuctionWon](Messages-Marketplace#0x0564-itemauctionwon) | server to client | purpose | [Marketplace](Messages-Marketplace) |
+| `0x0565` | [ItemAuctionCancelResult](Messages-Marketplace#0x0565-itemauctioncancelresult) | server to client | purpose | [Marketplace](Messages-Marketplace) |
 | `0x0566` | [ItemDeprecationAlert](Messages-Mail#0x0566-itemdeprecationalert) | server to client | fields | [Mail](Messages-Mail) |
 | `0x0567` | [Server0567](Messages-Abilities#0x0567-server0567) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x0568` | [ItemsSwapped](Messages-Entity#0x0568-itemsswapped) | server to client | fields | [Entity](Messages-Entity) |
@@ -755,10 +755,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x063D` | [LoginDenied](Messages-Pregame#0x063d-logindenied) | server to client | fields | [Pregame](Messages-Pregame) |
 | `0x063E` | [Message063E](Messages-Unsettled#0x063e-message063e) | both ways | unverified | [Unsettled](Messages-Unsettled) |
 | `0x063F` | [Server063F](Messages-Unsettled#0x063f-server063f) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x0640` | [Server0640](Messages-Marketplace#0x0640-server0640) | server to client | unverified | [Marketplace](Messages-Marketplace) |
+| `0x0640` | [MarketplaceStatusChanged](Messages-Marketplace#0x0640-marketplacestatuschanged) | server to client | fields | [Marketplace](Messages-Marketplace) |
 | `0x0642` | [Server0642](Messages-Crafting#0x0642-server0642) | server to client | unverified | [Crafting](Messages-Crafting) |
-| `0x064C` | [Server064C](Messages-Marketplace#0x064c-server064c) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x064D` | [Server064D](Messages-Marketplace#0x064d-server064d) | server to client | unverified | [Marketplace](Messages-Marketplace) |
+| `0x064C` | [OwnedCommodityOrders](Messages-Marketplace#0x064c-ownedcommodityorders) | server to client | purpose | [Marketplace](Messages-Marketplace) |
+| `0x064D` | [OwnedItemAuctions](Messages-Marketplace#0x064d-owneditemauctions) | server to client | purpose | [Marketplace](Messages-Marketplace) |
 | `0x0667` | [ScientistExperimentationStarted](Messages-PlayerPath#0x0667-scientistexperimentationstarted) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
 | `0x0669` | [ScanbotState](Messages-PlayerPath#0x0669-scanbotstate) | server to client | purpose | [PlayerPath](Messages-PlayerPath) |
 | `0x066A` | [ScientistExperimentationAttempt](Messages-PlayerPath#0x066a-scientistexperimentationattempt) | client to server | fields | [PlayerPath](Messages-PlayerPath) |
@@ -811,10 +811,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x06BF` | [PathCurrentEpisodeSet](Messages-PlayerPath#0x06bf-pathcurrentepisodeset) | server to client | fields | [PlayerPath](Messages-PlayerPath) |
 | `0x06C5` | [Client06C5](Messages-Support#0x06c5-client06c5) | client to server | unverified | [Support](Messages-Support) |
 | `0x06D1` | [Client06D1](Messages-Support#0x06d1-client06d1) | client to server | unverified | [Support](Messages-Support) |
-| `0x06DA` | [Client06DA](Messages-Marketplace#0x06da-client06da) | client to server | unverified | [Marketplace](Messages-Marketplace) |
-| `0x06DB` | [Server06DB](Messages-Marketplace#0x06db-server06db) | server to client | unverified | [Marketplace](Messages-Marketplace) |
-| `0x06DC` | [Client06DC](Messages-Marketplace#0x06dc-client06dc) | client to server | unverified | [Marketplace](Messages-Marketplace) |
-| `0x06DD` | [Server06DD](Messages-Marketplace#0x06dd-server06dd) | server to client | unverified | [Marketplace](Messages-Marketplace) |
+| `0x06DA` | [CommodityOrderSubmit](Messages-Marketplace#0x06da-commodityordersubmit) | client to server | purpose | [Marketplace](Messages-Marketplace) |
+| `0x06DB` | [CommodityOrderResult](Messages-Marketplace#0x06db-commodityorderresult) | server to client | purpose | [Marketplace](Messages-Marketplace) |
+| `0x06DC` | [ItemAuctionPost](Messages-Marketplace#0x06dc-itemauctionpost) | client to server | fields | [Marketplace](Messages-Marketplace) |
+| `0x06DD` | [ItemAuctionPostResult](Messages-Marketplace#0x06dd-itemauctionpostresult) | server to client | purpose | [Marketplace](Messages-Marketplace) |
 | `0x06DE` | [Server06DE](Messages-Unsettled#0x06de-server06de) | server to client | unverified | [Unsettled](Messages-Unsettled) |
 | `0x06DF` | [Server06DF](Messages-Abilities#0x06df-server06df) | server to client | unverified | [Abilities](Messages-Abilities) |
 | `0x06E7` | [Client06E7](Messages-Unsettled#0x06e7-client06e7) | client to server | unverified | [Unsettled](Messages-Unsettled) |
@@ -911,7 +911,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x07D3` | [Server07D3](Messages-Reward#0x07d3-server07d3) | server to client | unverified | [Reward](Messages-Reward) |
 | `0x07D5` | [Server07D5](Messages-Reward#0x07d5-server07d5) | server to client | unverified | [Reward](Messages-Reward) |
 | `0x07DB` | [Server07DB](Messages-Unsettled#0x07db-server07db) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x07DC` | [Client07DC](Messages-Marketplace#0x07dc-client07dc) | client to server | unverified | [Marketplace](Messages-Marketplace) |
+| `0x07DC` | [ItemAuctionSearch](Messages-Marketplace#0x07dc-itemauctionsearch) | client to server | purpose | [Marketplace](Messages-Marketplace) |
 | `0x07DD` | [CharacterSelect](Messages-Pregame#0x07dd-characterselect) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x07DF` | [RealmChoice](Messages-Pregame#0x07df-realmchoice) | client to server | fields | [Pregame](Messages-Pregame) |
 | `0x07E0` | [CharacterListRequest](Messages-Pregame#0x07e0-characterlistrequest) | client to server | fields | [Pregame](Messages-Pregame) |
@@ -1102,10 +1102,10 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | `0x0975` | [Server0975](Messages-AccountInventory#0x0975-server0975) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x0976` | [Server0976](Messages-AccountInventory#0x0976-server0976) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x0977` | [Server0977](Messages-AccountInventory#0x0977-server0977) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
-| `0x0978` | [Server0978](Messages-Marketplace#0x0978-server0978) | server to client | unverified | [Marketplace](Messages-Marketplace) |
+| `0x0978` | [CreddOperationHistory](Messages-Marketplace#0x0978-creddoperationhistory) | server to client | purpose | [Marketplace](Messages-Marketplace) |
 | `0x0979` | [Server0979](Messages-AccountInventory#0x0979-server0979) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x097A` | [Server097A](Messages-Unsettled#0x097a-server097a) | server to client | unverified | [Unsettled](Messages-Unsettled) |
-| `0x097B` | [Server097B](Messages-Marketplace#0x097b-server097b) | server to client | unverified | [Marketplace](Messages-Marketplace) |
+| `0x097B` | [CreddRedeemResult](Messages-Marketplace#0x097b-creddredeemresult) | server to client | fields | [Marketplace](Messages-Marketplace) |
 | `0x097C` | [Server097C](Messages-AccountInventory#0x097c-server097c) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x097D` | [Server097D](Messages-AccountInventory#0x097d-server097d) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
 | `0x097E` | [Server097E](Messages-AccountInventory#0x097e-server097e) | server to client | unverified | [AccountInventory](Messages-AccountInventory) |
@@ -1160,7 +1160,7 @@ Every client message by opcode, with its direction, how far it is verified, and 
 | [Loot](Messages-Loot) | 15 | 0 |
 | [Mail](Messages-Mail) | 14 | 10 |
 | [Map](Messages-Map) | 16 | 0 |
-| [Marketplace](Messages-Marketplace) | 32 | 0 |
+| [Marketplace](Messages-Marketplace) | 32 | 11 |
 | [MatchingGame](Messages-MatchingGame) | 48 | 43 |
 | [Movement](Messages-Movement) | 12 | 6 |
 | [Option](Messages-Option) | 7 | 0 |

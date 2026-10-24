@@ -6,14 +6,14 @@ The declaration language: the attributes a message is declared in, how they comb
 
 ### A declaration
 
-`0x0094` is a client-to-server message of two fixed fields, 82 bits in all, not yet checked for what it means, so it carries neutral names:
+`0x0360` is a client-to-server message of two fixed fields, 16 bits in all, not yet checked for what it means, so it carries neutral names:
 
 ```csharp
-[WireMessage(GameMessageOpcode.Client0094, Direction.ClientToServer)]
-public sealed partial class Client0094
+[WireMessage(GameMessageOpcode.Client0360, Direction.ClientToServer)]
+public sealed partial class Client0360
 {
-    [UInt(18)] public uint Unknown0 { get; private set; }
-    [UInt(64)] public ulong Unknown1 { get; private set; }
+    [UInt(15)] public uint Unknown0 { get; private set; }
+    [UInt(1)] public bool Unknown1 { get; private set; }
 }
 ```
 

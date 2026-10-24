@@ -1,4 +1,4 @@
-![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e77816e7781) [![dev 0f80589](https://img.shields.io/badge/dev-0f80589-6e7781)](https://github.com/NexusTomorrow/server/commit/0f80589) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40035606720)
+![explanation, committed](https://img.shields.io/badge/explanation-committed-2ea44f) ![verified 2026-10-23](https://img.shields.io/badge/verified-2026--10--23-6e77816e7781) [![dev 79d6838](https://img.shields.io/badge/dev-79d6838-6e7781)](https://github.com/NexusTomorrow/server/commit/79d6838) [![run 2026-10-23](https://img.shields.io/badge/run-2026--10--23-6e7781)](https://github.com/NexusTomorrow/server/actions/runs/40043259323)
 
 Why the code looks the way it does, and why the build rather than a reviewer holds it there. The rules themselves are in [`CONTRIBUTING.md`](https://github.com/NexusTomorrow/server/blob/main/CONTRIBUTING.md); this page carries the reasoning behind them.
 
@@ -26,7 +26,7 @@ The code we started from followed NexusForever's house style: British spelling, 
 
 The client's own names are American, and so are .NET's (`Initialize`, `Color`). The old code modelled the client's `HousingNeighborhoodInfo` table as `HousingNeighbourhoodInfoEntry`, and even had a `Neighbourhood` class living in `Neighborhood.cs`. So a table or a message takes the client's own name where the client has one: the table model is now `HousingNeighborhoodInfoEntry`. Spelling in comments and prose isn't policed.
 
-A wire message only gets a name once it's been checked against the client. Until then it's named after its opcode and its fields by position, so `0x0094` is `Client0094` with fields `Unknown0` and `Unknown1`, and the code never claims a meaning nobody has checked. The [message audit](Message-audit-design) has the whole scheme.
+A wire message only gets a name once it's been checked against the client. Until then it's named after its opcode and its fields by position, so `0x0360` is `Client0360` with fields `Unknown0` and `Unknown1`, and the code never claims a meaning nobody has checked. The [message audit](Message-audit-design) has the whole scheme.
 
 ### Underscored fields, and `s_` for statics
 
